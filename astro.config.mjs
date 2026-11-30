@@ -5,8 +5,17 @@ import sitemap from '@astrojs/sitemap';
 // Arabic is the default language (served at /), English lives under /en/.
 export default defineConfig({
   site: 'https://nexdan.sa', // TODO: replace with the final domain
-  // Inline the small stylesheet so it doesn't block first paint.
+  // Inline the page CSS: one request fewer before first paint. Measured against 'auto' (three
+  // shared external stylesheets) on 30 Nov 2026: 'always' had the better cold-load FCP/LCP on
+  // every tested page (see nexdan-work/perf-notes.md).
   build: { inlineStylesheets: 'always' },
+  vite: {
+    build: {
+      // Never inline fonts as base64 into the page CSS (it would ship on every page, uncached, and
+      // need data: in the CSP's font-src). Other small assets keep Vite's default 4 KB rule.
+      assetsInlineLimit: (file) => (/\.woff2?$/.test(file) ? false : undefined),
+    },
+  },
   i18n: {
     defaultLocale: 'ar',
     locales: ['ar', 'en'],

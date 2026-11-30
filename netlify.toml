@@ -9,12 +9,15 @@
 
 # Security headers on every page.
 # - CSP: scripts only from this site (no inline scripts; JSON-LD is data and is not executed).
-#   Styles allow 'unsafe-inline' because Astro inlines the page CSS. data: covers the grain texture and the smallest font subsets, which Astro inlines.
+#   Styles allow 'unsafe-inline' because Astro inlines the page CSS (a hash list would change on every
+#   build). img-src allows data: for the inline grain texture and the select chevron. Fonts are
+#   self-hosted files only (astro.config.mjs never inlines them), so font-src is 'self'.
+#   form-action 'self' covers the Netlify Forms POST to /contact/thanks/.
 # - No framing (clickjacking), no MIME sniffing, a strict referrer, and no camera/mic/location access.
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "DENY"
     Referrer-Policy = "strict-origin-when-cross-origin"
@@ -22,22 +25,48 @@
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
     Cross-Origin-Opener-Policy = "same-origin"
 
-# Fingerprinted assets (fonts, CSS) never change under the same name, so cache them for a year.
+# Caching. HTML is left on Netlify's default (max-age=0, must-revalidate, ETag): every visit
+# revalidates, so a deploy is live at once and pages never mix old and new assets.
+# Fingerprinted build assets (fonts, any external CSS/JS from Astro) never change under the same
+# name: cache for a year.
 [[headers]]
   for = "/_astro/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# Brand images and the site script change rarely; cache for a week and revalidate after.
-[[headers]]
-  for = "/brand/*"
-  [headers.values]
-    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
-
+# site.js is requested as /js/site.js?v=<content hash> (Base.astro), so a change gets a new URL.
 [[headers]]
   for = "/js/*"
   [headers.values]
-    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Logos, textures and icons keep fixed names: cache for a week, then revalidate in the background.
+# If one is replaced in place, returning visitors see the new file within a week.
+[[headers]]
+  for = "/brand/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/textures/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/favicon-*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/apple-touch-icon.png"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=604800"
+
+# Social preview images: fetched by link-preview crawlers, which cache on their side anyway.
+[[headers]]
+  for = "/og/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
 
 # Crawl files for search engines and AI assistants (SEO agent): UTF-8 so the Arabic in
 # llms.txt reads correctly, and a short cache so copy changes reach crawlers within a day.
