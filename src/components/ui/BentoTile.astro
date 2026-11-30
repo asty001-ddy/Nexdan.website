@@ -1,0 +1,64 @@
+---
+// One tile in <Bento>. span: columns out of 6 (desktop); rows: 1 or 2. Tones match the
+// section tones. With href the whole tile is a link and gets the clickable-card hover.
+// Slot: default (a visual or extra content, placed under the text; `media="top"` puts it first).
+import { iconSvg } from '../icons';
+interface Props {
+  span?: 2 | 3 | 4 | 6;
+  rows?: 1 | 2;
+  tone?: 'paper' | 'mist' | 'sand' | 'ink' | 'oasis';
+  title?: string;
+  text?: string;
+  href?: string;
+  media?: 'top' | 'bottom';
+  level?: 2 | 3;
+}
+const { span = 2, rows = 1, tone = 'paper', title, text, href, media = 'bottom', level = 3 } = Astro.props;
+const H = `h${level}` as 'h2' | 'h3';
+const Tag = href ? 'a' : 'div';
+---
+<Tag class:list={['tile', `t-${tone}`, `span-${span}`, `rows-${rows}`, `media-${media}`, { 'is-link': !!href, 'tone-ink': tone === 'ink' }]} href={href}>
+  {(title || text) && (
+    <div class="tile-copy">
+      {title && <H class="tile-title">{title}{href && <Fragment set:html={iconSvg('arrow', 18, 'arrow')} />}</H>}
+      {text && <p class="tile-text">{text}</p>}
+    </div>
+  )}
+  {Astro.slots.has('default') && <div class="tile-media"><slot /></div>}
+</Tag>
+<style>
+  .tile {
+    position: relative; display: flex; flex-direction: column; gap: var(--s-5); min-inline-size: 0; overflow: hidden;
+    padding: clamp(20px, 2.6vw, 32px); border-radius: var(--r-lg); text-decoration: none; color: var(--fg);
+    background: var(--surface);
+  }
+  .media-top { flex-direction: column-reverse; justify-content: flex-end; }
+  .t-paper { background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+  .t-mist { background: var(--limestone); }
+  .t-sand { background: var(--sand); }
+  .t-oasis { background: var(--oasis-tint); --fg-muted: #2f4a43; }
+  .t-ink { background: var(--night); }
+  .tile-copy { display: grid; gap: var(--s-2); }
+  .tile-title { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); font-size: var(--fs-h3); font-weight: 500; }
+  .tile-text { color: var(--fg-muted); font-size: var(--fs-sm); max-inline-size: 52ch; }
+  .tile-text:lang(ar) { font-size: 1rem; }
+  .tile-media { margin-block-start: auto; min-inline-size: 0; }
+  .media-top .tile-media { margin-block: 0 auto; }
+  .tile :global(.arrow) { flex: none; color: var(--fg-muted); transition: translate var(--t-ui) var(--ease-out); }
+  .tile :global(.arrow:dir(rtl)) { scale: -1 1; }
+  .is-link { transition: box-shadow var(--t-ui) ease, transform var(--t-press) var(--ease-out); }
+  .is-link:active { transform: scale(0.99); }
+  @media (hover: hover) and (pointer: fine) {
+    .is-link:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 18%, transparent), var(--sh-2); }
+    .is-link:hover :global(.arrow) { translate: 4px 0; }
+    .is-link:hover :global(.arrow:dir(rtl)) { translate: -4px 0; }
+  }
+  @media (min-width: 720px) {
+    .span-6, .span-4 { grid-column: span 2; }
+  }
+  @media (min-width: 1024px) {
+    .span-2 { grid-column: span 2; } .span-3 { grid-column: span 3; }
+    .span-4 { grid-column: span 4; } .span-6 { grid-column: span 6; }
+    .rows-2 { grid-row: span 2; }
+  }
+</style>

@@ -1,0 +1,88 @@
+---
+// Illustrative documentation panel: a visit note drafted from the conversation, waiting for
+// the doctor to review and approve. Administrative only: the doctor writes the clinical
+// decisions; the draft only structures what was said.
+// Plays once in view: each section is revealed from the inline start (clip-path), in order.
+// Data shape:
+//   title: string                         e.g. "Visit note (draft)"
+//   source?: string[]                     2-3 short lines from the conversation (left column)
+//   sourceLabel?: string                  e.g. "From the conversation"
+//   sections: { heading: string; text: string }[]
+//   status: string                        e.g. "Waiting for Dr Sara's review"
+//   actions: { edit: string; approve: string }
+import { iconSvg } from '../icons';
+import { shell } from '../../i18n/shell';
+import type { Lang } from '../../i18n/content';
+interface Props {
+  lang: Lang;
+  title: string;
+  source?: string[];
+  sourceLabel?: string;
+  sections: { heading: string; text: string }[];
+  status: string;
+  actions: { edit: string; approve: string };
+}
+const { lang, title, source = [], sourceLabel, sections, status, actions } = Astro.props;
+---
+<figure class="screen draft" data-live aria-label={`${shell[lang].illustrative}: ${title}`} style={`--n:${sections.length}`}>
+  <div class="screen-bar">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="title">{title}</span>
+    <span class="illus-tag">{shell[lang].illustrative}</span>
+  </div>
+  <div class:list={['body', { 'has-source': source.length }]}>
+    {source.length > 0 && (
+      <div class="source-col">
+        {sourceLabel && <p class="col-label"><Fragment set:html={iconSvg('mic', 14)} />{sourceLabel}</p>}
+        <ul>{source.map((s) => <li>{s}</li>)}</ul>
+      </div>
+    )}
+    <div class="note">
+      {sections.map((s, i) => (
+        <section class="sec" style={`--i:${i}`}>
+          <h4>{s.heading}</h4>
+          <p>{s.text}</p>
+        </section>
+      ))}
+    </div>
+  </div>
+  <div class="foot">
+    <p class="status"><Fragment set:html={iconSvg('clock', 16)} />{status}</p>
+    <div class="acts" aria-hidden="true">
+      <span class="act ghost"><Fragment set:html={iconSvg('pen', 14)} />{actions.edit}</span>
+      <span class="act solid"><Fragment set:html={iconSvg('check', 14)} />{actions.approve}</span>
+    </div>
+  </div>
+</figure>
+
+<style>
+  .draft { margin: 0; }
+  .body { display: grid; }
+  @media (min-width: 640px) { .body.has-source { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); } }
+  .source-col { padding: 18px 20px; background: var(--limestone); border-inline-end: 1px solid var(--line); }
+  .col-label { display: flex; align-items: center; gap: 6px; font-size: var(--fs-xs); color: var(--slate); margin-block-end: 10px; }
+  .source-col ul { list-style: none; display: grid; gap: 8px; }
+  .source-col li { font-size: var(--fs-xs); line-height: 1.6; color: var(--slate); padding-inline-start: 10px; border-inline-start: 2px solid var(--line-2); }
+  .note { padding: 18px 20px; display: grid; gap: 14px; }
+  .sec h4 { font-family: var(--font-body); font-size: var(--fs-xs); font-weight: 600; color: var(--oasis-deep); letter-spacing: 0; margin-block-end: 2px; }
+  .sec p { font-size: var(--fs-sm); line-height: 1.6; }
+  .sec p:lang(ar), :global([lang='ar']) .sec p { font-size: 0.9375rem; line-height: 1.75; }
+  .foot { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 14px 20px 18px; border-block-start: 1px solid var(--line); }
+  .status { display: flex; align-items: center; gap: 8px; font-size: var(--fs-xs); color: var(--warn); font-weight: 500; }
+  .acts { display: flex; gap: 8px; }
+  .act { display: inline-flex; align-items: center; gap: 6px; min-block-size: 34px; padding-inline: 12px; border-radius: var(--r-sm); font-size: var(--fs-xs); font-weight: 500; }
+  .ghost { box-shadow: inset 0 0 0 1px var(--line-2); color: var(--ink); }
+  .solid { background: var(--ink); color: #fff; }
+
+  /* ---- Play once: sections write in from the inline start ---- */
+  :global(.live-ready) .draft:not(.is-live) .sec p { clip-path: inset(0 100% 0 0); }
+  :global(.live-ready) .draft:not(.is-live) .sec p:dir(rtl) { clip-path: inset(0 0 0 100%); }
+  :global(.live-ready) .draft:not(.is-live) .sec h4, :global(.live-ready) .draft:not(.is-live) .acts { opacity: 0; }
+  .draft:global(.is-live) .sec h4 { animation: fade 240ms ease both; animation-delay: calc(250ms + var(--i) * 520ms); }
+  .draft:global(.is-live) .sec p { animation: write 620ms var(--ease-in-out) both; animation-delay: calc(330ms + var(--i) * 520ms); }
+  .draft:global(.is-live) .sec p:dir(rtl) { animation-name: write-rtl; }
+  .draft:global(.is-live) .acts { animation: fade 300ms ease both; animation-delay: calc(500ms + var(--n) * 520ms); }
+  @keyframes write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes write-rtl { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+</style>

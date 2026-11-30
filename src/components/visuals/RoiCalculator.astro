@@ -1,0 +1,80 @@
+---
+// Claims calculator: computes only from the visitor's own inputs (claim rules). Default values
+// are labelled as examples, never as market facts. The maths runs in /js/site.js ([data-roi]);
+// the server renders the result for the defaults so it reads correctly without JS.
+//   rejected per month  = claims x average value x rejection rate
+//   protected per month = rejected x share caught before submission
+//   protected per year  = protected per month x 12
+// Data shape:
+//   labels: { title, claims, value, rate, preventable, rejected, protected, year, currency, note, barTotal, barRejected, barProtected }
+//   defaults?: { claims: number; value: number; rate: number; preventable: number }
+import type { Lang } from '../../i18n/content';
+interface Labels {
+  title: string; claims: string; value: string; rate: string; preventable: string;
+  rejected: string; protected: string; year: string; currency: string; note: string;
+}
+interface Props { lang: Lang; labels: Labels; defaults?: { claims: number; value: number; rate: number; preventable: number }; id?: string }
+const { lang, labels: l, defaults = { claims: 1000, value: 400, rate: 10, preventable: 40 }, id = `roi-${lang}` } = Astro.props;
+const fmt = (n: number) => new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(Math.round(n));
+const rej = defaults.claims * defaults.value * (defaults.rate / 100);
+const prot = rej * (defaults.preventable / 100);
+const total = defaults.claims * defaults.value;
+---
+<div class="roi" data-roi id={id} style={`--rej:${(rej / total).toFixed(4)};--prot:${(prot / total).toFixed(4)}`}>
+  <div class="inputs" role="group" aria-labelledby={`${id}-title`}>
+    <h3 id={`${id}-title`} class="r-title">{l.title}</h3>
+    <div class="field">
+      <label for={`${id}-claims`}>{l.claims}</label>
+      <input class="input num" id={`${id}-claims`} name="claims" type="number" min="0" step="10" inputmode="numeric" dir="ltr" value={defaults.claims} />
+    </div>
+    <div class="field">
+      <label for={`${id}-value`}>{l.value} <span class="unit">({l.currency})</span></label>
+      <input class="input num" id={`${id}-value`} name="value" type="number" min="0" step="10" inputmode="decimal" dir="ltr" value={defaults.value} />
+    </div>
+    <div class="field">
+      <div class="range-head"><label for={`${id}-rate`}>{l.rate}</label><output class="num" for={`${id}-rate`} data-show="rate" dir="ltr">{defaults.rate}%</output></div>
+      <input class="range" id={`${id}-rate`} name="rate" type="range" min="1" max="40" step="1" value={defaults.rate} />
+    </div>
+    <div class="field">
+      <div class="range-head"><label for={`${id}-prev`}>{l.preventable}</label><output class="num" for={`${id}-prev`} data-show="preventable" dir="ltr">{defaults.preventable}%</output></div>
+      <input class="range" id={`${id}-prev`} name="preventable" type="range" min="0" max="100" step="5" value={defaults.preventable} />
+    </div>
+    <p class="note">{l.note}</p>
+  </div>
+  <div class="results" aria-live="polite">
+    <div class="primary">
+      <p class="k">{l.protected}</p>
+      <p class="v num" dir="ltr"><output data-out="protected">{fmt(prot)}</output> <span class="cur">{l.currency}</span></p>
+    </div>
+    <div class="bar" aria-hidden="true"><span class="b-rej"></span><span class="b-prot"></span></div>
+    <dl>
+      <div><dt>{l.rejected}</dt><dd class="num" dir="ltr"><output data-out="rejected">{fmt(rej)}</output> {l.currency}</dd></div>
+      <div><dt>{l.year}</dt><dd class="num" dir="ltr"><output data-out="year">{fmt(prot * 12)}</output> {l.currency}</dd></div>
+    </dl>
+  </div>
+</div>
+<style>
+  .roi { display: grid; border-radius: var(--r-lg); background: var(--paper); box-shadow: var(--sh-3); overflow: hidden; }
+  @media (min-width: 860px) { .roi { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  .inputs { display: grid; gap: 18px; padding: clamp(20px, 3vw, 32px); align-content: start; }
+  .r-title { font-size: var(--fs-h4); }
+  .unit { color: var(--slate); font-weight: 400; }
+  .range-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .range-head label { font-size: var(--fs-sm); font-weight: 500; }
+  .range-head output { font-family: var(--font-display); font-weight: 500; }
+  .range { inline-size: 100%; accent-color: var(--ink); block-size: 28px; }
+  .input.num { text-align: start; font-variant-numeric: tabular-nums; }
+  .note { font-size: var(--fs-xs); color: var(--slate); }
+  .results { display: grid; gap: 22px; align-content: center; padding: clamp(24px, 3.4vw, 40px); background: var(--sand); }
+  .k { font-size: var(--fs-sm); color: var(--slate); }
+  .v { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; color: var(--ink); justify-self: start; }
+  .cur { font-size: 0.4em; font-weight: 400; color: var(--slate); letter-spacing: 0; }
+  .bar { position: relative; block-size: 10px; border-radius: 5px; background: var(--sand-2); overflow: hidden; }
+  .bar span { position: absolute; inset: 0; border-radius: inherit; transform-origin: left; transition: transform var(--t-panel) var(--ease-out); }
+  .bar span:dir(rtl) { transform-origin: right; }
+  .b-rej { transform: scaleX(max(var(--rej), 0.01)); background: color-mix(in srgb, var(--fail) 35%, var(--sand-2)); }
+  .b-prot { transform: scaleX(var(--prot)); background: var(--oasis); }
+  dl { margin: 0; display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+  dt { font-size: var(--fs-xs); color: var(--slate); }
+  dd { margin: 0; font-weight: 500; font-variant-numeric: tabular-nums; justify-self: start; }
+</style>

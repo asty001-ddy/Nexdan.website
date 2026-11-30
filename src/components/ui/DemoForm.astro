@@ -1,0 +1,50 @@
+---
+// Demo / free claims review request form, Netlify Forms compatible:
+// name + data-netlify="true" + hidden form-name + netlify-honeypot field + action to the
+// thank-you page. No JS required; the browser validates required fields.
+// The mailto line under the button is the fallback conversion path (BRIEF gap 6).
+// usage: <DemoForm lang="ar" interest="مراجعة المطالبات" />
+import Field from './Field.astro';
+import Button from './Button.astro';
+import { shell } from '../../i18n/shell';
+import { href } from '../../i18n/routes';
+import type { Lang } from '../../i18n/content';
+interface Props { lang: Lang; /** pre-selected interest (one of shell.form.interests) */ interest?: string; formName?: string }
+const { lang, interest, formName = 'demo-request' } = Astro.props;
+const t = shell[lang];
+const f = t.form;
+const p = `${formName}-${lang}`;
+const err = lang === 'ar' ? 'هذا الحقل مطلوب' : 'This field is required';
+const emailErr = lang === 'ar' ? 'أدخل بريداً إلكترونياً صحيحاً، مثل name@clinic.sa' : 'Enter a valid email, like name@clinic.sa';
+---
+<form class="demo-form" name={formName} method="POST" action={href(lang, 'thanks')} data-netlify="true" netlify-honeypot="bot-field">
+  <input type="hidden" name="form-name" value={formName} />
+  <input type="hidden" name="language" value={lang} />
+  <p class="visually-hidden" aria-hidden="true">
+    <label>{f.honeypot} <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+  </p>
+  <div class="grid">
+    <Field id={`${p}-name`} name="name" label={f.name} required autocomplete="name" error={err} />
+    <Field id={`${p}-org`} name="organisation" label={f.org} required autocomplete="organization" error={err} />
+    <Field id={`${p}-email`} name="email" type="email" label={f.email} required autocomplete="email" inputmode="email" dir="ltr" error={emailErr} />
+    <Field id={`${p}-phone`} name="phone" type="tel" label={f.phone} optionalLabel={f.optional} autocomplete="tel" inputmode="tel" dir="ltr" />
+  </div>
+  <fieldset class="choice-group">
+    <legend>{f.interest}</legend>
+    {f.interests.map((i) => (
+      <label class="chip-choice"><input type="radio" name="interest" value={i} checked={i === (interest ?? f.interests[0])} /><span>{i}</span></label>
+    ))}
+  </fieldset>
+  <Field id={`${p}-msg`} name="message" as="textarea" label={f.message} optionalLabel={f.optional} />
+  <label class="check"><input type="checkbox" name="consent" value="yes" required /><span>{f.consent}</span></label>
+  <div class="submit">
+    <Button type="submit" size="lg" arrow>{f.submit}</Button>
+    <p class="mailto">{f.mailto} <a class="link" href="mailto:info@nexdan.sa" dir="ltr">info@nexdan.sa</a></p>
+  </div>
+</form>
+<style>
+  .demo-form { display: grid; gap: var(--s-5); }
+  .grid { display: grid; gap: var(--s-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+  .submit { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); padding-block-start: var(--s-2); }
+  .mailto { font-size: var(--fs-sm); color: var(--fg-muted); }
+</style>

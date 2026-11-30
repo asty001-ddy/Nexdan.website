@@ -1,0 +1,88 @@
+---
+// Style guide: every token and component, in English (LTR) and Arabic (RTL).
+// noindex and excluded from the sitemap (astro.config.mjs). Placeholder copy only.
+import Base from '../layouts/Base.astro';
+import Specimen from '../components/styleguide/Specimen.astro';
+
+const palette = [
+  { name: 'Paper', v: '--paper', hex: '#FFFFFF', use: 'Page ground' },
+  { name: 'Limestone', v: '--limestone', hex: '#F5F6F3', use: 'Cool light sections (mist)' },
+  { name: 'Najd sand', v: '--sand', hex: '#F6F0E7', use: 'Warm sections, stages' },
+  { name: 'Sand 2', v: '--sand-2', hex: '#ECE2D2', use: 'Sand lines, wells' },
+  { name: 'Ink', v: '--ink', hex: '#0C1B33', use: 'Text, primary action' },
+  { name: 'Slate', v: '--slate', hex: '#4F5B73', use: 'Secondary text' },
+  { name: 'Line', v: '--line', hex: '#E3E6EA', use: 'Hairlines' },
+  { name: 'Oasis', v: '--oasis', hex: '#1E6B5C', use: 'State, data, focus' },
+  { name: 'Oasis tint', v: '--oasis-tint', hex: '#E5F0EC', use: 'Accent wash' },
+  { name: 'Logo gold', v: '--gold', hex: '#C49A46', use: 'Marks only' },
+  { name: 'Night', v: '--night', hex: '#0A1628', use: 'The one dark band' },
+  { name: 'Warn / Fail', v: '--warn', hex: '#9A5B07 / #B0281F', use: 'Status' },
+];
+const scale = [
+  { t: 'Display', c: 'display', en: 'Built in the Kingdom', ar: 'صُمّم في المملكة' },
+  { t: 'H1', c: 'h1', en: 'Check every claim first', ar: 'راجِع كل مطالبة أولاً' },
+  { t: 'H2', c: 'h2', en: 'Fewer rejections, faster payment', ar: 'رفض أقل وتحصيل أسرع' },
+  { t: 'H3', c: 'h3', en: 'Prior authorisation gaps', ar: 'نواقص الموافقة المسبقة' },
+  { t: 'Lead', c: 'lead', en: 'A lead paragraph is set larger and in slate, under 60 characters a line.', ar: 'تُكتب الفقرة التمهيدية بحجم أكبر وبلون ثانوي، وبسطور قصيرة مريحة للقراءة.' },
+  { t: 'Body', c: 'body', en: 'Body text is IBM Plex Sans Arabic at 17px (18px in Arabic) with generous leading.', ar: 'نص المتن بخط آي بي إم بلكس العربي بحجم 18 بكسل وتباعد أسطر مريح للحروف العربية ونقاطها.' },
+];
+---
+<Base lang="en" title="Style guide | NEXDAN" description="NEXDAN design system: tokens and components." paths={{ en: '/styleguide/' }} alternates={false} noindex>
+  <section class="sg-intro wrap">
+    <h1>NEXDAN design system</h1>
+    <p class="lead">Tokens and components for phase B. Every component appears twice below: an English block (LTR) and an Arabic block (RTL). All copy here is placeholder.</p>
+    <p class="jump"><a class="link" href="#sg-en">English block</a> <a class="link" href="#sg-ar">Arabic block</a></p>
+
+    <h2 class="sg-h">Palette</h2>
+    <ul class="swatches">
+      {palette.map((p) => (
+        <li><span class="chip" style={`background:var(${p.v})`}></span><strong>{p.name}</strong><code>{p.hex}</code><span>{p.use}</span></li>
+      ))}
+    </ul>
+
+    <h2 class="sg-h">Type: Alexandria (display) + IBM Plex Sans Arabic (body)</h2>
+    <div class="type">
+      {scale.map((r) => (
+        <div class="type-row">
+          <span class="t-name">{r.t}</span>
+          <p class={r.c === 'body' ? '' : r.c} lang="en">{r.en}</p>
+          <p class={r.c === 'body' ? '' : r.c} lang="ar" dir="rtl">{r.ar}</p>
+        </div>
+      ))}
+    </div>
+
+    <h2 class="sg-h">Radii and elevation</h2>
+    <div class="elev">
+      <div style="border-radius:var(--r-xs);box-shadow:var(--sh-1)">r-xs 6 · sh-1</div>
+      <div style="border-radius:var(--r-sm);box-shadow:var(--sh-1)">r-sm 10 · sh-1</div>
+      <div style="border-radius:var(--r-md);box-shadow:var(--sh-2)">r-md 14 · sh-2</div>
+      <div style="border-radius:var(--r-lg);box-shadow:var(--sh-3)">r-lg 20 · sh-3</div>
+      <div style="border-radius:var(--r-xl);box-shadow:var(--sh-pop)">r-xl 28 · sh-pop</div>
+    </div>
+  </section>
+
+  <Specimen lang="en" />
+  <Specimen lang="ar" />
+</Base>
+
+<style>
+  .sg-intro { padding-block: var(--s-8); display: grid; gap: var(--s-5); }
+  .jump { display: flex; gap: var(--s-5); }
+  .sg-h { font-size: var(--fs-h3); margin-block-start: var(--s-6); }
+  .swatches { list-style: none; display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+  .swatches li { display: grid; gap: 2px; font-size: var(--fs-xs); color: var(--slate); }
+  .swatches strong { color: var(--ink); font-size: var(--fs-sm); }
+  .chip { display: block; block-size: 64px; border-radius: var(--r-sm); box-shadow: inset 0 0 0 1px rgb(12 27 51 / 0.1); margin-block-end: 6px; }
+  .type { display: grid; gap: var(--s-5); }
+  .type-row { display: grid; gap: var(--s-3); grid-template-columns: 1fr; padding-block-end: var(--s-5); border-block-end: 1px solid var(--line); }
+  @media (min-width: 900px) { .type-row { grid-template-columns: 80px 1fr 1fr; align-items: baseline; } }
+  .t-name { font-size: var(--fs-xs); color: var(--slate-2); }
+  .type .h1 { font-family: var(--font-display); font-size: var(--fs-h1); font-weight: 600; line-height: 1.1; letter-spacing: -0.025em; }
+  .type .h2 { font-family: var(--font-display); font-size: var(--fs-h2); font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; }
+  .type .h3 { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 500; line-height: 1.3; }
+  .type [lang='ar'] { letter-spacing: 0 !important; line-height: 1.5; }
+  .type [lang='ar'].display { line-height: 1.3; }
+  .type p[lang='ar']:not([class]) { font-size: 1.125rem; line-height: 1.85; }
+  .elev { display: grid; gap: var(--s-5); grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+  .elev div { display: grid; place-items: center; block-size: 96px; background: var(--paper); font-size: var(--fs-xs); color: var(--slate); }
+</style>

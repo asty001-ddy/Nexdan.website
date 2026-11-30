@@ -1,0 +1,193 @@
+---
+// Every component in one language, for the style guide. Placeholder data from samples.ts.
+import Header from '../site/Header.astro';
+import Footer from '../site/Footer.astro';
+import Hero from '../ui/Hero.astro';
+import Section from '../ui/Section.astro';
+import Card from '../ui/Card.astro';
+import Bento from '../ui/Bento.astro';
+import BentoTile from '../ui/BentoTile.astro';
+import Stat from '../ui/Stat.astro';
+import Faq from '../ui/Faq.astro';
+import CtaBand from '../ui/CtaBand.astro';
+import CompareTable from '../ui/CompareTable.astro';
+import Steps from '../ui/Steps.astro';
+import Tabs from '../ui/Tabs.astro';
+import Breadcrumb from '../ui/Breadcrumb.astro';
+import Callout from '../ui/Callout.astro';
+import Button from '../ui/Button.astro';
+import DemoForm from '../ui/DemoForm.astro';
+import ClaimAudit from '../visuals/ClaimAudit.astro';
+import ClaimJourney from '../visuals/ClaimJourney.astro';
+import CallTranscript from '../visuals/CallTranscript.astro';
+import DocDraft from '../visuals/DocDraft.astro';
+import ReminderTimeline from '../visuals/ReminderTimeline.astro';
+import RoiCalculator from '../visuals/RoiCalculator.astro';
+import ResidencyDiagram from '../visuals/ResidencyDiagram.astro';
+import EinvoiceFlow from '../visuals/EinvoiceFlow.astro';
+import NetworkMap from '../NetworkMap.astro';
+import { samples } from './samples';
+import type { Lang } from '../../i18n/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s: any = samples[lang];
+const L = (en: string, ar: string) => (lang === 'ar' ? ar : en);
+---
+<div class="specimen lang-scope" lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} id={`sg-${lang}`}>
+  <p class="sg-marker wrap">{L('English block (LTR)', 'القسم العربي (من اليمين إلى اليسار)')}</p>
+
+  <div class="sg-header"><Header lang={lang} current="claims" /></div>
+
+  <p class="sg-label wrap">Hero: split</p>
+  <Hero variant="split" lang={lang} title={s.heroSplit.title} lead={s.heroSplit.lead} primary={s.heroSplit.primary} secondary={s.heroSplit.secondary}>
+    <p>{s.heroSplit.note}</p>
+    <div slot="visual" class="stage"><ClaimAudit lang={lang} {...s.audit} /></div>
+  </Hero>
+
+  <p class="sg-label wrap">Hero: statement (with the Saudi map on a stage)</p>
+  <Hero variant="statement" lang={lang} title={s.heroStatement.title} lead={s.heroStatement.lead} primary={s.heroStatement.primary}>
+    <div slot="visual" class="wrap-map stage">
+      <NetworkMap lang={lang} uid={lang} label={s.map.label} jeddah={s.map.jeddah} riyadh={s.map.riyadh} chips={s.map.chips} />
+    </div>
+  </Hero>
+
+  <p class="sg-label wrap">Hero: compact (with aside)</p>
+  <Hero variant="compact" lang={lang} title={s.heroCompact.title} lead={s.heroCompact.lead} crumbs={s.heroCompact.crumbs}>
+    <Callout slot="aside" tone="promise" title={s.callout.title}>{s.callout.text}</Callout>
+  </Hero>
+
+  <p class="sg-label wrap">Buttons, links, tags, breadcrumb</p>
+  <Section tone="white" pad="tight">
+    <div class="cluster">
+      <Button arrow>{L('Request a demo', 'اطلب عرضاً تجريبياً')}</Button>
+      <Button variant="secondary">{L('See how it works', 'كيف يعمل')}</Button>
+      <Button variant="quiet">{L('Read the guide', 'اقرأ الدليل')}</Button>
+      <Button size="sm">{L('Small', 'صغير')}</Button>
+    </div>
+    <p class="sg-row">{L('Inline', 'رابط')} <a class="link" href="#">{L('text link', 'داخل النص')}</a>. <span class="tag">{L('Neutral', 'محايد')}</span> <span class="tag tag-ok">{L('Passed', 'سليم')}</span> <span class="tag tag-warn">{L('Review', 'للمراجعة')}</span> <span class="tag tag-fail">{L('Fix', 'للتصحيح')}</span> <span class="illus-tag">{L('Illustrative example', 'مثال توضيحي')}</span></p>
+    <Breadcrumb lang={lang} items={[{ label: L('AI agents', 'الوكلاء الأذكياء'), href: '#' }, { label: L('AI receptionist', 'موظف الاستقبال الذكي'), href: '#' }]} />
+  </Section>
+
+  <p class="sg-label wrap">Section tones and textures: mist + grid, cards (clickable and static)</p>
+  <Section tone="mist" texture={['grid']} title={s.section.title} lead={s.section.lead} id={`cards-${lang}`}>
+    <div class="grid-3">
+      {s.cards.map((c: any) => <Card {...c} />)}
+    </div>
+  </Section>
+
+  <p class="sg-label wrap">Sand + dunes: stats with sources</p>
+  <Section tone="sand" texture={['dunes']} title={L('Statistics always carry their source', 'كل رقم يرافقه مصدره')}>
+    <div class="grid-3">
+      {s.stats.map((st: any) => <Stat lang={lang} {...st} />)}
+      <Stat lang={lang} size="lg" value={12.5} decimals={1} suffix="%" label={L('Decimal example', 'مثال بكسور عشرية')} source={{ label: 'example.org', href: 'https://example.org' }} />
+    </div>
+  </Section>
+
+  <p class="sg-label wrap">Bento grid (white + light)</p>
+  <Section tone="white" texture={['light']}>
+    <Bento>
+      <BentoTile span={4} rows={2} tone="sand" title={s.cards[0].title} text={s.cards[0].text}>
+        <CallTranscript lang={lang} {...s.call} />
+      </BentoTile>
+      <BentoTile span={2} tone="mist" title={s.cards[1].title} text={s.cards[1].text} href={s.cards[1].href} />
+      <BentoTile span={2} tone="oasis" title={L('Follow-up', 'المتابعة')} text={L('Placeholder tile text.', 'نص مؤقت للبطاقة.')} href="#" />
+      <BentoTile span={3} tone="paper" title={L('Paper tile', 'بطاقة بيضاء')} text={L('Static tile, no hover.', 'بطاقة ثابتة بلا تأثير.')} />
+      <BentoTile span={3} tone="ink" title={L('Ink tile', 'بطاقة داكنة')} text={L('Use once at most.', 'تُستخدم مرة واحدة على الأكثر.')} />
+    </Bento>
+  </Section>
+
+  <p class="sg-label wrap">Claim journey (sequence)</p>
+  <Section tone="white">
+    <ClaimJourney {...s.journey} />
+  </Section>
+
+  <p class="sg-label wrap">Tabs with product visuals: documentation draft, reminder timeline</p>
+  <Section tone="mist" texture={['grain']}>
+    <Tabs label={L('AI agents', 'الوكلاء الأذكياء')} tabs={s.tabs} idPrefix={`t-${lang}`}>
+      <div slot="calls" class="tab-pad"><CallTranscript lang={lang} {...s.call} /></div>
+      <div slot="notes" class="tab-pad"><DocDraft lang={lang} {...s.draft} /></div>
+      <div slot="reminders" class="tab-pad"><ReminderTimeline lang={lang} {...s.timeline} /></div>
+    </Tabs>
+  </Section>
+
+  <p class="sg-label wrap">Documentation draft and reminder timeline (side by side)</p>
+  <Section tone="white">
+    <div class="split">
+      <DocDraft lang={lang} {...s.draft} />
+      <ReminderTimeline lang={lang} {...s.timeline} />
+    </div>
+  </Section>
+
+  <p class="sg-label wrap">Steps (sequence) and callouts</p>
+  <Section tone="white" title={L('How a free review works', 'كيف تتم المراجعة المجانية')}>
+    <Steps items={s.steps} layout="horizontal" />
+    <div class="callouts">
+      <Callout tone="caution" title={s.callout.title}>{s.callout.text}</Callout>
+      <Callout tone="note">{L('A neutral note.', 'ملاحظة محايدة.')}</Callout>
+      <Callout tone="source">{L('Source: ', 'المصدر: ')}<a href="https://example.org">example.org</a></Callout>
+    </div>
+  </Section>
+
+  <p class="sg-label wrap">Comparison table</p>
+  <Section tone="mist">
+    <CompareTable lang={lang} {...s.compare} highlight={3} />
+  </Section>
+
+  <p class="sg-label wrap">Calculator (sand stage)</p>
+  <Section tone="white">
+    <RoiCalculator lang={lang} labels={s.roi} />
+  </Section>
+
+  <p class="sg-label wrap">Data residency diagram</p>
+  <Section tone="white">
+    <ResidencyDiagram {...s.residency} />
+  </Section>
+
+  <p class="sg-label wrap">E-invoicing flow (mist)</p>
+  <Section tone="mist" texture={['grid']}>
+    <EinvoiceFlow lang={lang} {...s.einv} />
+  </Section>
+
+  <p class="sg-label wrap">Ink band (one per page, at most) with steps</p>
+  <Section tone="ink" texture={['light', 'grain']} title={L('The one dark band', 'الشريط الداكن الوحيد')} lead={L('Placeholder lead on ink.', 'نص مؤقت على الخلفية الداكنة.')}>
+    <div class="split">
+      <Steps items={s.steps} />
+      <div class="grid-1">
+        <Card title={s.cards[0].title} text={s.cards[0].text} icon="phone" href="#" />
+        <div class="cluster"><Button arrow>{L('Primary on ink', 'زر أساسي')}</Button><Button variant="secondary">{L('Secondary', 'ثانوي')}</Button></div>
+      </div>
+    </div>
+  </Section>
+
+  <p class="sg-label wrap">FAQ</p>
+  <Section tone="white" title={L('Questions', 'أسئلة شائعة')}>
+    <Faq items={s.faq} id={`faq-${lang}`} />
+  </Section>
+
+  <p class="sg-label wrap">Demo request form (Netlify Forms)</p>
+  <Section tone="mist" width="narrow">
+    <div class="form-card"><DemoForm lang={lang} /></div>
+  </Section>
+
+  <p class="sg-label wrap">CTA band: sand (default) and ink</p>
+  <CtaBand {...s.cta} />
+  <CtaBand {...s.cta} tone="ink" />
+
+  <div class="sg-footer"><Footer lang={lang} /></div>
+</div>
+
+<style>
+  .specimen { border-block-start: 6px solid var(--ink); }
+  .sg-marker { padding-block: 24px; font-family: var(--font-display); font-size: var(--fs-h3); }
+  .sg-label { padding-block: 10px; font-size: 12px; color: var(--slate-2); font-family: ui-monospace, monospace; border-block-start: 1px dashed var(--line-2); }
+  .sg-header :global(.site-header) { position: static; }
+  .sg-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-block: 24px; }
+  .grid-3 { display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  .grid-1 { display: grid; gap: var(--s-5); align-content: start; }
+  .callouts { display: grid; gap: var(--s-3); margin-block-start: var(--s-8); }
+  .tab-pad { max-inline-size: 680px; }
+  .wrap-map { padding-block: clamp(24px, 5vw, 64px); }
+  .wrap-map :global(.map) { max-inline-size: 760px; margin-inline: auto; }
+  .form-card { padding: clamp(20px, 4vw, 40px); border-radius: var(--r-lg); background: var(--paper); box-shadow: var(--sh-2); }
+</style>

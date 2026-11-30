@@ -1,0 +1,64 @@
+---
+// Reminder and follow-up timeline for one appointment. A sequence in time, so an ordered list.
+// Plays once in view: the rail fills down to the next step and done steps tick in order.
+// Data shape:
+//   title?: string
+//   items: { when: string; channel: string; text: string; state: 'done' | 'next' | 'planned'; icon?: string }[]
+//     when: "3 days before"; channel: "WhatsApp" | "Call" | "SMS"; icon defaults by state
+import { iconSvg } from '../icons';
+import { shell } from '../../i18n/shell';
+import type { Lang } from '../../i18n/content';
+interface Props { lang: Lang; title?: string; items: { when: string; channel: string; text: string; state: 'done' | 'next' | 'planned'; icon?: string }[] }
+const { lang, title, items } = Astro.props;
+const nextIndex = Math.max(0, items.findIndex((i) => i.state === 'next'));
+const fillTo = items.length > 1 ? nextIndex / (items.length - 1) : 1;
+---
+<figure class="timeline" data-live aria-label={`${shell[lang].illustrative}${title ? `: ${title}` : ''}`} style={`--fill:${fillTo};--n:${items.length}`}>
+  {title && <figcaption class="t-head"><span class="title">{title}</span><span class="illus-tag">{shell[lang].illustrative}</span></figcaption>}
+  <div class="rail-wrap">
+    <span class="rail" aria-hidden="true"><span class="fill"></span></span>
+    <ol>
+      {items.map((it, i) => (
+        <li class:list={['item', it.state]} style={`--i:${i}`}>
+          <span class="dot" aria-hidden="true" set:html={it.state === 'done' ? iconSvg('check', 14) : iconSvg(it.icon ?? (it.state === 'next' ? 'bell' : 'clock'), 14)} />
+          <div class="card">
+            <p class="meta"><span class="when">{it.when}</span><span class="tag">{it.channel}</span></p>
+            <p class="text">{it.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</figure>
+<style>
+  .timeline { margin: 0; padding: 20px; border-radius: var(--r-lg); background: var(--paper); box-shadow: var(--sh-3); }
+  .t-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-block-end: 18px; font-size: var(--fs-sm); font-weight: 500; }
+  .rail-wrap { position: relative; }
+  .rail { position: absolute; inset-inline-start: 15px; inset-block: 16px; inline-size: 2px; background: var(--line); border-radius: 2px; overflow: hidden; }
+  .fill { position: absolute; inset: 0; background: var(--oasis); transform-origin: top; transform: scaleY(var(--fill)); }
+  ol { list-style: none; display: grid; gap: 12px; }
+  .item { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 14px; align-items: start; }
+  .dot { position: relative; z-index: 1; display: grid; place-items: center; inline-size: 32px; block-size: 32px; border-radius: 50%; margin-block-start: 6px; background: var(--paper); color: var(--slate-2); box-shadow: inset 0 0 0 1.5px var(--line-2), 0 0 0 4px var(--paper); }
+  .done .dot { background: var(--oasis); color: #fff; box-shadow: 0 0 0 4px var(--paper); }
+  .next .dot { color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink), 0 0 0 4px var(--paper); }
+  .card { padding: 10px 14px; border-radius: var(--r-md); background: var(--limestone); }
+  .next .card { background: var(--paper); box-shadow: var(--sh-2); }
+  .planned .card { background: none; box-shadow: inset 0 0 0 1px var(--line); }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: var(--fs-xs); color: var(--slate); }
+  .when { font-weight: 500; color: var(--ink); }
+  .meta .tag { min-block-size: 22px; background: var(--paper); }
+  .text { font-size: var(--fs-sm); line-height: 1.55; margin-block-start: 2px; }
+  .text:lang(ar), :global([lang='ar']) .text { font-size: 0.9375rem; line-height: 1.7; }
+  .planned .text { color: var(--slate); }
+
+  /* ---- Play once ---- */
+  :global(.live-ready) .timeline:not(.is-live) .fill { transform: scaleY(0); }
+  :global(.live-ready) .timeline:not(.is-live) .done .dot { background: var(--paper); color: transparent; box-shadow: inset 0 0 0 1.5px var(--line-2), 0 0 0 4px var(--paper); }
+  :global(.live-ready) .timeline:not(.is-live) .next .card { box-shadow: none; background: var(--limestone); }
+  .timeline:global(.is-live) .fill { animation: grow calc(var(--fill) * 1400ms + 1ms) var(--ease-in-out) 200ms both; }
+  .timeline:global(.is-live) .done .dot { animation: tick 280ms var(--ease-out) both; animation-delay: calc(200ms + var(--i) * (1400ms / (var(--n) - 1))); }
+  .timeline:global(.is-live) .next .card { animation: lift 360ms var(--ease-out) both; animation-delay: calc(200ms + var(--fill) * 1400ms); }
+  @keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(var(--fill)); } }
+  @keyframes tick { from { background: var(--paper); color: transparent; transform: scale(0.85); } to { transform: scale(1); } }
+  @keyframes lift { from { background: var(--limestone); box-shadow: none; } }
+</style>

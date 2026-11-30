@@ -1,0 +1,32 @@
+---
+// A short note set apart from the text. Tones: note (neutral), source (where a figure comes
+// from), caution (limits, e.g. "drafts are reviewed by a clinician"), promise (risk reversal).
+// usage: <Callout tone="caution" title="Administrative only">...</Callout>
+import { iconSvg } from '../icons';
+interface Props { tone?: 'note' | 'source' | 'caution' | 'promise'; title?: string; icon?: string }
+const { tone = 'note', title, icon } = Astro.props;
+const defaults = { note: 'doc', source: 'globe', caution: 'alert', promise: 'shield' } as const;
+---
+<aside class:list={['callout', `c-${tone}`]}>
+  <span class="ic" set:html={iconSvg(icon ?? defaults[tone], 20)} />
+  <div class="body">
+    {title && <p class="title">{title}</p>}
+    <div class="text"><slot /></div>
+  </div>
+</aside>
+<style>
+  .callout { display: flex; gap: 14px; padding: 18px 20px; border-radius: var(--r-md); background: var(--surface-2); color: var(--fg); max-inline-size: 68ch; }
+  .ic { flex: none; display: grid; place-items: center; inline-size: 36px; block-size: 36px; border-radius: var(--r-sm); background: var(--surface); color: var(--fg-muted); }
+  .body { display: grid; gap: 4px; min-inline-size: 0; }
+  .title { font-weight: 600; }
+  .text { color: var(--fg-muted); font-size: var(--fs-sm); }
+  .text:lang(ar) { font-size: 1rem; }
+  .text :global(a) { color: var(--fg); text-underline-offset: 3px; }
+  .c-caution { background: var(--warn-tint); }
+  .c-caution .ic { color: var(--warn); background: #fff8ec; }
+  .c-caution .text { color: #5a4a2c; }
+  .c-promise { background: var(--oasis-tint); }
+  .c-promise .ic { color: var(--oasis); background: #f3f9f6; }
+  .c-promise .text { color: #2f4a43; }
+  .c-source .text { font-size: var(--fs-xs); }
+</style>

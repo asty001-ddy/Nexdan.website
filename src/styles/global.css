@@ -1,139 +1,478 @@
-/* NEXDAN tokens. Brand colours from the "Our Story" posters: navy, gold, white.
-   Gold is reserved for action and for the network; everything else is navy and white. */
+/* =====================================================================================
+   NEXDAN design system: "noon in the Kingdom"
+   White ground, deep ink from the logo, an oasis green for state and data, Najd sand for
+   warm surfaces, and the logo gold only in small marks. See nexdan-work/design-notes.md.
+   ===================================================================================== */
+
 :root {
-  --night: #06112e;        /* page ground */
-  --navy-raised: #0c1d4f;  /* land, raised surfaces on dark */
-  --navy-deep: #081a45;    /* middle of the products gradient */
-  /* Grain: a faint noise layer so large dark areas don't read as flat fills */
-  --noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .045 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  --navy-line: #1f3270;    /* hairlines on dark */
-  --gold: #e4b04a;         /* action + network */
-  --gold-deep: #8f6411;    /* gold text on light grounds (AA on mist and white) */
-  --white: #ffffff;
-  --mist: #eef2fa;         /* light sections (services, process) */
-  --ink: #0a1a44;          /* text on light */
-  --ink-muted: #46557a;
-  --mist-on-dark: #a9b6d6; /* secondary text on dark */
-  --card-line: #d3dbec;
+  /* ---- Palette (named) ---- */
+  --paper: #ffffff;          /* page ground */
+  --limestone: #f5f6f3;      /* cool light section ("mist") */
+  --limestone-2: #eceee9;    /* inset wells on limestone */
+  --sand: #f6f0e7;           /* warm light section, used sparingly */
+  --sand-2: #ece2d2;         /* sand lines and wells */
+  --ink: #0c1b33;            /* text, primary action; lifted from the logo navy #011535 */
+  --ink-2: #1b2c4b;          /* primary hover, strong secondary */
+  --slate: #4f5b73;          /* secondary text: 6.6:1 on paper, 5.9:1 on sand */
+  --slate-2: #6b768b;        /* tertiary text, captions on paper only (4.6:1) */
+  --line: #e3e6ea;           /* hairlines */
+  --line-2: #c9cfd8;         /* control borders */
+  --oasis: #1e6b5c;          /* accent: state, data, links in UI (6.0:1 on paper) */
+  --oasis-deep: #154e43;     /* accent text on tints */
+  --oasis-tint: #e5f0ec;     /* accent wash */
+  --oasis-bright: #6fc2ad;   /* accent on ink */
+  --gold: #c49a46;           /* logo gold: marks only, never text on light */
+  --gold-text: #8a6416;      /* gold as text on light (5.4:1) */
+  --gold-on-ink: #e2bd6e;    /* gold on the ink band */
+  --night: #0a1628;          /* the one dark band */
+  --night-2: #12223b;        /* raised surface on night */
+  --night-line: #24365a;
+  --fog: #aab5c8;            /* secondary text on night (8.4:1) */
 
-  /* IBM Plex Sans Arabic: one superfamily with matching Arabic and Latin (OFL) */
-  --font: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, system-ui, sans-serif;
+  /* status */
+  --ok: var(--oasis);
+  --ok-tint: var(--oasis-tint);
+  --warn: #9a5b07;           /* 5.6:1 on paper */
+  --warn-tint: #fbf0dc;
+  --fail: #b0281f;           /* 6.0:1 on paper */
+  --fail-tint: #fcebe8;
 
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --max: 1200px;
+  /* ---- Semantic tokens (re-pointed by .tone-* sections) ---- */
+  --bg: var(--paper);
+  --fg: var(--ink);
+  --fg-muted: var(--slate);
+  --fg-faint: var(--slate-2);
+  --rule: var(--line);
+  --surface: var(--paper);
+  --surface-2: var(--limestone);
+  --accent: var(--oasis);
+  --link: var(--ink);
+  --link-line: color-mix(in srgb, var(--oasis) 55%, transparent);
+  --btn-bg: var(--ink);
+  --btn-fg: #ffffff;
+  --btn-bg-hover: var(--ink-2);
+  --focus: var(--oasis);
+  --texture: url('/textures/contours-ink.svg');
+
+  /* ---- Type ---- */
+  --font-body: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, system-ui, sans-serif;
+  --font-display: 'Alexandria Variable', 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, system-ui, sans-serif;
+
+  /* Major-third scale on a 17px body; display is ~5x body on wide screens */
+  --fs-xs: 0.8125rem;   /* 13px captions, sources */
+  --fs-sm: 0.9375rem;   /* 15px UI, small text */
+  --fs-base: 1.0625rem; /* 17px body */
+  --fs-lead: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem);
+  --fs-h4: 1.1875rem;
+  --fs-h3: clamp(1.3125rem, 1.2rem + 0.5vw, 1.5625rem);
+  --fs-h2: clamp(1.875rem, 1.4rem + 2.1vw, 2.875rem);
+  --fs-h1: clamp(2.25rem, 1.5rem + 3.6vw, 4rem);
+  --fs-display: clamp(2.5rem, 1.4rem + 5vw, 5.5rem);
+
+  /* ---- Space (4px base) ---- */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+  --section: clamp(72px, 9vw, 136px);
+  --max: 1240px;
+  --narrow: 760px;
   --gutter: clamp(16px, 4vw, 40px);
-  --section: clamp(72px, 10vw, 136px);
+
+  /* ---- Radii: a hierarchy, outer > inner ---- */
+  --r-xs: 6px;    /* chips, tags, small badges */
+  --r-sm: 10px;   /* inputs, buttons */
+  --r-md: 14px;   /* cards */
+  --r-lg: 20px;   /* panels, product screens */
+  --r-xl: 28px;   /* stage behind a screen, CTA band */
+  --r-pill: 999px;
+
+  /* ---- Elevation: layered, ink-tinted, never coloured glow ---- */
+  --sh-1: 0 0 0 1px rgb(12 27 51 / 0.06), 0 1px 2px -1px rgb(12 27 51 / 0.08);
+  --sh-2: 0 0 0 1px rgb(12 27 51 / 0.06), 0 1px 1px -0.5px rgb(12 27 51 / 0.05), 0 3px 3px -1.5px rgb(12 27 51 / 0.05), 0 8px 8px -4px rgb(12 27 51 / 0.05), 0 16px 16px -8px rgb(12 27 51 / 0.05);
+  --sh-3: 0 0 0 1px rgb(12 27 51 / 0.07), 0 2px 3px rgb(12 27 51 / 0.03), 0 7px 6px rgb(12 27 51 / 0.04), 0 14px 12px rgb(12 27 51 / 0.05), 0 28px 24px rgb(12 27 51 / 0.06), 0 56px 64px rgb(12 27 51 / 0.08);
+  --sh-pop: 0 0 0 1px rgb(12 27 51 / 0.08), 0 12px 32px -8px rgb(12 27 51 / 0.22);
+  --inner-light: inset 0 1px 0 rgb(255 255 255 / 0.14);
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --t-press: 140ms;
+  --t-ui: 200ms;
+  --t-panel: 280ms;
+  --t-story: 900ms;   /* explanatory product animations, play once */
+
+  /* ---- Textures ---- */
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.05  0 0 0 0 0.1  0 0 0 0 0.2  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+
+  /* ---- Legacy aliases for the old home components. Delete in phase B. ---- */
+  --navy-raised: #0c1d4f;
+  --navy-deep: #081a45;
+  --navy-line: #1f3270;
+  --gold-deep: var(--gold-text);
+  --white: #ffffff;
+  --mist: var(--limestone);
+  --ink-muted: var(--slate);
+  --mist-on-dark: var(--fog);
+  --card-line: var(--line);
+  --noise: var(--grain);
+  --font: var(--font-body);
 }
 
-*,
-*::before,
-*::after { box-sizing: border-box; }
+/* =================================== Base =================================== */
 
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background-color: var(--paper);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 @media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
+  html:focus-within { scroll-behavior: smooth; }
 }
-
-html { background-color: var(--night); }
 
 body {
   margin: 0;
-  background: var(--noise), var(--night);
-  color: var(--white);
-  font-family: var(--font);
-  font-size: 1.0625rem;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
   line-height: 1.65;
+  font-variant-numeric: lining-nums;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
-html[lang='en'] body { line-height: 1.6; }
+/* Arabic reads smaller than Latin at the same size and needs taller lines for its dots. */
+body:lang(ar), .lang-scope:lang(ar) { font-size: 1.125rem; line-height: 1.85; }
+.lang-scope:lang(en) { font-size: var(--fs-base); line-height: 1.65; }
 
+img, svg, video { max-width: 100%; height: auto; }
+img { display: block; }
 a { color: inherit; }
-img, svg { max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+::selection { background: var(--oasis-tint); color: var(--ink); }
 
-.wrap {
-  width: min(var(--max), 100% - 2 * var(--gutter));
-  margin-inline: auto;
-}
-
-h1, h2, h3 { margin: 0; font-weight: 600; text-wrap: balance; }
-p { margin: 0; text-wrap: pretty; }
-
-/* Long words break instead of overflowing at large text sizes; headlines never hyphenate */
-h1, h2, h3 { overflow-wrap: break-word; hyphens: manual; }
-p { overflow-wrap: break-word; }
-
-/* Latin headings are set tighter; Arabic needs its natural spacing and taller lines */
-html[lang='en'] h1, html[lang='en'] h2 { letter-spacing: -0.025em; }
-
-/* Section headings share one size across components (Astro scopes component styles) */
-h2 { font-size: clamp(1.9rem, 3.6vw, 3rem); line-height: 1.22; }
-html[lang='en'] h2 { font-weight: 500; line-height: 1.1; }
-
-/* Figures line up in tables and infographics */
-body { font-variant-numeric: lining-nums; }
-
-:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
-
-/* Primary action. Adapted from Uiverse.io (0x-Sarthak, MIT): a dark disc behind the arrow
-   grows to fill the button on hover. Rewritten to name exact properties, use one ease-out
-   curve, gate hover to real pointers and mirror the arrow in RTL. */
-.cta {
-  position: relative;
-  isolation: isolate;
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  min-height: 52px;
-  padding-block: 6px;
-  padding-inline: 6px 24px;
-  border-radius: 999px;
-  background: var(--gold);
-  color: var(--night);
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--font-display);
   font-weight: 600;
-  text-decoration: none;
-  transition: transform 160ms var(--ease-out);
+  color: var(--fg);
+  text-wrap: balance;
+  overflow-wrap: break-word;
 }
-.cta::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset-block: 6px;
-  inset-inline-start: 6px;
-  width: 40px;
-  border-radius: 999px;
-  background: var(--night);
-  transition: width 380ms var(--ease-out);
-}
-.cta .arrow {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  color: var(--gold);
-  flex: none;
-}
-.cta .arrow svg { transition: transform 380ms var(--ease-out); }
-html[dir='rtl'] .cta .arrow svg { scale: -1 1; }
-.cta .label { transition: color 200ms ease; }
-@media (hover: hover) and (pointer: fine) {
-  .cta:hover::before { width: calc(100% - 12px); }
-  .cta:hover .label { color: var(--white); }
-  .cta:hover .arrow svg { transform: translateX(3px); }
-  html[dir='rtl'] .cta:hover .arrow svg { transform: translateX(-3px); }
-}
-.cta:active { transform: scale(0.97); }
+h1 { font-size: var(--fs-h1); line-height: 1.08; letter-spacing: -0.025em; }
+h2 { font-size: var(--fs-h2); line-height: 1.12; letter-spacing: -0.02em; }
+h3 { font-size: var(--fs-h3); line-height: 1.25; letter-spacing: -0.01em; font-weight: 500; }
+h4 { font-size: var(--fs-h4); line-height: 1.35; font-weight: 500; }
+/* Arabic: never track, taller lines so stacked dots and descenders clear */
+:lang(ar) :is(h1, h2, h3, h4), :is(h1, h2, h3, h4):lang(ar) { letter-spacing: 0; }
+:is(h1):lang(ar) { line-height: 1.38; }
+:is(h2):lang(ar) { line-height: 1.42; }
+:is(h3, h4):lang(ar) { line-height: 1.5; }
 
-.text-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 6px;
-  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
-  transition: text-decoration-color 150ms ease;
+p { margin: 0; text-wrap: pretty; overflow-wrap: break-word; }
+ul, ol { margin: 0; padding: 0; }
+strong { font-weight: 600; }
+small { font-size: var(--fs-xs); }
+hr { border: 0; border-block-start: 1px solid var(--rule); margin: var(--s-6) 0; }
+
+.display {
+  font-family: var(--font-display);
+  font-size: var(--fs-display);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+.display:lang(ar) { line-height: 1.3; letter-spacing: 0; }
+.lead { font-size: var(--fs-lead); line-height: 1.6; color: var(--fg-muted); max-width: 60ch; }
+.lead:lang(ar) { line-height: 1.85; }
+.muted { color: var(--fg-muted); }
+.prose { max-width: 68ch; }
+.prose > * + * { margin-block-start: 1em; }
+.prose :is(h2, h3) { margin-block-start: 1.6em; }
+.prose ul, .prose ol { padding-inline-start: 1.25em; }
+.prose li + li { margin-block-start: 0.4em; }
+.num, .tabular { font-variant-numeric: tabular-nums lining-nums; }
+.latin { font-family: var(--font-body); }
+
+.visually-hidden {
+  position: absolute !important; inline-size: 1px; block-size: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ================================== Layout ================================== */
+
+.wrap { width: min(var(--max), 100% - 2 * var(--gutter)); margin-inline: auto; }
+.wrap-narrow { width: min(var(--narrow), 100% - 2 * var(--gutter)); margin-inline: auto; }
+.stack > * + * { margin-block-start: var(--stack, var(--s-4)); }
+.cluster { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; }
+.split {
+  display: grid; gap: clamp(32px, 5vw, 80px); align-items: center;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+}
+
+html.menu-open { overflow: hidden; }
+
+.skip-link {
+  position: absolute; inset-inline-start: var(--s-4); inset-block-start: -100px; z-index: 100;
+  padding: var(--s-3) var(--s-4); background: var(--ink); color: #fff; border-radius: var(--r-sm);
+}
+.skip-link:focus { inset-block-start: var(--s-3); }
+
+/* ================================== Focus =================================== */
+
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+:focus:not(:focus-visible) { outline: none; }
+
+/* ================================= Buttons ================================== */
+/* Three weights: primary (ink, one per view), secondary (outlined), quiet (text).
+   Press feedback is a 0.97 scale; hover only on real pointers; the arrow mirrors in RTL. */
+
+.btn {
+  --btn-h: 48px;
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-block-size: var(--btn-h);
+  padding-block: 10px; padding-inline: 22px;
+  border: 0; border-radius: var(--r-sm);
+  font-family: var(--font-body); font-size: var(--fs-sm); font-weight: 500; line-height: 1.3;
+  text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: transform var(--t-press) var(--ease-out), background-color var(--t-ui) ease, box-shadow var(--t-ui) ease, color var(--t-ui) ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:lang(ar) { font-size: 1rem; }
+.btn:active { transform: scale(0.97); }
+.btn svg { flex: none; inline-size: 18px; block-size: 18px; }
+.btn .arrow { transition: translate var(--t-ui) var(--ease-out); }
+.btn .arrow:dir(rtl) { scale: -1 1; }
+.btn-lg { --btn-h: 54px; padding-inline: 26px; font-size: var(--fs-base); }
+.btn-sm { --btn-h: 40px; padding-inline: 16px; }
+
+.btn-primary {
+  background: var(--btn-bg); color: var(--btn-fg);
+  box-shadow: var(--inner-light), 0 1px 2px rgb(12 27 51 / 0.22), 0 6px 14px -6px rgb(12 27 51 / 0.45);
+}
+.btn-secondary {
+  background: var(--surface); color: var(--fg);
+  box-shadow: inset 0 0 0 1px var(--line-2), 0 1px 2px rgb(12 27 51 / 0.06);
+}
+.btn-quiet {
+  --btn-h: 44px; padding-inline: 4px; background: none; color: var(--link);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px;
+  text-decoration-color: var(--link-line);
 }
 @media (hover: hover) and (pointer: fine) {
-  .text-link:hover { text-decoration-color: currentColor; }
+  .btn-primary:hover { background: var(--btn-bg-hover); }
+  .btn-secondary:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 45%, transparent), 0 1px 2px rgb(12 27 51 / 0.08); }
+  .btn-quiet:hover { text-decoration-color: currentColor; }
+  .btn:hover .arrow { translate: 3px 0; }
+  .btn:hover .arrow:dir(rtl) { translate: -3px 0; }
 }
+.btn[disabled], .btn[aria-disabled='true'] { opacity: 0.5; pointer-events: none; }
+
+/* Inline links in running text */
+.link, .prose a {
+  color: var(--link); text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em; text-decoration-color: var(--link-line);
+  transition: text-decoration-color var(--t-ui) ease;
+}
+@media (hover: hover) and (pointer: fine) { .link:hover, .prose a:hover { text-decoration-color: currentColor; } }
+
+/* ================================== Fields ================================== */
+
+.field { display: grid; gap: 6px; }
+.field > label, .field > .label, fieldset > legend {
+  font-size: var(--fs-sm); font-weight: 500; color: var(--fg);
+}
+.field .hint { font-size: var(--fs-xs); color: var(--fg-muted); }
+.field .opt { font-weight: 400; color: var(--fg-muted); }
+.input, .select, .textarea {
+  inline-size: 100%; min-block-size: 48px;
+  padding: 11px 14px; border: 0; border-radius: var(--r-sm);
+  background: var(--paper); color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line-2), 0 1px 2px rgb(12 27 51 / 0.04);
+  transition: box-shadow var(--t-ui) ease;
+}
+.textarea { min-block-size: 132px; resize: vertical; line-height: 1.6; }
+.select {
+  appearance: none; padding-inline-end: 40px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%234f5b73' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M1 1.5l5 5 5-5'/></svg>");
+  background-repeat: no-repeat; background-position: right 14px center;
+}
+.select:dir(rtl) { background-position: left 14px center; }
+.input::placeholder, .textarea::placeholder { color: var(--slate-2); }
+.input:focus-visible, .select:focus-visible, .textarea:focus-visible {
+  outline: none; box-shadow: inset 0 0 0 1.5px var(--oasis), 0 0 0 4px var(--oasis-tint);
+}
+.input:user-invalid, .select:user-invalid, .textarea:user-invalid { box-shadow: inset 0 0 0 1.5px var(--fail); }
+.field .error { display: none; font-size: var(--fs-xs); color: var(--fail); }
+.field:has(:user-invalid) .error { display: block; }
+.input[dir='ltr']:dir(rtl) { text-align: end; }
+
+.check { display: flex; gap: 12px; align-items: flex-start; font-size: var(--fs-sm); color: var(--fg-muted); cursor: pointer; }
+.check input { flex: none; inline-size: 20px; block-size: 20px; margin: 3px 0 0; accent-color: var(--ink); }
+.choice-group { display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; margin: 0; }
+.choice-group legend { margin-block-end: 8px; }
+.chip-choice { position: relative; }
+.chip-choice input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.chip-choice span {
+  display: inline-flex; align-items: center; min-block-size: 40px; padding-inline: 14px;
+  border-radius: var(--r-pill); font-size: var(--fs-sm);
+  box-shadow: inset 0 0 0 1px var(--line-2); background: var(--paper);
+  transition: background-color var(--t-ui) ease, box-shadow var(--t-ui) ease, color var(--t-ui) ease;
+}
+.chip-choice input:checked + span { background: var(--ink); color: #fff; box-shadow: none; }
+.chip-choice input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* ============================ Section tones ================================ */
+/* A section sets its ground and re-points the semantic tokens; components inside follow. */
+
+.tone-white { --bg: var(--paper); --surface: var(--paper); --surface-2: var(--limestone); background-color: var(--bg); }
+.tone-mist { --bg: var(--limestone); --surface: var(--paper); --surface-2: var(--limestone-2); background-color: var(--bg); }
+.tone-sand {
+  --bg: var(--sand); --surface: #fffdf9; --surface-2: var(--sand-2); --rule: var(--sand-2);
+  --fg-faint: var(--slate);
+  background-color: var(--bg);
+}
+.tone-ink {
+  --bg: var(--night); --fg: #ffffff; --fg-muted: var(--fog); --fg-faint: var(--fog);
+  --rule: var(--night-line); --surface: var(--night-2); --surface-2: #0e1c33;
+  --accent: var(--oasis-bright); --link: #ffffff; --link-line: color-mix(in srgb, var(--oasis-bright) 70%, transparent);
+  --btn-bg: #ffffff; --btn-fg: var(--ink); --btn-bg-hover: #e9edf3;
+  --focus: var(--gold-on-ink);
+  --texture: url('/textures/contours-light.svg');
+  background-color: var(--bg); color: var(--fg); color-scheme: dark;
+}
+.tone-ink .btn-secondary { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.28); }
+.tone-ink .btn-primary { box-shadow: 0 1px 2px rgb(0 0 0 / 0.3); }
+
+/* ============================ Background textures =========================== */
+/* Applied on top of a tone. Each sits on a pseudo-element behind the content. */
+
+.tex { position: relative; isolation: isolate; }
+.tex::before, .tex::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+
+/* Survey grid: a fine 56px grid that fades out from the top inline-start corner */
+.tex-grid::before {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--fg) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--fg) 7%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: -1px -1px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at var(--tex-x, 50%) 0%, #000 0%, transparent 75%);
+  mask-image: radial-gradient(ellipse 80% 70% at var(--tex-x, 50%) 0%, #000 0%, transparent 75%);
+}
+
+/* Dunes: wind-shaped contour lines, from the Kingdom's sand seas (generated, public/textures) */
+.tex-dunes::before {
+  background: var(--texture) center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 70%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 70%, transparent);
+}
+
+/* Grain: a faint ink noise so flat fields read as material, not as fills */
+.tex-grain::after { background-image: var(--grain); background-size: 160px; opacity: 0.05; mix-blend-mode: multiply; }
+.tone-ink.tex-grain::after { opacity: 0.08; mix-blend-mode: screen; filter: invert(1); }
+
+/* Noon light: one very soft warm light falling from the top, and a cool oasis light low down.
+   Not orbs: both are wide, low-contrast and clipped to the section. */
+.tex-light::before {
+  background:
+    radial-gradient(60% 55% at 85% -10%, rgb(236 222 196 / 0.55), transparent 70%),
+    radial-gradient(50% 45% at 0% 110%, rgb(205 228 219 / 0.45), transparent 70%);
+}
+.tex-light:dir(rtl)::before {
+  background:
+    radial-gradient(60% 55% at 15% -10%, rgb(236 222 196 / 0.55), transparent 70%),
+    radial-gradient(50% 45% at 100% 110%, rgb(205 228 219 / 0.45), transparent 70%);
+}
+.tone-ink.tex-light::before {
+  background:
+    radial-gradient(55% 60% at 80% 0%, rgb(46 74 120 / 0.55), transparent 70%),
+    radial-gradient(45% 50% at 10% 110%, rgb(30 107 92 / 0.35), transparent 70%);
+}
+
+/* ============================= Shared pieces =============================== */
+
+/* "Illustrative example" tag on product visuals */
+.illus-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: var(--fs-xs); color: var(--fg-faint); line-height: 1.4;
+}
+.illus-tag::before { content: ''; inline-size: 6px; block-size: 6px; border-radius: 50%; background: var(--gold); flex: none; }
+
+/* Source line under any figure or statistic */
+.source { font-size: var(--fs-xs); color: var(--fg-faint); line-height: 1.5; }
+.source a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
+
+.tag {
+  display: inline-flex; align-items: center; gap: 6px; min-block-size: 26px; padding-inline: 10px;
+  border-radius: var(--r-xs); font-size: var(--fs-xs); font-weight: 500; line-height: 1.2;
+  background: var(--surface-2); color: var(--fg-muted);
+}
+.tag-ok { background: var(--ok-tint); color: var(--oasis-deep); }
+.tag-warn { background: var(--warn-tint); color: var(--warn); }
+.tag-fail { background: var(--fail-tint); color: var(--fail); }
+
+/* Product "screen" chrome shared by the visual aids */
+.screen {
+  position: relative; background: var(--paper); color: var(--ink);
+  border-radius: var(--r-lg); box-shadow: var(--sh-3); overflow: hidden;
+  --fg: var(--ink); --fg-muted: var(--slate); --fg-faint: var(--slate-2); --rule: var(--line); --surface-2: var(--limestone);
+}
+.screen-bar {
+  display: flex; align-items: center; gap: 10px; padding: 12px 16px;
+  border-block-end: 1px solid var(--line); background: #fbfbfa;
+  font-size: var(--fs-xs); color: var(--slate);
+}
+.screen-bar .dots { display: flex; gap: 6px; }
+.screen-bar .dots i { inline-size: 9px; block-size: 9px; border-radius: 50%; background: var(--line-2); }
+.screen-bar .title { font-weight: 500; color: var(--ink); }
+.screen-bar .illus-tag { margin-inline-start: auto; }
+
+/* A layered stage behind a product screen: sand slab with dunes, the screen floats on it */
+.stage {
+  position: relative; isolation: isolate; padding: clamp(16px, 4vw, 44px);
+  border-radius: var(--r-xl); background: var(--sand);
+}
+.stage::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: url('/textures/contours-ink.svg') center / cover;
+  opacity: 0.9;
+  -webkit-mask-image: radial-gradient(circle at 70% 30%, #000, transparent 80%);
+  mask-image: radial-gradient(circle at 70% 30%, #000, transparent 80%);
+}
+.stage-mist { background: var(--limestone); }
+
+/* ================================ Motion ==================================== */
+/* [data-live] visuals play once in view: site.js adds .live-ready on <html> only when
+   motion is allowed, then .is-live on each visual. Without JS or with reduced motion,
+   every visual shows its finished state. */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+  .btn:active { transform: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .tex::before, .tex::after, .stage::before { display: none; }
+}
+@media (forced-colors: active) {
+  .btn { border: 1px solid ButtonText; }
+  .screen, .card { border: 1px solid CanvasText; }
+}
+
+/* ==================== Legacy (old home components, phase A only) ================== */
+.text-link {
+  display: inline-flex; align-items: center; min-height: 44px; font-weight: 500;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+.cta {
+  display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding-inline: 6px 22px;
+  border-radius: var(--r-sm); background: var(--ink); color: #fff; font-weight: 500; text-decoration: none;
+}
+.cta .arrow { display: grid; place-items: center; width: 40px; height: 40px; }
+.cta .arrow svg:dir(rtl) { scale: -1 1; }

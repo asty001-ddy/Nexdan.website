@@ -1,0 +1,76 @@
+---
+// Claim journey: clinic -> NEXDAN check -> NPHIES -> payer -> payment. A sequence, so it is
+// an ordered list. The NEXDAN step is the key node. Plays once in view: the track fills
+// from the inline start and each stage lights up as the fill reaches it.
+// Horizontal from 760px, vertical below.
+// Data shape:
+//   steps: { label: string; sub?: string; icon: string; key?: boolean }[]   (icons: src/components/icons.ts)
+//   caption?: string   one line under the diagram
+import { iconSvg } from '../icons';
+interface Props { steps: { label: string; sub?: string; icon: string; key?: boolean }[]; caption?: string; label: string }
+const { steps, caption, label } = Astro.props;
+---
+<figure class="journey" data-live aria-label={label}>
+  <div class="rail" style={`--n:${steps.length}`}>
+  <span class="track" aria-hidden="true"><span class="fill"></span></span>
+  <ol>
+    {steps.map((s, i) => (
+      <li class:list={['stage', { key: s.key }]} style={`--i:${i}`}>
+        <span class="node" set:html={iconSvg(s.icon, s.key ? 26 : 22)} />
+        <span class="label">{s.label}</span>
+        {s.sub && <span class="sub">{s.sub}</span>}
+      </li>
+    ))}
+  </ol>
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .journey { margin: 0; }
+  .rail { position: relative; }
+  ol { list-style: none; display: grid; gap: 28px; }
+  .track { position: absolute; inset-inline-start: 27px; inset-block: 28px; inline-size: 2px; background: var(--line); border-radius: 2px; overflow: hidden; }
+  .fill { position: absolute; inset: 0; background: var(--ink); transform-origin: top; }
+  .stage { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 16px; align-items: center; }
+  .node {
+    grid-row: span 2; display: grid; place-items: center; inline-size: 56px; block-size: 56px; border-radius: 50%;
+    background: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink), 0 0 0 6px var(--bg);
+  }
+  .key .node {
+    background: var(--ink); color: #fff;
+    box-shadow: 0 0 0 3px var(--bg), 0 0 0 4.5px var(--gold), 0 0 0 10px var(--bg), var(--sh-2);
+  }
+  .label { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h4); line-height: 1.3; align-self: end; }
+  .sub { font-size: var(--fs-sm); color: var(--fg-muted); line-height: 1.45; align-self: start; }
+  .sub:lang(ar) { font-size: 0.9375rem; line-height: 1.7; }
+  figcaption { margin-block-start: 24px; font-size: var(--fs-sm); color: var(--fg-muted); }
+
+  @media (min-width: 760px) {
+    ol { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 12px; }
+    .track { inset-inline: calc(50% / var(--n)); inset-block: 27px auto; inline-size: auto; block-size: 2px; }
+    .fill { transform-origin: left; }
+    .fill:dir(rtl) { transform-origin: right; }
+    .stage { grid-template-columns: 1fr; justify-items: center; text-align: center; row-gap: 6px; }
+    .node { grid-row: auto; margin-block-end: 10px; }
+    .label { align-self: auto; }
+  }
+
+  /* ---- Play once ---- */
+  :global(.live-ready) .journey:not(.is-live) .fill { transform: scale(1, 0); }
+  :global(.live-ready) .journey:not(.is-live) .stage:not(:first-child) .node { box-shadow: inset 0 0 0 1.5px var(--line-2), 0 0 0 6px var(--bg); color: var(--slate-2); background: var(--paper); }
+  .journey:global(.is-live) .fill { animation: fill-v 1500ms var(--ease-in-out) 200ms both; }
+  .journey:global(.is-live) .stage:not(:first-child) .node { animation: light 260ms var(--ease-out) both; animation-delay: calc(200ms + var(--i) * (1500ms / (var(--n) - 1)) - 120ms); }
+  .journey:global(.is-live) .key .node { animation-name: light-key; }
+  @media (min-width: 760px) { .journey:global(.is-live) .fill { animation-name: fill-h; } :global(.live-ready) .journey:not(.is-live) .fill { transform: scale(0, 1); } }
+  @keyframes fill-v { from { transform: scale(1, 0); } to { transform: scale(1, 1); } }
+  @keyframes fill-h { from { transform: scale(0, 1); } to { transform: scale(1, 1); } }
+  @keyframes light {
+    from { box-shadow: inset 0 0 0 1.5px var(--line-2), 0 0 0 6px var(--bg); color: var(--slate-2); transform: scale(0.94); }
+    to { transform: scale(1); }
+  }
+  @keyframes light-key {
+    from { background: var(--paper); color: var(--slate-2); box-shadow: inset 0 0 0 1.5px var(--line-2), 0 0 0 6px var(--bg); transform: scale(0.92); }
+    to { transform: scale(1); }
+  }
+</style>

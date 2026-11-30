@@ -1,0 +1,49 @@
+---
+// Steps: an ordered sequence only (onboarding, claim journey, how it works). Numbered markers
+// are allowed here because order matters. layout: vertical (default) or horizontal (>=900px).
+// usage: <Steps items={[{ title: 'Connect', text: '...' }, ...]} layout="horizontal" />
+interface Props { items: { title: string; text?: string; meta?: string }[]; layout?: 'vertical' | 'horizontal'; level?: 3 | 4 }
+const { items, layout = 'vertical', level = 3 } = Astro.props;
+const H = `h${level}` as 'h3' | 'h4';
+const fmt = (n: number) => String(n);
+---
+<ol class:list={['steps', `steps-${layout}`]}>
+  {items.map((s, i) => (
+    <li class="step">
+      <span class="marker" aria-hidden="true">{fmt(i + 1)}</span>
+      <div class="body">
+        <H class="title">{s.title}</H>
+        {s.text && <p class="text">{s.text}</p>}
+        {s.meta && <p class="meta">{s.meta}</p>}
+      </div>
+    </li>
+  ))}
+</ol>
+<style>
+  .steps { list-style: none; display: grid; gap: 0; counter-reset: none; }
+  .step { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--s-4); padding-block-end: var(--s-6); }
+  .step:last-child { padding-block-end: 0; }
+  .marker {
+    position: relative; z-index: 1; display: grid; place-items: center; inline-size: 40px; block-size: 40px; border-radius: 50%;
+    font-family: var(--font-display); font-weight: 500; font-size: var(--fs-sm); font-variant-numeric: tabular-nums;
+    background: var(--surface); color: var(--fg); box-shadow: inset 0 0 0 1px var(--line-2);
+  }
+  .step:first-child .marker { background: var(--ink); color: #fff; box-shadow: none; }
+  :global(.tone-ink) .step:first-child .marker { background: #fff; color: var(--ink); }
+  .steps-vertical .step:not(:last-child)::before {
+    content: ''; position: absolute; inset-inline-start: 19.5px; inset-block: 44px 4px; inline-size: 1px; background: var(--line-2);
+  }
+  .body { display: grid; gap: 6px; padding-block-start: 6px; }
+  .title { font-size: var(--fs-h4); font-weight: 500; }
+  .text { color: var(--fg-muted); font-size: var(--fs-sm); max-inline-size: 56ch; }
+  .text:lang(ar) { font-size: 1rem; }
+  .meta { font-size: var(--fs-xs); color: var(--fg-faint); }
+  @media (min-width: 900px) {
+    .steps-horizontal { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--s-5); }
+    .steps-horizontal .step { grid-template-columns: 1fr; padding-block-end: 0; }
+    .steps-horizontal .step:not(:last-child)::before {
+      content: ''; position: absolute; inset-block-start: 20px; inset-inline: 52px -12px; block-size: 1px; background: var(--line-2);
+    }
+    .steps-horizontal .body { padding-block-start: 0; }
+  }
+</style>

@@ -1,73 +1,108 @@
 ---
-import '@fontsource/ibm-plex-sans-arabic/300.css';
+// The <html> shell for every page: language and direction, SEO and social tags, hreflang
+// alternates, JSON-LD, font preloads per language, the site header and footer, and site.js.
+// The CSP forbids inline scripts: behaviour lives in /js/site.js (loaded with src). JSON-LD
+// blocks are data, not script, so the CSP does not apply to them.
 import '@fontsource/ibm-plex-sans-arabic/400.css';
 import '@fontsource/ibm-plex-sans-arabic/500.css';
 import '@fontsource/ibm-plex-sans-arabic/600.css';
+import '@fontsource-variable/alexandria/wght.css';
 import '../styles/global.css';
-import { content, type Lang } from '../i18n/content';
-// Preload the files the first screen needs, so the headline never reflows when the font arrives.
-import ar600 from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff2?url';
-import ar300 from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-300-normal.woff2?url';
-import la500 from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-500-normal.woff2?url';
-import la300 from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-300-normal.woff2?url';
+import type { Lang } from '../i18n/content';
+import { routes, type RouteKey } from '../i18n/routes';
+import { shell as shellText } from '../i18n/shell';
+import Header from '../components/site/Header.astro';
+import Footer from '../components/site/Footer.astro';
+// Preload only what the first screen needs: the display face and the body regular, per script.
+import alexAr from '@fontsource-variable/alexandria/files/alexandria-arabic-wght-normal.woff2?url';
+import alexLa from '@fontsource-variable/alexandria/files/alexandria-latin-wght-normal.woff2?url';
+import plexAr from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2?url';
+import plexLa from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-400-normal.woff2?url';
 
+export interface Crumb { label: string; href: string }
 interface Props {
   lang: Lang;
   title: string;
   description: string;
-  /** Set false on pages that have no language twin (e.g. 404). */
+  /** Route key from src/i18n/routes.ts: sets canonical and hreflang alternates. */
+  page?: RouteKey;
+  /** Explicit paths when the page is not in routes.ts. */
+  paths?: { ar?: string; en?: string };
+  /** false on pages without a language twin (404): no hreflang. */
   alternates?: boolean;
   noindex?: boolean;
+  /** Absolute or root-relative OG image; defaults to /og.jpg (1200x630). */
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: 'website' | 'article';
+  /** Trail after Home, e.g. [{label:'AI agents', href:'/en/ai-agents/'}, {label:'Receptionist', href:'/en/ai-agents/receptionist/'}]. Emits BreadcrumbList. */
+  breadcrumbs?: Crumb[];
+  /** Extra JSON-LD nodes (FAQPage, Product, Article...) merged into the page @graph. */
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  /** Header and footer. false for pages that draw their own (the old home). */
+  shell?: boolean;
+  /** Nav item to mark as current; defaults to `page`. */
+  current?: RouteKey;
+  /** Footer credit line for the technical partner (orchestrator's call). */
+  footerCredit?: boolean;
 }
 
-const { lang, title, description, alternates = true, noindex = false } = Astro.props;
-const preloads = lang === 'ar' ? [ar600, ar300] : [la500, la300];
+const {
+  lang, title, description, page, paths, alternates = true, noindex = false,
+  ogImage = '/og.jpg', ogImageAlt = 'NEXDAN | نيكسدان', ogType = 'website',
+  breadcrumbs = [], jsonLd, shell = true, current, footerCredit = false,
+} = Astro.props;
+
+const t = shellText[lang];
 const dir = lang === 'ar' ? 'rtl' : 'ltr';
 const site = Astro.site ?? new URL(Astro.url.origin);
-const arUrl = new URL('/', site).href;
-const enUrl = new URL('/en/', site).href;
-const canonical = lang === 'ar' ? arUrl : enUrl;
-const ogImage = new URL('/og.jpg', site).href;
-const otherLocale = content[lang === 'ar' ? 'en' : 'ar'].meta.ogLocale;
+const abs = (p: string) => new URL(p, site).href;
 
-// Structured data: who NEXDAN is, where it works, its founders and technical partner.
-// Add `address` and `sameAs` (social profiles) once the NEXDAN team confirms them.
-const orgId = new URL('/#organization', site).href;
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': orgId,
-      name: 'NEXDAN',
-      alternateName: ['نيكسدان', 'Next Digital Advancement Network'],
-      url: arUrl,
-      email: content.en.contact.email,
-      logo: new URL('/brand/nexdan-logo-color.webp', site).href,
-      founder: [
-        { '@type': 'Person', name: 'Dr Wisam' },
-        { '@type': 'Person', name: 'Dr Abdul Rahman' },
-        { '@type': 'Person', name: 'Astafa Ali', worksFor: { '@type': 'Organization', name: 'Finova Solutions', url: 'https://finovasolutions.tech' } },
-      ],
-      description: content.en.meta.description,
-      areaServed: [
-        { '@type': 'City', name: 'Jeddah' },
-        { '@type': 'City', name: 'Riyadh' },
-        { '@type': 'Country', name: 'Saudi Arabia' },
-      ],
-      knowsAbout: ['Artificial intelligence', 'Health insurance claims', 'NPHIES', 'AI agents for healthcare', 'Voice AI', 'ZATCA e-invoicing', 'ERP', 'Internet of Things'],
-    },
-    {
-      '@type': 'WebSite',
-      '@id': new URL('/#website', site).href,
-      name: 'NEXDAN',
-      alternateName: 'نيكسدان',
-      url: arUrl,
-      inLanguage: ['ar', 'en'],
-      publisher: { '@id': orgId },
-    },
-  ],
-};
+const arPath = paths?.ar ?? (page ? routes[page].ar : lang === 'ar' ? Astro.url.pathname : undefined);
+const enPath = paths?.en ?? (page ? routes[page].en : lang === 'en' ? Astro.url.pathname : undefined);
+const selfPath = lang === 'ar' ? arPath : enPath;
+const canonical = abs(selfPath ?? Astro.url.pathname);
+const hasTwin = alternates && arPath && enPath;
+const otherPath = lang === 'ar' ? enPath : arPath;
+const ogImageUrl = abs(ogImage);
+const locale = lang === 'ar' ? 'ar_SA' : 'en_US';
+const altLocale = lang === 'ar' ? 'en_US' : 'ar_SA';
+const preloads = lang === 'ar' ? [alexAr, plexAr] : [alexLa, plexLa];
+
+// Structured data: one consistent entity everywhere (BRIEF gap 3). sameAs stays empty until
+// NEXDAN confirms its profiles.
+const orgId = abs('/#organization');
+const pageId = canonical + '#webpage';
+const crumbs = [{ label: t.home, href: lang === 'ar' ? '/' : '/en/' }, ...breadcrumbs];
+const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'Organization',
+    '@id': orgId,
+    name: 'NEXDAN',
+    alternateName: ['نيكسدان', 'Next Digital Advancement Network'],
+    url: abs('/'),
+    email: 'info@nexdan.sa',
+    logo: abs('/brand/nexdan-logo-color.webp'),
+    description: shellText.en.orgDescription,
+    areaServed: { '@type': 'Country', name: 'Saudi Arabia' },
+    sameAs: [],
+  },
+  { '@type': 'WebSite', '@id': abs('/#website'), name: 'NEXDAN', alternateName: 'نيكسدان', url: abs('/'), inLanguage: ['ar', 'en'], publisher: { '@id': orgId } },
+  {
+    '@type': 'WebPage', '@id': pageId, url: canonical, name: title, description, inLanguage: lang,
+    isPartOf: { '@id': abs('/#website') }, about: { '@id': orgId },
+    ...(breadcrumbs.length ? { breadcrumb: { '@id': canonical + '#breadcrumb' } } : {}),
+  },
+  ...(breadcrumbs.length
+    ? [{
+        '@type': 'BreadcrumbList', '@id': canonical + '#breadcrumb',
+        itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: abs(c.href) })),
+      }]
+    : []),
+  ...extra,
+];
+const ld = { '@context': 'https://schema.org', '@graph': graph };
 ---
 
 <!doctype html>
@@ -75,37 +110,52 @@ const jsonLd = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline src="/js/boot.js"></script>
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {noindex && <meta name="robots" content="noindex, follow" />}
     {preloads.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    {alternates && (
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {hasTwin && (
       <>
-        <link rel="canonical" href={canonical} />
-        <link rel="alternate" hreflang="ar" href={arUrl} />
-        <link rel="alternate" hreflang="en" href={enUrl} />
-        <link rel="alternate" hreflang="x-default" href={arUrl} />
-        <meta property="og:url" content={canonical} />
+        <link rel="alternate" hreflang="ar" href={abs(arPath!)} />
+        <link rel="alternate" hreflang="en" href={abs(enPath!)} />
+        <link rel="alternate" hreflang="x-default" href={abs(arPath!)} />
       </>
     )}
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="NEXDAN" />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:locale" content={content[lang].meta.ogLocale} />
-    <meta property="og:locale:alternate" content={otherLocale} />
-    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={locale} />
+    {hasTwin && <meta property="og:locale:alternate" content={altLocale} />}
+    <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="NEXDAN, Next Digital Advancement Network" />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#06112e" />
-    {!noindex && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+    {!noindex && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
+    <slot name="head" />
+    <script is:inline src="/js/site.js" defer></script>
   </head>
   <body>
-    <slot />
+    {shell ? (
+      <>
+        <a class="skip-link" href="#main">{t.skip}</a>
+        <Header lang={lang} current={current ?? page} otherHref={hasTwin ? otherPath : undefined} />
+        <main id="main" tabindex="-1">
+          <slot />
+        </main>
+        <Footer lang={lang} credit={footerCredit} otherHref={hasTwin ? otherPath : undefined} />
+      </>
+    ) : (
+      <slot />
+    )}
   </body>
 </html>

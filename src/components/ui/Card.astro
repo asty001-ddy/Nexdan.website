@@ -1,0 +1,66 @@
+---
+// Card. Static by default (no hover). Pass href to make the whole card one link: it then
+// gets the only hover in the system for cards (shadow step and arrow nudge, pointer devices).
+// Tones: plain (surface + hairline), tint (surface-2, no line), raised (soft shadow, for
+// cards that sit on a textured ground).
+// usage: <Card title="..." text="..." icon="voice" href="/ai-agents/receptionist/" />
+import { iconSvg } from '../icons';
+interface Props {
+  title: string;
+  text?: string;
+  icon?: string;
+  href?: string;
+  tone?: 'plain' | 'tint' | 'raised';
+  level?: 2 | 3 | 4;
+  /** Small text under the body, e.g. "For clinics with 2+ doctors". */
+  meta?: string;
+  class?: string;
+}
+const { title, text, icon, href, tone = 'plain', level = 3, meta, class: cls } = Astro.props;
+const H = `h${level}` as 'h2' | 'h3' | 'h4';
+const Tag = href ? 'a' : 'article';
+---
+<Tag class:list={['card', `card-${tone}`, { 'is-link': !!href }, cls]} href={href}>
+  {icon && <span class="ic" set:html={iconSvg(icon, 22)} />}
+  <H class="title">{title}</H>
+  {text && <p class="text">{text}</p>}
+  <slot />
+  {(meta || href) && (
+    <div class="foot">
+      {meta && <span class="meta">{meta}</span>}
+      {href && <Fragment set:html={iconSvg('arrow', 18, 'arrow')} />}
+    </div>
+  )}
+</Tag>
+<style>
+  .card {
+    position: relative; display: flex; flex-direction: column; gap: var(--s-3);
+    padding: clamp(20px, 2.4vw, 28px); border-radius: var(--r-md);
+    background: var(--surface); color: var(--fg); text-decoration: none; min-inline-size: 0;
+  }
+  .card-plain { box-shadow: inset 0 0 0 1px var(--rule); }
+  .card-tint { background: var(--surface-2); }
+  .card-raised { box-shadow: var(--sh-2); }
+  .ic {
+    display: grid; place-items: center; inline-size: 44px; block-size: 44px; margin-block-end: var(--s-2);
+    border-radius: var(--r-sm); background: var(--oasis-tint); color: var(--oasis);
+  }
+  :global(.tone-ink) .ic { background: rgb(111 194 173 / 0.12); color: var(--oasis-bright); }
+  .title { font-size: var(--fs-h4); font-weight: 500; line-height: 1.35; }
+  .title:lang(ar) { line-height: 1.55; }
+  .text { color: var(--fg-muted); font-size: var(--fs-sm); line-height: 1.65; }
+  .text:lang(ar) { font-size: 1rem; line-height: 1.8; }
+  .foot { margin-block-start: auto; padding-block-start: var(--s-3); display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+  .meta { font-size: var(--fs-xs); color: var(--fg-faint); }
+  .foot :global(.arrow) { color: var(--fg-muted); margin-inline-start: auto; transition: translate var(--t-ui) var(--ease-out), color var(--t-ui) ease; }
+  .foot :global(.arrow:dir(rtl)) { scale: -1 1; }
+
+  .is-link { transition: box-shadow var(--t-ui) ease, transform var(--t-press) var(--ease-out); }
+  .is-link.card-plain { box-shadow: inset 0 0 0 1px var(--rule), var(--sh-1); }
+  .is-link:active { transform: scale(0.99); }
+  @media (hover: hover) and (pointer: fine) {
+    .is-link:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 18%, transparent), var(--sh-2); }
+    .is-link:hover .foot :global(.arrow) { translate: 4px 0; color: var(--fg); }
+    .is-link:hover .foot :global(.arrow:dir(rtl)) { translate: -4px 0; }
+  }
+</style>

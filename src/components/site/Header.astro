@@ -1,0 +1,175 @@
+---
+// Site header: logo, primary nav with an "AI agents" disclosure, a quiet language link and
+// one primary action. Below 1080px the nav moves into a <details> menu, so it works without
+// JS; site.js adds Escape/outside-click closing. Navigation never animates.
+import Logo from '../Logo.astro';
+import { shell } from '../../i18n/shell';
+import { href, type RouteKey } from '../../i18n/routes';
+import { iconSvg } from '../icons';
+import type { Lang } from '../../i18n/content';
+
+interface Props { lang: Lang; current?: RouteKey; otherHref?: string }
+const { lang, current, otherHref } = Astro.props;
+const t = shell[lang];
+const n = t.nav;
+const agentKeys: RouteKey[] = ['agents', ...n.agents.items.map((i) => i.key)];
+const agentsCurrent = current ? agentKeys.includes(current) : false;
+const flat = [n.claims, n.solutions, n.why, n.about];
+const other = t.langSwitch;
+const otherLink = otherHref ?? (other.lang === 'ar' ? '/' : '/en/');
+const cur = (k: RouteKey) => (current === k ? 'page' : undefined);
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <Logo href={href(lang, 'home')} variant="color" height={36} alt={lang === 'ar' ? 'نيكسدان، الصفحة الرئيسية' : 'NEXDAN home'} />
+
+    <nav class="nav-desktop" aria-label={t.navLabel}>
+      <ul>
+        <li><a href={href(lang, n.claims.key)} aria-current={cur(n.claims.key)}>{n.claims.label}</a></li>
+        <li>
+          <details class="drop" data-drop>
+            <summary class:list={[{ 'is-current': agentsCurrent }]}>{n.agents.label}<Fragment set:html={iconSvg('chevron', 16, 'chev')} /></summary>
+            <div class="drop-panel">
+              <ul>
+                {n.agents.items.map((i) => (
+                  <li>
+                    <a href={href(lang, i.key)} aria-current={cur(i.key)}>
+                      <strong>{i.label}</strong>
+                      <span>{i.text}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <a class="drop-all" href={href(lang, 'agents')} aria-current={cur('agents')}>{n.agents.overview}<Fragment set:html={iconSvg('arrow', 16, 'arrow')} /></a>
+            </div>
+          </details>
+        </li>
+        {flat.slice(1).map((i) => <li><a href={href(lang, i.key)} aria-current={cur(i.key)}>{i.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="actions">
+      <a class="lang-link" href={otherLink} hreflang={other.lang} lang={other.lang} title={other.title}>{other.label}</a>
+      <a class="btn btn-primary btn-sm cta-desktop" href={href(lang, 'contact')}>{t.cta}</a>
+
+      <details class="menu" data-menu>
+        <summary class="menu-btn">
+          <span class="visually-hidden">{t.menu}</span>
+          <Fragment set:html={iconSvg('menu', 22, 'i-open')} />
+          <Fragment set:html={iconSvg('x', 22, 'i-close')} />
+        </summary>
+        <div class="menu-panel">
+          <nav aria-label={t.navLabel}>
+            <ul class="menu-list">
+              <li><a href={href(lang, n.claims.key)} aria-current={cur(n.claims.key)}>{n.claims.label}</a></li>
+              <li>
+                <a href={href(lang, 'agents')} aria-current={cur('agents')}>{n.agents.label}</a>
+                <ul class="menu-sub">
+                  {n.agents.items.map((i) => <li><a href={href(lang, i.key)} aria-current={cur(i.key)}>{i.label}</a></li>)}
+                </ul>
+              </li>
+              {flat.slice(1).map((i) => <li><a href={href(lang, i.key)} aria-current={cur(i.key)}>{i.label}</a></li>)}
+            </ul>
+          </nav>
+          <a class="btn btn-primary btn-lg menu-cta" href={href(lang, 'contact')}>{t.cta}</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky; inset-block-start: 0; z-index: 50;
+    background: #ffffff; border-block-end: 1px solid var(--line);
+  }
+  .bar { display: flex; align-items: center; gap: var(--s-5); min-block-size: 72px; }
+  .bar :global(.logo) { flex: none; margin-inline-end: auto; }
+  .bar :global(.logo img) { block-size: 36px; inline-size: auto; }
+
+  /* Desktop nav */
+  .nav-desktop { display: none; }
+  .nav-desktop > ul { list-style: none; display: flex; align-items: center; gap: 2px; }
+  .nav-desktop > ul > li > a, .drop > summary {
+    display: inline-flex; align-items: center; gap: 4px; min-block-size: 44px; padding-inline: 12px;
+    border-radius: var(--r-sm); font-size: var(--fs-sm); font-weight: 500; color: var(--slate);
+    text-decoration: none; cursor: pointer; white-space: nowrap;
+  }
+  .nav-desktop > ul > li > a:lang(ar), .drop > summary:lang(ar) { font-size: 1rem; }
+  .nav-desktop a[aria-current='page'], .drop > summary.is-current { color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); border-radius: 0; }
+  @media (hover: hover) and (pointer: fine) {
+    .nav-desktop > ul > li > a:hover, .drop > summary:hover { color: var(--ink); background: var(--limestone); }
+    .nav-desktop a[aria-current='page']:hover { background: none; }
+  }
+  .drop { position: relative; }
+  .drop > summary { list-style: none; }
+  .drop > summary::-webkit-details-marker { display: none; }
+  .drop :global(.chev) { color: var(--slate-2); }
+  .drop[open] :global(.chev) { rotate: 180deg; }
+  .drop[open] > summary { color: var(--ink); background: var(--limestone); }
+  .drop-panel {
+    position: absolute; inset-block-start: calc(100% + 8px); inset-inline-start: -8px; z-index: 5;
+    inline-size: 340px; padding: 8px; background: #fff; border-radius: var(--r-md); box-shadow: var(--sh-pop);
+  }
+  .drop-panel ul { list-style: none; }
+  .drop-panel li a { display: grid; gap: 2px; padding: 10px 12px; border-radius: var(--r-sm); text-decoration: none; }
+  .drop-panel strong { font-size: var(--fs-sm); font-weight: 500; color: var(--ink); }
+  .drop-panel span { font-size: var(--fs-xs); color: var(--slate); line-height: 1.45; }
+  .drop-panel li a[aria-current='page'] { background: var(--oasis-tint); }
+  .drop-all {
+    display: flex; align-items: center; justify-content: space-between; margin-block-start: 6px;
+    padding: 12px; border-block-start: 1px solid var(--line); font-size: var(--fs-sm); font-weight: 500;
+    color: var(--ink); text-decoration: none;
+  }
+  .drop-all :global(.arrow:dir(rtl)) { scale: -1 1; }
+  @media (hover: hover) and (pointer: fine) {
+    .drop-panel li a:hover, .drop-all:hover { background: var(--limestone); }
+  }
+
+  /* Actions */
+  .actions { display: flex; align-items: center; gap: var(--s-3); }
+  .lang-link {
+    display: inline-grid; place-items: center; min-inline-size: 44px; min-block-size: 44px;
+    font-size: var(--fs-sm); color: var(--slate); text-decoration: none; font-weight: 500;
+  }
+  .lang-link:lang(ar) { font-family: var(--font-display); font-size: 1.0625rem; }
+  @media (hover: hover) and (pointer: fine) { .lang-link:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; } }
+  .cta-desktop { display: none; }
+
+  /* Mobile menu */
+  .menu > summary { list-style: none; }
+  .menu > summary::-webkit-details-marker { display: none; }
+  .menu-btn {
+    display: grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: var(--r-sm);
+    color: var(--ink); cursor: pointer; box-shadow: inset 0 0 0 1px var(--line-2);
+  }
+  .menu-btn :global(.i-close) { display: none; }
+  .menu[open] .menu-btn :global(.i-open) { display: none; }
+  .menu[open] .menu-btn :global(.i-close) { display: block; }
+  .menu-panel {
+    position: fixed; inset-inline: 0; inset-block: 73px 0; z-index: 49;
+    overflow-y: auto; overscroll-behavior: contain;
+    padding: var(--s-5) var(--gutter) var(--s-7); background: #fff;
+    display: flex; flex-direction: column; gap: var(--s-6);
+  }
+  .menu-list { list-style: none; }
+  .menu-list > li { border-block-end: 1px solid var(--line); }
+  .menu-list a {
+    display: flex; align-items: center; min-block-size: 56px; text-decoration: none;
+    font-family: var(--font-display); font-size: 1.25rem; font-weight: 500; color: var(--ink);
+  }
+  .menu-list a[aria-current='page'] { color: var(--oasis); }
+  .menu-sub { list-style: none; padding-block-end: var(--s-3); }
+  .menu-sub a { min-block-size: 44px; font-family: var(--font-body); font-size: 1rem; font-weight: 400; color: var(--slate); padding-inline-start: var(--s-4); }
+  .menu-cta { inline-size: 100%; }
+
+  @media (min-width: 1080px) {
+    .nav-desktop { display: block; }
+    .cta-desktop { display: inline-flex; }
+    .menu { display: none; }
+  }
+  @media (max-width: 380px) {
+    .bar :global(.logo img) { block-size: 30px; }
+  }
+</style>

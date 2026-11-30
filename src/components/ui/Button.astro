@@ -1,0 +1,18 @@
+---
+// Button or link styled as a button. One primary per view; secondary and quiet support it.
+// usage: <Button href="/contact/" arrow>Request a demo</Button>
+import { iconSvg } from '../icons';
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'quiet';
+  size?: 'sm' | 'md' | 'lg';
+  arrow?: boolean;
+  type?: 'button' | 'submit';
+  class?: string;
+  [key: string]: unknown;
+}
+const { href, variant = 'primary', size = 'md', arrow = false, type = 'button', class: cls, ...rest } = Astro.props;
+const classes = ['btn', `btn-${variant}`, size !== 'md' && `btn-${size}`, cls].filter(Boolean).join(' ');
+const Tag = href ? 'a' : 'button';
+---
+<Tag class={classes} href={href} type={href ? undefined : type} {...rest}><span><slot /></span>{arrow && <Fragment set:html={iconSvg('arrow', 18, 'arrow')} />}</Tag>

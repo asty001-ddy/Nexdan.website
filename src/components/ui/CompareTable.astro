@@ -1,0 +1,58 @@
+---
+// Comparison table. Cells: true (check + "Yes" for screen readers), false (dash + "No"),
+// or a short string. `highlight` marks one column (usually NEXDAN) with a tinted band.
+// On narrow screens the table scrolls inside a focusable, labelled region.
+// usage:
+//   <CompareTable lang="en" caption="..." columns={['', 'Manual review', 'NEXDAN']} highlight={2}
+//     rows={[{ label: 'Checks every claim before submission', values: [false, true] }]} />
+import { iconSvg } from '../icons';
+import type { Lang } from '../../i18n/content';
+interface Props {
+  lang: Lang;
+  caption: string;
+  columns: string[];
+  rows: { label: string; values: (boolean | string)[] }[];
+  highlight?: number;
+}
+const { lang, caption, columns, rows, highlight } = Astro.props;
+const yes = lang === 'ar' ? 'نعم' : 'Yes';
+const no = lang === 'ar' ? 'لا' : 'No';
+---
+<div class="table-scroll" role="region" aria-label={caption} tabindex="0">
+  <table class="compare">
+    <caption>{caption}</caption>
+    <thead>
+      <tr>{columns.map((c, i) => <th scope="col" class:list={[{ hl: i === highlight }]}>{c}</th>)}</tr>
+    </thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr>
+          <th scope="row">{r.label}</th>
+          {r.values.map((v, i) => (
+            <td class:list={[{ hl: i + 1 === highlight }]}>
+              {v === true ? <span class="yes"><Fragment set:html={iconSvg('check', 18)} /><span class="visually-hidden">{yes}</span></span>
+                : v === false ? <span class="no" aria-hidden="false"><span aria-hidden="true">–</span><span class="visually-hidden">{no}</span></span>
+                : <span class="txt">{v}</span>}
+            </td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<style>
+  .table-scroll { overflow-x: auto; border-radius: var(--r-md); box-shadow: inset 0 0 0 1px var(--rule); background: var(--surface); }
+  .compare { inline-size: 100%; min-inline-size: 560px; border-collapse: collapse; font-size: var(--fs-sm); }
+  .compare:lang(ar) { font-size: 1rem; }
+  caption { text-align: start; padding: 16px 20px 0; font-size: var(--fs-xs); color: var(--fg-faint); caption-side: bottom; padding-block: 12px 16px; }
+  th, td { padding: 16px 20px; text-align: start; border-block-end: 1px solid var(--rule); vertical-align: middle; }
+  thead th { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-sm); color: var(--fg-muted); }
+  tbody th { font-weight: 500; color: var(--fg); inline-size: 44%; }
+  tbody tr:last-child > * { border-block-end: 0; }
+  td { color: var(--fg-muted); }
+  .hl { background: color-mix(in srgb, var(--oasis-tint) 70%, transparent); }
+  thead .hl { color: var(--oasis-deep); }
+  .yes { display: inline-grid; place-items: center; inline-size: 28px; block-size: 28px; border-radius: 50%; background: var(--oasis-tint); color: var(--oasis); }
+  .hl .yes { background: var(--oasis); color: #fff; }
+  .no { color: var(--fg-faint); }
+</style>

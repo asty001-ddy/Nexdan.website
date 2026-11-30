@@ -1,0 +1,40 @@
+---
+// A statistic with its source, always visible under the figure (claim rules).
+// The number counts up once in view (site.js, [data-count]); without JS or with reduced
+// motion it simply shows the final value. Western digits in both languages.
+// usage: <Stat lang="ar" value={70} suffix="%" label="..." source={{label:'SDAIA, NSDAI', href:'https://...'}} />
+import { shell } from '../../i18n/shell';
+import type { Lang } from '../../i18n/content';
+interface Props {
+  lang: Lang;
+  value: number;
+  prefix?: string;
+  suffix?: string;
+  decimals?: number;
+  label: string;
+  source: { label: string; href: string };
+  size?: 'md' | 'lg';
+}
+const { lang, value, prefix = '', suffix = '', decimals = 0, label, source, size = 'md' } = Astro.props;
+const shown = new Intl.NumberFormat('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(value);
+---
+<figure class:list={['stat', `stat-${size}`]}>
+  <p class="value" dir="ltr">
+    {prefix && <span class="affix">{prefix}</span>}<span class="num" data-count={value} data-decimals={decimals}>{shown}</span>{suffix && <span class="affix">{suffix}</span>}
+  </p>
+  <figcaption class="label">{label}</figcaption>
+  <p class="source">{shell[lang].source}: <a href={source.href} rel="noopener" target="_blank">{source.label}</a></p>
+</figure>
+<style>
+  .stat { margin: 0; display: grid; gap: var(--s-2); align-content: start; min-inline-size: 0; }
+  .value {
+    font-family: var(--font-display); font-weight: 500; line-height: 1; letter-spacing: -0.03em;
+    font-size: clamp(2.5rem, 1.8rem + 2.6vw, 3.75rem); color: var(--fg); justify-self: start;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-lg .value { font-size: clamp(3.25rem, 2rem + 5vw, 6rem); }
+  .affix { font-size: 0.55em; font-weight: 400; color: var(--fg-muted); margin-inline: 0.06em; }
+  .label { color: var(--fg); max-inline-size: 30ch; font-size: var(--fs-sm); }
+  .label:lang(ar) { font-size: 1rem; }
+  .num { display: inline-block; }
+</style>

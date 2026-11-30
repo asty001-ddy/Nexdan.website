@@ -1,10 +1,28 @@
 ---
-// The hero visual: Saudi Arabia with NEXDAN's network linking Jeddah and Riyadh to cities
-// across the Kingdom, taken from the brand story poster. Geography never mirrors in RTL.
+// Saudi Arabia with NEXDAN's network linking Jeddah and Riyadh to cities across the Kingdom.
+// Light styling: sand land with a dot matrix, ink routes, gold hubs (the logo's gold, used as
+// a mark). Geography never mirrors in RTL, so the chips use physical left/top.
+// Plays once in view ([data-live]): routes draw out from Jeddah, then from Riyadh.
+// Props:
+//   label: string (accessible description), jeddah, riyadh: city labels, lang
+//   chips?: { text: string; x: number; y: number; icon?: string }[]   x/y in % of the map box
+//           (legacy object { claim, booked, invoice } is still accepted)
+//   uid?: string  unique suffix when two maps share a page
 import { SA_VIEWBOX, SA_PATH, CITIES, ROUTES } from './sa-map';
+import { iconSvg } from './icons';
 
-interface Props { label: string; jeddah: string; riyadh: string; lang: 'ar' | 'en'; chips?: { claim: string; booked: string; invoice: string } }
-const { label, jeddah, riyadh, lang, chips } = Astro.props;
+type Chip = { text: string; x: number; y: number; icon?: string };
+interface Props {
+  label: string; jeddah: string; riyadh: string; lang: 'ar' | 'en';
+  chips?: Chip[] | { claim: string; booked: string; invoice: string };
+  uid?: string;
+}
+const { label, jeddah, riyadh, lang, chips, uid = 'm' } = Astro.props;
+const chipList: Chip[] = !chips ? [] : Array.isArray(chips) ? chips : [
+  { text: chips.booked, x: 1, y: 74, icon: 'calendar' },
+  { text: chips.claim, x: 40, y: 27, icon: 'check' },
+  { text: chips.invoice, x: 55, y: 60, icon: 'receipt' },
+];
 
 // A gentle curve for each route: control point pushed sideways by 14% of the route length.
 const curve = ([a, b]: [string, string]) => {
@@ -15,9 +33,6 @@ const curve = ([a, b]: [string, string]) => {
   const cx = mx - dy * 0.14, cy = my + dx * 0.14;
   return `M${x1} ${y1}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2} ${y2}`;
 };
-
-// Routes draw out from Jeddah, then from Riyadh once the Jeddah–Riyadh line lands.
-// Gaps shrink as the sequence goes on so it reads as one wave.
 let t = 0;
 const routes = ROUTES.map(([a, b], i) => {
   const delay = Math.round(t);
@@ -28,49 +43,49 @@ const arrival = Object.fromEntries(routes.map((r) => [r.to, r.delay + 700]));
 const hubs = new Set(['jeddah', 'riyadh']);
 const [jx, jy] = CITIES.jeddah;
 const [rx, ry] = CITIES.riyadh;
+const dots = `sa-dots-${uid}`;
+const clip = `sa-clip-${uid}`;
 ---
 
-<figure class="map">
+<figure class="map" data-live>
   <svg viewBox={SA_VIEWBOX} role="img" aria-label={label}>
     <defs>
-      <pattern id="sa-dots" width="9" height="9" patternUnits="userSpaceOnUse">
-        <circle cx="1.5" cy="1.5" r="1.1" />
+      <pattern id={dots} width="9" height="9" patternUnits="userSpaceOnUse">
+        <circle cx="1.5" cy="1.5" r="1.05" />
       </pattern>
-      <clipPath id="sa-clip"><path d={SA_PATH} /></clipPath>
+      <clipPath id={clip}><path d={SA_PATH} /></clipPath>
     </defs>
 
     <path class="land" d={SA_PATH} />
-    <rect class="dots" width="100%" height="100%" fill="url(#sa-dots)" clip-path="url(#sa-clip)" />
+    <rect class="dots" width="100%" height="100%" fill={`url(#${dots})`} clip-path={`url(#${clip})`} />
     <path class="coast" d={SA_PATH} />
 
     <g class="routes">
       {routes.map((r) => <path d={r.d} pathLength="1" style={`--d:${r.delay}ms`} />)}
     </g>
-
     <g class="nodes">
       {Object.entries(CITIES).filter(([n]) => !hubs.has(n)).map(([n, [x, y]]) => (
         <circle cx={x} cy={y} r="4" style={`--d:${arrival[n] ?? 600}ms`} />
       ))}
     </g>
-
     <g class="hub">
       <circle class="halo" cx={jx} cy={jy} r="9" />
-      <circle class="core" cx={jx} cy={jy} r="7" />
+      <circle class="core" cx={jx} cy={jy} r="7.5" />
       <text x={jx - 16} y={jy + 6} text-anchor="end" lang={lang} direction="ltr">{jeddah}</text>
     </g>
     <g class="hub">
       <circle class="halo" cx={rx} cy={ry} r="9" style="animation-delay: 1.4s" />
-      <circle class="core" cx={rx} cy={ry} r="7" />
+      <circle class="core" cx={rx} cy={ry} r="7.5" />
       <text x={rx + 16} y={ry + 6} text-anchor="start" lang={lang} direction="ltr">{riyadh}</text>
     </g>
   </svg>
-  {chips && (
+  {chipList.length > 0 && (
     <div class="chips" aria-hidden="true">
-      {/* Live-looking events from the three product lines, placed over the cities they belong to.
-          Geography is fixed, so these use physical left/top in both languages. */}
-      <span class="chip c-booked" style="left:1%;top:74%"><i class="ic">{'✓'}</i>{chips.booked}</span>
-      <span class="chip c-claim" style="left:40%;top:27%"><i class="ic">{'✓'}</i>{chips.claim}</span>
-      <span class="chip c-invoice" style="left:55%;top:60%"><i class="ic">{'✓'}</i>{chips.invoice}</span>
+      {chipList.map((c, i) => (
+        <span class="chip" style={`left:${c.x}%;top:${c.y}%;--i:${i}`}>
+          <i class="ic" set:html={iconSvg(c.icon ?? 'check', 13)} />{c.text}
+        </span>
+      ))}
     </div>
   )}
 </figure>
@@ -79,48 +94,40 @@ const [rx, ry] = CITIES.riyadh;
   .map { margin: 0; width: 100%; position: relative; }
   svg { display: block; width: 100%; height: auto; overflow: visible; }
 
-  .land { fill: var(--navy-raised); }
-  .dots circle { fill: var(--mist-on-dark); opacity: 0.22; }
+  .land { fill: #efe5d3; }
+  .dots circle { fill: var(--ink); opacity: 0.13; }
   .dots { pointer-events: none; }
-  .coast { fill: none; stroke: var(--gold); stroke-opacity: 0.55; stroke-width: 1.3; stroke-linejoin: round; }
+  .coast { fill: none; stroke: #c9b48f; stroke-width: 1.2; stroke-linejoin: round; }
 
-  .routes path { fill: none; stroke: var(--gold); stroke-width: 1.8; stroke-linecap: round; opacity: 0.9; }
-  .nodes circle { fill: var(--gold); }
-  .core { fill: var(--gold); stroke: var(--night); stroke-width: 3; }
+  .routes path { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; opacity: 0.55; }
+  .nodes circle { fill: var(--ink); }
+  .core { fill: var(--gold); stroke: var(--ink); stroke-width: 2.5; }
   .halo { fill: none; stroke: var(--gold); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; opacity: 0; }
-  /* A night-coloured halo keeps labels readable where they cross a route */
-  text { fill: var(--white); font-family: var(--font); font-size: 20px; font-weight: 600; stroke: var(--night); stroke-width: 6px; stroke-linejoin: round; paint-order: stroke; }
+  text { fill: var(--ink); font-family: var(--font-display); font-size: 21px; font-weight: 600; stroke: #efe5d3; stroke-width: 6px; stroke-linejoin: round; paint-order: stroke; }
 
-  /* One orchestrated moment: the network draws out from Jeddah on load, then the two hubs breathe.
-     Reduced motion shows the finished network with no movement. */
-  @media (prefers-reduced-motion: no-preference) {
-    .routes path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 900ms var(--ease-out) forwards; animation-delay: calc(var(--d) + 250ms); }
-    .nodes circle { opacity: 0; animation: appear 300ms ease-out forwards; animation-delay: calc(var(--d) + 250ms); }
-    .halo { animation: breathe 3.2s var(--ease-out) 1.6s infinite; }
-  }
-  /* Event chips over the map */
   .chips { position: absolute; inset: 0; pointer-events: none; }
   .chip {
     position: absolute; display: inline-flex; align-items: center; gap: 8px; max-width: 58%;
-    padding: 7px 12px 7px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 500; line-height: 1.3;
-    color: var(--white); background: rgb(12 29 79 / 0.92); border: 1px solid rgb(228 176 74 / 0.45);
-    box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
+    padding-block: 7px; padding-inline: 8px 12px; border-radius: var(--r-pill);
+    font-size: 0.78rem; font-weight: 500; line-height: 1.3; color: var(--ink);
+    background: #fff; box-shadow: var(--sh-2);
   }
-  html[dir='rtl'] .chip { padding: 7px 8px 7px 12px; }
-  .ic { display: grid; place-items: center; flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--gold); color: var(--night); font-style: normal; font-size: 0.7rem; font-weight: 700; }
-  @media (prefers-reduced-motion: no-preference) {
-    .chip { opacity: 0; translate: 0 8px; animation: chip-in 420ms var(--ease-out) forwards; }
-    .c-booked { animation-delay: 1.5s; }
-    .c-claim { animation-delay: 1.9s; }
-    .c-invoice { animation-delay: 2.25s; }
-  }
-  @keyframes chip-in { to { opacity: 1; translate: 0 0; } }
+  .ic { display: grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--oasis); color: #fff; font-style: normal; }
   @media (max-width: 560px) {
     .chip { font-size: 0.68rem; max-width: 64%; }
-    .c-invoice { display: none; }
+    .chip:nth-child(n + 3) { display: none; }
   }
-  @keyframes draw { to { stroke-dashoffset: 0; } }
-  @keyframes appear { to { opacity: 1; } }
+
+  /* ---- Play once in view; reduced motion and no-JS show the finished network ---- */
+  :global(.live-ready) .map:not(.is-live) .routes path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  :global(.live-ready) .map:not(.is-live) .nodes circle, :global(.live-ready) .map:not(.is-live) .chip { opacity: 0; }
+  .map:global(.is-live) .routes path { stroke-dasharray: 1; animation: draw 900ms var(--ease-out) both; animation-delay: calc(var(--d) + 200ms); }
+  .map:global(.is-live) .nodes circle { animation: appear 300ms ease-out both; animation-delay: calc(var(--d) + 200ms); }
+  .map:global(.is-live) .halo { animation: breathe 3.2s var(--ease-out) 1.6s 3; }
+  .map:global(.is-live) .chip { animation: chip-in 420ms var(--ease-out) both; animation-delay: calc(1500ms + var(--i) * 380ms); }
+  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes chip-in { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
   @keyframes breathe {
     0% { opacity: 0.7; transform: scale(1); }
     70%, 100% { opacity: 0; transform: scale(3.2); }

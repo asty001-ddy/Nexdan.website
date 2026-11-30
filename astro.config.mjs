@@ -16,7 +16,8 @@ export default defineConfig({
     // Lists both languages with hreflang alternates matching the <link> tags in Base.astro.
     sitemap({
       i18n: { defaultLocale: 'ar', locales: { ar: 'ar', en: 'en' } },
-      filter: (page) => !page.includes('/404'),
+      // The style guide and thank-you pages are noindex, so they stay out of the sitemap.
+      filter: (page) => !page.includes('/404') && !page.includes('/styleguide') && !page.includes('/contact/thanks'),
       // Add x-default (Arabic) so the sitemap agrees with the <link> tags.
       serialize(item) {
         const ar = item.links?.find((l) => l.lang === 'ar');

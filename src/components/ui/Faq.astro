@@ -1,0 +1,46 @@
+---
+// FAQ accordion on <details>/<summary>. Opens with an animated height where the browser
+// supports ::details-content + interpolate-size; elsewhere it opens instantly.
+// Pass jsonLd to emit FAQPage structured data from the same items (answers as plain text).
+// usage: <Faq items={[{ q: '...', a: '...' }]} jsonLd />
+// `a` may contain simple HTML (links, <strong>); it is rendered with set:html.
+interface Props { items: { q: string; a: string }[]; jsonLd?: boolean; id?: string }
+const { items, jsonLd = false, id = 'faq' } = Astro.props;
+const strip = (h: string) => h.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: strip(i.a) } })) };
+---
+<div class="faq" id={id}>
+  {items.map((i) => (
+    <details class="qa">
+      <summary><span class="q">{i.q}</span><span class="pm" aria-hidden="true"></span></summary>
+      <div class="a" set:html={i.a} />
+    </details>
+  ))}
+</div>
+{jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />}
+<style>
+  .faq { border-block-start: 1px solid var(--rule); max-inline-size: 820px; }
+  .qa { border-block-end: 1px solid var(--rule); }
+  summary {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--s-5);
+    padding-block: 22px; cursor: pointer; list-style: none; border-radius: var(--r-xs);
+  }
+  summary::-webkit-details-marker { display: none; }
+  .q { font-family: var(--font-display); font-size: var(--fs-h4); font-weight: 500; line-height: 1.4; }
+  .q:lang(ar) { line-height: 1.6; }
+  .pm { position: relative; flex: none; inline-size: 32px; block-size: 32px; border-radius: 50%; background: var(--surface-2); }
+  .pm::before, .pm::after { content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; inline-size: 12px; block-size: 1.5px; margin: -0.75px 0 0 -6px; background: var(--fg); border-radius: 2px; transition: rotate var(--t-ui) var(--ease-out); }
+  .pm::after { rotate: 90deg; }
+  .qa[open] .pm::after { rotate: 0deg; }
+  .a { padding-block-end: 24px; padding-inline-end: 56px; color: var(--fg-muted); max-inline-size: 68ch; }
+  .a :global(a) { color: var(--fg); text-underline-offset: 3px; text-decoration-color: var(--link-line); }
+  .a :global(p + p) { margin-block-start: 0.8em; }
+  @media (hover: hover) and (pointer: fine) { summary:hover .pm { background: color-mix(in srgb, var(--fg) 10%, transparent); } }
+
+  /* Progressive: animate height where supported (Chrome 131+). */
+  .qa::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; }
+  .qa:not([open])::details-content { block-size: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .qa::details-content { transition: block-size var(--t-panel) var(--ease-out), content-visibility var(--t-panel) allow-discrete; }
+  }
+</style>

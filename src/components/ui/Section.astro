@@ -1,0 +1,46 @@
+---
+// Section wrapper: sets the ground (tone), optional textures, width and an optional heading.
+// Tones: white | mist | sand | ink (one ink band per page at most).
+// Textures (any combination): grid | dunes | grain | light.
+// usage:
+//   <Section tone="mist" texture={['grid']} title="..." lead="..." id="how">...</Section>
+interface Props {
+  tone?: 'white' | 'mist' | 'sand' | 'ink';
+  texture?: ('grid' | 'dunes' | 'grain' | 'light')[];
+  width?: 'wide' | 'narrow' | 'full';
+  pad?: 'default' | 'tight' | 'none';
+  id?: string;
+  title?: string;
+  lead?: string;
+  /** Heading level for the title (default 2). */
+  level?: 2 | 3;
+  align?: 'start' | 'center';
+  class?: string;
+  label?: string;
+}
+const { tone = 'white', texture = [], width = 'wide', pad = 'default', id, title, lead, level = 2, align = 'start', class: cls, label } = Astro.props;
+const H = `h${level}` as 'h2' | 'h3';
+const headId = id && title ? `${id}-title` : undefined;
+const classes = ['section', `tone-${tone}`, texture.length && 'tex', ...texture.map((t) => `tex-${t}`), `pad-${pad}`, cls].filter(Boolean).join(' ');
+const inner = width === 'narrow' ? 'wrap-narrow' : width === 'full' ? '' : 'wrap';
+---
+<section class={classes} id={id} aria-labelledby={headId} aria-label={!headId ? label : undefined}>
+  <div class={inner}>
+    {(title || lead) && (
+      <header class:list={['section-head', `align-${align}`]}>
+        {title && <H id={headId}>{title}</H>}
+        {lead && <p class="lead">{lead}</p>}
+        <slot name="head" />
+      </header>
+    )}
+    <slot />
+  </div>
+</section>
+<style>
+  .section { padding-block: var(--section); }
+  .pad-tight { padding-block: clamp(48px, 6vw, 80px); }
+  .pad-none { padding-block: 0; }
+  .section-head { display: grid; gap: var(--s-4); margin-block-end: clamp(32px, 4vw, 56px); max-inline-size: 62ch; }
+  .section-head.align-center { margin-inline: auto; text-align: center; justify-items: center; }
+  .section-head :global(.lead) { color: var(--fg-muted); }
+</style>

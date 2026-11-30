@@ -1,0 +1,53 @@
+---
+// Tabs (ARIA tabs pattern). Without JS every panel shows in order with its label as a heading;
+// site.js turns it into tabs: arrow keys move between tabs (mirrored in RTL), Home/End jump,
+// and an indicator slides under the selected tab (200ms, ease-out; none with reduced motion).
+// Panels are named slots matching each tab id.
+// usage:
+//   <Tabs label="Agents" tabs={[{ id: 'calls', label: 'Calls' }, { id: 'notes', label: 'Notes' }]}>
+//     <div slot="calls">...</div><div slot="notes">...</div>
+//   </Tabs>
+interface Props { label: string; tabs: { id: string; label: string }[]; idPrefix?: string }
+const { label, tabs, idPrefix = 'tabs' } = Astro.props;
+const panels = await Promise.all(tabs.map((t) => Astro.slots.render(t.id)));
+---
+<div class="tabs" data-tabs>
+  <div class="tablist" role="tablist" aria-label={label}>
+    {tabs.map((t, i) => (
+      <button type="button" role="tab" id={`${idPrefix}-tab-${t.id}`} aria-controls={`${idPrefix}-panel-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{t.label}</button>
+    ))}
+    <span class="glider" aria-hidden="true"></span>
+  </div>
+  {tabs.map((t, i) => (
+    <div class="panel" role="tabpanel" id={`${idPrefix}-panel-${t.id}`} aria-labelledby={`${idPrefix}-tab-${t.id}`} tabindex="0">
+      <p class="nojs-label">{t.label}</p>
+      <Fragment set:html={panels[i]} />
+    </div>
+  ))}
+</div>
+<style>
+  .tablist {
+    position: relative; display: none; inline-size: fit-content; max-inline-size: 100%; overflow-x: auto;
+    padding: 4px; gap: 2px; border-radius: var(--r-sm); background: var(--surface-2); margin-block-end: var(--s-6);
+  }
+  :global(.tabs-ready) .tablist { display: flex; }
+  [role='tab'] {
+    position: relative; z-index: 1; min-block-size: 40px; padding-inline: 16px; border: 0; border-radius: 7px;
+    background: none; cursor: pointer; font-size: var(--fs-sm); font-weight: 500; color: var(--fg-muted); white-space: nowrap;
+    transition: color var(--t-ui) ease;
+  }
+  [role='tab']:lang(ar) { font-size: 1rem; }
+  [role='tab'][aria-selected='true'] { color: var(--fg); }
+  @media (hover: hover) and (pointer: fine) { [role='tab']:hover { color: var(--fg); } }
+  /* Indicator: positioned in physical px by site.js (it measures the selected tab). */
+  .glider {
+    position: absolute; z-index: 0; inset-block: 4px; left: 0; inline-size: var(--w, 0); translate: var(--x, 0) 0;
+    border-radius: 7px; background: var(--surface); box-shadow: var(--sh-1);
+  }
+  :global(.tabs-ready) .glider.ready { transition: translate var(--t-ui) var(--ease-out), inline-size var(--t-ui) var(--ease-out); }
+  .panel + .panel { margin-block-start: var(--s-7); }
+  :global(.tabs-ready) .panel + .panel { margin-block-start: 0; }
+  .nojs-label { font-weight: 600; margin-block-end: var(--s-3); }
+  :global(.tabs-ready) .nojs-label { display: none; }
+  .panel:focus-visible { outline-offset: 6px; }
+</style>

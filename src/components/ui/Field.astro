@@ -1,0 +1,38 @@
+---
+// A labelled form field: input, textarea or select. The error line shows only after the
+// visitor has interacted (:user-invalid), never on page load.
+// usage: <Field id="ar-email" name="email" label="..." type="email" required autocomplete="email" dir="ltr" />
+interface Props {
+  id: string;
+  name: string;
+  label: string;
+  as?: 'input' | 'textarea' | 'select';
+  type?: string;
+  required?: boolean;
+  optionalLabel?: string;
+  hint?: string;
+  error?: string;
+  autocomplete?: string;
+  inputmode?: 'text' | 'email' | 'tel' | 'numeric' | 'decimal';
+  dir?: 'ltr' | 'rtl' | 'auto';
+  options?: string[];
+  placeholder?: string;
+  value?: string | number;
+}
+const { id, name, label, as = 'input', type = 'text', required = false, optionalLabel, hint, error, autocomplete, inputmode, dir, options = [], placeholder, value } = Astro.props;
+const describedBy = [hint && `${id}-hint`, error && `${id}-err`].filter(Boolean).join(' ') || undefined;
+---
+<div class="field">
+  <label for={id}>{label}{!required && optionalLabel && <span class="opt"> ({optionalLabel})</span>}</label>
+  {as === 'textarea' ? (
+    <textarea class="textarea" id={id} name={name} required={required} autocomplete={autocomplete} dir={dir} placeholder={placeholder} aria-describedby={describedBy}></textarea>
+  ) : as === 'select' ? (
+    <select class="select" id={id} name={name} required={required} aria-describedby={describedBy}>
+      {options.map((o) => <option value={o}>{o}</option>)}
+    </select>
+  ) : (
+    <input class="input" id={id} name={name} type={type} required={required} autocomplete={autocomplete} inputmode={inputmode} dir={dir} placeholder={placeholder} value={value} aria-describedby={describedBy} />
+  )}
+  {hint && <p class="hint" id={`${id}-hint`}>{hint}</p>}
+  {error && <p class="error" id={`${id}-err`}>{error}</p>}
+</div>

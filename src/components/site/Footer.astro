@@ -1,0 +1,72 @@
+---
+// Site footer: sitemap links, contact email, legal row and the quiet language link.
+// The technical-partner credit is off by default (BRIEF: orchestrator decides).
+import Logo from '../Logo.astro';
+import { shell } from '../../i18n/shell';
+import { href } from '../../i18n/routes';
+import type { Lang } from '../../i18n/content';
+
+interface Props { lang: Lang; credit?: boolean; otherHref?: string }
+const { lang, credit = false, otherHref } = Astro.props;
+const t = shell[lang];
+const f = t.footer;
+const other = t.langSwitch;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer tone-mist">
+  <div class="wrap top">
+    <div class="brand">
+      <Logo variant="color" height={40} alt={t.brand} />
+      <p>{f.tagline}</p>
+      <a class="mail" href={`mailto:${f.email}`} dir="ltr">{f.email}</a>
+    </div>
+    <nav class="cols" aria-label={lang === 'ar' ? 'روابط الموقع' : 'Site links'}>
+      <div>
+        <h2>{f.products}</h2>
+        <ul>{f.links.products.map((k) => <li><a href={href(lang, k)}>{t.pageNames[k]}</a></li>)}</ul>
+      </div>
+      <div>
+        <h2>{f.company}</h2>
+        <ul>{f.links.company.map((k) => <li><a href={href(lang, k)}>{t.pageNames[k]}</a></li>)}</ul>
+      </div>
+      <div>
+        <h2>{f.contact}</h2>
+        <ul>
+          <li><a href={href(lang, 'contact')}>{t.cta}</a></li>
+          <li><a href={`mailto:${f.email}`}>{f.email}</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="wrap legal">
+    <p>© {year} NEXDAN. {f.rights}</p>
+    <a href={href(lang, 'privacy')}>{f.privacy}</a>
+    {credit && <p lang="en" dir="ltr">{f.credit}</p>}
+    <a class="lang" href={otherHref ?? (other.lang === 'ar' ? '/' : '/en/')} hreflang={other.lang} lang={other.lang}>{other.title}</a>
+  </div>
+</footer>
+
+<style>
+  .site-footer { padding-block: var(--s-9) var(--s-6); border-block-start: 1px solid var(--line); }
+  .top { display: grid; gap: var(--s-7); grid-template-columns: 1fr; }
+  .brand { display: grid; gap: var(--s-4); justify-items: start; align-content: start; max-inline-size: 34ch; }
+  .brand p { color: var(--slate); }
+  .mail { font-weight: 500; color: var(--ink); text-underline-offset: 5px; text-decoration-color: var(--link-line); }
+  .cols { display: grid; gap: var(--s-6); grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+  .cols h2 { font-family: var(--font-body); font-size: var(--fs-sm); font-weight: 600; letter-spacing: 0; color: var(--ink); margin-block-end: var(--s-3); }
+  .cols ul { list-style: none; display: grid; gap: 2px; }
+  .cols a { display: inline-flex; align-items: center; min-block-size: 36px; color: var(--slate); text-decoration: none; font-size: var(--fs-sm); }
+  .cols a:lang(ar) { font-size: 1rem; }
+  @media (hover: hover) and (pointer: fine) { .cols a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; } }
+  .legal {
+    display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-5);
+    margin-block-start: var(--s-8); padding-block-start: var(--s-5); border-block-start: 1px solid var(--line-2);
+    font-size: var(--fs-xs); color: var(--slate);
+  }
+  .legal a { color: var(--slate); text-underline-offset: 4px; min-block-size: 44px; display: inline-flex; align-items: center; }
+  .legal .lang { margin-inline-start: auto; }
+  @media (min-width: 900px) {
+    .top { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
+  }
+</style>

@@ -1,0 +1,17 @@
+---
+// Bento grid: a 6-column grid of tiles of unequal size. Use it where the content really has
+// one lead item and several supporting ones (e.g. the agents hub); not as a default layout.
+// usage:
+//   <Bento>
+//     <BentoTile span={4} rows={2} tone="sand" title="..." text="...">...visual...</BentoTile>
+//     <BentoTile span={2} title="..." text="..." href="/ai-agents/receptionist/" />
+//   </Bento>
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+---
+<div class:list={['bento', cls]}><slot /></div>
+<style>
+  .bento { display: grid; gap: var(--s-4); grid-template-columns: 1fr; grid-auto-flow: dense; }
+  @media (min-width: 720px) { .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .bento { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s-5); } }
+</style>

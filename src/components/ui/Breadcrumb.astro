@@ -1,0 +1,31 @@
+---
+// Visible breadcrumb. Pass the same trail to Base `breadcrumbs` for the BreadcrumbList JSON-LD.
+// usage: <Breadcrumb lang="ar" items={[{label:'الوكلاء الأذكياء', href:'/ai-agents/'}, {label:'موظف الاستقبال', href:'/ai-agents/receptionist/'}]} />
+import { shell } from '../../i18n/shell';
+import { iconSvg } from '../icons';
+import type { Lang } from '../../i18n/content';
+interface Props { lang: Lang; items: { label: string; href: string }[] }
+const { lang, items } = Astro.props;
+const t = shell[lang];
+const trail = [{ label: t.home, href: lang === 'ar' ? '/' : '/en/' }, ...items];
+---
+<nav class="crumbs" aria-label={t.breadcrumb}>
+  <ol>
+    {trail.map((c, i) => (
+      <li>
+        {i < trail.length - 1 ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}
+        {i < trail.length - 1 && <Fragment set:html={iconSvg('chevronSide', 14, 'sep')} />}
+      </li>
+    ))}
+  </ol>
+</nav>
+<style>
+  .crumbs ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: var(--fs-xs); color: var(--fg-muted); }
+  .crumbs li { display: inline-flex; align-items: center; gap: 4px; }
+  .crumbs a { color: var(--fg-muted); text-decoration: none; display: inline-flex; align-items: center; min-block-size: 32px; }
+  .crumbs a:lang(ar), .crumbs span:lang(ar) { font-size: 0.875rem; }
+  .crumbs span[aria-current] { color: var(--fg); font-weight: 500; }
+  .crumbs :global(.sep) { color: var(--fg-faint); }
+  .crumbs :global(.sep:dir(rtl)) { scale: -1 1; }
+  @media (hover: hover) and (pointer: fine) { .crumbs a:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 4px; } }
+</style>

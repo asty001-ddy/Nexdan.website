@@ -1,0 +1,181 @@
+// Placeholder data for the style guide only. Not page copy: phase B replaces all of it.
+// Figures in the Stat samples are real public figures with their sources; everything in the
+// product visuals is illustrative and labelled as such.
+export const samples = {
+  en: {
+    heroSplit: { title: 'Check every claim before the payer does', lead: 'Placeholder lead. One or two sentences on what the product does and for whom, in plain words.', primary: { label: 'Request a free claims review', href: '/en/contact/' }, secondary: { label: 'See how it works', href: '#how' }, note: 'Placeholder risk-reversal line: no change to your current system.' },
+    heroStatement: { title: 'Saudi AI for healthcare, insurance and business', lead: 'Placeholder lead for the home page. Built in the Kingdom, for the Kingdom.', primary: { label: 'Request a demo', href: '/en/contact/' } },
+    heroCompact: { title: 'Security, privacy and compliance', lead: 'Placeholder lead for an inner page, with a breadcrumb above the title.', crumbs: [{ label: 'Trust', href: '/en/trust/' }] },
+    section: { title: 'Section title in sentence case', lead: 'A section lead sits under the title and states the one claim the section makes.' },
+    cards: [
+      { title: 'AI receptionist', text: 'Placeholder text. Answers calls and books appointments.', icon: 'phone', href: '/en/ai-agents/receptionist/' },
+      { title: 'Documentation assistant', text: 'Placeholder text. Drafts the visit note for the doctor to review.', icon: 'doc', href: '/en/ai-agents/documentation/' },
+      { title: 'Static card', text: 'A static card has no hover and no arrow: it is not clickable.', icon: 'shield' },
+    ],
+    stats: [
+      { value: 70, suffix: '%', label: 'Placeholder label for a sourced public figure', source: { label: 'Source name', href: 'https://example.org' } },
+      { value: 2030, label: 'Year of the Vision 2030 targets', source: { label: 'vision2030.gov.sa', href: 'https://www.vision2030.gov.sa/' } },
+    ],
+    faq: [
+      { q: 'Does it replace our billing team?', a: 'Placeholder answer. No. It checks each claim and shows your team what to fix before submission.' },
+      { q: 'Does it work with our current system?', a: 'Placeholder answer with a <a href="/en/trust/">link</a>.' },
+      { q: 'Where is our data kept?', a: 'Placeholder answer: designed for hosting inside the Kingdom.' },
+    ],
+    cta: { title: 'Start with a free claims review', text: 'Placeholder text. Send a sample of recent claims and see what would have been flagged.', primary: { label: 'Request a review', href: '/en/contact/' }, note: 'Placeholder: no change to your system, no commitment.' },
+    compare: { caption: 'Placeholder comparison. Illustrative.', columns: ['', 'Manual review', 'After submission', 'NEXDAN'], rows: [
+      { label: 'Checks every claim before submission', values: [false, false, true] },
+      { label: 'Flags missing documents', values: ['Sometimes', true, true] },
+      { label: 'Time per claim', values: ['Minutes', 'Days', 'Seconds'] },
+    ] },
+    steps: [
+      { title: 'Share a sample', text: 'Placeholder. Send recent claims securely.' },
+      { title: 'We review them', text: 'Placeholder. Every claim checked against payer and NPHIES rules.' },
+      { title: 'See the findings', text: 'Placeholder. A report of what would have been rejected, and why.' },
+    ],
+    tabs: [{ id: 'calls', label: 'Calls' }, { id: 'notes', label: 'Notes' }, { id: 'reminders', label: 'Reminders' }],
+    callout: { title: 'Administrative only', text: 'Placeholder. The agents book, remind and draft. Clinical decisions stay with the clinician.' },
+    audit: {
+      title: 'Pre-submission check',
+      claim: { id: 'CLM-48213', payer: 'Payer A', amount: 'SAR 3,450', labels: { payer: 'Payer', amount: 'Claim amount' } },
+      lines: [
+        { text: 'Member eligibility active on the visit date', status: 'ok' },
+        { text: 'Diagnosis and procedure codes are consistent', status: 'ok' },
+        { text: 'Prior authorisation reference missing', status: 'fail', note: 'Attach the approval number before submitting.' },
+        { text: 'Lab report attached', status: 'ok' },
+        { text: 'Quantity above the payer’s usual limit', status: 'warn', note: 'Add a short justification.' },
+      ],
+      statusLabels: { ok: 'Passed', warn: 'Review', fail: 'Fix' },
+      summary: 'items to fix before submission',
+      action: 'Fix and submit',
+    },
+    journey: { label: 'Claim journey', steps: [
+      { label: 'Clinic', sub: 'Visit and claim created', icon: 'building' },
+      { label: 'NEXDAN check', sub: 'Every line checked', icon: 'rules', key: true },
+      { label: 'NPHIES', sub: 'Submitted once, complete', icon: 'network' },
+      { label: 'Payer', sub: 'Adjudication', icon: 'shield' },
+      { label: 'Payment', sub: 'Paid sooner', icon: 'coins' },
+    ], caption: 'Illustrative. Placeholder caption.' },
+    call: { title: 'Incoming call', status: 'Live', agent: 'NEXDAN receptionist', caller: 'Caller', lines: [
+      { who: 'caller', text: 'Hello, I’d like to book with the dermatologist this week.' },
+      { who: 'agent', text: 'Of course. Tuesday at 4:30 pm or Wednesday at 11 am?' },
+      { who: 'caller', text: 'Tuesday works.' },
+      { who: 'agent', text: 'Booked. You’ll get a WhatsApp confirmation now.' },
+    ], outcome: { label: 'Appointment booked', detail: 'Tue 4:30 pm · Dermatology' } },
+    draft: { title: 'Visit note (draft)', sourceLabel: 'From the conversation', source: ['“The rash started about a week ago…”', '“It itches more at night.”'], sections: [
+      { heading: 'Reason for visit', text: 'Rash on the forearm for about one week, itchy at night.' },
+      { heading: 'History', text: 'No new medication reported. Similar episode last year.' },
+      { heading: 'Doctor’s plan', text: 'To be completed by the doctor.' },
+    ], status: 'Waiting for the doctor’s review', actions: { edit: 'Edit', approve: 'Approve' } },
+    timeline: { title: 'Appointment, Tue 4:30 pm', items: [
+      { when: '3 days before', channel: 'WhatsApp', text: 'Reminder sent with the clinic location.', state: 'done' },
+      { when: '1 day before', channel: 'WhatsApp', text: 'Patient confirmed attendance.', state: 'done' },
+      { when: '2 hours before', channel: 'SMS', text: 'Short reminder with parking details.', state: 'next' },
+      { when: '2 days after', channel: 'Call', text: 'Follow-up call and quality check.', state: 'planned' },
+    ] },
+    roi: { title: 'Estimate with your own numbers', claims: 'Claims per month', value: 'Average claim value', rate: 'Rejection rate', preventable: 'Share caught before submission', rejected: 'Rejected each month', protected: 'Could be protected each month', year: 'Per year', currency: 'SAR', note: 'Example values. Replace them with your clinic’s figures; nothing is sent anywhere.' },
+    map: { label: 'Map of Saudi Arabia with network routes from Jeddah and Riyadh', jeddah: 'Jeddah', riyadh: 'Riyadh', chips: [
+      { text: 'Claim ready for NPHIES', x: 38, y: 26, icon: 'check' },
+      { text: 'Appointment booked, 4:30 pm', x: 1, y: 74, icon: 'calendar' },
+      { text: 'Invoice cleared', x: 56, y: 62, icon: 'receipt' },
+    ] },
+    residency: { label: 'Where data is processed', region: 'Designed for hosting inside the Kingdom', nodes: [
+      { icon: 'building', label: 'Your clinic systems', sub: 'HIS / EMR' },
+      { icon: 'rules', label: 'NEXDAN platform', sub: 'Checks and agents' },
+      { icon: 'server', label: 'Encrypted storage', sub: 'Access logged' },
+    ], controls: ['Human review', 'Encryption in transit and at rest', 'Audit log', 'Follows PDPL requirements'], external: { icon: 'network', label: 'NPHIES', sub: 'National platform', link: 'Secure link' } },
+    einv: { label: 'E-invoice flow', invoice: { title: 'Tax invoice', number: 'INV-2026-0412', lines: [{ label: 'Consultation', amount: '300.00' }, { label: 'Lab tests', amount: '450.00' }], totalLabel: 'Total incl. VAT', total: 'SAR 862.50', vatNote: 'Illustrative QR. Not a valid code.' }, steps: [
+      { icon: 'receipt', label: 'Invoice issued', sub: 'In your ERP or POS' },
+      { icon: 'qr', label: 'XML, QR and stamp generated', sub: 'Placeholder' },
+      { icon: 'shield', label: 'Cleared or reported to ZATCA', sub: 'Placeholder' },
+      { icon: 'mail', label: 'Buyer receives the invoice', sub: 'Placeholder' },
+    ], stamp: 'Cleared' },
+  },
+  ar: {
+    heroSplit: { title: 'راجِع كل مطالبة قبل أن تراجعها شركة التأمين', lead: 'نص تمهيدي مؤقت. جملة أو جملتان توضّحان ما يفعله المنتج ولمن، بكلمات واضحة.', primary: { label: 'اطلب مراجعة مجانية لمطالباتك', href: '/contact/' }, secondary: { label: 'كيف يعمل', href: '#how' }, note: 'سطر مؤقت لضمان المخاطرة: دون أي تغيير في نظامك الحالي.' },
+    heroStatement: { title: 'ذكاء اصطناعي سعودي للصحة والتأمين والأعمال', lead: 'نص تمهيدي مؤقت للصفحة الرئيسية. صُمّم في المملكة، للمملكة.', primary: { label: 'اطلب عرضاً تجريبياً', href: '/contact/' } },
+    heroCompact: { title: 'الأمان والخصوصية والامتثال', lead: 'نص تمهيدي مؤقت لصفحة داخلية، ومسار التصفح فوق العنوان.', crumbs: [{ label: 'الأمان', href: '/trust/' }] },
+    section: { title: 'عنوان القسم بصياغة عادية', lead: 'يأتي التمهيد تحت العنوان ويذكر الفكرة الوحيدة التي يقدّمها القسم.' },
+    cards: [
+      { title: 'موظف الاستقبال الذكي', text: 'نص مؤقت. يرد على المكالمات ويحجز المواعيد.', icon: 'phone', href: '/ai-agents/receptionist/' },
+      { title: 'مساعد التوثيق الطبي', text: 'نص مؤقت. يكتب مسودة ملاحظة الزيارة ليراجعها الطبيب.', icon: 'doc', href: '/ai-agents/documentation/' },
+      { title: 'بطاقة ثابتة', text: 'البطاقة الثابتة بلا تأثير مرور وبلا سهم: ليست رابطاً.', icon: 'shield' },
+    ],
+    stats: [
+      { value: 70, suffix: '%', label: 'وصف مؤقت لرقم عام موثّق المصدر', source: { label: 'اسم المصدر', href: 'https://example.org' } },
+      { value: 2030, label: 'عام مستهدفات رؤية 2030', source: { label: 'vision2030.gov.sa', href: 'https://www.vision2030.gov.sa/' } },
+    ],
+    faq: [
+      { q: 'هل يحلّ محل فريق الفوترة لدينا؟', a: 'إجابة مؤقتة. لا، بل يفحص كل مطالبة ويبيّن لفريقك ما يجب تصحيحه قبل الرفع.' },
+      { q: 'هل يعمل مع نظامنا الحالي؟', a: 'إجابة مؤقتة فيها <a href="/trust/">رابط</a>.' },
+      { q: 'أين تُحفظ بياناتنا؟', a: 'إجابة مؤقتة: مصمَّم للاستضافة داخل المملكة.' },
+    ],
+    cta: { title: 'ابدأ بمراجعة مجانية لمطالباتك', text: 'نص مؤقت. أرسل عيّنة من مطالباتك الأخيرة وشاهد ما كان سيُكتشف قبل الرفع.', primary: { label: 'اطلب المراجعة', href: '/contact/' }, note: 'نص مؤقت: دون تغيير في نظامك ودون أي التزام.' },
+    compare: { caption: 'مقارنة مؤقتة. توضيحية.', columns: ['', 'المراجعة اليدوية', 'بعد الرفع', 'نيكسدان'], rows: [
+      { label: 'يفحص كل مطالبة قبل الرفع', values: [false, false, true] },
+      { label: 'ينبّه إلى المستندات الناقصة', values: ['أحياناً', true, true] },
+      { label: 'الوقت لكل مطالبة', values: ['دقائق', 'أيام', 'ثوانٍ'] },
+    ] },
+    steps: [
+      { title: 'شارك عيّنة', text: 'نص مؤقت. أرسل مطالبات حديثة بطريقة آمنة.' },
+      { title: 'نراجعها', text: 'نص مؤقت. تُفحص كل مطالبة وفق قواعد شركات التأمين ونفيس.' },
+      { title: 'اطّلع على النتائج', text: 'نص مؤقت. تقرير بما كان سيُرفض، ولماذا.' },
+    ],
+    tabs: [{ id: 'calls', label: 'المكالمات' }, { id: 'notes', label: 'التوثيق' }, { id: 'reminders', label: 'التذكير' }],
+    callout: { title: 'مهام إدارية فقط', text: 'نص مؤقت. يحجز الوكلاء ويذكّرون ويكتبون المسودات، وتبقى القرارات الطبية للطبيب.' },
+    audit: {
+      title: 'فحص ما قبل الرفع',
+      claim: { id: 'CLM-48213', payer: 'شركة أ', amount: '3,450 ريال', labels: { payer: 'شركة التأمين', amount: 'قيمة المطالبة' } },
+      lines: [
+        { text: 'التغطية سارية في تاريخ الزيارة', status: 'ok' },
+        { text: 'رموز التشخيص والإجراء متوافقة', status: 'ok' },
+        { text: 'رقم الموافقة المسبقة غير موجود', status: 'fail', note: 'أضف رقم الموافقة قبل الرفع.' },
+        { text: 'تقرير المختبر مرفق', status: 'ok' },
+        { text: 'الكمية أعلى من الحد المعتاد لدى الشركة', status: 'warn', note: 'أضف مبرراً مختصراً.' },
+      ],
+      statusLabels: { ok: 'سليم', warn: 'للمراجعة', fail: 'للتصحيح' },
+      summary: 'بنود تحتاج تصحيحاً قبل الرفع',
+      action: 'صحّح وارفع',
+    },
+    journey: { label: 'رحلة المطالبة', steps: [
+      { label: 'العيادة', sub: 'الزيارة وإنشاء المطالبة', icon: 'building' },
+      { label: 'فحص نيكسدان', sub: 'فحص كل بند', icon: 'rules', key: true },
+      { label: 'نفيس', sub: 'رفع واحد مكتمل', icon: 'network' },
+      { label: 'شركة التأمين', sub: 'التدقيق', icon: 'shield' },
+      { label: 'التحصيل', sub: 'سداد أسرع', icon: 'coins' },
+    ], caption: 'توضيحي. وصف مؤقت.' },
+    call: { title: 'مكالمة واردة', status: 'مباشر', agent: 'موظف استقبال نيكسدان', caller: 'المتصل', lines: [
+      { who: 'caller', text: 'السلام عليكم، أبغى موعد مع دكتور الجلدية هالأسبوع.' },
+      { who: 'agent', text: 'وعليكم السلام، أبشر. يناسبك الثلاثاء 4:30 العصر أو الأربعاء 11 الصبح؟' },
+      { who: 'caller', text: 'الثلاثاء زين.' },
+      { who: 'agent', text: 'تم الحجز، وبيوصلك تأكيد على الواتساب الحين.' },
+    ], outcome: { label: 'تم حجز الموعد', detail: 'الثلاثاء 4:30 م · الجلدية' } },
+    draft: { title: 'ملاحظة الزيارة (مسودة)', sourceLabel: 'من المحادثة', source: ['«بدأ الطفح قبل أسبوع تقريباً…»', '«تزيد الحكة في الليل.»'], sections: [
+      { heading: 'سبب الزيارة', text: 'طفح جلدي في الساعد منذ أسبوع تقريباً، مع حكة ليلية.' },
+      { heading: 'التاريخ المرضي', text: 'لا أدوية جديدة بحسب المريض. نوبة مشابهة العام الماضي.' },
+      { heading: 'خطة الطبيب', text: 'يكملها الطبيب.' },
+    ], status: 'بانتظار مراجعة الطبيب', actions: { edit: 'تعديل', approve: 'اعتماد' } },
+    timeline: { title: 'موعد الثلاثاء 4:30 م', items: [
+      { when: 'قبل 3 أيام', channel: 'واتساب', text: 'أُرسل التذكير مع موقع العيادة.', state: 'done' },
+      { when: 'قبل يوم', channel: 'واتساب', text: 'أكّد المريض حضوره.', state: 'done' },
+      { when: 'قبل ساعتين', channel: 'رسالة نصية', text: 'تذكير قصير مع تفاصيل المواقف.', state: 'next' },
+      { when: 'بعد يومين', channel: 'مكالمة', text: 'مكالمة متابعة وقياس رضا.', state: 'planned' },
+    ] },
+    roi: { title: 'احسبها بأرقامك', claims: 'عدد المطالبات شهرياً', value: 'متوسط قيمة المطالبة', rate: 'نسبة الرفض', preventable: 'نسبة ما يُكتشف قبل الرفع', rejected: 'المرفوض شهرياً', protected: 'يمكن حمايته شهرياً', year: 'سنوياً', currency: 'ريال', note: 'قيم افتراضية للمثال. ضع أرقام منشأتك؛ لا يُرسل شيء إلى أي جهة.' },
+    map: { label: 'خريطة المملكة العربية السعودية تربط فيها خطوط الشبكة جدة والرياض بمدن المملكة', jeddah: 'جدة', riyadh: 'الرياض', chips: [
+      { text: 'مطالبة جاهزة للرفع على نفيس', x: 38, y: 26, icon: 'check' },
+      { text: 'حُجز موعد الساعة 4:30 م', x: 1, y: 74, icon: 'calendar' },
+      { text: 'اعتُمدت الفاتورة', x: 56, y: 62, icon: 'receipt' },
+    ] },
+    residency: { label: 'أين تُعالج البيانات', region: 'مصمَّم للاستضافة داخل المملكة', nodes: [
+      { icon: 'building', label: 'أنظمة عيادتك', sub: 'نظام المستشفى / الملف الطبي' },
+      { icon: 'rules', label: 'منصة نيكسدان', sub: 'الفحص والوكلاء' },
+      { icon: 'server', label: 'تخزين مشفّر', sub: 'كل وصول مسجَّل' },
+    ], controls: ['مراجعة بشرية', 'تشفير أثناء النقل والتخزين', 'سجل تدقيق', 'يتبع متطلبات نظام حماية البيانات الشخصية'], external: { icon: 'network', label: 'نفيس', sub: 'المنصة الوطنية', link: 'اتصال آمن' } },
+    einv: { label: 'مسار الفاتورة الإلكترونية', invoice: { title: 'فاتورة ضريبية', number: 'INV-2026-0412', lines: [{ label: 'استشارة', amount: '300.00' }, { label: 'تحاليل مخبرية', amount: '450.00' }], totalLabel: 'الإجمالي شامل الضريبة', total: '862.50 ريال', vatNote: 'رمز توضيحي، ليس رمزاً صالحاً.' }, steps: [
+      { icon: 'receipt', label: 'إصدار الفاتورة', sub: 'من نظامك المحاسبي أو نقطة البيع' },
+      { icon: 'qr', label: 'إنشاء XML والرمز والختم', sub: 'نص مؤقت' },
+      { icon: 'shield', label: 'الاعتماد أو الإبلاغ لدى زاتكا', sub: 'نص مؤقت' },
+      { icon: 'mail', label: 'وصول الفاتورة إلى المشتري', sub: 'نص مؤقت' },
+    ], stamp: 'معتمدة' },
+  },
+} as const;

@@ -1,0 +1,39 @@
+---
+// Closing call to action. Tones: sand (default, warm, with dunes), ink (the page's one dark
+// band; use on at most one section per page), mist.
+// usage: <CtaBand lang="ar" title="..." text="..." primary={{label, href}} note="Free claims review. No change to your system." />
+import Button from './Button.astro';
+interface Action { label: string; href: string }
+interface Props { title: string; text?: string; primary: Action; secondary?: Action; note?: string; tone?: 'sand' | 'ink' | 'mist' }
+const { title, text, primary, secondary, note, tone = 'sand' } = Astro.props;
+---
+<div class="cta-wrap wrap">
+  <div class:list={['band', `tone-${tone}`, 'tex', 'tex-dunes', tone === 'ink' && 'tex-grain']}>
+    <div class="copy">
+      <h2>{title}</h2>
+      {text && <p class="lead">{text}</p>}
+    </div>
+    <div class="act">
+      <div class="cluster">
+        <Button href={primary.href} size="lg" arrow>{primary.label}</Button>
+        {secondary && <Button href={secondary.href} variant="secondary" size="lg">{secondary.label}</Button>}
+      </div>
+      {note && <p class="note">{note}</p>}
+      <slot />
+    </div>
+  </div>
+</div>
+<style>
+  .cta-wrap { padding-block: var(--section); }
+  .band {
+    display: grid; gap: var(--s-6); align-items: end; overflow: hidden;
+    padding: clamp(28px, 5vw, 64px); border-radius: var(--r-xl);
+  }
+  .band.tone-sand { box-shadow: inset 0 0 0 1px var(--sand-2); }
+  .copy { display: grid; gap: var(--s-4); }
+  .copy h2 { max-inline-size: 18ch; }
+  .lead { color: var(--fg-muted); max-inline-size: 48ch; }
+  .act { display: grid; gap: var(--s-4); justify-items: start; }
+  .note { font-size: var(--fs-sm); color: var(--fg-muted); max-inline-size: 40ch; }
+  @media (min-width: 960px) { .band { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); } }
+</style>
