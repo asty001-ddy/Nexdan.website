@@ -11,11 +11,16 @@ import { routes, type RouteKey } from '../i18n/routes';
 import { site as siteText } from '../i18n/site';
 import Header from '../components/site/Header.astro';
 import Footer from '../components/site/Footer.astro';
-// Preload only what the first screen needs: the display face and the body regular, per script.
+// Preload what the first screen needs, per language. Arabic text takes its spaces, digits and
+// «» from the Latin faces (unicode-range), so an Arabic page needs the Latin files of the same
+// weights up front too, or the hero re-wraps when they arrive (CLS). 400 = body, 500 = buttons
+// and nav. English pages show Arabic only in the language switch (tiny label subsets).
 import alexAr from '../assets/fonts/alexandria-arabic-wght.woff2?url';
 import alexLa from '../assets/fonts/alexandria-latin-wght.woff2?url';
 import plexAr from '../assets/fonts/plex-arabic-400.woff2?url';
 import plexLa from '../assets/fonts/plex-latin-400.woff2?url';
+import plexAr500 from '../assets/fonts/plex-arabic-500.woff2?url';
+import plexLa500 from '../assets/fonts/plex-latin-500.woff2?url';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 // site.js is not fingerprinted by the build (it lives in public/). A content hash in the query
@@ -79,7 +84,7 @@ const otherPath = lang === 'ar' ? enPath : arPath;
 const ogImageUrl = abs(ogImage);
 const locale = lang === 'ar' ? 'ar_SA' : 'en_US';
 const altLocale = lang === 'ar' ? 'en_US' : 'ar_SA';
-const preloads = lang === 'ar' ? [alexAr, plexAr] : [alexLa, plexLa];
+const preloads = lang === 'ar' ? [alexAr, plexAr, alexLa, plexLa, plexAr500, plexLa500] : [alexLa, plexLa, plexLa500];
 
 // Structured data: one consistent entity everywhere (BRIEF gap 3). The description is
 // site.ts orgDescription, the same string as the footer and llms.txt. sameAs is left out

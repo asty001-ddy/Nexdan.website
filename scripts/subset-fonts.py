@@ -20,10 +20,14 @@ What it does:
 The unicode-range values in src/styles/fonts.css must match ARABIC / LATIN below.
 Needs fonttools and brotli:  pip install fonttools brotli
 Run from the repo root:      python3 scripts/subset-fonts.py
+Optional --unhinted drops TrueType hinting from every face (about 25% smaller Plex files; text
+looks the same on phones and Macs, slightly softer on Windows at small sizes). Not used by
+default: see nexdan-work/perf-notes.md.
 Both fonts are SIL OFL 1.1 without Reserved Font Names, so subsets may keep their names.
 """
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -47,13 +51,15 @@ for w in (400, 500, 600):
     JOBS.append((PLEX / f'ibm-plex-sans-arabic-arabic-{w}-normal.woff2', f'plex-arabic-{w}.woff2', True))
     JOBS.append((PLEX / f'ibm-plex-sans-arabic-latin-{w}-normal.woff2', f'plex-latin-{w}.woff2', False))
 
+HINTING = [] if '--unhinted' not in sys.argv else ['--no-hinting']
+
 OUT.mkdir(parents=True, exist_ok=True)
 for src, name, arabic in JOBS:
     dst = OUT / name
-    if arabic:
+    if arabic or HINTING:
         subprocess.run([
-            'pyftsubset', str(src), f'--unicodes={ARABIC}', "--layout-features=*",
-            "--name-IDs=*", '--flavor=woff2', f'--output-file={dst}',
+            'pyftsubset', str(src), f'--unicodes={ARABIC}' if arabic else '--unicodes=*',
+            "--layout-features=*", "--name-IDs=*", '--flavor=woff2', f'--output-file={dst}', *HINTING,
         ], check=True)
     else:
         shutil.copyfile(src, dst)
@@ -66,6 +72,6 @@ for src, name in [
     dst = OUT / name
     subprocess.run([
         'pyftsubset', str(src), f'--text={LABEL_TEXT}', "--layout-features=*",
-        "--name-IDs=*", '--flavor=woff2', f'--output-file={dst}',
+        "--name-IDs=*", '--flavor=woff2', f'--output-file={dst}', *HINTING,
     ], check=True)
     print(f'{name:32} {src.stat().st_size:7,} -> {dst.stat().st_size:7,} bytes')
