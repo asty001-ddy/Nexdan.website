@@ -1,0 +1,32 @@
+---
+// The request form section with its aside (response time, email).
+import Shell from './Shell.astro';
+import DemoForm from '../ui/DemoForm.astro';
+import { iconSvg } from '../icons';
+import type { FormSection, Lang } from '../../i18n/types';
+interface Props { s: FormSection; lang: Lang }
+const { s, lang } = Astro.props;
+---
+<Shell id={s.id} tone="mist" texture={['grid']}>
+  <div class="form-layout">
+    <div class="card">
+      <h2 id={`${s.id}-title`}>{s.heading}</h2>
+      <p class="intro">{s.intro}</p>
+      <DemoForm lang={lang} submit={s.submit} />
+    </div>
+    <div class="aside">
+      <p class="a-row"><Fragment set:html={iconSvg('clock', 20)} /><span>{s.aside.responseTime}</span></p>
+      <p class="a-row"><Fragment set:html={iconSvg('mail', 20)} /><span>{s.aside.emailLead} <a class="link" href={`mailto:${s.aside.email}`} dir="ltr">{s.aside.email}</a></span></p>
+    </div>
+  </div>
+</Shell>
+<style>
+  .form-layout { display: grid; gap: var(--s-6); }
+  @media (min-width: 1000px) { .form-layout { grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.7fr); align-items: start; } .aside { position: sticky; inset-block-start: 110px; } }
+  .card { display: grid; gap: var(--s-4); padding: clamp(20px, 4vw, 44px); border-radius: var(--r-lg); background: var(--paper); box-shadow: var(--sh-2); }
+  .card h2 { font-size: var(--fs-h3); font-weight: 500; }
+  .intro { color: var(--slate); margin-block-end: var(--s-3); }
+  .aside { display: grid; gap: var(--s-4); }
+  .a-row { display: flex; gap: 12px; align-items: flex-start; padding: 18px; border-radius: var(--r-md); background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); font-size: var(--fs-sm); }
+  .a-row :global(svg) { flex: none; color: var(--oasis); margin-block-start: 2px; }
+</style>

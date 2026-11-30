@@ -1,21 +1,19 @@
 ---
-// Demo / free claims review request form, Netlify Forms compatible:
-// name + data-netlify="true" + hidden form-name + netlify-honeypot field + action to the
-// thank-you page. No JS required; the browser validates required fields.
-// The mailto line under the button is the fallback conversion path (BRIEF gap 6).
-// usage: <DemoForm lang="ar" interest="مراجعة المطالبات" />
+// Demo / free claims review request form. Netlify Forms: one form name for both languages
+// (`demo-request`) plus a hidden `language` field, data-netlify, a hidden form-name, the
+// `bot-field` honeypot, and action = the thank-you page in the visitor's language.
+// No JS needed; the browser validates required fields and the phone pattern.
+// All labels come from site.ts (site[lang].form).
 import Field from './Field.astro';
 import Button from './Button.astro';
-import { shell } from '../../i18n/shell';
+import { site, contactEmail } from '../../i18n/site';
 import { href } from '../../i18n/routes';
-import type { Lang } from '../../i18n/content';
-interface Props { lang: Lang; /** pre-selected interest (one of shell.form.interests) */ interest?: string; formName?: string }
-const { lang, interest, formName = 'demo-request' } = Astro.props;
-const t = shell[lang];
-const f = t.form;
+import type { Lang } from '../../i18n/types';
+interface Props { lang: Lang; submit: string; formName?: string }
+const { lang, submit, formName = 'demo-request' } = Astro.props;
+const f = site[lang].form;
 const p = `${formName}-${lang}`;
-const err = lang === 'ar' ? 'هذا الحقل مطلوب' : 'This field is required';
-const emailErr = lang === 'ar' ? 'أدخل بريداً إلكترونياً صحيحاً، مثل name@clinic.sa' : 'Enter a valid email, like name@clinic.sa';
+const mailto = `mailto:${contactEmail}?subject=${encodeURIComponent(f.mailtoSubject)}`;
 ---
 <form class="demo-form" name={formName} method="POST" action={href(lang, 'thanks')} data-netlify="true" netlify-honeypot="bot-field">
   <input type="hidden" name="form-name" value={formName} />
@@ -24,27 +22,25 @@ const emailErr = lang === 'ar' ? 'أدخل بريداً إلكترونياً ص�
     <label>{f.honeypot} <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
   </p>
   <div class="grid">
-    <Field id={`${p}-name`} name="name" label={f.name} required autocomplete="name" error={err} />
-    <Field id={`${p}-org`} name="organisation" label={f.org} required autocomplete="organization" error={err} />
-    <Field id={`${p}-email`} name="email" type="email" label={f.email} required autocomplete="email" inputmode="email" dir="ltr" error={emailErr} />
-    <Field id={`${p}-phone`} name="phone" type="tel" label={f.phone} optionalLabel={f.optional} autocomplete="tel" inputmode="tel" dir="ltr" />
+    <Field id={`${p}-name`} name="name" label={f.name.label} placeholder={f.name.placeholder} autocomplete={f.name.autocomplete} required maxlength={120} error={f.errors.required} />
+    <Field id={`${p}-org`} name="organisation" label={f.org.label} placeholder={f.org.placeholder} autocomplete={f.org.autocomplete} required maxlength={160} error={f.errors.required} />
+    <Field id={`${p}-role`} name="role" label={f.role.label} placeholder={f.role.placeholder} autocomplete={f.role.autocomplete} required maxlength={120} error={f.errors.required} />
+    <Field id={`${p}-email`} name="email" type="email" label={f.email.label} placeholder={f.email.placeholder} autocomplete={f.email.autocomplete} inputmode="email" dir="ltr" required hint={f.email.hint} error={f.errors.email} />
+    <Field id={`${p}-phone`} name="phone" type="tel" label={f.phone.label} placeholder={f.phone.placeholder} autocomplete={f.phone.autocomplete} inputmode="tel" dir="ltr" optionalLabel={f.optional} hint={f.phone.hint} pattern="(05[0-9]{8}|\+9665[0-9]{8}|009665[0-9]{8})" error={f.errors.phone} />
+    <Field id={`${p}-interest`} name="interest" as="select" label={f.interest.label} selectPlaceholder={f.interest.placeholder} options={f.interest.options} required error={f.errors.required} />
   </div>
-  <fieldset class="choice-group">
-    <legend>{f.interest}</legend>
-    {f.interests.map((i) => (
-      <label class="chip-choice"><input type="radio" name="interest" value={i} checked={i === (interest ?? f.interests[0])} /><span>{i}</span></label>
-    ))}
-  </fieldset>
-  <Field id={`${p}-msg`} name="message" as="textarea" label={f.message} optionalLabel={f.optional} />
-  <label class="check"><input type="checkbox" name="consent" value="yes" required /><span>{f.consent}</span></label>
+  <Field id={`${p}-msg`} name="message" as="textarea" label={f.message.label} placeholder={f.message.placeholder} optionalLabel={f.optional} maxlength={2000} error={f.errors.tooLong} />
+  <p class="privacy">{f.privacyLine} <a class="link" href={href(lang, 'privacy')}>{f.privacyLinkLabel}</a></p>
   <div class="submit">
-    <Button type="submit" size="lg" arrow>{f.submit}</Button>
-    <p class="mailto">{f.mailto} <a class="link" href="mailto:info@nexdan.sa" dir="ltr">info@nexdan.sa</a></p>
+    <Button type="submit" size="lg" arrow>{submit}</Button>
+    <p class="mailto">{f.mailtoLead} <a class="link" href={mailto} dir="ltr">{contactEmail}</a></p>
   </div>
 </form>
 <style>
   .demo-form { display: grid; gap: var(--s-5); }
-  .grid { display: grid; gap: var(--s-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+  .grid { display: grid; gap: var(--s-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); align-items: start; }
+  .privacy { font-size: var(--fs-sm); color: var(--fg-muted); max-inline-size: 68ch; }
+  .privacy:lang(ar) { font-size: 0.9375rem; }
   .submit { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); padding-block-start: var(--s-2); }
   .mailto { font-size: var(--fs-sm); color: var(--fg-muted); }
 </style>

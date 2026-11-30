@@ -1,0 +1,23 @@
+---
+// Documentation assistant: statement hero, problem, the draft panel on a sand stage, mechanism
+// beside its heading, the roles table, sourced evidence, FAQ, ink CTA.
+import PageView from '../components/PageView.astro';
+import { page } from '../i18n/pages/documentation';
+import { site } from '../i18n/site';
+import { serviceLd } from '../lib/schema';
+import type { Lang } from '../i18n/types';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = page[lang];
+---
+<PageView lang={lang} route="documentation" data={d} hero="statement" parents={[{ key: 'agents', label: site[lang].nav.agents.label }]}
+  jsonLd={[serviceLd(lang, 'documentation', d.productName, d.meta.description, lang === 'ar' ? 'مساعد توثيق طبي بالذكاء الاصطناعي' : 'AI clinical documentation assistant')]}
+  opts={{
+    problem: { tone: 'white' },
+    draft: { layout: 'stage', tone: 'white' },
+    'how-it-works': { layout: 'aside', tone: 'mist' },
+    roles: { tone: 'white' },
+    evidence: { layout: 'row', tone: 'sand', texture: ['dunes'] },
+    faq: { tone: 'white' },
+    cta: { tone: 'ink' },
+  }} />

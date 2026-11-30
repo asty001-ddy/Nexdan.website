@@ -21,7 +21,7 @@ const fmt = (n: number) => String(n);
 </ol>
 <style>
   .steps { list-style: none; display: grid; gap: 0; counter-reset: none; }
-  .step { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--s-4); padding-block-end: var(--s-6); }
+  .step { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--s-4); align-content: start; padding-block-end: var(--s-6); }
   .step:last-child { padding-block-end: 0; }
   .marker {
     position: relative; z-index: 1; display: grid; place-items: center; inline-size: 40px; block-size: 40px; border-radius: 50%;

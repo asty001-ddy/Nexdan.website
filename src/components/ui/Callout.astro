@@ -7,13 +7,13 @@ interface Props { tone?: 'note' | 'source' | 'caution' | 'promise'; title?: stri
 const { tone = 'note', title, icon } = Astro.props;
 const defaults = { note: 'doc', source: 'globe', caution: 'alert', promise: 'shield' } as const;
 ---
-<aside class:list={['callout', `c-${tone}`]}>
+<div class:list={['callout', `c-${tone}`]} role="note">
   <span class="ic" set:html={iconSvg(icon ?? defaults[tone], 20)} />
   <div class="body">
     {title && <p class="title">{title}</p>}
     <div class="text"><slot /></div>
   </div>
-</aside>
+</div>
 <style>
   .callout { display: flex; gap: 14px; padding: 18px 20px; border-radius: var(--r-md); background: var(--surface-2); color: var(--fg); max-inline-size: 68ch; }
   .ic { flex: none; display: grid; place-items: center; inline-size: 36px; block-size: 36px; border-radius: var(--r-sm); background: var(--surface); color: var(--fg-muted); }

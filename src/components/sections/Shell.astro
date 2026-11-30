@@ -1,0 +1,24 @@
+---
+// Section wrapper used by every section component: tone, textures, padding and width.
+// The section is labelled by its heading (`${id}-title`) when it has one.
+interface Props {
+  id: string;
+  tone?: 'white' | 'mist' | 'sand' | 'ink';
+  texture?: ('grid' | 'dunes' | 'grain' | 'light')[];
+  pad?: 'default' | 'tight' | 'flush-top' | 'none';
+  width?: 'wide' | 'narrow';
+  labelled?: boolean;
+  class?: string;
+}
+const { id, tone = 'white', texture = [], pad = 'default', width = 'wide', labelled = true, class: cls } = Astro.props;
+const classes = ['section', `tone-${tone}`, texture.length && 'tex', ...texture.map((t) => `tex-${t}`), `pad-${pad}`, cls].filter(Boolean).join(' ');
+---
+<section class={classes} id={id} aria-labelledby={labelled ? `${id}-title` : undefined}>
+  <div class={width === 'narrow' ? 'wrap-narrow' : 'wrap'}><slot /></div>
+</section>
+<style>
+  .section { padding-block: var(--section); scroll-margin-top: 80px; }
+  .pad-tight { padding-block: clamp(48px, 6vw, 88px); }
+  .pad-flush-top { padding-block-start: 0; }
+  .pad-none { padding-block: 0; }
+</style>

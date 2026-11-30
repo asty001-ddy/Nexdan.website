@@ -1,0 +1,58 @@
+---
+// Escalation diagram: request -> "administrative and clear?" -> yes: the agent completes it /
+// no or unclear: passed to staff. The rules sit beside it. Factual, no animation.
+// Data: EscalationFlowData (src/i18n/types.ts); nodes in order in, check, agent, staff.
+import { iconSvg } from '../icons';
+import type { EscalationFlowData } from '../../i18n/types';
+interface Props { data: EscalationFlowData; label: string; rulesLabel?: string }
+const { data: d, label } = Astro.props;
+const by = (id: string) => d.nodes.find((n) => n.id === id)!;
+const [inN, check, agent, staff] = [by('in'), by('check'), by('agent'), by('staff')];
+---
+<figure class="esc" aria-label={label}>
+  <div class="tree">
+    <div class="node t-agent n-in"><span class="ic" set:html={iconSvg('phone', 18)} /><div><p class="t">{inN.title}</p><p class="x">{inN.text}</p></div></div>
+    <span class="v" aria-hidden="true"></span>
+    <div class="node t-decision"><span class="ic" set:html={iconSvg('rules', 18)} /><div><p class="t">{check.title}</p><p class="x">{check.text}</p></div></div>
+    <div class="fork" aria-hidden="true"><span></span></div>
+    <div class="branches">
+      <div class="node t-agent2"><span class="ic" set:html={iconSvg('calendar', 18)} /><div><p class="t">{agent.title}</p><p class="x">{agent.text}</p></div></div>
+      <div class="node t-staff"><span class="ic" set:html={iconSvg('people', 18)} /><div><p class="t">{staff.title}</p><p class="x">{staff.text}</p></div></div>
+    </div>
+  </div>
+  <ul class="rules">
+    {d.rules.map((r) => <li><Fragment set:html={iconSvg('shield', 16)} /><span>{r}</span></li>)}
+  </ul>
+</figure>
+<style>
+  .esc { margin: 0; display: grid; gap: clamp(24px, 4vw, 48px); }
+  @media (min-width: 1000px) { .esc { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; } }
+  .tree { display: grid; justify-items: center; }
+  .node { display: flex; gap: 12px; align-items: flex-start; inline-size: 100%; max-inline-size: 460px; padding: 16px 18px; border-radius: var(--r-md); background: var(--paper); box-shadow: var(--sh-2); color: var(--ink); }
+  .ic { flex: none; display: grid; place-items: center; inline-size: 36px; block-size: 36px; border-radius: var(--r-sm); background: var(--limestone); color: var(--ink); }
+  .t { font-weight: 600; font-size: var(--fs-sm); line-height: 1.45; }
+  .x { font-size: var(--fs-xs); color: var(--slate); line-height: 1.6; margin-block-start: 2px; }
+  .x:lang(ar) { font-size: 0.875rem; }
+  .t-decision { background: var(--ink); color: #fff; box-shadow: var(--sh-2); }
+  .t-decision .ic { background: rgb(255 255 255 / 0.1); color: var(--gold-on-ink); }
+  .t-decision .x { color: var(--fog); }
+  .t-agent2 .ic { background: var(--oasis-tint); color: var(--oasis); }
+  .t-staff .ic { background: var(--warn-tint); color: var(--warn); }
+  .t-agent2 { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--oasis) 40%, transparent), var(--sh-1); }
+  .t-staff { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--warn) 35%, transparent), var(--sh-1); }
+  .v { inline-size: 2px; block-size: 28px; background: var(--line-2); }
+  .fork { position: relative; inline-size: 2px; block-size: 28px; background: var(--line-2); }
+  .branches { display: grid; gap: 12px; inline-size: 100%; justify-items: center; }
+  @media (min-width: 640px) {
+    .fork { inline-size: 50%; block-size: 28px; background: none; border: 2px solid var(--line-2); border-block-end: 0; border-radius: 12px 12px 0 0; }
+    .fork span { position: absolute; inset-inline-start: 50%; inset-block-start: -28px; inline-size: 2px; block-size: 26px; background: var(--line-2); translate: -1px 0; }
+    .fork:dir(rtl) span { translate: 1px 0; }
+    .branches { grid-template-columns: 1fr 1fr; align-items: stretch; }
+    .branches .node { max-inline-size: none; }
+  }
+  .rules { list-style: none; display: grid; gap: 12px; }
+  .rules li { display: flex; gap: 10px; align-items: flex-start; font-size: var(--fs-sm); color: var(--fg); line-height: 1.6; padding-block-end: 12px; border-block-end: 1px solid var(--rule); }
+  .rules li:lang(ar) { font-size: 1rem; }
+  .rules li:last-child { border-block-end: 0; }
+  .rules :global(svg) { flex: none; margin-block-start: 4px; color: var(--oasis); }
+</style>

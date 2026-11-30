@@ -1,0 +1,17 @@
+---
+// Heading block used by most sections: h2 + optional intro. `id` gives aria-labelledby.
+interface Props { id: string; heading: string; intro?: string; align?: 'start' | 'center'; narrow?: boolean }
+const { id, heading, intro, align = 'start', narrow = false } = Astro.props;
+---
+<header class:list={['s-head', `a-${align}`, { narrow }]}>
+  <h2 id={`${id}-title`}>{heading}</h2>
+  {intro && <p class="lead">{intro}</p>}
+  <slot />
+</header>
+<style>
+  .s-head { display: grid; gap: var(--s-4); margin-block-end: clamp(28px, 4vw, 52px); max-inline-size: 64ch; }
+  .s-head h2 { max-inline-size: 24ch; }
+  .s-head.narrow h2 { max-inline-size: 18ch; }
+  .a-center { margin-inline: auto; text-align: center; justify-items: center; }
+  .lead { color: var(--fg-muted); }
+</style>

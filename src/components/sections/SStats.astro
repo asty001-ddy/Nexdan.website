@@ -1,0 +1,23 @@
+---
+// Statistics with visible sources. Layouts: row (equal), lead (first figure large, the rest beside).
+import Shell from './Shell.astro';
+import SectionHead from './SectionHead.astro';
+import Stat from '../ui/Stat.astro';
+import type { StatSection, Lang } from '../../i18n/types';
+interface Props { s: StatSection; lang: Lang; layout?: 'row' | 'lead'; tone?: 'white' | 'mist' | 'sand' | 'ink'; texture?: ('grid' | 'dunes' | 'grain' | 'light')[] }
+const { s, lang, layout = 'row', tone = 'sand', texture = ['dunes'] } = Astro.props;
+---
+<Shell id={s.id} tone={tone} texture={texture}>
+  <SectionHead id={s.id} heading={s.heading} intro={s.intro} />
+  <div class:list={['stats', `l-${layout}`]}>
+    {s.stats.map((st, i) => <Stat lang={lang} value={st.value} label={st.label} context={st.context} source={st.source} size={layout === 'lead' && i === 0 ? 'lg' : 'md'} />)}
+  </div>
+</Shell>
+<style>
+  .stats { display: grid; gap: var(--s-7) var(--s-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  @media (min-width: 960px) {
+    .l-lead { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; }
+    .l-lead > :global(*:first-child) { grid-row: span 3; }
+  }
+  .stats > :global(.stat) { padding-block-start: var(--s-5); border-block-start: 1px solid var(--rule); }
+</style>

@@ -1,14 +1,15 @@
 ---
-// Site footer: sitemap links, contact email, legal row and the quiet language link.
-// The technical-partner credit is off by default (BRIEF: orchestrator decides).
+// Site footer: the entity description, sitemap columns, contact email, legal row and the
+// quiet language link. All copy from src/i18n/site.ts. No partner credit (Finova appears
+// only on the About page).
 import Logo from '../Logo.astro';
-import { shell } from '../../i18n/shell';
+import { site } from '../../i18n/site';
 import { href } from '../../i18n/routes';
-import type { Lang } from '../../i18n/content';
+import type { Lang } from '../../i18n/types';
 
-interface Props { lang: Lang; credit?: boolean; otherHref?: string }
-const { lang, credit = false, otherHref } = Astro.props;
-const t = shell[lang];
+interface Props { lang: Lang; otherHref?: string }
+const { lang, otherHref } = Astro.props;
+const t = site[lang];
 const f = t.footer;
 const other = t.langSwitch;
 const year = new Date().getFullYear();
@@ -18,45 +19,42 @@ const year = new Date().getFullYear();
   <div class="wrap top">
     <div class="brand">
       <Logo variant="color" height={40} alt={t.brand} />
-      <p>{f.tagline}</p>
-      <a class="mail" href={`mailto:${f.email}`} dir="ltr">{f.email}</a>
+      <p>{t.tagline}</p>
+      <p class="contact">
+        <span class="c-title">{f.contactTitle}</span>
+        <a class="mail" href={`mailto:${f.email}`} dir="ltr">{f.email}</a>
+        <span class="note">{f.emailNote}</span>
+      </p>
     </div>
     <nav class="cols" aria-label={lang === 'ar' ? 'روابط الموقع' : 'Site links'}>
-      <div>
-        <h2>{f.products}</h2>
-        <ul>{f.links.products.map((k) => <li><a href={href(lang, k)}>{t.pageNames[k]}</a></li>)}</ul>
-      </div>
-      <div>
-        <h2>{f.company}</h2>
-        <ul>{f.links.company.map((k) => <li><a href={href(lang, k)}>{t.pageNames[k]}</a></li>)}</ul>
-      </div>
-      <div>
-        <h2>{f.contact}</h2>
-        <ul>
-          <li><a href={href(lang, 'contact')}>{t.cta}</a></li>
-          <li><a href={`mailto:${f.email}`}>{f.email}</a></li>
-        </ul>
-      </div>
+      {f.columns.map((c) => (
+        <div>
+          <h2>{c.title}</h2>
+          <ul>{c.links.map((l) => <li><a href={href(lang, l.key)}>{l.label}</a></li>)}</ul>
+        </div>
+      ))}
     </nav>
   </div>
   <div class="wrap legal">
-    <p>© {year} NEXDAN. {f.rights}</p>
-    <a href={href(lang, 'privacy')}>{f.privacy}</a>
-    {credit && <p lang="en" dir="ltr">{f.credit}</p>}
-    <a class="lang" href={otherHref ?? (other.lang === 'ar' ? '/' : '/en/')} hreflang={other.lang} lang={other.lang}>{other.title}</a>
+    <p>{f.rights.replace('{year}', String(year))}</p>
+    <p>{f.jurisdiction}</p>
+    <a class="lang" href={otherHref ?? (other.lang === 'ar' ? '/' : '/en/')} hreflang={other.hreflang} lang={other.lang}>{other.title}</a>
   </div>
 </footer>
 
 <style>
   .site-footer { padding-block: var(--s-9) var(--s-6); border-block-start: 1px solid var(--line); }
   .top { display: grid; gap: var(--s-7); grid-template-columns: 1fr; }
-  .brand { display: grid; gap: var(--s-4); justify-items: start; align-content: start; max-inline-size: 34ch; }
-  .brand p { color: var(--slate); }
-  .mail { font-weight: 500; color: var(--ink); text-underline-offset: 5px; text-decoration-color: var(--link-line); }
-  .cols { display: grid; gap: var(--s-6); grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+  .brand { display: grid; gap: var(--s-4); justify-items: start; align-content: start; max-inline-size: 36ch; }
+  .brand > p { color: var(--slate); }
+  .contact { display: grid; gap: 2px; }
+  .c-title { font-size: var(--fs-sm); font-weight: 600; color: var(--ink); }
+  .mail { font-weight: 500; color: var(--ink); text-underline-offset: 5px; text-decoration-color: var(--link-line); justify-self: start; }
+  .note { font-size: var(--fs-sm); color: var(--slate); }
+  .cols { display: grid; gap: var(--s-6); grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
   .cols h2 { font-family: var(--font-body); font-size: var(--fs-sm); font-weight: 600; letter-spacing: 0; color: var(--ink); margin-block-end: var(--s-3); }
   .cols ul { list-style: none; display: grid; gap: 2px; }
-  .cols a { display: inline-flex; align-items: center; min-block-size: 36px; color: var(--slate); text-decoration: none; font-size: var(--fs-sm); }
+  .cols a { display: inline-flex; align-items: center; min-block-size: 36px; color: var(--slate); text-decoration: none; font-size: var(--fs-sm); line-height: 1.4; }
   .cols a:lang(ar) { font-size: 1rem; }
   @media (hover: hover) and (pointer: fine) { .cols a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; } }
   .legal {
@@ -67,6 +65,6 @@ const year = new Date().getFullYear();
   .legal a { color: var(--slate); text-underline-offset: 4px; min-block-size: 44px; display: inline-flex; align-items: center; }
   .legal .lang { margin-inline-start: auto; }
   @media (min-width: 900px) {
-    .top { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
+    .top { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
   }
 </style>

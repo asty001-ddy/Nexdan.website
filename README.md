@@ -7,7 +7,7 @@ The site is bilingual. Arabic is the default language and is served right to lef
 ## Tech stack
 
 - [Astro](https://astro.build) 7, static output
-- Font: IBM Plex Sans Arabic (Arabic and matching Latin), self-hosted through Fontsource
+- Fonts: Alexandria (headings) and IBM Plex Sans Arabic (body), both with matching Arabic and Latin, self-hosted through Fontsource (OFL)
 - Hero map: Saudi Arabia from Natural Earth 1:50m (public domain), in `src/components/sa-map.ts`
 - No client-side framework; plain CSS with brand tokens in `src/styles/global.css`
 
@@ -26,31 +26,29 @@ npm run preview   # preview the production build
 
 ```
 src/
-  i18n/content.ts        All page copy, Arabic and English side by side
-  layouts/Base.astro     <html> shell: lang, dir (rtl/ltr), meta tags, fonts
-  components/Home.astro        Page shell: header, hero, process, contact, footer
-  components/NetworkMap.astro  Hero map of Saudi Arabia with network routes and live event chips
-  components/Moat.astro        Why NEXDAN's AI fits the Kingdom (four points)
-  components/Products.astro    Claims accuracy platform and healthcare AI agents, with product screens
-  components/Solutions.astro   Business solutions delivered with Finova Solutions
-  components/Ambition.astro    Infographic: 2030 targets of the National Strategy for Data and AI
-  components/About.astro       Story, name, pillars, mission, founding partners, Powered by Finova
-  components/Logo.astro        NEXDAN logo (white or full colour)
-  pages/index.astro      Arabic home page (/)
-  pages/en/index.astro   English home page (/en/)
-  pages/404.astro        Bilingual not-found page (noindex)
-  styles/global.css      Brand tokens and shared styles
-public/                  Static files: brand/ logos, favicons, og.jpg, robots.txt, js/site.js
-docs/brand-reference/    Brand story posters supplied by NEXDAN (reference only)
+  i18n/site.ts             Shared copy (nav, footer, form, labels) and offer terms, Arabic and English
+  i18n/pages/*.ts          One file per page: { ar, en } with meta, h1 and ordered sections
+  i18n/types.ts            Shapes for every section kind and visual
+  i18n/routes.ts           Every page's Arabic and English path
+  views/*.astro            One view per page: hero variant and per-section layout
+  components/PageView.astro    Maps each section kind to its component
+  components/sections/     Section components (problem, mechanism, features, stats, prose, faq...)
+  components/visuals/      Product visuals (claims audit, journey, transcript, draft, timeline, calculator...)
+  components/ui/           Design-system primitives (Hero, Button, Card, Bento, Stat, Faq, form fields...)
+  components/site/         Header and Footer
+  layouts/Base.astro       <html> shell: lang/dir, SEO tags, hreflang, JSON-LD, fonts, site.js
+  pages/                   Thin route files (Arabic at /, English under /en/), 404, styleguide
+  styles/global.css        Design tokens and shared styles
+public/                    Static files: brand/, textures/, js/boot.js, js/site.js, favicons, og.jpg, robots.txt
 ```
 
 ## Editing content
 
-Change text in `src/i18n/content.ts`. Every key exists in both `ar` and `en`; update both together so the two languages stay in step.
+Change text in `src/i18n/pages/<page>.ts` or `src/i18n/site.ts`. Every key exists in both `ar` and `en`; update both together so the two languages stay in step. Offer numbers (free review sample, turnaround, pilot length) live in `terms` in `site.ts`.
 
 ## Brand
 
-Deep navy grounds, gold for actions and the network, white type, following the NEXDAN brand story posters in `docs/brand-reference/`. Use CSS logical properties (`margin-inline`, `padding-inline-start`, `border-inline-start`) rather than left/right, so layouts flip correctly between Arabic and English.
+White ground, deep ink from the logo navy, an oasis green accent, Najd sand for warm surfaces and the logo gold for small marks only. Headings in Alexandria, body in IBM Plex Sans Arabic. Every token and component is shown at `/styleguide/`; the reasoning is in the design notes kept with the project handoff. Use CSS logical properties (`margin-inline`, `padding-inline-start`, `border-inline-start`) rather than left/right, so layouts flip correctly between Arabic and English.
 
 ## Plans
 
@@ -60,8 +58,7 @@ Deep navy grounds, gold for actions and the network, white type, following the N
 
 - Final domain (`site` in `astro.config.mjs` and the `Sitemap:` line in `public/robots.txt`)
 - Official logo files (SVG) to replace the redrawn mark in `src/components/Logo.astro` and the favicon
-- Confirmed contact email (placeholder `info@nexdan.sa` in `src/i18n/content.ts`)
-- Confirm the scope of the three service descriptions in `content.services`
+- Confirmed contact email (placeholder `info@nexdan.sa`, `contactEmail` in `src/i18n/site.ts`)
 - Social profile links and office address for the structured data in `Base.astro`
 
 ## Deployment

@@ -6,15 +6,18 @@
 //   <CompareTable lang="en" caption="..." columns={['', 'Manual review', 'NEXDAN']} highlight={2}
 //     rows={[{ label: 'Checks every claim before submission', values: [false, true] }]} />
 import { iconSvg } from '../icons';
-import type { Lang } from '../../i18n/content';
+import type { Lang } from '../../i18n/types';
 interface Props {
   lang: Lang;
   caption: string;
   columns: string[];
   rows: { label: string; values: (boolean | string)[] }[];
   highlight?: number;
+  /** Screen-reader name for the first (row label) column when its header is blank. */
+  rowHeader?: string;
 }
-const { lang, caption, columns, rows, highlight } = Astro.props;
+const { lang, caption, columns, rows, highlight, rowHeader } = Astro.props;
+const firstHead = rowHeader ?? (lang === 'ar' ? 'الميزة' : 'Feature');
 const yes = lang === 'ar' ? 'نعم' : 'Yes';
 const no = lang === 'ar' ? 'لا' : 'No';
 ---
@@ -22,7 +25,7 @@ const no = lang === 'ar' ? 'لا' : 'No';
   <table class="compare">
     <caption>{caption}</caption>
     <thead>
-      <tr>{columns.map((c, i) => <th scope="col" class:list={[{ hl: i === highlight }]}>{c}</th>)}</tr>
+      <tr>{columns.map((c, i) => <th scope="col" class:list={[{ hl: i === highlight }]}>{i === 0 && !c ? <span class="visually-hidden">{firstHead}</span> : c}</th>)}</tr>
     </thead>
     <tbody>
       {rows.map((r) => (
@@ -41,7 +44,7 @@ const no = lang === 'ar' ? 'لا' : 'No';
   </table>
 </div>
 <style>
-  .table-scroll { overflow-x: auto; border-radius: var(--r-md); box-shadow: inset 0 0 0 1px var(--rule); background: var(--surface); }
+  .table-scroll { position: relative; overflow-x: auto; border-radius: var(--r-md); box-shadow: inset 0 0 0 1px var(--rule); background: var(--surface); }
   .compare { inline-size: 100%; min-inline-size: 560px; border-collapse: collapse; font-size: var(--fs-sm); }
   .compare:lang(ar) { font-size: 1rem; }
   caption { text-align: start; padding: 16px 20px 0; font-size: var(--fs-xs); color: var(--fg-faint); caption-side: bottom; padding-block: 12px 16px; }

@@ -1,0 +1,80 @@
+---
+// The 71 official NPHIES adjudication reason codes, grouped. Every row is in the HTML (crawlable,
+// readable without JS). site.js ([data-codes]) adds a search box filter and group filter buttons,
+// and announces the visible count. Codes are LTR and not translated.
+// Data: ReasonCodeTableData (src/i18n/types.ts).
+import type { ReasonCodeTableData } from '../../i18n/types';
+interface Props { data: ReasonCodeTableData; id: string }
+const { data: d, id } = Astro.props;
+---
+<div class="codes" data-codes id={`${id}-table`}>
+  <div class="controls">
+    <div class="search">
+      <label for={`${id}-q`}>{d.searchLabel}</label>
+      <input class="input" id={`${id}-q`} type="search" placeholder={d.searchPlaceholder} autocomplete="off" data-codes-q />
+    </div>
+    <div class="filters" role="group" aria-label={d.columns.group}>
+      <button type="button" class="chip" aria-pressed="true" data-group="">{d.allGroups} <span class="c" dir="ltr">{d.rows.length}</span></button>
+      {d.groups.map((g) => <button type="button" class="chip" aria-pressed="false" data-group={g.code}><span dir="ltr" translate="no">{g.code}</span> {g.name} <span class="c" dir="ltr">{g.count}</span></button>)}
+    </div>
+    <p class="count" aria-live="polite"><span data-codes-count dir="ltr">{d.rows.length}</span> {d.countLabel}</p>
+  </div>
+  {d.groups.map((g) => (
+    <section class="group" data-group-block={g.code} aria-labelledby={`${id}-${g.code}`}>
+      <header class="g-head">
+        <h3 id={`${id}-${g.code}`}><span class="g-code" dir="ltr" translate="no">{g.code}</span>{g.name}<span class="g-count" dir="ltr">{g.count}</span></h3>
+        <p class="g-prev">{g.prevention}</p>
+      </header>
+      <table>
+        <thead><tr><th scope="col">{d.columns.code}</th><th scope="col">{d.columns.text}</th></tr></thead>
+        <tbody>
+          {d.rows.filter((r) => r.group === g.code).map((r) => (
+            <tr data-row data-search={`${r.code} ${r.text}`.toLowerCase()}>
+              <th scope="row"><code dir="ltr" translate="no">{r.code}</code></th>
+              <td>{r.text}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  ))}
+  <p class="empty" data-codes-empty hidden>{d.noResults}</p>
+</div>
+<style>
+  .codes { display: grid; gap: var(--s-5); }
+  .controls { position: sticky; inset-block-start: 73px; z-index: 2; display: grid; gap: 12px; padding: 16px; border-radius: var(--r-md); background: var(--paper); box-shadow: var(--sh-2); }
+  .search { display: grid; gap: 6px; }
+  .search label { font-size: var(--fs-sm); font-weight: 500; }
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px; min-block-size: 36px; padding-inline: 12px; border: 0; border-radius: var(--r-pill);
+    background: var(--limestone); color: var(--ink); font-size: var(--fs-xs); font-weight: 500; cursor: pointer;
+    transition: background-color var(--t-ui) ease, color var(--t-ui) ease;
+  }
+  .chip:lang(ar) { font-size: 0.875rem; }
+  .chip .c { color: var(--slate); font-variant-numeric: tabular-nums; }
+  .chip[aria-pressed='true'] { background: var(--ink); color: #fff; }
+  .chip[aria-pressed='true'] .c { color: var(--fog); }
+  @media (hover: hover) and (pointer: fine) { .chip[aria-pressed='false']:hover { background: var(--limestone-2); } }
+  .count { font-size: var(--fs-xs); color: var(--slate); }
+  .group { border-radius: var(--r-md); background: var(--surface); box-shadow: inset 0 0 0 1px var(--rule); overflow: hidden; }
+  .g-head { display: grid; gap: 6px; padding: 18px 20px; background: var(--surface-2); }
+  .g-head h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: var(--fs-h4); }
+  .g-code { font-family: var(--font-body); font-size: var(--fs-xs); font-weight: 700; padding: 3px 8px; border-radius: var(--r-xs); background: var(--ink); color: #fff; }
+  .g-count { font-family: var(--font-body); font-size: var(--fs-xs); font-weight: 500; color: var(--slate); }
+  .g-prev { font-size: var(--fs-sm); color: var(--fg-muted); max-inline-size: 80ch; }
+  table { inline-size: 100%; border-collapse: collapse; }
+  thead th { font-size: var(--fs-xs); font-weight: 500; color: var(--slate); text-align: start; padding: 8px 20px; border-block-end: 1px solid var(--rule); }
+  tbody th, tbody td { padding: 10px 20px; text-align: start; border-block-end: 1px solid var(--rule); vertical-align: top; }
+  tbody tr:last-child > * { border-block-end: 0; }
+  tbody th { inline-size: 120px; font-weight: 400; }
+  td { font-size: var(--fs-sm); line-height: 1.55; }
+  td:lang(ar) { font-size: 1rem; }
+  code { font-family: var(--font-body); font-size: var(--fs-xs); font-weight: 600; padding: 2px 7px; border-radius: 4px; background: var(--limestone); color: var(--ink); white-space: nowrap; }
+  .empty { padding: 20px; border-radius: var(--r-md); background: var(--limestone); color: var(--slate); }
+  @media (max-width: 560px) {
+    .controls { position: static; }
+    tbody th { inline-size: 96px; padding-inline: 14px 8px; }
+    td { padding-inline: 8px 14px; }
+  }
+</style>

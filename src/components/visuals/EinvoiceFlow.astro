@@ -1,25 +1,14 @@
 ---
-// E-invoicing flow: an invoice issued in the business's system gets its XML, QR code and
-// stamp, goes to ZATCA for clearance (B2B) or reporting (B2C), and reaches the buyer.
-// Plays once in view: the QR fills in, the stamp lands, and the steps tick in order.
-// Data shape:
-//   invoice: { title: string; number: string; lines: { label: string; amount: string }[];
-//              totalLabel: string; total: string; vatNote?: string }
-//   steps: { icon: string; label: string; sub?: string }[]   (a sequence)
-//   stamp: string                                               e.g. "Cleared"
+// E-invoicing integration flow: the invoice moves from the business's system to Fatoora and
+// its status comes back. The steps are a sequence. An optional illustrative invoice card sits
+// beside them (from the home page preview copy), with a decorative QR, never a real code.
+// Plays once in view: the QR fills in, the status lands, and the steps tick in order.
+// Data: EinvoicingFlowData (src/i18n/types.ts); `invoice` = { label, lines: [title, status] }.
 import { iconSvg } from '../icons';
-import { shell } from '../../i18n/shell';
-import type { Lang } from '../../i18n/content';
-interface Props {
-  lang: Lang;
-  label: string;
-  invoice: { title: string; number: string; lines: { label: string; amount: string }[]; totalLabel: string; total: string; vatNote?: string };
-  steps: { icon: string; label: string; sub?: string }[];
-  stamp: string;
-}
-const { lang, label, invoice, steps, stamp } = Astro.props;
-
-// An illustrative QR-like pattern (not a readable code): three finder squares and a seeded fill.
+import type { EinvoicingFlowData } from '../../i18n/types';
+interface Props { label: string; data: EinvoicingFlowData; invoice?: { label: string; lines: string[] } }
+const { label, data: d, invoice } = Astro.props;
+const icons = ['receipt', 'rules', 'shield', 'flow'];
 const N = 21;
 let seed = 7;
 const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
@@ -28,70 +17,66 @@ const cells: [number, number][] = [];
 for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (!finder(x, y) && rnd() > 0.52) cells.push([x, y]);
 const finders = [[0, 0], [N - 7, 0], [0, N - 7]];
 ---
-<figure class="einv" data-live aria-label={`${shell[lang].illustrative}: ${label}`} style={`--n:${steps.length}`}>
-  <div class="paper">
-    <div class="p-head">
-      <p class="p-title">{invoice.title}</p>
-      <p class="p-num num" dir="ltr">{invoice.number}</p>
+<figure class="einv" data-live aria-label={label} style={`--n:${d.steps.length}`}>
+  {invoice && (
+    <div class="paper">
+      <span class="illus-tag">{invoice.label}</span>
+      <p class="p-title" dir="auto">{invoice.lines[0]}</p>
+      <div class="p-foot">
+        <svg class="qr" viewBox={`0 0 ${N} ${N}`} aria-hidden="true" shape-rendering="crispEdges">
+          {finders.map(([x, y]) => (
+            <g><rect x={x} y={y} width="7" height="7" class="f-out" /><rect x={x + 1} y={y + 1} width="5" height="5" class="f-in" /><rect x={x + 2} y={y + 2} width="3" height="3" class="f-core" /></g>
+          ))}
+          {cells.map(([x, y]) => <rect x={x} y={y} width="1" height="1" class="cell" style={`--q:${(x + y) % 12}`} />)}
+        </svg>
+        <span class="stamp"><Fragment set:html={iconSvg('check', 14)} />{invoice.lines[1]}</span>
+      </div>
     </div>
-    <ul class="p-lines">
-      {invoice.lines.map((l) => <li><span>{l.label}</span><span class="num" dir="ltr">{l.amount}</span></li>)}
-    </ul>
-    <div class="p-total"><span>{invoice.totalLabel}</span><strong class="num" dir="ltr">{invoice.total}</strong></div>
-    <div class="p-foot">
-      <svg class="qr" viewBox={`0 0 ${N} ${N}`} aria-hidden="true" shape-rendering="crispEdges">
-        {finders.map(([x, y]) => (
-          <g><rect x={x} y={y} width="7" height="7" class="f-out" /><rect x={x + 1} y={y + 1} width="5" height="5" class="f-in" /><rect x={x + 2} y={y + 2} width="3" height="3" class="f-core" /></g>
-        ))}
-        {cells.map(([x, y], i) => <rect x={x} y={y} width="1" height="1" class="cell" style={`--q:${(x + y) % 12}`} />)}
-      </svg>
-      {invoice.vatNote && <p class="vat">{invoice.vatNote}</p>}
-    </div>
-    <span class="stamp"><Fragment set:html={iconSvg('check', 14)} />{stamp}</span>
-    <span class="illus-tag corner">{shell[lang].illustrative}</span>
-  </div>
+  )}
   <ol class="steps">
-    {steps.map((s, i) => (
+    {d.steps.map((s, i) => (
       <li style={`--i:${i}`}>
-        <span class="s-ic" set:html={iconSvg(s.icon, 20)} />
-        <div><p class="s-label">{s.label}</p>{s.sub && <p class="s-sub">{s.sub}</p>}</div>
+        <span class="s-ic" set:html={iconSvg(icons[i] ?? 'flow', 20)} />
+        <div>
+          <p class="s-label">{s.title}</p>
+          <p class="s-actor">{s.actor}</p>
+          <p class="s-text">{s.text}</p>
+        </div>
       </li>
     ))}
   </ol>
+  <figcaption class="f-note"><Fragment set:html={iconSvg('shield', 16)} />{d.note}</figcaption>
 </figure>
 <style>
-  .einv { margin: 0; display: grid; gap: clamp(24px, 4vw, 48px); align-items: center; }
-  @media (min-width: 860px) { .einv { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); } }
-  .paper { position: relative; padding: 24px; border-radius: var(--r-md); background: var(--paper); box-shadow: var(--sh-3); max-inline-size: 420px; inline-size: 100%; justify-self: center; }
-  .p-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-block-end: 14px; border-block-end: 1px solid var(--line); }
-  .p-title { font-family: var(--font-display); font-weight: 500; }
-  .p-num { font-size: var(--fs-xs); color: var(--slate); }
-  .p-lines { list-style: none; display: grid; gap: 8px; padding-block: 14px; font-size: var(--fs-sm); color: var(--slate); }
-  .p-lines li { display: flex; justify-content: space-between; gap: 12px; }
-  .p-total { display: flex; justify-content: space-between; gap: 12px; padding-block: 12px; border-block: 1px solid var(--line); font-size: var(--fs-sm); }
-  .p-foot { display: flex; align-items: flex-end; gap: 14px; padding-block-start: 16px; }
-  .qr { inline-size: 84px; block-size: 84px; flex: none; }
+  .einv { margin: 0; display: grid; gap: clamp(20px, 3vw, 32px); align-items: start; }
+  @media (min-width: 900px) { .einv { grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); } .f-note { grid-column: 2; } }
+  .paper { position: relative; display: grid; gap: 16px; padding: 22px; border-radius: var(--r-md); background: var(--paper); box-shadow: var(--sh-3); color: var(--ink); max-inline-size: 380px; inline-size: 100%; justify-self: center; }
+  @media (min-width: 900px) { .paper { position: sticky; inset-block-start: 110px; } }
+  .p-title { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h4); line-height: 1.4; padding-block-end: 14px; border-block-end: 1px solid var(--line); }
+  .p-foot { display: flex; align-items: center; gap: 16px; }
+  .qr { inline-size: 88px; block-size: 88px; flex: none; }
   .f-out { fill: var(--ink); } .f-in { fill: #fff; } .f-core { fill: var(--ink); } .cell { fill: var(--ink); }
-  .vat { font-size: var(--fs-xs); color: var(--slate); line-height: 1.5; }
   .stamp {
-    position: absolute; inset-block-start: 58px; inset-inline-end: 18px; display: inline-flex; align-items: center; gap: 6px;
-    padding: 6px 12px; border-radius: var(--r-xs); background: var(--oasis-tint); color: var(--oasis-deep);
-    font-size: var(--fs-xs); font-weight: 600; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--oasis) 50%, transparent); rotate: -4deg;
+    display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: var(--r-xs); background: var(--oasis-tint); color: var(--oasis-deep);
+    font-size: var(--fs-xs); font-weight: 600; line-height: 1.45; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--oasis) 50%, transparent);
   }
-  .corner { position: absolute; inset-block-end: -28px; inset-inline-start: 4px; }
-  .steps { list-style: none; display: grid; gap: 10px; }
-  .steps li { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: var(--r-md); background: var(--surface); box-shadow: inset 0 0 0 1px var(--rule); }
+  .steps { list-style: none; display: grid; gap: 10px; counter-reset: s; }
+  .steps li { display: flex; align-items: flex-start; gap: 14px; padding: 16px 18px; border-radius: var(--r-md); background: var(--surface); box-shadow: inset 0 0 0 1px var(--rule); }
   .s-ic { flex: none; display: grid; place-items: center; inline-size: 40px; block-size: 40px; border-radius: 50%; background: var(--oasis-tint); color: var(--oasis); }
-  .s-label { font-weight: 500; font-size: var(--fs-sm); }
-  .s-sub { font-size: var(--fs-xs); color: var(--fg-muted); }
+  .s-label { font-weight: 600; font-size: var(--fs-base); }
+  .s-actor { font-size: var(--fs-xs); color: var(--fg-faint); margin-block: 2px 4px; }
+  .s-text { font-size: var(--fs-sm); color: var(--fg-muted); }
+  .s-text:lang(ar) { font-size: 1rem; }
+  .f-note { display: flex; align-items: flex-start; gap: 8px; font-size: var(--fs-sm); color: var(--fg-muted); }
+  .f-note :global(svg) { flex: none; margin-block-start: 3px; color: var(--oasis); }
 
   /* ---- Play once ---- */
-  :global(.live-ready) .einv:not(.is-live) .cell, :global(.live-ready) .einv:not(.is-live) .stamp { opacity: 0; }
+  :global(.live-ready) .einv:not(.is-live) :is(.cell, .stamp) { opacity: 0; }
   :global(.live-ready) .einv:not(.is-live) .steps li { opacity: 0.4; }
   .einv:global(.is-live) .cell { animation: fade 160ms ease both; animation-delay: calc(200ms + var(--q) * 45ms); }
   .einv:global(.is-live) .stamp { animation: stamp 360ms var(--ease-out) both; animation-delay: 900ms; }
-  .einv:global(.is-live) .steps li { animation: on 320ms var(--ease-out) both; animation-delay: calc(500ms + var(--i) * 260ms); }
+  .einv:global(.is-live) .steps li { animation: on 320ms var(--ease-out) both; animation-delay: calc(400ms + var(--i) * 260ms); }
   @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes stamp { from { opacity: 0; transform: scale(1.25); } to { opacity: 1; transform: none; } }
+  @keyframes stamp { from { opacity: 0; transform: scale(1.15); } to { opacity: 1; transform: none; } }
   @keyframes on { from { opacity: 0.4; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 </style>

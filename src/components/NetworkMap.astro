@@ -1,30 +1,17 @@
 ---
-// Saudi Arabia with NEXDAN's network linking Jeddah and Riyadh to cities across the Kingdom.
-// Light styling: sand land with a dot matrix, ink routes, gold hubs (the logo's gold, used as
-// a mark). Geography never mirrors in RTL, so the chips use physical left/top.
-// Plays once in view ([data-live]): routes draw out from Jeddah, then from Riyadh.
+// Saudi Arabia with a network linking cities across the Kingdom. Light styling: sand land with a
+// dot matrix, ink routes, gold marks on the labelled cities. NEXDAN claims no base city, so no
+// city is drawn as a hub. Geography never mirrors in RTL (physical SVG coordinates).
+// Plays once in view ([data-live]): routes draw out, then the city marks appear.
 // Props:
-//   label: string (accessible description), jeddah, riyadh: city labels, lang
-//   chips?: { text: string; x: number; y: number; icon?: string }[]   x/y in % of the map box
-//           (legacy object { claim, booked, invoice } is still accepted)
-//   uid?: string  unique suffix when two maps share a page
+//   label: accessible description
+//   cities: { id, name }[]  ids from sa-map.ts CITIES; only these get a label
+//   lang, uid (unique suffix when two maps share a page)
 import { SA_VIEWBOX, SA_PATH, CITIES, ROUTES } from './sa-map';
-import { iconSvg } from './icons';
 
-type Chip = { text: string; x: number; y: number; icon?: string };
-interface Props {
-  label: string; jeddah: string; riyadh: string; lang: 'ar' | 'en';
-  chips?: Chip[] | { claim: string; booked: string; invoice: string };
-  uid?: string;
-}
-const { label, jeddah, riyadh, lang, chips, uid = 'm' } = Astro.props;
-const chipList: Chip[] = !chips ? [] : Array.isArray(chips) ? chips : [
-  { text: chips.booked, x: 1, y: 74, icon: 'calendar' },
-  { text: chips.claim, x: 40, y: 27, icon: 'check' },
-  { text: chips.invoice, x: 55, y: 60, icon: 'receipt' },
-];
+interface Props { label: string; cities: { id: string; name: string }[]; lang: 'ar' | 'en'; uid?: string }
+const { label, cities, lang, uid = 'm' } = Astro.props;
 
-// A gentle curve for each route: control point pushed sideways by 14% of the route length.
 const curve = ([a, b]: [string, string]) => {
   const [x1, y1] = CITIES[a];
   const [x2, y2] = CITIES[b];
@@ -39,10 +26,15 @@ const routes = ROUTES.map(([a, b], i) => {
   t += i < 6 ? 110 - i * 12 : 70 - (i - 6) * 6;
   return { d: curve([a, b]), delay, to: b };
 });
-const arrival = Object.fromEntries(routes.map((r) => [r.to, r.delay + 700]));
-const hubs = new Set(['jeddah', 'riyadh']);
-const [jx, jy] = CITIES.jeddah;
-const [rx, ry] = CITIES.riyadh;
+const arrival: Record<string, number> = Object.fromEntries(routes.map((r) => [r.to, r.delay + 700]));
+// Label placement per city: [dx, dy, anchor]. Jeddah and Makkah sit close, so they split sides.
+const place: Record<string, [number, number, 'start' | 'end']> = {
+  jeddah: [-13, 5, 'end'], makkah: [12, 20, 'start'], madinah: [-12, 5, 'end'], riyadh: [13, 6, 'start'],
+  dammam: [12, -6, 'start'], tabuk: [12, -8, 'start'], hail: [12, -6, 'start'], qassim: [12, 5, 'start'],
+  abha: [12, 4, 'start'], jazan: [12, 8, 'start'],
+};
+const labelled = cities.filter((c) => CITIES[c.id]);
+const labelledIds = new Set(labelled.map((c) => c.id));
 const dots = `sa-dots-${uid}`;
 const clip = `sa-clip-${uid}`;
 ---
@@ -55,81 +47,50 @@ const clip = `sa-clip-${uid}`;
       </pattern>
       <clipPath id={clip}><path d={SA_PATH} /></clipPath>
     </defs>
-
     <path class="land" d={SA_PATH} />
     <rect class="dots" width="100%" height="100%" fill={`url(#${dots})`} clip-path={`url(#${clip})`} />
     <path class="coast" d={SA_PATH} />
-
     <g class="routes">
       {routes.map((r) => <path d={r.d} pathLength="1" style={`--d:${r.delay}ms`} />)}
     </g>
     <g class="nodes">
-      {Object.entries(CITIES).filter(([n]) => !hubs.has(n)).map(([n, [x, y]]) => (
-        <circle cx={x} cy={y} r="4" style={`--d:${arrival[n] ?? 600}ms`} />
+      {Object.entries(CITIES).filter(([n]) => !labelledIds.has(n)).map(([n, [x, y]]) => (
+        <circle cx={x} cy={y} r="3.5" style={`--d:${arrival[n] ?? 300}ms`} />
       ))}
     </g>
-    <g class="hub">
-      <circle class="halo" cx={jx} cy={jy} r="9" />
-      <circle class="core" cx={jx} cy={jy} r="7.5" />
-      <text x={jx - 16} y={jy + 6} text-anchor="end" lang={lang} direction="ltr">{jeddah}</text>
-    </g>
-    <g class="hub">
-      <circle class="halo" cx={rx} cy={ry} r="9" style="animation-delay: 1.4s" />
-      <circle class="core" cx={rx} cy={ry} r="7.5" />
-      <text x={rx + 16} y={ry + 6} text-anchor="start" lang={lang} direction="ltr">{riyadh}</text>
+    <g class="cities">
+      {labelled.map((c) => {
+        const [x, y] = CITIES[c.id];
+        const [dx, dy, anchor] = place[c.id] ?? [12, 5, 'start'];
+        return (
+          <g class="city" style={`--d:${arrival[c.id] ?? 300}ms`}>
+            <circle class="core" cx={x} cy={y} r="5.5" />
+            <text x={x + dx} y={y + dy} text-anchor={anchor} lang={lang} direction="ltr">{c.name}</text>
+          </g>
+        );
+      })}
     </g>
   </svg>
-  {chipList.length > 0 && (
-    <div class="chips" aria-hidden="true">
-      {chipList.map((c, i) => (
-        <span class="chip" style={`left:${c.x}%;top:${c.y}%;--i:${i}`}>
-          <i class="ic" set:html={iconSvg(c.icon ?? 'check', 13)} />{c.text}
-        </span>
-      ))}
-    </div>
-  )}
 </figure>
 
 <style>
   .map { margin: 0; width: 100%; position: relative; }
   svg { display: block; width: 100%; height: auto; overflow: visible; }
-
   .land { fill: #efe5d3; }
-  .dots circle { fill: var(--ink); opacity: 0.13; }
+  .dots circle { fill: var(--ink); opacity: 0.09; }
   .dots { pointer-events: none; }
   .coast { fill: none; stroke: #c9b48f; stroke-width: 1.2; stroke-linejoin: round; }
-
-  .routes path { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; opacity: 0.55; }
-  .nodes circle { fill: var(--ink); }
-  .core { fill: var(--gold); stroke: var(--ink); stroke-width: 2.5; }
-  .halo { fill: none; stroke: var(--gold); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; opacity: 0; }
-  text { fill: var(--ink); font-family: var(--font-display); font-size: 21px; font-weight: 600; stroke: #efe5d3; stroke-width: 6px; stroke-linejoin: round; paint-order: stroke; }
-
-  .chips { position: absolute; inset: 0; pointer-events: none; }
-  .chip {
-    position: absolute; display: inline-flex; align-items: center; gap: 8px; max-width: 58%;
-    padding-block: 7px; padding-inline: 8px 12px; border-radius: var(--r-pill);
-    font-size: 0.78rem; font-weight: 500; line-height: 1.3; color: var(--ink);
-    background: #fff; box-shadow: var(--sh-2);
-  }
-  .ic { display: grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--oasis); color: #fff; font-style: normal; }
-  @media (max-width: 560px) {
-    .chip { font-size: 0.68rem; max-width: 64%; }
-    .chip:nth-child(n + 3) { display: none; }
-  }
+  .routes path { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; opacity: 0.5; }
+  .nodes circle { fill: var(--ink); opacity: 0.7; }
+  .core { fill: var(--gold); stroke: var(--ink); stroke-width: 2; }
+  text { fill: var(--ink); font-family: var(--font-display); font-size: 17px; font-weight: 500; stroke: #efe5d3; stroke-width: 5px; stroke-linejoin: round; paint-order: stroke; }
 
   /* ---- Play once in view; reduced motion and no-JS show the finished network ---- */
   :global(.live-ready) .map:not(.is-live) .routes path { stroke-dasharray: 1; stroke-dashoffset: 1; }
-  :global(.live-ready) .map:not(.is-live) .nodes circle, :global(.live-ready) .map:not(.is-live) .chip { opacity: 0; }
+  :global(.live-ready) .map:not(.is-live) :is(.nodes circle, .city) { opacity: 0; }
   .map:global(.is-live) .routes path { stroke-dasharray: 1; animation: draw 900ms var(--ease-out) both; animation-delay: calc(var(--d) + 200ms); }
   .map:global(.is-live) .nodes circle { animation: appear 300ms ease-out both; animation-delay: calc(var(--d) + 200ms); }
-  .map:global(.is-live) .halo { animation: breathe 3.2s var(--ease-out) 1.6s 3; }
-  .map:global(.is-live) .chip { animation: chip-in 420ms var(--ease-out) both; animation-delay: calc(1500ms + var(--i) * 380ms); }
+  .map:global(.is-live) .city { animation: appear 320ms ease-out both; animation-delay: calc(var(--d) + 200ms); }
   @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-  @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes chip-in { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
-  @keyframes breathe {
-    0% { opacity: 0.7; transform: scale(1); }
-    70%, 100% { opacity: 0; transform: scale(3.2); }
-  }
+  @keyframes appear { from { opacity: 0; } }
 </style>

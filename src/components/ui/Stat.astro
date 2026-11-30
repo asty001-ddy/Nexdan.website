@@ -1,40 +1,60 @@
 ---
 // A statistic with its source, always visible under the figure (claim rules).
-// The number counts up once in view (site.js, [data-count]); without JS or with reduced
-// motion it simply shows the final value. Western digits in both languages.
-// usage: <Stat lang="ar" value={70} suffix="%" label="..." source={{label:'SDAIA, NSDAI', href:'https://...'}} />
-import { shell } from '../../i18n/shell';
-import type { Lang } from '../../i18n/content';
+// `value` is printed exactly as given (e.g. "47.3%", "31M+", "71"); its digits roll once in
+// view (site.js, [data-count]); without JS or with reduced motion it shows the value as is.
+// usage: <Stat lang="ar" value="47.3%" label="..." context="..." source={{label, url}} />
+import { site } from '../../i18n/site';
+import type { Lang } from '../../i18n/types';
 interface Props {
   lang: Lang;
-  value: number;
-  prefix?: string;
-  suffix?: string;
-  decimals?: number;
+  value: string | number;
   label: string;
-  source: { label: string; href: string };
+  context?: string;
+  source: { label: string; url?: string; href?: string };
   size?: 'md' | 'lg';
 }
-const { lang, value, prefix = '', suffix = '', decimals = 0, label, source, size = 'md' } = Astro.props;
-const shown = new Intl.NumberFormat('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(value);
+const { lang, value, label, context, source, size = 'md' } = Astro.props;
+const raw = String(value);
+// Values like "1 February 2027" (digits after the number) print as plain text.
+const m0 = raw.match(/^([^0-9]*)([0-9][0-9,]*(?:\.[0-9]+)?)(.*)$/);
+const m = m0 && !/[0-9]/.test(m0[3]) ? m0 : null;
+const prefix = m ? m[1] : '';
+const numText = m ? m[2] : raw;
+const suffix = m ? m[3] : '';
+const num = m ? parseFloat(numText.replace(/,/g, '')) : NaN;
+const decimals = m && numText.includes('.') ? numText.split('.')[1].length : 0;
+const group = numText.includes(',');
+const url = source.url ?? source.href;
+// A word suffix in Arabic ("مليون") sits outside the LTR run so it reads after the number in RTL;
+// symbol suffixes (%, M+) stay inside the run with the digits.
+const wordSuffix = /[\u0600-\u06FF]/.test(suffix) ? suffix : '';
+const symSuffix = wordSuffix ? '' : suffix;
 ---
 <figure class:list={['stat', `stat-${size}`]}>
-  <p class="value" dir="ltr">
-    {prefix && <span class="affix">{prefix}</span>}<span class="num" data-count={value} data-decimals={decimals}>{shown}</span>{suffix && <span class="affix">{suffix}</span>}
+  <p class="value">
+    {!m ? <span class="plain" dir="auto">{raw}</span> : (
+      <><bdi dir="ltr">{prefix && <span class="affix">{prefix}</span>}<span class="num" data-count={num} data-decimals={decimals} data-group={group ? undefined : 'false'}>{numText}</span>{symSuffix && <span class="affix">{symSuffix}</span>}</bdi>{wordSuffix && <span class="affix word">{wordSuffix}</span>}</>
+    )}
   </p>
   <figcaption class="label">{label}</figcaption>
-  <p class="source">{shell[lang].source}: <a href={source.href} rel="noopener" target="_blank">{source.label}</a></p>
+  {context && <p class="context">{context}</p>}
+  <p class="source">{site[lang].labels.source}: <a href={url} rel="noopener" target="_blank">{source.label}</a></p>
 </figure>
 <style>
   .stat { margin: 0; display: grid; gap: var(--s-2); align-content: start; min-inline-size: 0; }
   .value {
     font-family: var(--font-display); font-weight: 500; line-height: 1; letter-spacing: -0.03em;
-    font-size: clamp(2.5rem, 1.8rem + 2.6vw, 3.75rem); color: var(--fg); justify-self: start;
+    font-size: clamp(2.75rem, 1.9rem + 3vw, 4.25rem); color: var(--fg); justify-self: start;
     font-variant-numeric: tabular-nums;
   }
-  .stat-lg .value { font-size: clamp(3.25rem, 2rem + 5vw, 6rem); }
-  .affix { font-size: 0.55em; font-weight: 400; color: var(--fg-muted); margin-inline: 0.06em; }
-  .label { color: var(--fg); max-inline-size: 30ch; font-size: var(--fs-sm); }
-  .label:lang(ar) { font-size: 1rem; }
+  .stat-lg .value { font-size: clamp(3.5rem, 2rem + 6vw, 7rem); }
+  .affix { font-size: 0.55em; font-weight: 400; color: var(--fg-muted); margin-inline: 0.04em; }
+  .label { color: var(--fg); max-inline-size: 34ch; font-size: var(--fs-base); font-weight: 500; line-height: 1.5; margin-block-start: var(--s-2); }
+  .label:lang(ar) { line-height: 1.7; }
+  .context { color: var(--fg-muted); font-size: var(--fs-sm); max-inline-size: 40ch; }
+  .context:lang(ar) { font-size: 1rem; }
   .num { display: inline-block; }
+  .plain { font-size: 0.62em; letter-spacing: -0.01em; line-height: 1.2; }
+  .plain:lang(ar) { letter-spacing: 0; }
+  .word { font-family: var(--font-display); font-size: 0.42em; letter-spacing: 0; margin-inline-start: 0.2em; }
 </style>

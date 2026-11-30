@@ -1,0 +1,24 @@
+---
+// Security and compliance: compact hero for due-diligence readers, the residency design, four
+// question-led prose sections (alternating grounds), the commitments table, FAQ, ink CTA.
+import PageView from '../components/PageView.astro';
+import { page } from '../i18n/pages/trust';
+import { page as home } from '../i18n/pages/home';
+import type { Lang, FeatureBentoSection } from '../i18n/types';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = page[lang];
+// Boundary label: the home page's own wording for this design goal.
+const moat = home[lang].sections.find((s) => s.id === 'saudi-ai') as FeatureBentoSection;
+const region = moat.items[2].title;
+---
+<PageView lang={lang} route="trust" data={d} hero="compact" opts={{
+  residency: { layout: 'wide', tone: 'white', region },
+  pdpl: { layout: 'side', tone: 'mist', pad: 'default' },
+  scope: { layout: 'side', tone: 'white', pad: 'default' },
+  'human-review': { layout: 'side', tone: 'mist', pad: 'default' },
+  nphies: { layout: 'side', tone: 'white', pad: 'default' },
+  commitments: { tone: 'sand' },
+  faq: { tone: 'white' },
+  cta: { tone: 'ink' },
+}} />

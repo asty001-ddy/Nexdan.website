@@ -1,101 +1,98 @@
 ---
-// Data residency and trust diagram: the clinic's systems, the NEXDAN platform and its storage
-// sit inside one boundary labelled as designed for hosting in the Kingdom; controls (human
-// review, encryption, audit log, PDPL) are listed along the boundary. Optional external node
-// (e.g. NPHIES) connects over a secure link.
-// Phrase the boundary as a design goal ("Designed for hosting inside the Kingdom"), never as
-// a certification (claim rules).
-// Plays once in view: a packet travels along each connector, then the controls appear.
-// Data shape:
-//   region: string                                   boundary label
-//   nodes: { icon: string; label: string; sub?: string }[]   2-4 nodes, left-to-right in reading order
-//   controls: string[]                               short control names
-//   external?: { icon: string; label: string; sub?: string; link: string }
+// Data residency design: zones inside the Kingdom (your organisation, the platform) in one
+// boundary, with the flows between them, and the honest "outside the Kingdom" exception kept
+// visible outside the boundary. The boundary label is a design goal ("Designed for hosting
+// inside the Kingdom"), never a certification. Factual diagram, no illustrative tag.
+// Plays once in view: a packet travels each flow once.
+// Data: DataResidencyData (src/i18n/types.ts); `region` is the boundary label.
 import { iconSvg } from '../icons';
-interface Props {
-  label: string;
-  region: string;
-  nodes: { icon: string; label: string; sub?: string }[];
-  controls: string[];
-  external?: { icon: string; label: string; sub?: string; link: string };
-}
-const { label, region, nodes, controls, external } = Astro.props;
+import type { DataResidencyData } from '../../i18n/types';
+interface Props { label: string; region: string; data: DataResidencyData }
+const { label, region, data: d } = Astro.props;
+const inside = d.zones.filter((z) => z.inKingdom);
+const outside = d.zones.filter((z) => !z.inKingdom);
+const icon: Record<string, string> = { clinic: 'building', platform: 'server' };
 ---
-<figure class="residency" data-live aria-label={label} style={`--n:${nodes.length}`}>
+<figure class="residency" data-live aria-label={label}>
   <div class="region">
     <p class="region-label"><Fragment set:html={iconSvg('pin', 16)} />{region}</p>
-    <ol class="nodes">
-      {nodes.map((n, i) => (
-        <li class="node" style={`--i:${i}`}>
-          <span class="ic" set:html={iconSvg(n.icon, 22)} />
-          <span class="n-label">{n.label}</span>
-          {n.sub && <span class="n-sub">{n.sub}</span>}
-          {i < nodes.length - 1 && <span class="link" aria-hidden="true"><i></i></span>}
-        </li>
+    <div class="zones">
+      {inside.map((z, i) => (
+        <>
+          <section class="zone">
+            <h3><span class="ic" set:html={iconSvg(icon[z.id] ?? 'layers', 20)} />{z.title}</h3>
+            <ul>{z.items.map((it) => <li>{it}</li>)}</ul>
+          </section>
+          {i < inside.length - 1 && (
+            <div class="flows">
+              {d.flows.map((f, j) => (
+                <p class:list={['flow', j % 2 ? 'back' : 'fwd']} style={`--j:${j}`}>
+                  <span class="line" aria-hidden="true"><i></i></span>
+                  <span class="f-label">{f.from === 'clinic' ? <Fragment set:html={iconSvg('lock', 12)} /> : null}{f.label}</span>
+                </p>
+              ))}
+            </div>
+          )}
+        </>
       ))}
-    </ol>
-    <ul class="controls">
-      {controls.map((c, i) => <li style={`--i:${i}`}><Fragment set:html={iconSvg('check', 14)} />{c}</li>)}
-    </ul>
-  </div>
-  {external && (
-    <div class="external">
-      <span class="ext-link"><Fragment set:html={iconSvg('lock', 14)} />{external.link}</span>
-      <div class="node ext">
-        <span class="ic" set:html={iconSvg(external.icon, 22)} />
-        <span class="n-label">{external.label}</span>
-        {external.sub && <span class="n-sub">{external.sub}</span>}
-      </div>
     </div>
-  )}
+  </div>
+  {outside.map((z) => (
+    <section class="zone outside">
+      <h3><span class="ic" set:html={iconSvg('globe', 20)} />{z.title}</h3>
+      <ul>{z.items.map((it) => <li>{it}</li>)}</ul>
+    </section>
+  ))}
+  <figcaption class="r-note"><Fragment set:html={iconSvg('shield', 16)} />{d.note}</figcaption>
 </figure>
 <style>
-  .residency { margin: 0; display: grid; gap: 0; }
+  .residency { margin: 0; display: grid; gap: var(--s-4); }
   .region {
-    position: relative; padding: clamp(20px, 3vw, 32px); border-radius: var(--r-xl);
+    padding: clamp(18px, 3vw, 32px); border-radius: var(--r-xl);
     background: var(--oasis-tint); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--oasis) 35%, transparent);
   }
-  .region-label { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-sm); font-weight: 500; color: var(--oasis-deep); margin-block-end: 20px; }
-  .nodes { list-style: none; display: grid; gap: 28px; }
-  .node {
-    position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 12px; align-items: center;
-    padding: 14px; border-radius: var(--r-md); background: var(--paper); box-shadow: var(--sh-2);
-  }
-  .ic { grid-row: span 2; display: grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: var(--r-sm); background: var(--limestone); color: var(--ink); }
-  .n-label { font-weight: 500; font-size: var(--fs-sm); line-height: 1.35; color: var(--ink); }
-  .n-sub { font-size: var(--fs-xs); color: var(--slate); line-height: 1.45; }
-  .link { position: absolute; inset-inline-start: 36px; inset-block-start: 100%; block-size: 28px; inline-size: 2px; background: color-mix(in srgb, var(--oasis) 45%, transparent); }
-  .link i { position: absolute; inset-inline-start: -3px; inset-block-start: 0; inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--oasis); opacity: 0; }
-  .controls { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 22px; }
-  .controls li { display: inline-flex; align-items: center; gap: 6px; min-block-size: 30px; padding-inline: 10px; border-radius: var(--r-xs); background: rgb(255 255 255 / 0.7); color: var(--oasis-deep); font-size: var(--fs-xs); font-weight: 500; }
-  .external { display: grid; justify-items: start; gap: 10px; padding-inline-start: 24px; margin-block-start: 0; }
-  .ext-link { position: relative; display: inline-flex; align-items: center; gap: 6px; padding-block: 14px; padding-inline-start: 22px; font-size: var(--fs-xs); color: var(--slate); }
-  .ext-link::before { content: ''; position: absolute; inset-inline-start: 11px; inset-block: 0; inline-size: 2px; background: var(--line-2); }
-  .ext { inline-size: min(100%, 320px); }
+  .region-label { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-sm); font-weight: 600; color: var(--oasis-deep); margin-block-end: 18px; }
+  .zones { display: grid; gap: 0; }
+  .zone { padding: 18px; border-radius: var(--r-md); background: var(--paper); box-shadow: var(--sh-2); color: var(--ink); }
+  .zone h3 { display: flex; align-items: center; gap: 10px; font-size: var(--fs-h4); margin-block-end: 10px; }
+  .ic { display: grid; place-items: center; inline-size: 38px; block-size: 38px; border-radius: var(--r-sm); background: var(--limestone); color: var(--ink); flex: none; }
+  .zone ul { list-style: none; display: grid; gap: 6px; }
+  .zone li { position: relative; padding-inline-start: 16px; font-size: var(--fs-sm); color: var(--slate); line-height: 1.55; }
+  .zone li:lang(ar) { font-size: 0.9375rem; }
+  .zone li::before { content: ''; position: absolute; inset-inline-start: 2px; inset-block-start: 0.7em; inline-size: 6px; block-size: 6px; border-radius: 50%; background: var(--oasis); }
+  .flows { display: grid; gap: 4px; padding: 14px 0 14px 36px; }
+  .flows:dir(rtl) { padding: 14px 36px 14px 0; }
+  .flow { position: relative; display: flex; align-items: center; gap: 10px; font-size: var(--fs-xs); color: var(--oasis-deep); font-weight: 500; }
+  .f-label { display: inline-flex; align-items: center; gap: 6px; }
+  .line { position: relative; flex: none; inline-size: 2px; block-size: 26px; background: color-mix(in srgb, var(--oasis) 50%, transparent); }
+  .line i { position: absolute; inset-inline-start: -3px; inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--oasis); opacity: 0; }
+  .outside { background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--line-2); }
+  .outside .ic { background: var(--warn-tint); color: var(--warn); }
+  .outside li::before { background: var(--warn); }
+  .r-note { display: flex; align-items: flex-start; gap: 8px; font-size: var(--fs-sm); color: var(--fg-muted); }
+  .r-note :global(svg) { flex: none; margin-block-start: 3px; color: var(--oasis); }
 
   @media (min-width: 900px) {
-    .residency { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
-    .nodes { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 32px; }
-    .node { grid-template-columns: 1fr; row-gap: 6px; justify-items: start; }
-    .ic { grid-row: auto; margin-block-end: 6px; }
-    .link { inset-inline-start: 100%; inset-block-start: 36px; inline-size: 32px; block-size: 2px; }
-    .link i { inset-block-start: -3px; inset-inline-start: 0; }
-    .external { padding-inline-start: 0; grid-template-columns: auto auto; align-items: center; justify-items: stretch; }
-    .ext-link { padding-block: 0; padding-inline: 12px; flex-direction: column; gap: 4px; }
-    .ext-link::before { inset-inline: 0; inset-block: auto 50%; inline-size: auto; block-size: 2px; translate: 0 18px; }
-    .ext { inline-size: 220px; }
+    .zones { grid-template-columns: minmax(0, 1fr) 200px minmax(0, 1fr); align-items: center; }
+    .flows, .flows:dir(rtl) { padding: 0 14px; gap: 18px; }
+    .flow { flex-direction: column; align-items: stretch; text-align: center; gap: 6px; }
+    .f-label { justify-content: center; }
+    .line { inline-size: 100%; block-size: 2px; }
+    .line i { inset-block-start: -3px; inset-inline-start: 0; }
+    .back .line i { inset-inline-start: auto; inset-inline-end: 0; }
   }
 
   /* ---- Play once ---- */
-  :global(.live-ready) .residency:not(.is-live) .controls li { opacity: 0; }
-  .residency:global(.is-live) .link i { animation: travel-v 700ms var(--ease-in-out) both; animation-delay: calc(300ms + var(--i) * 500ms); }
-  .residency:global(.is-live) .controls li { animation: pop 280ms var(--ease-out) both; animation-delay: calc(300ms + var(--n) * 500ms + var(--i) * 90ms); }
+  .residency:global(.is-live) .fwd .line i { animation: travel-f 900ms var(--ease-in-out) 300ms both; }
+  .residency:global(.is-live) .back .line i { animation: travel-b 900ms var(--ease-in-out) 1100ms both; }
+  @keyframes travel-f { 0% { opacity: 0; transform: translateY(0); } 15%, 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(20px); } }
+  @keyframes travel-b { 0% { opacity: 0; transform: translateY(20px); } 15%, 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(0); } }
   @media (min-width: 900px) {
-    .residency:global(.is-live) .link i { animation-name: travel-h; }
-    .residency:global(.is-live) .link i:dir(rtl) { animation-name: travel-h-rtl; }
+    .residency:global(.is-live) .fwd .line i { animation-name: travel-h; }
+    .residency:global(.is-live) .back .line i { animation-name: travel-h-back; }
+    .residency:global(.is-live) .fwd .line i:dir(rtl) { animation-name: travel-h-back; }
+    .residency:global(.is-live) .back .line i:dir(rtl) { animation-name: travel-h; }
   }
-  @keyframes travel-v { 0% { opacity: 0; transform: translateY(0); } 15%, 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(20px); } }
-  @keyframes travel-h { 0% { opacity: 0; transform: translateX(0); } 15%, 85% { opacity: 1; } 100% { opacity: 0; transform: translateX(24px); } }
-  @keyframes travel-h-rtl { 0% { opacity: 0; transform: translateX(0); } 15%, 85% { opacity: 1; } 100% { opacity: 0; transform: translateX(-24px); } }
-  @keyframes pop { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: none; } }
+  @keyframes travel-h { 0% { opacity: 0; transform: translateX(0); } 15%, 85% { opacity: 1; } 100% { opacity: 0; transform: translateX(170px); } }
+  @keyframes travel-h-back { 0% { opacity: 0; transform: translateX(0); } 15%, 85% { opacity: 1; } 100% { opacity: 0; transform: translateX(-170px); } }
 </style>

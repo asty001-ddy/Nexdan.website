@@ -1,0 +1,26 @@
+---
+// Founder note: a short first-person note, set large, signed.
+import Shell from './Shell.astro';
+import type { FounderNoteSection } from '../../i18n/types';
+interface Props { s: FounderNoteSection; tone?: 'white' | 'mist' | 'sand' | 'ink'; texture?: ('grid' | 'dunes' | 'grain' | 'light')[] }
+const { s, tone = 'ink', texture = ['grain', 'dunes'] } = Astro.props;
+---
+<Shell id={s.id} tone={tone} texture={texture}>
+  <div class="note">
+    <h2 id={`${s.id}-title`}>{s.heading}</h2>
+    <blockquote>
+      {s.body.map((p) => <p>{p}</p>)}
+      <footer><span class="mark" aria-hidden="true"></span>{s.signature}</footer>
+    </blockquote>
+  </div>
+</Shell>
+<style>
+  .note { display: grid; gap: var(--s-6); }
+  @media (min-width: 960px) { .note { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: var(--s-9); } }
+  h2 { max-inline-size: 14ch; }
+  blockquote { margin: 0; display: grid; gap: var(--s-5); }
+  blockquote p { font-family: var(--font-display); font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem); font-weight: 400; line-height: 1.55; color: var(--fg); }
+  blockquote p:lang(ar) { line-height: 1.8; }
+  footer { display: flex; align-items: center; gap: 12px; font-weight: 500; color: var(--fg-muted); }
+  .mark { inline-size: 32px; block-size: 2px; background: var(--gold-on-ink); }
+</style>

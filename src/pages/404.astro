@@ -1,21 +1,38 @@
 ---
-// Bilingual not-found page (noindex, no hreflang twin).
+// Bilingual not-found page (noindex, no hreflang twin): Arabic first, then English.
 import Base from '../layouts/Base.astro';
-import Hero from '../components/ui/Hero.astro';
-import { content } from '../i18n/content';
-const ar = content.ar.notFound;
-const en = content.en.notFound;
+import { site } from '../i18n/site';
+import { href } from '../i18n/routes';
+import { iconSvg } from '../components/icons';
+const ar = site.ar.notFound;
+const en = site.en.notFound;
 ---
-
-<Base lang="ar" title={`${ar.title} | نيكسدان`} description={ar.text} alternates={false} noindex>
-  <Hero variant="compact" center lang="ar" title={ar.title} lead={ar.text} primary={{ label: ar.back, href: '/' }}>
-    <div class="en" lang="en" dir="ltr">
-      <p><strong>{en.title}</strong> {en.text}</p>
-      <a class="link" href="/en/">{en.back}</a>
+<Base lang="ar" title={ar.title} description={ar.text} alternates={false} noindex>
+  <section class="nf tone-mist tex tex-grid" aria-labelledby="page-title">
+    <div class="wrap-narrow inner">
+      <p class="code" aria-hidden="true" dir="ltr">404</p>
+      <h1 id="page-title">{ar.h1}</h1>
+      <p class="lead">{ar.text}</p>
+      <ul class="links">{ar.links.map((l) => <li><a href={href('ar', l.key)}>{l.label}<Fragment set:html={iconSvg('arrow', 16, 'arrow')} /></a></li>)}</ul>
+      <div class="en" lang="en" dir="ltr">
+        <h2>{en.h1}</h2>
+        <p>{en.text}</p>
+        <ul class="links">{en.links.map((l) => <li><a href={href('en', l.key)}>{l.label}<Fragment set:html={iconSvg('arrow', 16, 'arrow')} /></a></li>)}</ul>
+      </div>
     </div>
-  </Hero>
+  </section>
 </Base>
-
 <style>
-  .en { display: grid; gap: 8px; justify-items: center; margin-block-start: var(--s-6); padding-block-start: var(--s-5); border-block-start: 1px solid var(--line-2); font-size: var(--fs-sm); }
+  .nf { padding-block: clamp(48px, 8vw, 112px); }
+  .inner { display: grid; gap: var(--s-4); justify-items: start; }
+  .code { font-family: var(--font-display); font-weight: 600; font-size: clamp(4rem, 12vw, 7rem); line-height: 1; color: var(--gold-text); }
+  h1 { font-size: var(--fs-h2); }
+  .lead { color: var(--fg-muted); }
+  .links { list-style: none; display: grid; gap: 8px; inline-size: 100%; margin-block-start: var(--s-3); }
+  .links a { display: flex; align-items: center; justify-content: space-between; min-block-size: 56px; padding-inline: 18px; border-radius: var(--r-md); background: var(--paper); box-shadow: inset 0 0 0 1px var(--line), var(--sh-1); color: var(--ink); text-decoration: none; font-weight: 500; }
+  .links :global(.arrow:dir(rtl)) { scale: -1 1; }
+  @media (hover: hover) and (pointer: fine) { .links a:hover { box-shadow: inset 0 0 0 1px var(--line-2), var(--sh-2); } }
+  .en { display: grid; gap: var(--s-3); inline-size: 100%; margin-block-start: var(--s-7); padding-block-start: var(--s-6); border-block-start: 1px solid var(--line-2); }
+  .en h2 { font-size: var(--fs-h3); }
+  .en p { color: var(--fg-muted); }
 </style>

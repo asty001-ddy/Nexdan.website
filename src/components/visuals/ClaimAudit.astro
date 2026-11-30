@@ -1,119 +1,165 @@
 ---
-// Illustrative product screen: one claim checked line by line before submission, with flags.
-// Plays once in view: a sweep passes over the lines and each line resolves to its status.
-// Data shape:
-//   title: string                      screen title, e.g. "Pre-submission check"
-//   claim: { id: string; payer: string; amount: string;
-//            labels: { payer: string; amount: string } }
-//   lines: { text: string; status: 'ok' | 'warn' | 'fail'; note?: string }[]
-//   statusLabels: { ok: string; warn: string; fail: string }   tag text per status
-//   summary: string                    e.g. "2 items to fix before submission"
-//   action: string                     label of the (non-functional) action pill
+// Illustrative product screen: one claim checked line by line before submission. Each flagged
+// line shows its official NPHIES code, the official wording and the fix (the proof).
+// Plays once in view: a sweep passes over the lines and each line resolves to its result.
+// Data: ClaimsAuditData (src/i18n/types.ts).
 import { iconSvg } from '../icons';
-import { shell } from '../../i18n/shell';
-import type { Lang } from '../../i18n/content';
+import type { ClaimsAuditData, Lang } from '../../i18n/types';
 
-type Status = 'ok' | 'warn' | 'fail';
-interface Props {
-  lang: Lang;
-  title: string;
-  claim: { id: string; payer: string; amount: string; labels: { payer: string; amount: string } };
-  lines: { text: string; status: Status; note?: string }[];
-  statusLabels: Record<Status, string>;
-  summary: string;
-  action: string;
-}
-const { lang, title, claim, lines, statusLabels, summary, action } = Astro.props;
-const icon: Record<Status, string> = { ok: 'check', warn: 'alert', fail: 'x' };
-const flagged = lines.filter((l) => l.status !== 'ok').length;
+interface Props { lang: Lang; data: ClaimsAuditData; label?: string | null }
+const { data: d, label } = Astro.props;
+const n = d.lines.length + d.claimFlags.length;
 ---
-<figure class="screen audit" data-live aria-label={`${shell[lang].illustrative}: ${title}`}>
+<figure class="screen audit" data-live aria-label={label ? `${label}: ${d.screenTitle}` : d.screenTitle} style={`--n:${n}`}>
   <div class="screen-bar">
     <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="title">{title}</span>
-    <span class="illus-tag">{shell[lang].illustrative}</span>
+    <span class="title">{d.screenTitle}</span>
+    {label && <span class="illus-tag">{label}</span>}
   </div>
+
   <div class="head">
-    <div class="id-block">
-      <span class="id num" dir="ltr">{claim.id}</span>
-      <span class="tag" lang="en" dir="ltr">NPHIES</span>
+    <div class="id-row">
+      <span class="id num" dir="ltr" translate="no">{d.claimId}</span>
+      <span class="status"><Fragment set:html={iconSvg('alert', 14)} />{d.status}</span>
     </div>
-    <dl>
-      <div><dt>{claim.labels.payer}</dt><dd>{claim.payer}</dd></div>
-      <div><dt>{claim.labels.amount}</dt><dd class="num" dir="auto">{claim.amount}</dd></div>
+    <dl class="meta">
+      {d.header.map((h) => <div><dt>{h.label}</dt><dd>{h.value}</dd></div>)}
     </dl>
+    <div class="dx">
+      <span class="dx-label">{d.diagnosesLabel}</span>
+      <ul>{d.diagnoses.map((x) => <li><code dir="ltr" translate="no">{x.code}</code>{x.text}</li>)}</ul>
+    </div>
   </div>
+
   <div class="list-wrap">
+    <div class="cols" aria-hidden="true">
+      <span>{d.columns.item}</span><span>{d.columns.dx}</span><span>{d.columns.amount}</span><span>{d.columns.result}</span>
+    </div>
     <ol class="lines">
-      {lines.map((l, i) => (
-        <li class:list={['line', `s-${l.status}`]} style={`--i:${i}`}>
-          <span class="ic" aria-hidden="true"><span class="pending"></span><span class="final" set:html={iconSvg(icon[l.status], 14)} /></span>
-          <div class="txt">
-            <p>{l.text}</p>
-            {l.note && <p class="note">{l.note}</p>}
+      {d.lines.map((l, i) => (
+        <li class:list={['line', l.ok ? 's-ok' : 's-fail']} style={`--i:${i}`}>
+          <div class="row">
+            <span class="item">
+              <span class="ic" aria-hidden="true"><span class="pending"></span><span class="final" set:html={iconSvg(l.ok ? 'check' : 'x', 13)} /></span>
+              {l.item}
+            </span>
+            <span class="c-dx"><span class="m-label">{d.columns.dx}: </span><code dir="ltr" translate="no">{l.dx}</code></span>
+            <span class="c-amt num" dir="auto"><span class="m-label">{d.columns.amount}: </span>{l.amount}</span>
+            <span class="c-res">
+              {l.ok ? <span class="tag tag-ok">{l.okText}</span> : <span class="tag tag-fail" dir="ltr" translate="no">{l.flag!.code}</span>}
+            </span>
           </div>
-          <span class:list={['tag', `tag-${l.status}`]}>{statusLabels[l.status]}</span>
+          {l.flag && (
+            <div class="flag">
+              <p class="f-title">{l.flag.title}</p>
+              <p class="f-fix">{l.flag.fix}</p>
+            </div>
+          )}
         </li>
       ))}
     </ol>
+    {d.claimFlags.length > 0 && (
+      <div class="claim-flags">
+        <p class="cf-label">{d.claimFlagsLabel}</p>
+        <ul>
+          {d.claimFlags.map((f, j) => (
+            <li class="line s-warn" style={`--i:${d.lines.length + j}`}>
+              <div class="row cf-row">
+                <span class="item"><span class="ic" aria-hidden="true"><span class="pending"></span><span class="final" set:html={iconSvg('alert', 13)} /></span>{f.title}</span>
+                <span class="c-res"><span class="tag tag-warn" dir="ltr" translate="no">{f.code}</span></span>
+              </div>
+              <div class="flag"><p class="f-fix">{f.fix}</p></div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
     <span class="sweep" aria-hidden="true"></span>
   </div>
-  <div class="foot" style={`--n:${lines.length}`}>
-    <p class="summary"><span class="count num">{flagged}</span>{summary}</p>
-    <span class="action" aria-hidden="true">{action}</span>
+
+  <div class="foot">
+    <dl class="summary">
+      {d.summary.map((s, i) => <div class:list={[{ risk: i === 1 }]}><dt>{s.label}</dt><dd class="num" dir="auto">{s.value}</dd></div>)}
+    </dl>
+    <span class="action" aria-hidden="true"><Fragment set:html={iconSvg('rules', 14)} />{d.action}</span>
   </div>
 </figure>
 
 <style>
   .audit { margin: 0; }
-  .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 18px 20px 14px; }
-  .id-block { display: flex; align-items: center; gap: 10px; }
+  .head { display: grid; gap: 14px; padding: 18px 20px 16px; }
+  .id-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
   .id { font-family: var(--font-display); font-size: 1.125rem; font-weight: 500; letter-spacing: 0.01em; }
-  dl { margin: 0; display: flex; gap: 24px; }
-  dt { font-size: var(--fs-xs); color: var(--slate); }
-  dd { margin: 0; font-size: var(--fs-sm); font-weight: 500; }
+  .status { display: inline-flex; align-items: center; gap: 6px; min-block-size: 28px; padding-inline: 10px; border-radius: var(--r-xs); background: var(--fail-tint); color: var(--fail); font-size: var(--fs-xs); font-weight: 600; }
+  .meta { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px 18px; }
+  dt { font-size: 0.75rem; color: var(--slate); }
+  dd { margin: 0; font-size: var(--fs-xs); font-weight: 500; color: var(--ink); line-height: 1.45; }
+  .dx { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-block-start: 12px; border-block-start: 1px solid var(--line); }
+  .dx-label { font-size: 0.75rem; color: var(--slate); }
+  .dx ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .dx li { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-xs); }
+  code { font-family: var(--font-body); font-size: 0.75rem; font-weight: 600; padding: 2px 6px; border-radius: 4px; background: var(--limestone); color: var(--ink); letter-spacing: 0.01em; }
 
-  .list-wrap { position: relative; overflow: hidden; margin-inline: 12px; border-radius: var(--r-md); background: var(--limestone); }
-  .lines { list-style: none; padding: 6px; display: grid; gap: 4px; }
-  .line {
-    display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: start; gap: 12px;
-    padding: 12px; border-radius: 10px; background: var(--paper); box-shadow: var(--sh-1);
-  }
-  .txt p { font-size: var(--fs-sm); line-height: 1.5; color: var(--ink); }
-  .txt p:lang(ar) { font-size: 0.9375rem; line-height: 1.7; }
-  .note { margin-block-start: 4px; color: var(--slate) !important; font-size: var(--fs-xs) !important; }
-  .line .tag { margin-block-start: 1px; }
-  .ic { position: relative; display: grid; place-items: center; inline-size: 26px; block-size: 26px; }
+  .list-wrap { position: relative; overflow: hidden; margin-inline: 12px; padding: 6px; border-radius: var(--r-md); background: var(--limestone); }
+  .cols { display: none; }
+  .lines, .claim-flags ul { list-style: none; display: grid; gap: 4px; }
+  .line { padding: 12px; border-radius: 10px; background: var(--paper); box-shadow: var(--sh-1); }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; }
+  .item { display: flex; align-items: center; gap: 10px; font-size: var(--fs-sm); font-weight: 500; line-height: 1.45; grid-column: 1; }
+  .c-dx, .c-amt { font-size: var(--fs-xs); color: var(--slate); grid-column: 1; padding-inline-start: 36px; }
+  .c-res { grid-column: 2; grid-row: 1; justify-self: end; }
+  .m-label { color: var(--slate-2); }
+  .flag { margin-block-start: 10px; margin-inline-start: 36px; padding: 10px 12px; border-radius: 8px; background: var(--fail-tint); }
+  .s-warn .flag { background: var(--warn-tint); }
+  .f-title { font-size: var(--fs-xs); font-weight: 600; color: var(--fail); line-height: 1.5; }
+  .f-fix { font-size: var(--fs-xs); color: #4a3a34; line-height: 1.6; }
+  .s-warn .f-fix { color: #5a4a2c; }
+  .claim-flags { margin-block-start: 8px; }
+  .cf-label { font-size: 0.75rem; color: var(--slate); padding: 4px 6px 6px; }
+  .ic { position: relative; flex: none; display: grid; place-items: center; inline-size: 26px; block-size: 26px; }
   .final, .pending { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; }
   .pending { box-shadow: inset 0 0 0 1.5px var(--line-2); opacity: 0; }
   .s-ok .final { background: var(--oasis-tint); color: var(--oasis); }
   .s-warn .final { background: var(--warn-tint); color: var(--warn); }
   .s-fail .final { background: var(--fail-tint); color: var(--fail); }
   .s-fail { box-shadow: 0 0 0 1px rgb(176 40 31 / 0.22), 0 1px 2px rgb(176 40 31 / 0.08); }
-
   .sweep { display: none; }
-  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px 18px; }
-  .summary { display: flex; align-items: center; gap: 10px; font-size: var(--fs-sm); font-weight: 500; }
-  .count { display: grid; place-items: center; min-inline-size: 26px; block-size: 26px; padding-inline: 6px; border-radius: var(--r-pill); background: var(--fail); color: #fff; font-size: var(--fs-xs); }
-  .action { display: inline-flex; align-items: center; min-block-size: 36px; padding-inline: 14px; border-radius: var(--r-sm); background: var(--ink); color: #fff; font-size: var(--fs-xs); font-weight: 500; }
+
+  @media (min-width: 620px) {
+    .cols { display: grid; grid-template-columns: minmax(0, 1fr) 84px 96px 96px; gap: 12px; padding: 6px 12px 8px; font-size: 0.75rem; color: var(--slate); }
+    .cols span:nth-child(n + 3) { text-align: end; }
+    .lines .row { grid-template-columns: minmax(0, 1fr) 84px 96px 96px; gap: 12px; }
+    .lines .c-dx, .lines .c-amt { grid-column: auto; padding: 0; }
+    .lines .c-amt { text-align: end; color: var(--ink); font-size: var(--fs-sm); }
+    .lines .c-res { grid-column: auto; grid-row: auto; }
+    .m-label { display: none; }
+  }
+
+  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 20px 18px; }
+  .summary { margin: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+  .summary dd { font-size: var(--fs-sm); font-weight: 600; }
+  .summary .risk dd { color: var(--fail); }
+  .action { display: inline-flex; align-items: center; gap: 6px; min-block-size: 36px; padding-inline: 14px; border-radius: var(--r-sm); background: var(--ink); color: #fff; font-size: var(--fs-xs); font-weight: 500; }
 
   /* ---- Play once ---- */
   :global(.live-ready) .audit:not(.is-live) .line { opacity: 0.45; }
-  :global(.live-ready) .audit:not(.is-live) .final, :global(.live-ready) .audit:not(.is-live) .line .tag { opacity: 0; }
+  :global(.live-ready) .audit:not(.is-live) .final, :global(.live-ready) .audit:not(.is-live) .c-res, :global(.live-ready) .audit:not(.is-live) .flag { opacity: 0; }
   :global(.live-ready) .audit:not(.is-live) .pending { opacity: 1; }
   :global(.live-ready) .audit:not(.is-live) .foot > * { opacity: 0; }
   .audit:global(.is-live) .sweep {
     display: block; position: absolute; inset: 0; pointer-events: none;
     background: linear-gradient(to bottom, transparent 80%, rgb(30 107 92 / 0.10) 97%, var(--oasis) 100%);
-    animation: sweep calc(var(--t-story) + 500ms) var(--ease-in-out) 250ms both;
+    animation: sweep 1500ms var(--ease-in-out) 250ms both;
   }
-  .audit:global(.is-live) .line { animation: line-in 360ms var(--ease-out) both; animation-delay: calc(400ms + var(--i) * 190ms); }
-  .audit:global(.is-live) .pending { animation: fade-out 200ms ease both; animation-delay: calc(400ms + var(--i) * 190ms); }
-  .audit:global(.is-live) .final, .audit:global(.is-live) .line .tag { animation: pop 320ms var(--ease-out) both; animation-delay: calc(480ms + var(--i) * 190ms); }
-  .audit:global(.is-live) .foot > * { animation: rise 360ms var(--ease-out) both; animation-delay: calc(600ms + var(--n) * 190ms); }
+  .audit:global(.is-live) .line { animation: line-in 360ms var(--ease-out) both; animation-delay: calc(400ms + var(--i) * 220ms); }
+  .audit:global(.is-live) .pending { animation: fade-out 200ms ease both; animation-delay: calc(400ms + var(--i) * 220ms); }
+  .audit:global(.is-live) .final, .audit:global(.is-live) .c-res { animation: pop 320ms var(--ease-out) both; animation-delay: calc(480ms + var(--i) * 220ms); }
+  .audit:global(.is-live) .flag { animation: fade 300ms ease both; animation-delay: calc(560ms + var(--i) * 220ms); }
+  .audit:global(.is-live) .foot > * { animation: rise 360ms var(--ease-out) both; animation-delay: calc(700ms + var(--n) * 220ms); }
   @keyframes sweep { 0% { transform: translateY(-100%); opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(0); opacity: 0; } }
   @keyframes line-in { from { opacity: 0.45; } to { opacity: 1; } }
   @keyframes fade-out { to { opacity: 0; } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
   @keyframes pop { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
   @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 </style>

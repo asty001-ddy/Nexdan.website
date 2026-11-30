@@ -1,0 +1,19 @@
+---
+// FAQ section. FAQPage structured data is added by the page (Base jsonLd), from the same items.
+import Shell from './Shell.astro';
+import Faq from '../ui/Faq.astro';
+import type { FaqSection } from '../../i18n/types';
+interface Props { s: FaqSection; tone?: 'white' | 'mist' | 'sand'; layout?: 'side' | 'stack' }
+const { s, tone = 'white', layout = 'side' } = Astro.props;
+---
+<Shell id={s.id} tone={tone}>
+  <div class:list={['faq-wrap', layout]}>
+    <h2 id={`${s.id}-title`}>{s.heading}</h2>
+    <Faq items={s.items.map((i) => ({ q: i.q, a: i.a.replace(/&/g, '&amp;').replace(/</g, '&lt;') }))} id={`${s.id}-list`} />
+  </div>
+</Shell>
+<style>
+  .faq-wrap { display: grid; gap: var(--s-6); }
+  @media (min-width: 1000px) { .side { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: var(--s-9); align-items: start; } .side h2 { position: sticky; inset-block-start: 110px; } }
+  h2 { max-inline-size: 16ch; }
+</style>

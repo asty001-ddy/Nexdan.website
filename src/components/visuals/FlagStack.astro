@@ -1,0 +1,47 @@
+---
+// Claims hero visual: the flags from the illustrative audit, stacked as layered cards on a
+// sand stage. Each shows its official NPHIES code and wording. Labelled illustrative.
+// Data: the claims audit data (flagged lines and claim-level flags).
+import { iconSvg } from '../icons';
+import type { ClaimsAuditData } from '../../i18n/types';
+interface Props { data: ClaimsAuditData; label: string }
+const { data: d, label } = Astro.props;
+const flags = [
+  ...d.lines.filter((l) => l.flag).map((l) => ({ ...l.flag!, item: `${l.item} · ${l.amount}`, tone: 'fail' })),
+  ...d.claimFlags.map((f) => ({ ...f, item: d.claimFlagsLabel, tone: 'warn' })),
+];
+---
+<div class="stage flags" data-live>
+  <div class="card head">
+    <span class="id num" dir="ltr" translate="no">{d.claimId}</span>
+    <span class="status"><Fragment set:html={iconSvg('alert', 14)} />{d.status}</span>
+  </div>
+  <ol>
+    {flags.map((f, i) => (
+      <li class:list={['card', 'flag', `t-${f.tone}`]} style={`--i:${i}`}>
+        <div class="f-top"><code dir="ltr" translate="no">{f.code}</code><span class="item">{f.item}</span></div>
+        <p class="f-title">{f.title}</p>
+      </li>
+    ))}
+  </ol>
+  <span class="illus-tag tagpos">{label}</span>
+</div>
+<style>
+  .flags { display: grid; gap: 10px; }
+  .card { position: relative; border-radius: var(--r-md); background: var(--paper); box-shadow: var(--sh-2); color: var(--ink); }
+  .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; }
+  .id { font-family: var(--font-display); font-weight: 500; }
+  .status { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--r-xs); background: var(--fail-tint); color: var(--fail); font-size: var(--fs-xs); font-weight: 600; }
+  ol { list-style: none; display: grid; gap: 10px; }
+  .flag { padding: 14px 16px; margin-inline-start: calc(var(--i) * 18px); box-shadow: var(--sh-3); }
+  .f-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-block-end: 6px; }
+  code { font-family: var(--font-body); font-size: var(--fs-xs); font-weight: 700; padding: 3px 8px; border-radius: var(--r-xs); background: var(--fail); color: #fff; }
+  .t-warn code { background: var(--warn); }
+  .item { font-size: var(--fs-xs); color: var(--slate); }
+  .f-title { font-size: var(--fs-sm); font-weight: 500; line-height: 1.5; }
+  .tagpos { justify-self: end; margin-block-start: 4px; }
+  @media (max-width: 560px) { .flag { margin-inline-start: calc(var(--i) * 8px); } }
+  :global(.live-ready) .flags:not(.is-live) .flag { opacity: 0; transform: translateY(10px); }
+  .flags:global(.is-live) .flag { animation: drop 420ms var(--ease-out) both; animation-delay: calc(250ms + var(--i) * 260ms); }
+  @keyframes drop { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+</style>

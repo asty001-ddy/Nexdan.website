@@ -1,6 +1,6 @@
 // One table of every page and its Arabic and English path. The header, footer, canonical
 // and hreflang tags all read from here, so a page is renamed in one place.
-import type { Lang } from './content';
+import type { Lang } from './types';
 
 export const routes = {
   home: { ar: '/', en: '/en/' },

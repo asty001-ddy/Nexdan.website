@@ -1,0 +1,70 @@
+---
+// Header for long documents (the guide, the privacy notice): breadcrumb, h1, lead, dates and
+// author, optional key points and a table of contents. Used instead of a hero.
+import Breadcrumb from '../ui/Breadcrumb.astro';
+import Cite from './Cite.astro';
+import type { Lang, Source } from '../../i18n/types';
+interface Props {
+  lang: Lang;
+  crumbs: { label: string; href: string }[];
+  h1: string;
+  lead?: string;
+  meta: { label: string; value: string; date?: boolean }[];
+  takeaways?: { heading: string; items: { text: string; cite?: Source }[] };
+  toc?: { label: string; items: { id: string; text: string }[] };
+}
+const { lang, crumbs, h1, lead, meta, takeaways, toc } = Astro.props;
+---
+<header class="doc-head tone-mist tex tex-grid">
+  <div class="wrap inner">
+    <div class="main">
+      <Breadcrumb lang={lang} items={crumbs} />
+      <h1 id="page-title">{h1}</h1>
+      {lead && <p class="lead">{lead}</p>}
+      <dl class="meta">
+        {meta.map((m) => <div><dt>{m.label}</dt><dd>{m.date ? <time datetime={m.value} dir="ltr">{m.value}</time> : m.value}</dd></div>)}
+      </dl>
+    </div>
+    {(takeaways || toc) && (
+      <div class="side">
+        {takeaways && (
+          <section class="take" aria-labelledby="takeaways-title">
+            <h2 id="takeaways-title">{takeaways.heading}</h2>
+            <ul>{takeaways.items.map((t) => <li><p>{t.text}</p>{t.cite && <Cite lang={lang} items={[t.cite]} />}</li>)}</ul>
+          </section>
+        )}
+      </div>
+    )}
+  </div>
+  {toc && (
+    <nav class="wrap toc" aria-label={toc.label}>
+      <p class="toc-label">{toc.label}</p>
+      <ol>{toc.items.map((t) => <li><a href={`#${t.id}`}>{t.text}</a></li>)}</ol>
+    </nav>
+  )}
+</header>
+<style>
+  .doc-head { padding-block: clamp(32px, 4vw, 56px) clamp(40px, 5vw, 64px); border-block-end: 1px solid var(--line); --tex-x: 85%; }
+  .doc-head:dir(rtl) { --tex-x: 15%; }
+  .inner { display: grid; gap: var(--s-7); }
+  @media (min-width: 1040px) { .inner { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; } }
+  .main { display: grid; gap: var(--s-4); align-content: start; }
+  h1 { font-size: var(--fs-h2); max-inline-size: 24ch; }
+  .lead { color: var(--fg-muted); }
+  .meta { margin: var(--s-2) 0 0; display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); }
+  dt { font-size: var(--fs-xs); color: var(--fg-muted); }
+  dd { margin: 0; font-weight: 500; font-size: var(--fs-sm); }
+  .take { padding: clamp(20px, 3vw, 28px); border-radius: var(--r-lg); background: var(--paper); box-shadow: var(--sh-2); }
+  .take h2 { font-size: var(--fs-h4); font-weight: 600; margin-block-end: var(--s-3); }
+  .take ul { list-style: none; display: grid; gap: 12px; }
+  .take li { position: relative; padding-inline-start: 18px; font-size: var(--fs-sm); line-height: 1.6; }
+  .take li:lang(ar) { font-size: 1rem; }
+  .take li::before { content: ''; position: absolute; inset-inline-start: 0; inset-block-start: 0.65em; inline-size: 7px; block-size: 7px; border-radius: 50%; background: var(--oasis); }
+  .take :global(.cite) { margin-block-start: 2px; }
+  .toc { margin-block-start: var(--s-7); padding-block-start: var(--s-5); border-block-start: 1px solid var(--line-2); }
+  .toc-label { font-size: var(--fs-sm); font-weight: 600; margin-block-end: var(--s-3); }
+  .toc ol { display: grid; gap: 4px 32px; padding-inline-start: 1.4em; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); font-size: var(--fs-sm); }
+  .toc ol:lang(ar) { font-size: 1rem; }
+  .toc li::marker { color: var(--fg-muted); font-variant-numeric: tabular-nums; }
+  .toc a { display: inline-block; padding-block: 6px; color: var(--fg); text-underline-offset: 4px; text-decoration-color: var(--link-line); }
+</style>

@@ -1,0 +1,43 @@
+---
+// A list of internal links with short descriptions (guides index, thank-you page).
+import Shell from './Shell.astro';
+import SectionHead from './SectionHead.astro';
+import { iconSvg } from '../icons';
+import { href } from '../../i18n/routes';
+import type { LinkListSection, Lang } from '../../i18n/types';
+interface Props { s: LinkListSection; lang: Lang; tone?: 'white' | 'mist' | 'sand'; showHeading?: boolean }
+const { s, lang, tone = 'white', showHeading = true } = Astro.props;
+---
+<Shell id={s.id} tone={tone} labelled={showHeading}>
+  {showHeading ? <SectionHead id={s.id} heading={s.heading} intro={s.intro} /> : <h2 class="visually-hidden">{s.heading}</h2>}
+  <ul class="ll">
+    {s.items.map((it) => (
+      <li>
+        <a href={href(lang, it.to)}>
+          <span class="t">{it.title}</span>
+          <span class="x">{it.text}</span>
+          {it.meta && <span class="m">{it.meta}</span>}
+          <span class="go" set:html={iconSvg('arrow', 20, 'arrow')} />
+        </a>
+      </li>
+    ))}
+  </ul>
+</Shell>
+<style>
+  .ll { list-style: none; display: grid; gap: var(--s-4); }
+  .ll a {
+    position: relative; display: grid; gap: 6px; padding: clamp(20px, 3vw, 32px); padding-inline-end: 72px; border-radius: var(--r-lg);
+    background: var(--surface); box-shadow: inset 0 0 0 1px var(--rule), var(--sh-1); color: var(--fg); text-decoration: none;
+    transition: box-shadow var(--t-ui) ease, transform var(--t-press) var(--ease-out);
+  }
+  .ll a:active { transform: scale(0.995); }
+  .t { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 500; line-height: 1.35; max-inline-size: 40ch; }
+  .x { color: var(--fg-muted); max-inline-size: 64ch; }
+  .m { font-size: var(--fs-xs); color: var(--fg-faint); }
+  .go { position: absolute; inset-inline-end: 28px; inset-block-start: 50%; translate: 0 -50%; display: grid; place-items: center; inline-size: 40px; block-size: 40px; border-radius: 50%; background: var(--surface-2); transition: background-color var(--t-ui) ease, color var(--t-ui) ease; }
+  .go :global(.arrow:dir(rtl)) { scale: -1 1; }
+  @media (hover: hover) and (pointer: fine) {
+    .ll a:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 18%, transparent), var(--sh-2); }
+    .ll a:hover .go { background: var(--ink); color: #fff; }
+  }
+</style>

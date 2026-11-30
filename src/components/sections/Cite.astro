@@ -1,0 +1,19 @@
+---
+// Small source links after a paragraph, list, table or figure. Always visible.
+import { site } from '../../i18n/site';
+import type { Lang, Source } from '../../i18n/types';
+interface Props { lang: Lang; items: Source[]; label?: 'source' | 'sources' }
+const { lang, items } = Astro.props;
+const t = site[lang].labels;
+---
+{items.length > 0 && (
+  <p class="source cite">
+    {items.length > 1 ? t.sources : t.source}:{' '}
+    {items.map((s, i) => (
+      <>{i > 0 && <span aria-hidden="true">{lang === 'ar' ? '، ' : '; '}</span>}<a href={s.url} rel="noopener" target="_blank">{s.label}<span class="visually-hidden"> ({t.externalLink})</span></a></>
+    ))}
+  </p>
+)}
+<style>
+  .cite { margin-block-start: 8px; }
+</style>

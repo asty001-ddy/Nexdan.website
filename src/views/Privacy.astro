@@ -1,0 +1,18 @@
+---
+// Privacy notice (draft for lawyer review): a document header with the last-updated date, then
+// the sections at reading width.
+import PageView from '../components/PageView.astro';
+import DocHeader from '../components/sections/DocHeader.astro';
+import { page } from '../i18n/pages/privacy';
+import { routes } from '../i18n/routes';
+import type { Lang } from '../i18n/types';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = page[lang];
+const opts: Record<string, Record<string, unknown>> = {};
+for (const s of d.sections) opts[s.id] = { layout: 'article', tone: 'white', width: 'narrow', pad: 'tight' };
+---
+<PageView lang={lang} route="privacy" data={d} hero="none" opts={opts}>
+  <DocHeader slot="before" lang={lang} crumbs={[{ label: d.breadcrumb, href: routes.privacy[lang] }]} h1={d.h1}
+    meta={[{ label: d.lastUpdatedLabel, value: d.lastUpdated, date: true }]} />
+</PageView>

@@ -1,0 +1,24 @@
+---
+// AI receptionist: focus hero, the call transcript beside its heading (#call), problem on
+// limestone, capabilities as a plain list, the missed-calls calculator, the after-hours pilot,
+// FAQ, ink CTA.
+import PageView from '../components/PageView.astro';
+import { page } from '../i18n/pages/receptionist';
+import { site } from '../i18n/site';
+import { serviceLd } from '../lib/schema';
+import type { Lang } from '../i18n/types';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = page[lang];
+---
+<PageView lang={lang} route="receptionist" data={d} hero="focus" parents={[{ key: 'agents', label: site[lang].nav.agents.label }]}
+  jsonLd={[serviceLd(lang, 'receptionist', d.productName, d.meta.description, lang === 'ar' ? 'موظف استقبال بالذكاء الاصطناعي للعيادات' : 'AI voice and WhatsApp receptionist for clinics')]}
+  opts={{
+    call: { layout: 'split', tone: 'white', texture: ['light'], pad: 'flush-top' },
+    problem: { tone: 'mist' },
+    capabilities: { layout: 'list', cols: 3, icons: ['phone', 'calendar', 'chat', 'people', 'doc'], tone: 'white' },
+    calculator: { layout: 'wide', tone: 'white' },
+    pilot: { tone: 'white' },
+    faq: { tone: 'mist' },
+    cta: { tone: 'ink' },
+  }} />

@@ -1,0 +1,417 @@
+// Shared copy for the whole site: nav, footer, CTAs, form, 404 and small labels.
+// Arabic is written first; English is adapted from it. Both have identical keys
+// (enforced by `satisfies Bilingual<SiteCopy>`).
+//
+// Finova Solutions is deliberately absent here, footer included. It appears only in pages/about.ts.
+import type { Bilingual } from './types';
+import type { RouteKey } from './routes';
+
+/**
+ * Offer terms used in copy across pages. These are PROPOSALS awaiting owner confirmation
+ * (see /home/claude/nexdan-work/content-notes.md). Change them here and every page follows.
+ */
+export const terms = {
+  /** Maximum number of recently rejected claims in the free review sample. */
+  reviewSampleMax: 100,
+  /** Working days from receiving a complete de-identified file to the findings call. */
+  reviewTurnaroundDays: 5,
+  /** Reply to a website request. */
+  responseWorkingDays: 1,
+  /** Length of the first call. */
+  firstCallMinutes: 30,
+  /** Months a single-branch pilot runs. */
+  pilotMonths: 3,
+} as const;
+
+export const contactEmail = 'info@nexdan.sa';
+export const siteUrl = 'https://nexdan.sa';
+
+export interface NavLink {
+  key: RouteKey;
+  label: string;
+  text?: string;
+}
+
+export interface SiteCopy {
+  brand: string;
+  brandLatin: string;
+  fullName: string;
+  /** The single entity description. Reuse verbatim in footer, Organization schema, llms.txt, About and directories. */
+  orgDescription: string;
+  tagline: string;
+  skip: string;
+  nav: {
+    label: string;
+    menu: string;
+    close: string;
+    claims: NavLink;
+    agents: NavLink & { overview: string; items: NavLink[] };
+    solutions: NavLink;
+    why: NavLink;
+    about: NavLink;
+  };
+  cta: {
+    primary: string;
+    claims: string;
+    guide: string;
+    contact: string;
+  };
+  langSwitch: { label: string; title: string; lang: 'ar' | 'en'; hreflang: string };
+  breadcrumb: { label: string; home: string };
+  footer: {
+    columns: { title: string; links: NavLink[] }[];
+    contactTitle: string;
+    email: string;
+    emailNote: string;
+    rights: string;
+    jurisdiction: string;
+  };
+  labels: {
+    illustrative: string;
+    illustrativeScreen: string;
+    exampleValue: string;
+    source: string;
+    sources: string;
+    lastReviewed: string;
+    officialText: string;
+    currency: string;
+    perMonth: string;
+    perYear: string;
+    externalLink: string;
+  };
+  form: {
+    name: { label: string; placeholder: string; autocomplete: string };
+    org: { label: string; placeholder: string; autocomplete: string };
+    role: { label: string; placeholder: string; autocomplete: string };
+    email: { label: string; placeholder: string; autocomplete: string; hint: string };
+    phone: { label: string; placeholder: string; autocomplete: string; hint: string };
+    interest: { label: string; placeholder: string; options: { value: string; label: string }[] };
+    message: { label: string; placeholder: string };
+    optional: string;
+    required: string;
+    honeypot: string;
+    privacyLine: string;
+    privacyLinkLabel: string;
+    sending: string;
+    success: string;
+    errors: {
+      summary: string;
+      required: string;
+      email: string;
+      phone: string;
+      tooLong: string;
+      network: string;
+    };
+    mailtoLead: string;
+    mailtoSubject: string;
+  };
+  notFound: {
+    title: string;
+    h1: string;
+    text: string;
+    links: NavLink[];
+  };
+}
+
+export const site = {
+  ar: {
+    brand: 'نيكسدان',
+    brandLatin: 'NEXDAN',
+    fullName: 'Next Digital Advancement Network',
+    orgDescription:
+      'نيكسدان شركة سعودية بقيادة أطباء سعوديين، تبني ذكاءً اصطناعياً يراجع مطالبات التأمين الطبي وفق قواعد نفيس قبل رفعها، ووكلاء أذكياء للمهام الإدارية في العيادات، وحلول أعمال متوافقة مع متطلبات زاتكا.',
+    tagline: 'ذكاء اصطناعي سعودي للمنشآت الصحية والأعمال',
+    skip: 'انتقل إلى المحتوى الرئيسي',
+    nav: {
+      label: 'القائمة الرئيسية',
+      menu: 'القائمة',
+      close: 'إغلاق القائمة',
+      claims: { key: 'claims', label: 'المطالبات' },
+      agents: {
+        key: 'agents',
+        label: 'الوكلاء الأذكياء',
+        overview: 'كل الوكلاء الأذكياء',
+        items: [
+          { key: 'receptionist', label: 'موظف الاستقبال الذكي', text: 'يرد على المكالمات وواتساب ويحجز المواعيد' },
+          { key: 'documentation', label: 'مساعد التوثيق الطبي', text: 'يكتب مسودة ملاحظة الزيارة ليراجعها الطبيب' },
+          { key: 'followUp', label: 'المتابعة والتذكير', text: 'يذكّر المرضى بمواعيدهم ويراجع جودة المكالمات' },
+        ],
+      },
+      solutions: { key: 'solutions', label: 'حلول الأعمال' },
+      why: { key: 'saudiAi', label: 'لماذا نيكسدان' },
+      about: { key: 'about', label: 'من نحن' },
+    },
+    cta: {
+      primary: 'اطلب عرضاً تجريبياً',
+      claims: 'اطلب مراجعة مجانية لمطالباتك',
+      guide: 'اقرأ دليل أسباب رفض المطالبات',
+      contact: 'تواصل معنا',
+    },
+    langSwitch: { label: 'EN', title: 'English', lang: 'en', hreflang: 'en' },
+    breadcrumb: { label: 'مسار التصفح', home: 'الرئيسية' },
+    footer: {
+      columns: [
+        {
+          title: 'المنتجات',
+          links: [
+            { key: 'claims', label: 'فحص المطالبات قبل الرفع' },
+            { key: 'receptionist', label: 'موظف الاستقبال الذكي' },
+            { key: 'documentation', label: 'مساعد التوثيق الطبي' },
+            { key: 'followUp', label: 'المتابعة والتذكير' },
+            { key: 'solutions', label: 'حلول الأعمال' },
+          ],
+        },
+        {
+          title: 'الشركة',
+          links: [
+            { key: 'saudiAi', label: 'لماذا نيكسدان' },
+            { key: 'trust', label: 'الأمان والامتثال' },
+            { key: 'about', label: 'من نحن' },
+            { key: 'contact', label: 'اطلب عرضاً تجريبياً' },
+          ],
+        },
+        {
+          title: 'الأدلة',
+          links: [
+            { key: 'guideRejections', label: 'لماذا تُرفض مطالبات نفيس' },
+            { key: 'guides', label: 'كل الأدلة' },
+          ],
+        },
+        {
+          title: 'السياسات',
+          links: [{ key: 'privacy', label: 'إشعار الخصوصية' }],
+        },
+      ],
+      contactTitle: 'راسلنا',
+      email: contactEmail,
+      emailNote: 'نرد على الرسائل خلال يوم عمل واحد.',
+      rights: '© {year} نيكسدان. جميع الحقوق محفوظة.',
+      jurisdiction: 'شركة سعودية تخدم المنشآت في المملكة العربية السعودية.',
+    },
+    labels: {
+      illustrative: 'مثال توضيحي',
+      illustrativeScreen: 'شاشة توضيحية',
+      exampleValue: 'قيمة على سبيل المثال',
+      source: 'المصدر',
+      sources: 'المصادر',
+      lastReviewed: 'آخر مراجعة',
+      officialText: 'النص الرسمي',
+      currency: 'ريال',
+      perMonth: 'شهرياً',
+      perYear: 'سنوياً',
+      externalLink: 'يفتح في نافذة جديدة',
+    },
+    form: {
+      name: { label: 'الاسم', placeholder: 'مثال: نورة العتيبي', autocomplete: 'name' },
+      org: { label: 'اسم المنشأة', placeholder: 'مثال: مجمع طبي في الرياض', autocomplete: 'organization' },
+      role: { label: 'المسمى الوظيفي', placeholder: 'مثال: مدير دورة الإيرادات', autocomplete: 'organization-title' },
+      email: {
+        label: 'البريد الإلكتروني للعمل',
+        placeholder: 'name@clinic.sa',
+        autocomplete: 'email',
+        hint: 'نرسل الرد على هذا البريد.',
+      },
+      phone: {
+        label: 'رقم الجوال',
+        placeholder: '05XXXXXXXX',
+        autocomplete: 'tel',
+        hint: 'لا نتصل إلا إذا أخبرتنا أن الاتصال أنسب لك.',
+      },
+      interest: {
+        label: 'بماذا تودّ أن نبدأ؟',
+        placeholder: 'اختر واحداً',
+        options: [
+          { value: 'claims-review', label: 'مراجعة مجانية للمطالبات المرفوضة' },
+          { value: 'receptionist', label: 'موظف الاستقبال الذكي' },
+          { value: 'documentation', label: 'مساعد التوثيق الطبي' },
+          { value: 'follow-up', label: 'المتابعة والتذكير ومراجعة المكالمات' },
+          { value: 'solutions', label: 'الفوترة الإلكترونية أو حلول الأعمال' },
+          { value: 'other', label: 'أمر آخر' },
+        ],
+      },
+      message: {
+        label: 'رسالتك',
+        placeholder: 'مثال: لدينا 3 فروع، وأغلب المطالبات المرفوضة عندنا سببها الموافقة المسبقة.',
+      },
+      optional: 'اختياري',
+      required: 'مطلوب',
+      honeypot: 'اترك هذا الحقل فارغاً',
+      privacyLine: 'نستخدم بياناتك للرد على طلبك فقط، ولا نشاركها لأغراض تسويقية. لا ترسل بيانات مرضى عبر هذا النموذج.',
+      privacyLinkLabel: 'اقرأ إشعار الخصوصية',
+      sending: 'جارٍ الإرسال',
+      success: 'استلمنا طلبك، وسنرد على بريدك خلال يوم عمل واحد.',
+      errors: {
+        summary: 'راجع الحقول المحددة ثم أرسل الطلب مرة أخرى.',
+        required: 'هذا الحقل مطلوب.',
+        email: 'اكتب بريداً إلكترونياً صحيحاً، مثل name@clinic.sa',
+        phone: 'اكتب رقم الجوال بالأرقام فقط، مثل 0501234567 أو ‎+966501234567',
+        tooLong: 'النص أطول من الحد المسموح، فاختصره قليلاً.',
+        network: 'تعذّر إرسال الطلب بسبب مشكلة في الاتصال. بياناتك محفوظة في النموذج، فأعد المحاولة أو راسلنا على info@nexdan.sa',
+      },
+      mailtoLead: 'إن كنت تفضّل البريد الإلكتروني، راسلنا على',
+      mailtoSubject: 'طلب عرض تجريبي من موقع نيكسدان',
+    },
+    notFound: {
+      title: 'الصفحة غير موجودة | نيكسدان',
+      h1: 'لم نجد هذه الصفحة',
+      text: 'ربما تغيّر الرابط أو حُذفت الصفحة. قد تجد ما تبحث عنه هنا:',
+      links: [
+        { key: 'home', label: 'الرئيسية' },
+        { key: 'claims', label: 'فحص المطالبات قبل الرفع' },
+        { key: 'agents', label: 'الوكلاء الأذكياء' },
+        { key: 'contact', label: 'اطلب عرضاً تجريبياً' },
+      ],
+    },
+  },
+  en: {
+    brand: 'NEXDAN',
+    brandLatin: 'NEXDAN',
+    fullName: 'Next Digital Advancement Network',
+    orgDescription:
+      'NEXDAN is a Saudi company led by Saudi doctors that builds AI to check medical insurance claims against NPHIES rules before submission, administrative AI agents for clinics, and ZATCA-aligned business solutions.',
+    tagline: 'Saudi AI for healthcare providers and business',
+    skip: 'Skip to content',
+    nav: {
+      label: 'Main navigation',
+      menu: 'Menu',
+      close: 'Close menu',
+      claims: { key: 'claims', label: 'Claims' },
+      agents: {
+        key: 'agents',
+        label: 'AI agents',
+        overview: 'All AI agents',
+        items: [
+          { key: 'receptionist', label: 'AI receptionist', text: 'Answers calls and WhatsApp, and books appointments' },
+          { key: 'documentation', label: 'Documentation assistant', text: 'Drafts the visit note for the doctor to review' },
+          { key: 'followUp', label: 'Follow-up and reminders', text: 'Reminds patients and reviews call quality' },
+        ],
+      },
+      solutions: { key: 'solutions', label: 'Business solutions' },
+      why: { key: 'saudiAi', label: 'Why NEXDAN' },
+      about: { key: 'about', label: 'About' },
+    },
+    cta: {
+      primary: 'Request a demo',
+      claims: 'Request a free claims review',
+      guide: 'Read the claim rejections guide',
+      contact: 'Contact us',
+    },
+    langSwitch: { label: 'ع', title: 'العربية', lang: 'ar', hreflang: 'ar-SA' },
+    breadcrumb: { label: 'Breadcrumb', home: 'Home' },
+    footer: {
+      columns: [
+        {
+          title: 'Products',
+          links: [
+            { key: 'claims', label: 'Pre-submission claims check' },
+            { key: 'receptionist', label: 'AI receptionist' },
+            { key: 'documentation', label: 'Documentation assistant' },
+            { key: 'followUp', label: 'Follow-up and reminders' },
+            { key: 'solutions', label: 'Business solutions' },
+          ],
+        },
+        {
+          title: 'Company',
+          links: [
+            { key: 'saudiAi', label: 'Why NEXDAN' },
+            { key: 'trust', label: 'Security and compliance' },
+            { key: 'about', label: 'About' },
+            { key: 'contact', label: 'Request a demo' },
+          ],
+        },
+        {
+          title: 'Resources',
+          links: [
+            { key: 'guideRejections', label: 'Why NPHIES claims are rejected' },
+            { key: 'guides', label: 'All guides' },
+          ],
+        },
+        {
+          title: 'Legal',
+          links: [{ key: 'privacy', label: 'Privacy notice' }],
+        },
+      ],
+      contactTitle: 'Email us',
+      email: contactEmail,
+      emailNote: 'We reply within one working day.',
+      rights: '© {year} NEXDAN. All rights reserved.',
+      jurisdiction: 'A Saudi company serving organisations in the Kingdom of Saudi Arabia.',
+    },
+    labels: {
+      illustrative: 'Illustrative example',
+      illustrativeScreen: 'Illustrative screen',
+      exampleValue: 'Example value',
+      source: 'Source',
+      sources: 'Sources',
+      lastReviewed: 'Last reviewed',
+      officialText: 'Official wording',
+      currency: 'SAR',
+      perMonth: 'per month',
+      perYear: 'per year',
+      externalLink: 'opens in a new tab',
+    },
+    form: {
+      name: { label: 'Name', placeholder: 'e.g. Noura Al-Otaibi', autocomplete: 'name' },
+      org: { label: 'Clinic or company', placeholder: 'e.g. a medical complex in Riyadh', autocomplete: 'organization' },
+      role: { label: 'Job title', placeholder: 'e.g. Revenue cycle manager', autocomplete: 'organization-title' },
+      email: {
+        label: 'Work email',
+        placeholder: 'name@clinic.sa',
+        autocomplete: 'email',
+        hint: 'We reply to this address.',
+      },
+      phone: {
+        label: 'Mobile number',
+        placeholder: '05XXXXXXXX',
+        autocomplete: 'tel',
+        hint: 'We only call if you tell us a call suits you better.',
+      },
+      interest: {
+        label: 'What would you like to start with?',
+        placeholder: 'Choose one',
+        options: [
+          { value: 'claims-review', label: 'Free review of rejected claims' },
+          { value: 'receptionist', label: 'AI receptionist' },
+          { value: 'documentation', label: 'Documentation assistant' },
+          { value: 'follow-up', label: 'Follow-up, reminders and call review' },
+          { value: 'solutions', label: 'E-invoicing or business solutions' },
+          { value: 'other', label: 'Something else' },
+        ],
+      },
+      message: {
+        label: 'Message',
+        placeholder: 'e.g. We have 3 branches, and most of our rejections are about prior authorisation.',
+      },
+      optional: 'optional',
+      required: 'required',
+      honeypot: 'Leave this field empty',
+      privacyLine: 'We use your details only to reply to your request and never share them for marketing. Please do not send patient data through this form.',
+      privacyLinkLabel: 'Read the privacy notice',
+      sending: 'Sending',
+      success: 'Your request has arrived. We will reply to your email within one working day.',
+      errors: {
+        summary: 'Check the highlighted fields and send again.',
+        required: 'This field is required.',
+        email: 'Enter a valid email address, such as name@clinic.sa',
+        phone: 'Enter the mobile number in digits only, such as 0501234567 or +966501234567',
+        tooLong: 'This is longer than allowed. Please shorten it.',
+        network: 'Your request did not arrive because of a connection problem. Your details are still in the form; try again or email info@nexdan.sa',
+      },
+      mailtoLead: 'Prefer email? Write to',
+      mailtoSubject: 'Demo request from the NEXDAN website',
+    },
+    notFound: {
+      title: 'Page not found | NEXDAN',
+      h1: 'We could not find this page',
+      text: 'The link may have changed or the page may have been removed. These are the pages most people look for:',
+      links: [
+        { key: 'home', label: 'Home' },
+        { key: 'claims', label: 'Pre-submission claims check' },
+        { key: 'agents', label: 'AI agents' },
+        { key: 'contact', label: 'Request a demo' },
+      ],
+    },
+  },
+} satisfies Bilingual<SiteCopy>;
+
+export type Site = SiteCopy;

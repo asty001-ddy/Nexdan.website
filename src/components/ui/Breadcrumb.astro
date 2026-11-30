@@ -1,15 +1,15 @@
 ---
 // Visible breadcrumb. Pass the same trail to Base `breadcrumbs` for the BreadcrumbList JSON-LD.
 // usage: <Breadcrumb lang="ar" items={[{label:'الوكلاء الأذكياء', href:'/ai-agents/'}, {label:'موظف الاستقبال', href:'/ai-agents/receptionist/'}]} />
-import { shell } from '../../i18n/shell';
+import { site } from '../../i18n/site';
 import { iconSvg } from '../icons';
-import type { Lang } from '../../i18n/content';
+import type { Lang } from '../../i18n/types';
 interface Props { lang: Lang; items: { label: string; href: string }[] }
 const { lang, items } = Astro.props;
-const t = shell[lang];
-const trail = [{ label: t.home, href: lang === 'ar' ? '/' : '/en/' }, ...items];
+const t = site[lang];
+const trail = [{ label: t.breadcrumb.home, href: lang === 'ar' ? '/' : '/en/' }, ...items];
 ---
-<nav class="crumbs" aria-label={t.breadcrumb}>
+<nav class="crumbs" aria-label={t.breadcrumb.label}>
   <ol>
     {trail.map((c, i) => (
       <li>

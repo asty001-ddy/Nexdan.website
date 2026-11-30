@@ -1,0 +1,12 @@
+---
+// Guides index: compact hero and the guide list.
+import PageView from '../components/PageView.astro';
+import { page } from '../i18n/pages/guides';
+import type { Lang } from '../i18n/types';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = page[lang];
+---
+<PageView lang={lang} route="guides" data={d} hero="compact" pageType="CollectionPage" opts={{
+  list: { tone: 'white', showHeading: false },
+}} />

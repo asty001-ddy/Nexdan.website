@@ -1,0 +1,132 @@
+---
+// Feature items in four layouts, so pages do not repeat one another:
+//  - doors: the Bento grid (used once on the site, the home page), each item a linked tile with
+//    its illustrative two-line preview
+//  - grid: cards (linked cards get hover; static cards do not)
+//  - list: plain text items under a top rule, no boxes (moat points, values, capabilities)
+//  - rows: full-width linked rows (the agents hub)
+import Shell from './Shell.astro';
+import SectionHead from './SectionHead.astro';
+import Bento from '../ui/Bento.astro';
+import BentoTile from '../ui/BentoTile.astro';
+import Card from '../ui/Card.astro';
+import { iconSvg } from '../icons';
+import { href } from '../../i18n/routes';
+import { ctaHref } from '../../lib/links';
+import type { FeatureBentoSection, Lang } from '../../i18n/types';
+interface Props {
+  s: FeatureBentoSection; lang: Lang;
+  layout?: 'doors' | 'grid' | 'list' | 'rows';
+  cols?: 2 | 3 | 4;
+  icons?: string[];
+  tone?: 'white' | 'mist' | 'sand' | 'ink';
+  texture?: ('grid' | 'dunes' | 'grain' | 'light')[];
+  headLayout?: 'top' | 'side';
+}
+const { s, lang, layout = 'grid', cols = 3, icons = [], tone = 'white', texture = [], headLayout = 'top' } = Astro.props;
+const doorTone = ['sand', 'mist', 'paper'] as const;
+---
+<Shell id={s.id} tone={tone} texture={texture}>
+  <div class:list={[{ side: headLayout === 'side' }]}>
+    <SectionHead id={s.id} heading={s.heading} intro={s.intro}>
+      {s.cta && headLayout === 'side' && <a class="more link" href={ctaHref(lang, s.cta)}>{s.cta.label}<Fragment set:html={iconSvg('arrow', 16, 'arrow')} /></a>}
+    </SectionHead>
+    <div class="items">
+      {layout === 'doors' && (
+        <Bento class="doors">
+          {s.items.map((it, i) => (
+            <BentoTile span={i === 0 ? 6 : 3} rows={1} tone={doorTone[i] ?? 'paper'} href={it.to ? href(lang, it.to) : undefined} title={it.title} text={it.text}>
+              {it.preview && (
+                <div class="preview">
+                  <span class="illus-tag">{it.preview.label}</span>
+                  {it.preview.lines.map((l, j) => <p class:list={['pl', { flag: j === 1 && it.tag && l.includes(it.tag) }]}>{l}</p>)}
+                </div>
+              )}
+              {it.linkLabel && <span class="door-link">{it.linkLabel}</span>}
+            </BentoTile>
+          ))}
+        </Bento>
+      )}
+      {layout === 'grid' && (
+        <div class:list={['grid', `c-${cols}`]}>
+          {s.items.map((it, i) => (
+            <Card title={it.title} text={it.text} icon={icons[i]} href={it.to ? href(lang, it.to) : undefined} meta={it.to ? it.linkLabel : undefined}>
+              {it.tag && <span class="tag" dir="ltr" translate="no">{it.tag}</span>}
+            </Card>
+          ))}
+        </div>
+      )}
+      {layout === 'list' && (
+        <ul class:list={['list', `c-${cols}`]}>
+          {s.items.map((it, i) => (
+            <li>
+              {icons[i] && <span class="l-ic" set:html={iconSvg(icons[i], 20)} />}
+              <h3>{it.title}{it.tag && <span class="tag" dir="ltr" translate="no">{it.tag}</span>}</h3>
+              <p>{it.text}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+      {layout === 'rows' && (
+        <ul class="rows">
+          {s.items.map((it, i) => (
+            <li>
+              <a href={it.to ? href(lang, it.to) : undefined} class="row">
+                {icons[i] && <span class="r-ic" set:html={iconSvg(icons[i], 22)} />}
+                <span class="r-main"><span class="r-title">{it.title}</span><span class="r-text">{it.text}</span></span>
+                {it.linkLabel && <span class="r-link">{it.linkLabel}<Fragment set:html={iconSvg('arrow', 16, 'arrow')} /></span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </div>
+  {s.cta && headLayout !== 'side' && <p class="cta-line"><a class="more link" href={ctaHref(lang, s.cta)}>{s.cta.label}<Fragment set:html={iconSvg('arrow', 16, 'arrow')} /></a></p>}
+</Shell>
+<style>
+  @media (min-width: 1000px) {
+    .side { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: var(--s-9); align-items: start; }
+  }
+  .more { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; min-block-size: 44px; }
+  .more :global(.arrow:dir(rtl)) { scale: -1 1; }
+  .cta-line { margin-block-start: var(--s-6); }
+
+  .grid { display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  @media (min-width: 1000px) { .grid.c-2 { grid-template-columns: repeat(2, 1fr); } .grid.c-4 { grid-template-columns: repeat(4, 1fr); } }
+  .grid :global(.card .tag) { justify-self: start; align-self: flex-start; }
+
+  .list { list-style: none; display: grid; gap: var(--s-7) var(--s-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+  @media (min-width: 1000px) { .list.c-2 { grid-template-columns: repeat(2, 1fr); } .list.c-3 { grid-template-columns: repeat(3, 1fr); } .list.c-4 { grid-template-columns: repeat(4, 1fr); } }
+  .list li { display: grid; gap: var(--s-3); align-content: start; padding-block-start: var(--s-5); border-block-start: 1px solid var(--rule); }
+  .list h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: var(--fs-h4); }
+  .list p { color: var(--fg-muted); font-size: var(--fs-sm); }
+  .list p:lang(ar) { font-size: 1rem; }
+  .l-ic { display: grid; place-items: center; inline-size: 40px; block-size: 40px; border-radius: var(--r-sm); background: var(--oasis-tint); color: var(--oasis); }
+  :global(.tone-ink) .l-ic { background: rgb(111 194 173 / 0.12); color: var(--oasis-bright); }
+
+  .rows { list-style: none; display: grid; border-block-start: 1px solid var(--rule); }
+  .rows li { border-block-end: 1px solid var(--rule); }
+  .row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-3) var(--s-5); align-items: center; padding-block: var(--s-6); color: var(--fg); text-decoration: none; }
+  .r-ic { display: grid; place-items: center; inline-size: 52px; block-size: 52px; border-radius: var(--r-md); background: var(--surface-2); color: var(--ink); transition: background-color var(--t-ui) ease, color var(--t-ui) ease; }
+  .r-main { display: grid; gap: 4px; }
+  .r-title { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 500; line-height: 1.3; }
+  .r-text { color: var(--fg-muted); max-inline-size: 60ch; }
+  .r-link { grid-column: 2; display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-sm); font-weight: 500; }
+  .r-link :global(.arrow) { transition: translate var(--t-ui) var(--ease-out); }
+  .r-link :global(.arrow:dir(rtl)) { scale: -1 1; }
+  @media (min-width: 860px) { .row { grid-template-columns: auto minmax(0, 1fr) auto; } .r-link { grid-column: 3; } }
+  @media (hover: hover) and (pointer: fine) {
+    .row:hover .r-ic { background: var(--ink); color: #fff; }
+    .row:hover .r-link :global(.arrow) { translate: 4px 0; }
+    .row:hover .r-link :global(.arrow:dir(rtl)) { translate: -4px 0; }
+  }
+
+  .preview { display: grid; gap: 6px; padding: 14px 16px; border-radius: var(--r-md); background: var(--paper); box-shadow: var(--sh-2); color: var(--ink); }
+  .preview .illus-tag { margin-block-end: 4px; }
+  .pl { font-size: var(--fs-sm); line-height: 1.5; }
+  .pl:lang(ar) { font-size: 0.9375rem; }
+  .pl + .pl { color: var(--oasis-deep); font-weight: 500; }
+  .pl.flag { color: var(--fail); }
+  .door-link { display: inline-flex; margin-block-start: var(--s-4); font-size: var(--fs-sm); font-weight: 500; color: var(--fg); text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--link-line); }
+</style>

@@ -1,0 +1,32 @@
+---
+// Claims (flagship): split hero with the flag stack, problem, sourced evidence, the audit screen,
+// mechanism, the check-to-code table, the claim journey, calculator, offer, free review, FAQ,
+// and the page's one ink band as the closing CTA.
+import PageView from '../components/PageView.astro';
+import FlagStack from '../components/visuals/FlagStack.astro';
+import { page } from '../i18n/pages/claims';
+import { site } from '../i18n/site';
+import { serviceLd } from '../lib/schema';
+import type { Lang, ClaimsAuditVisual } from '../i18n/types';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = page[lang];
+const audit = d.sections.find((s) => s.kind === 'visual-aid' && s.visual === 'claims-audit-screen') as ClaimsAuditVisual;
+---
+<PageView lang={lang} route="claims" data={d} hero="split" heroVisual
+  jsonLd={[serviceLd(lang, 'claims', d.productName, d.meta.description, lang === 'ar' ? 'مراجعة مطالبات التأمين الطبي قبل الرفع' : 'Medical insurance claim pre-submission review')]}
+  opts={{
+    problem: { tone: 'white' },
+    evidence: { layout: 'lead', tone: 'sand', texture: ['dunes'] },
+    audit: { layout: 'stage', tone: 'white' },
+    'how-it-works': { layout: 'horizontal', tone: 'mist', texture: ['grid'] },
+    checks: { codes: true, tone: 'white' },
+    journey: { layout: 'split', tone: 'mist' },
+    calculator: { layout: 'wide', tone: 'white' },
+    offer: { tone: 'white' },
+    'free-review': { tone: 'white' },
+    faq: { tone: 'mist' },
+    cta: { tone: 'ink' },
+  }}>
+  <FlagStack slot="hero-visual" data={audit.data} label={audit.label ?? site[lang].labels.illustrative} />
+</PageView>

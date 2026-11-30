@@ -1,0 +1,17 @@
+---
+// Home: statement hero, the three doors (the site's one Bento), the Saudi AI points as a plain
+// list on limestone, how we start, FAQ, sand CTA.
+import PageView from '../components/PageView.astro';
+import { page } from '../i18n/pages/home';
+import type { Lang } from '../i18n/types';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = page[lang];
+---
+<PageView lang={lang} route="home" data={d} hero="statement" opts={{
+  doors: { layout: 'doors', tone: 'white', pad: 'flush-top' },
+  'saudi-ai': { layout: 'list', cols: 4, icons: ['voice', 'rules', 'server', 'people'], tone: 'mist', texture: ['grid'] },
+  'how-we-start': { layout: 'horizontal', tone: 'white' },
+  faq: { tone: 'white' },
+  cta: { tone: 'sand' },
+}} />

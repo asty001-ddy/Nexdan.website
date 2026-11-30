@@ -1,0 +1,34 @@
+---
+// What the name means: the letters of NEXDAN set large, each with its word and meaning.
+import Shell from './Shell.astro';
+import type { NameMeaningSection } from '../../i18n/types';
+interface Props { s: NameMeaningSection; tone?: 'white' | 'mist' | 'sand' }
+const { s, tone = 'sand' } = Astro.props;
+---
+<Shell id={s.id} tone={tone} texture={['dunes']}>
+  <h2 id={`${s.id}-title`} class="nm-h">{s.heading}</h2>
+  <div class="parts-wrap"><ol class="parts" dir="ltr">
+    {s.parts.map((p) => (
+      <li>
+        <span class="letters" lang="en" translate="no">{p.letters}</span>
+        <span class="word" lang="en">{p.word}</span>
+        {p.meaning !== p.word && <span class="meaning" dir="auto">{p.meaning}</span>}
+      </li>
+    ))}
+  </ol></div>
+  <p class="nm-text">{s.text}</p>
+</Shell>
+<style>
+  .nm-h { margin-block-end: var(--s-7); }
+  .parts-wrap { display: flex; }
+  .parts { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-2) clamp(16px, 3vw, 40px); align-items: flex-end; }
+  .parts li { display: grid; gap: 8px; }
+  .letters { font-family: var(--font-display); font-weight: 600; font-size: clamp(3.5rem, 2rem + 7vw, 8.5rem); line-height: 0.9; letter-spacing: -0.02em; color: var(--ink); }
+  .parts li:nth-child(2) .letters { color: var(--gold-text); }
+  .word { font-size: var(--fs-sm); color: var(--slate); padding-inline-start: 4px; }
+  .parts li { padding-block-end: var(--s-3); border-block-end: 2px solid var(--ink); }
+  .parts li:nth-child(2) { border-color: var(--gold); }
+  .word { font-weight: 600; color: var(--ink); }
+  .meaning { font-size: var(--fs-sm); color: var(--slate); padding-inline: 4px; }
+  .nm-text { margin-block-start: var(--s-7); max-inline-size: 64ch; color: var(--slate); font-size: var(--fs-lead); }
+</style>

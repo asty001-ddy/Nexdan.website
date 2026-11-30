@@ -1,0 +1,24 @@
+---
+// Follow-up and reminders: focus hero, the reminder timeline beside its heading, problem on
+// limestone, capabilities as cards, the call-review standards table, FAQ, sand CTA.
+import PageView from '../components/PageView.astro';
+import { page } from '../i18n/pages/patient-follow-up';
+import { site } from '../i18n/site';
+import { serviceLd } from '../lib/schema';
+import type { Lang } from '../i18n/types';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = page[lang];
+---
+<PageView lang={lang} route="followUp" data={d} hero="focus" parents={[{ key: 'agents', label: site[lang].nav.agents.label }]}
+  jsonLd={[
+    serviceLd(lang, 'followUp', d.productNames.followUp, d.meta.description, lang === 'ar' ? 'تذكير المرضى بالمواعيد والمتابعة' : 'Patient appointment reminders and follow-up'),
+  ]}
+  opts={{
+    timeline: { layout: 'split', tone: 'white', texture: ['light'], stageTone: 'mist', pad: 'flush-top' },
+    problem: { tone: 'mist' },
+    capabilities: { layout: 'grid', cols: 2, icons: ['bell', 'calendar', 'chat', 'voice'], tone: 'white' },
+    'call-review': { tone: 'white' },
+    faq: { tone: 'mist' },
+    cta: { tone: 'sand' },
+  }} />

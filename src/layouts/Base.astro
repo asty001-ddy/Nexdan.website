@@ -8,9 +8,9 @@ import '@fontsource/ibm-plex-sans-arabic/500.css';
 import '@fontsource/ibm-plex-sans-arabic/600.css';
 import '@fontsource-variable/alexandria/wght.css';
 import '../styles/global.css';
-import type { Lang } from '../i18n/content';
+import type { Lang } from '../i18n/types';
 import { routes, type RouteKey } from '../i18n/routes';
-import { shell as shellText } from '../i18n/shell';
+import { site as siteText } from '../i18n/site';
 import Header from '../components/site/Header.astro';
 import Footer from '../components/site/Footer.astro';
 // Preload only what the first screen needs: the display face and the body regular, per script.
@@ -43,17 +43,17 @@ interface Props {
   shell?: boolean;
   /** Nav item to mark as current; defaults to `page`. */
   current?: RouteKey;
-  /** Footer credit line for the technical partner (orchestrator's call). */
-  footerCredit?: boolean;
+  /** schema.org type of this page's WebPage node. */
+  pageType?: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage' | 'FAQPage';
 }
 
 const {
   lang, title, description, page, paths, alternates = true, noindex = false,
   ogImage = '/og.jpg', ogImageAlt = 'NEXDAN | نيكسدان', ogType = 'website',
-  breadcrumbs = [], jsonLd, shell = true, current, footerCredit = false,
+  breadcrumbs = [], jsonLd, shell = true, current, pageType = 'WebPage',
 } = Astro.props;
 
-const t = shellText[lang];
+const t = siteText[lang];
 const dir = lang === 'ar' ? 'rtl' : 'ltr';
 const site = Astro.site ?? new URL(Astro.url.origin);
 const abs = (p: string) => new URL(p, site).href;
@@ -73,7 +73,7 @@ const preloads = lang === 'ar' ? [alexAr, plexAr] : [alexLa, plexLa];
 // NEXDAN confirms its profiles.
 const orgId = abs('/#organization');
 const pageId = canonical + '#webpage';
-const crumbs = [{ label: t.home, href: lang === 'ar' ? '/' : '/en/' }, ...breadcrumbs];
+const crumbs = [{ label: t.breadcrumb.home, href: lang === 'ar' ? '/' : '/en/' }, ...breadcrumbs];
 const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const graph: Record<string, unknown>[] = [
   {
@@ -84,13 +84,13 @@ const graph: Record<string, unknown>[] = [
     url: abs('/'),
     email: 'info@nexdan.sa',
     logo: abs('/brand/nexdan-logo-color.webp'),
-    description: shellText.en.orgDescription,
+    description: siteText[lang].orgDescription,
     areaServed: { '@type': 'Country', name: 'Saudi Arabia' },
     sameAs: [],
   },
   { '@type': 'WebSite', '@id': abs('/#website'), name: 'NEXDAN', alternateName: 'نيكسدان', url: abs('/'), inLanguage: ['ar', 'en'], publisher: { '@id': orgId } },
   {
-    '@type': 'WebPage', '@id': pageId, url: canonical, name: title, description, inLanguage: lang,
+    '@type': pageType, '@id': pageId, url: canonical, name: title, description, inLanguage: lang,
     isPartOf: { '@id': abs('/#website') }, about: { '@id': orgId },
     ...(breadcrumbs.length ? { breadcrumb: { '@id': canonical + '#breadcrumb' } } : {}),
   },
@@ -152,7 +152,7 @@ const ld = { '@context': 'https://schema.org', '@graph': graph };
         <main id="main" tabindex="-1">
           <slot />
         </main>
-        <Footer lang={lang} credit={footerCredit} otherHref={hasTwin ? otherPath : undefined} />
+        <Footer lang={lang} otherHref={hasTwin ? otherPath : undefined} />
       </>
     ) : (
       <slot />

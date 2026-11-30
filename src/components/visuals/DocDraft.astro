@@ -1,87 +1,95 @@
 ---
-// Illustrative documentation panel: a visit note drafted from the conversation, waiting for
-// the doctor to review and approve. Administrative only: the doctor writes the clinical
-// decisions; the draft only structures what was said.
-// Plays once in view: each section is revealed from the inline start (clip-path), in order.
-// Data shape:
-//   title: string                         e.g. "Visit note (draft)"
-//   source?: string[]                     2-3 short lines from the conversation (left column)
-//   sourceLabel?: string                  e.g. "From the conversation"
-//   sections: { heading: string; text: string }[]
-//   status: string                        e.g. "Waiting for Dr Sara's review"
-//   actions: { edit: string; approve: string }
+// Illustrative documentation panel: an excerpt of the visit conversation, and the draft note
+// the assistant structured from it. Each field shows its state: drafted from the conversation,
+// not stated (amber, with what to add), or "doctor decides". Nothing is saved until the doctor
+// signs. Plays once: fields are written in from the inline start (clip-path), in order.
+// Data: DocumentationDraftData (src/i18n/types.ts).
 import { iconSvg } from '../icons';
-import { shell } from '../../i18n/shell';
-import type { Lang } from '../../i18n/content';
-interface Props {
-  lang: Lang;
-  title: string;
-  source?: string[];
-  sourceLabel?: string;
-  sections: { heading: string; text: string }[];
-  status: string;
-  actions: { edit: string; approve: string };
-}
-const { lang, title, source = [], sourceLabel, sections, status, actions } = Astro.props;
+import type { DocumentationDraftData, Lang } from '../../i18n/types';
+interface Props { lang: Lang; data: DocumentationDraftData; label?: string | null }
+const { lang, data: d, label } = Astro.props;
+// Button labels are not in the copy; the content agent proposed these (content-notes.md).
+const actions = lang === 'ar' ? { edit: 'تعديل', approve: 'اعتماد وتوقيع' } : { edit: 'Edit', approve: 'Approve and sign' };
+const stateIcon = { drafted: 'mic', missing: 'alert', doctor: 'pen' } as const;
 ---
-<figure class="screen draft" data-live aria-label={`${shell[lang].illustrative}: ${title}`} style={`--n:${sections.length}`}>
+<figure class="screen draft" data-live aria-label={label ? `${label}: ${d.draftTitle}` : d.draftTitle} style={`--n:${d.fields.length}`}>
   <div class="screen-bar">
     <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="title">{title}</span>
-    <span class="illus-tag">{shell[lang].illustrative}</span>
+    <span class="title">{d.draftTitle}</span>
+    {label && <span class="illus-tag">{label}</span>}
   </div>
-  <div class:list={['body', { 'has-source': source.length }]}>
-    {source.length > 0 && (
-      <div class="source-col">
-        {sourceLabel && <p class="col-label"><Fragment set:html={iconSvg('mic', 14)} />{sourceLabel}</p>}
-        <ul>{source.map((s) => <li>{s}</li>)}</ul>
-      </div>
-    )}
+  <div class="body">
+    <div class="source-col">
+      <p class="col-label"><Fragment set:html={iconSvg('mic', 14)} />{d.conversationTitle}</p>
+      <ol>
+        {d.conversation.map((c) => (
+          <li class={c.speaker}><span class="sp">{c.speaker === 'doctor' ? d.speakers.doctor : d.speakers.patient}</span>{c.text}</li>
+        ))}
+      </ol>
+    </div>
     <div class="note">
-      {sections.map((s, i) => (
-        <section class="sec" style={`--i:${i}`}>
-          <h4>{s.heading}</h4>
-          <p>{s.text}</p>
+      {d.fields.map((f, i) => (
+        <section class:list={['sec', `st-${f.state}`]} style={`--i:${i}`}>
+          <div class="sec-head">
+            <h3>{f.label}</h3>
+            <span class="state"><Fragment set:html={iconSvg(stateIcon[f.state], 12)} />{d.stateLabels[f.state]}</span>
+          </div>
+          <p class="val">{f.value}</p>
+          {f.note && <p class="f-note">{f.note}</p>}
         </section>
       ))}
     </div>
   </div>
   <div class="foot">
-    <p class="status"><Fragment set:html={iconSvg('clock', 16)} />{status}</p>
+    <p class="status"><Fragment set:html={iconSvg('clock', 16)} />{d.status}</p>
     <div class="acts" aria-hidden="true">
       <span class="act ghost"><Fragment set:html={iconSvg('pen', 14)} />{actions.edit}</span>
       <span class="act solid"><Fragment set:html={iconSvg('check', 14)} />{actions.approve}</span>
     </div>
+    <p class="footer-line">{d.footer}</p>
   </div>
 </figure>
 
 <style>
   .draft { margin: 0; }
   .body { display: grid; }
-  @media (min-width: 640px) { .body.has-source { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); } }
-  .source-col { padding: 18px 20px; background: var(--limestone); border-inline-end: 1px solid var(--line); }
-  .col-label { display: flex; align-items: center; gap: 6px; font-size: var(--fs-xs); color: var(--slate); margin-block-end: 10px; }
-  .source-col ul { list-style: none; display: grid; gap: 8px; }
-  .source-col li { font-size: var(--fs-xs); line-height: 1.6; color: var(--slate); padding-inline-start: 10px; border-inline-start: 2px solid var(--line-2); }
-  .note { padding: 18px 20px; display: grid; gap: 14px; }
-  .sec h4 { font-family: var(--font-body); font-size: var(--fs-xs); font-weight: 600; color: var(--oasis-deep); letter-spacing: 0; margin-block-end: 2px; }
-  .sec p { font-size: var(--fs-sm); line-height: 1.6; }
-  .sec p:lang(ar), :global([lang='ar']) .sec p { font-size: 0.9375rem; line-height: 1.75; }
-  .foot { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 14px 20px 18px; border-block-start: 1px solid var(--line); }
+  @media (min-width: 760px) { .body { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); } }
+  .source-col { padding: 18px 20px; background: var(--limestone); border-block-end: 1px solid var(--line); }
+  @media (min-width: 760px) { .source-col { border-block-end: 0; border-inline-end: 1px solid var(--line); } }
+  .col-label { display: flex; align-items: center; gap: 6px; font-size: var(--fs-xs); color: var(--slate); margin-block-end: 12px; }
+  .source-col ol { list-style: none; display: grid; gap: 10px; }
+  .source-col li { display: grid; gap: 2px; font-size: var(--fs-xs); line-height: 1.65; color: var(--ink); padding-inline-start: 10px; border-inline-start: 2px solid var(--line-2); }
+  .source-col li.doctor { border-color: var(--oasis); }
+  .sp { font-size: 0.6875rem; font-weight: 600; color: var(--slate); }
+  .note { padding: 18px 20px; display: grid; gap: 12px; align-content: start; }
+  .sec { padding-block-end: 12px; border-block-end: 1px solid var(--line); }
+  .sec:last-child { border-block-end: 0; padding-block-end: 0; }
+  .sec-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; margin-block-end: 4px; }
+  h3 { font-family: var(--font-body); font-size: var(--fs-xs); font-weight: 600; color: var(--ink); letter-spacing: 0; }
+  .state { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: var(--r-xs); font-size: 0.6875rem; font-weight: 500; background: var(--oasis-tint); color: var(--oasis-deep); }
+  .st-missing .state { background: var(--warn-tint); color: var(--warn); }
+  .st-doctor .state { background: #e8ecf3; color: var(--ink); }
+  .val { font-size: var(--fs-sm); line-height: 1.6; }
+  .val:lang(ar) { font-size: 0.9375rem; line-height: 1.75; }
+  .st-missing .val { color: var(--warn); font-weight: 500; }
+  .f-note { margin-block-start: 6px; padding: 8px 10px; border-radius: 8px; font-size: var(--fs-xs); line-height: 1.6; background: var(--limestone); color: var(--slate); }
+  .st-missing .f-note { background: var(--warn-tint); color: #5a4a2c; }
+  .foot { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; justify-content: space-between; padding: 14px 20px 18px; border-block-start: 1px solid var(--line); }
   .status { display: flex; align-items: center; gap: 8px; font-size: var(--fs-xs); color: var(--warn); font-weight: 500; }
   .acts { display: flex; gap: 8px; }
   .act { display: inline-flex; align-items: center; gap: 6px; min-block-size: 34px; padding-inline: 12px; border-radius: var(--r-sm); font-size: var(--fs-xs); font-weight: 500; }
   .ghost { box-shadow: inset 0 0 0 1px var(--line-2); color: var(--ink); }
   .solid { background: var(--ink); color: #fff; }
+  .footer-line { flex-basis: 100%; font-size: var(--fs-xs); color: var(--slate); }
 
-  /* ---- Play once: sections write in from the inline start ---- */
-  :global(.live-ready) .draft:not(.is-live) .sec p { clip-path: inset(0 100% 0 0); }
-  :global(.live-ready) .draft:not(.is-live) .sec p:dir(rtl) { clip-path: inset(0 0 0 100%); }
-  :global(.live-ready) .draft:not(.is-live) .sec h4, :global(.live-ready) .draft:not(.is-live) .acts { opacity: 0; }
-  .draft:global(.is-live) .sec h4 { animation: fade 240ms ease both; animation-delay: calc(250ms + var(--i) * 520ms); }
-  .draft:global(.is-live) .sec p { animation: write 620ms var(--ease-in-out) both; animation-delay: calc(330ms + var(--i) * 520ms); }
-  .draft:global(.is-live) .sec p:dir(rtl) { animation-name: write-rtl; }
-  .draft:global(.is-live) .acts { animation: fade 300ms ease both; animation-delay: calc(500ms + var(--n) * 520ms); }
+  /* ---- Play once: fields write in from the inline start ---- */
+  :global(.live-ready) .draft:not(.is-live) .sec :is(.val, .f-note) { clip-path: inset(0 100% 0 0); }
+  :global(.live-ready) .draft:not(.is-live) .sec :is(.val, .f-note):dir(rtl) { clip-path: inset(0 0 0 100%); }
+  :global(.live-ready) .draft:not(.is-live) :is(.state, .acts) { opacity: 0; }
+  .draft:global(.is-live) .state { animation: fade 240ms ease both; animation-delay: calc(450ms + var(--i) * 420ms); }
+  .draft:global(.is-live) .sec :is(.val, .f-note) { animation: write 560ms var(--ease-in-out) both; animation-delay: calc(250ms + var(--i) * 420ms); }
+  .draft:global(.is-live) .sec :is(.val, .f-note):dir(rtl) { animation-name: write-rtl; }
+  .draft:global(.is-live) .acts { animation: fade 300ms ease both; animation-delay: calc(500ms + var(--n) * 420ms); }
   @keyframes write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
   @keyframes write-rtl { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
   @keyframes fade { from { opacity: 0; } to { opacity: 1; } }

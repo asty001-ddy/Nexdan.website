@@ -3,18 +3,18 @@
 // one primary action. Below 1080px the nav moves into a <details> menu, so it works without
 // JS; site.js adds Escape/outside-click closing. Navigation never animates.
 import Logo from '../Logo.astro';
-import { shell } from '../../i18n/shell';
+import { site } from '../../i18n/site';
 import { href, type RouteKey } from '../../i18n/routes';
 import { iconSvg } from '../icons';
-import type { Lang } from '../../i18n/content';
+import type { Lang } from '../../i18n/types';
 
 interface Props { lang: Lang; current?: RouteKey; otherHref?: string }
 const { lang, current, otherHref } = Astro.props;
-const t = shell[lang];
+const t = site[lang];
 const n = t.nav;
 const agentKeys: RouteKey[] = ['agents', ...n.agents.items.map((i) => i.key)];
 const agentsCurrent = current ? agentKeys.includes(current) : false;
-const flat = [n.claims, n.solutions, n.why, n.about];
+const flat = [n.claims, n.solutions, n.why, n.about] as { key: RouteKey; label: string }[];
 const other = t.langSwitch;
 const otherLink = otherHref ?? (other.lang === 'ar' ? '/' : '/en/');
 const cur = (k: RouteKey) => (current === k ? 'page' : undefined);
@@ -24,7 +24,7 @@ const cur = (k: RouteKey) => (current === k ? 'page' : undefined);
   <div class="wrap bar">
     <Logo href={href(lang, 'home')} variant="color" height={36} alt={lang === 'ar' ? 'نيكسدان، الصفحة الرئيسية' : 'NEXDAN home'} />
 
-    <nav class="nav-desktop" aria-label={t.navLabel}>
+    <nav class="nav-desktop" aria-label={n.label}>
       <ul>
         <li><a href={href(lang, n.claims.key)} aria-current={cur(n.claims.key)}>{n.claims.label}</a></li>
         <li>
@@ -50,17 +50,17 @@ const cur = (k: RouteKey) => (current === k ? 'page' : undefined);
     </nav>
 
     <div class="actions">
-      <a class="lang-link" href={otherLink} hreflang={other.lang} lang={other.lang} title={other.title}>{other.label}</a>
-      <a class="btn btn-primary btn-sm cta-desktop" href={href(lang, 'contact')}>{t.cta}</a>
+      <a class="lang-link" href={otherLink} hreflang={other.hreflang} lang={other.lang} title={other.title}>{other.label}</a>
+      <a class="btn btn-primary btn-sm cta-desktop" href={href(lang, 'contact')}>{t.cta.primary}</a>
 
       <details class="menu" data-menu>
         <summary class="menu-btn">
-          <span class="visually-hidden">{t.menu}</span>
+          <span class="visually-hidden">{n.menu}</span>
           <Fragment set:html={iconSvg('menu', 22, 'i-open')} />
           <Fragment set:html={iconSvg('x', 22, 'i-close')} />
         </summary>
         <div class="menu-panel">
-          <nav aria-label={t.navLabel}>
+          <nav aria-label={n.menu}>
             <ul class="menu-list">
               <li><a href={href(lang, n.claims.key)} aria-current={cur(n.claims.key)}>{n.claims.label}</a></li>
               <li>
@@ -72,7 +72,7 @@ const cur = (k: RouteKey) => (current === k ? 'page' : undefined);
               {flat.slice(1).map((i) => <li><a href={href(lang, i.key)} aria-current={cur(i.key)}>{i.label}</a></li>)}
             </ul>
           </nav>
-          <a class="btn btn-primary btn-lg menu-cta" href={href(lang, 'contact')}>{t.cta}</a>
+          <a class="btn btn-primary btn-lg menu-cta" href={href(lang, 'contact')}>{t.cta.primary}</a>
         </div>
       </details>
     </div>
@@ -97,7 +97,11 @@ const cur = (k: RouteKey) => (current === k ? 'page' : undefined);
     text-decoration: none; cursor: pointer; white-space: nowrap;
   }
   .nav-desktop > ul > li > a:lang(ar), .drop > summary:lang(ar) { font-size: 1rem; }
-  .nav-desktop a[aria-current='page'], .drop > summary.is-current { color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); border-radius: 0; }
+  .nav-desktop > ul > li > a, .drop > summary { position: relative; }
+  .nav-desktop a[aria-current='page'], .drop > summary.is-current { color: var(--ink); }
+  .nav-desktop > ul > li > a[aria-current='page']::after, .drop > summary.is-current::after {
+    content: ''; position: absolute; inset-inline: 12px; inset-block-end: -14px; block-size: 2px; background: var(--ink);
+  }
   @media (hover: hover) and (pointer: fine) {
     .nav-desktop > ul > li > a:hover, .drop > summary:hover { color: var(--ink); background: var(--limestone); }
     .nav-desktop a[aria-current='page']:hover { background: none; }

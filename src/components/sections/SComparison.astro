@@ -1,0 +1,57 @@
+---
+// Comparison: a text table (first column is the row header), or Q&A pairs for 2-column
+// question/answer content. Caption and source sit under it.
+import Shell from './Shell.astro';
+import SectionHead from './SectionHead.astro';
+import Cite from './Cite.astro';
+import type { ComparisonSection, Lang } from '../../i18n/types';
+interface Props { s: ComparisonSection; lang: Lang; layout?: 'table' | 'qa'; tone?: 'white' | 'mist' | 'sand' | 'ink'; texture?: ('grid' | 'dunes' | 'grain' | 'light')[]; codes?: boolean }
+const { s, lang, layout = 'table', tone = 'white', texture = [], codes = false } = Astro.props;
+// Wrap NPHIES codes (e.g. CV-2-1, SE-1-1) in LTR, untranslated chips.
+const codeRe = /([A-Z]{2}-\d+-\d+)/g;
+const rich = (t: string) => codes ? t.replace(codeRe, '<code dir="ltr" translate="no">$1</code>') : t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+---
+<Shell id={s.id} tone={tone} texture={texture}>
+  <SectionHead id={s.id} heading={s.heading} intro={s.intro} />
+  {layout === 'qa' ? (
+    <dl class="qa">
+      {s.rows.map((r) => <div><dt>{r[0]}</dt><dd>{r[1]}</dd></div>)}
+    </dl>
+  ) : (
+    <div class="table-scroll" tabindex="0">
+      <table class:list={['tt', `cols-${s.columns.length}`]}>
+        <thead><tr>{s.columns.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+        <tbody>
+          {s.rows.map((r) => (
+            <tr>{r.map((c, i) => i === 0 ? <th scope="row">{c}</th> : <td set:html={rich(c)} />)}</tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )}
+  {(s.caption || s.source) && (
+    <div class="foot">
+      {s.caption && <p class="caption">{s.caption}</p>}
+      {s.source && <Cite lang={lang} items={[s.source]} />}
+    </div>
+  )}
+</Shell>
+<style>
+  .table-scroll { position: relative; overflow-x: auto; border-radius: var(--r-md); background: var(--surface); box-shadow: inset 0 0 0 1px var(--rule); }
+  .tt { inline-size: 100%; min-inline-size: 640px; border-collapse: collapse; }
+  .cols-2 { min-inline-size: 480px; }
+  .tt th, .tt td { padding: 16px 20px; text-align: start; vertical-align: top; border-block-end: 1px solid var(--rule); font-size: var(--fs-sm); line-height: 1.6; }
+  .tt :is(th, td):lang(ar) { font-size: 1rem; }
+  .tt thead th { font-family: var(--font-display); font-weight: 500; color: var(--fg-muted); background: var(--surface-2); }
+  .tt tbody th { font-weight: 600; color: var(--fg); inline-size: 26%; }
+  .tt td { color: var(--fg-muted); }
+  .tt tbody tr:last-child > * { border-block-end: 0; }
+  .tt :global(code) { display: inline-block; font-family: var(--font-body); font-size: 0.75rem; font-weight: 600; padding: 1px 6px; margin-block: 1px; border-radius: 4px; background: var(--surface-2); color: var(--fg); white-space: nowrap; }
+  .qa { margin: 0; display: grid; gap: 0; border-block-start: 1px solid var(--rule); }
+  .qa div { display: grid; gap: 6px var(--s-6); padding-block: 20px; border-block-end: 1px solid var(--rule); }
+  .qa dt { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h4); line-height: 1.45; }
+  .qa dd { margin: 0; color: var(--fg-muted); }
+  @media (min-width: 860px) { .qa div { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  .foot { display: grid; gap: 4px; margin-block-start: var(--s-4); }
+  .caption { font-size: var(--fs-sm); color: var(--fg-muted); }
+</style>

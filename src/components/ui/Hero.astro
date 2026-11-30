@@ -3,6 +3,8 @@
 //  - split:     headline, lead and actions at the start; a product visual at the end (slot "visual").
 //  - statement: a display-size headline across the page, lead and actions in one row beneath,
 //               then a full-width visual on a sand stage (slot "visual"). For the home page.
+//  - focus:     a product-page hero: the title large at the start, lead and actions beside it
+//               at the end, aligned to the bottom; a thin rule under it.
 //  - compact:   breadcrumb, title, lead on limestone with the survey grid. Inner and legal pages;
 //               an optional aside (slot "aside") sits at the end.
 // Slots: default (extra content under actions, e.g. a risk-reversal line), visual, aside.
@@ -12,11 +14,11 @@
 //   </Hero>
 import Button from './Button.astro';
 import Breadcrumb from './Breadcrumb.astro';
-import type { Lang } from '../../i18n/content';
+import type { Lang } from '../../i18n/types';
 
 interface Action { label: string; href: string }
 interface Props {
-  variant?: 'split' | 'statement' | 'compact';
+  variant?: 'split' | 'statement' | 'compact' | 'focus';
   lang: Lang;
   title: string;
   lead?: string;
@@ -33,6 +35,7 @@ const toneClass = {
   split: 'tone-white tex tex-light tex-grid',
   statement: 'tone-white tex tex-dunes',
   compact: 'tone-mist tex tex-grid',
+  focus: 'tone-white tex tex-light',
 }[variant];
 ---
 <section class:list={['hero', `hero-${variant}`, toneClass, { 'has-visual': hasVisual, 'has-aside': hasAside, center }]} aria-labelledby="page-title">
@@ -54,37 +57,53 @@ const toneClass = {
       {Astro.slots.has('default') && <div class="extra"><slot /></div>}
     </div>
     {hasVisual && <div class="visual"><slot name="visual" /></div>}
-    {hasAside && <aside class="aside"><slot name="aside" /></aside>}
+    {hasAside && <div class="aside"><slot name="aside" /></div>}
   </div>
 </section>
 
 <style>
   .hero { padding-block: clamp(48px, 7vw, 104px) clamp(56px, 8vw, 120px); --tex-x: 85%; }
   .hero:dir(rtl) { --tex-x: 15%; }
-  .copy { display: grid; gap: var(--s-5); align-content: start; min-inline-size: 0; }
+  .copy { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5); align-content: start; min-inline-size: 0; }
   .row { display: grid; gap: var(--s-6); }
   .lead { color: var(--fg-muted); }
-  .extra { font-size: var(--fs-sm); color: var(--fg-muted); }
+  .extra { font-size: var(--fs-sm); color: var(--fg-muted); max-inline-size: 56ch; }
+  .extra :global(.hero-note) { display: flex; gap: 8px; align-items: flex-start; }
+  .extra :global(.hero-note)::before { content: ''; flex: none; inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--oasis); margin-block-start: 0.55em; }
   .visual { min-inline-size: 0; }
 
   /* split */
   .hero-split .inner { display: grid; gap: clamp(40px, 5vw, 72px); align-items: center; }
-  .hero-split h1 { max-inline-size: 16ch; }
-  .hero-split h1:lang(ar) { max-inline-size: 18ch; }
+  .hero-split h1 { max-inline-size: 18ch; font-size: clamp(2.2rem, 1.5rem + 2.6vw, 3.5rem); }
+  .hero-split h1:lang(ar) { max-inline-size: 22ch; font-size: clamp(2rem, 1.4rem + 2.2vw, 3.25rem); }
   @media (min-width: 980px) {
     .hero-split.has-visual .inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); }
   }
 
   /* statement */
-  .hero-statement { padding-block-end: 0; }
+  .hero-statement.has-visual { padding-block-end: 0; }
   .hero-statement .copy { gap: clamp(24px, 3vw, 40px); }
   .hero-statement h1 { max-inline-size: 15ch; }
-  .hero-statement h1:lang(ar) { max-inline-size: 17ch; font-size: clamp(2.4rem, 1.3rem + 4.4vw, 5rem); }
+  .hero-statement h1 { font-size: clamp(2rem, 1.2rem + 3.8vw, 4.75rem); max-inline-size: 18ch; }
+  .hero-statement h1:lang(ar) { max-inline-size: 22ch; font-size: clamp(2.2rem, 1.3rem + 3.4vw, 4.25rem); }
   .hero-statement .lead { max-inline-size: 52ch; }
   @media (min-width: 900px) {
     .hero-statement .row { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--s-8); }
   }
   .hero-statement .visual { margin-block-start: clamp(40px, 6vw, 80px); }
+
+  /* focus */
+  .hero-focus { padding-block: clamp(40px, 6vw, 88px) clamp(40px, 5vw, 72px); }
+  .hero-focus .copy { gap: var(--s-5); }
+  .hero-focus h1 { max-inline-size: 18ch; font-size: clamp(2.2rem, 1.5rem + 2.8vw, 3.75rem); }
+  .hero-focus .row { gap: var(--s-5); }
+  @media (min-width: 1000px) {
+    .hero-focus .copy { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: var(--s-9); align-items: end; }
+    .hero-focus .copy > :global(.crumbs) { grid-column: 1 / -1; }
+    .hero-focus .row, .hero-focus .extra { grid-column: 2; }
+    .hero-focus h1 { grid-row: span 2; }
+  }
+  .hero-focus .inner::after { content: ''; display: block; block-size: 1px; background: var(--line); margin-block-start: clamp(40px, 5vw, 72px); }
 
   /* compact */
   .hero-compact { padding-block: clamp(32px, 4vw, 56px) clamp(48px, 6vw, 80px); border-block-end: 1px solid var(--line); }

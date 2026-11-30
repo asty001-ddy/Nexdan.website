@@ -1,0 +1,26 @@
+---
+// Problem: heading at the start, the body beside it, optional points below.
+import Shell from './Shell.astro';
+import type { ProblemSection } from '../../i18n/types';
+interface Props { s: ProblemSection; tone?: 'white' | 'mist' | 'sand' | 'ink'; texture?: ('grid' | 'dunes' | 'grain' | 'light')[] }
+const { s, tone = 'white', texture = [] } = Astro.props;
+---
+<Shell id={s.id} tone={tone} texture={texture}>
+  <div class="problem">
+    <h2 id={`${s.id}-title`}>{s.heading}</h2>
+    <div class="body">{s.body.map((p) => <p>{p}</p>)}</div>
+  </div>
+  {s.points && (
+    <ul class="points">{s.points.map((p) => <li><strong>{p.title}</strong><span>{p.text}</span></li>)}</ul>
+  )}
+</Shell>
+<style>
+  .problem { display: grid; gap: var(--s-6); }
+  .problem h2 { max-inline-size: 18ch; }
+  .body { display: grid; gap: var(--s-4); font-size: var(--fs-lead); color: var(--fg-muted); max-inline-size: 60ch; line-height: 1.65; }
+  .body p:first-child { color: var(--fg); }
+  @media (min-width: 960px) { .problem { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--s-9); align-items: start; } }
+  .points { list-style: none; display: grid; gap: var(--s-5); margin-block-start: var(--s-8); grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+  .points li { display: grid; gap: 6px; padding-block-start: var(--s-4); border-block-start: 2px solid var(--fg); }
+  .points span { color: var(--fg-muted); font-size: var(--fs-sm); }
+</style>

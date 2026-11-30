@@ -1,70 +1,86 @@
 ---
-// Claim journey: clinic -> NEXDAN check -> NPHIES -> payer -> payment. A sequence, so it is
-// an ordered list. The NEXDAN step is the key node. Plays once in view: the track fills
-// from the inline start and each stage lights up as the fill reaches it.
-// Horizontal from 760px, vertical below.
-// Data shape:
-//   steps: { label: string; sub?: string; icon: string; key?: boolean }[]   (icons: src/components/icons.ts)
-//   caption?: string   one line under the diagram
+// Claim journey: the NPHIES stages in order (a sequence, so an ordered list). The NEXDAN
+// check is the key stage; a rejected branch can hang off any stage. Factual diagram.
+// Plays once in view: the rail fills down and each stage lights up in turn.
+// Data: ClaimJourneyData (src/i18n/types.ts).
 import { iconSvg } from '../icons';
-interface Props { steps: { label: string; sub?: string; icon: string; key?: boolean }[]; caption?: string; label: string }
-const { steps, caption, label } = Astro.props;
+import type { ClaimJourneyData } from '../../i18n/types';
+interface Props { data: ClaimJourneyData; label: string }
+const { data, label } = Astro.props;
+const n = data.stages.length;
 ---
-<figure class="journey" data-live aria-label={label}>
-  <div class="rail" style={`--n:${steps.length}`}>
-  <span class="track" aria-hidden="true"><span class="fill"></span></span>
-  <ol>
-    {steps.map((s, i) => (
-      <li class:list={['stage', { key: s.key }]} style={`--i:${i}`}>
-        <span class="node" set:html={iconSvg(s.icon, s.key ? 26 : 22)} />
-        <span class="label">{s.label}</span>
-        {s.sub && <span class="sub">{s.sub}</span>}
-      </li>
-    ))}
-  </ol>
+<figure class="journey" data-live aria-label={label} style={`--n:${n}`}>
+  <div class="rail-wrap">
+    <span class="rail" aria-hidden="true"><span class="fill"></span></span>
+    <ol>
+      {data.stages.map((s, i) => (
+        <li class:list={['jstep', { key: s.nexdan }]} style={`--i:${i}`}>
+          <span class="node" aria-hidden="true">{s.nexdan ? <Fragment set:html={iconSvg('rules', 20)} /> : <span class="n">{i + 1}</span>}</span>
+          <div class="who">
+            <p class="name">{s.name}</p>
+            <p class="actor">{s.actor}</p>
+          </div>
+          <p class="text">{s.text}</p>
+          {s.branch && (
+            <div class="branch">
+              <span class="b-label">{s.branch.label}</span>
+              <code dir="ltr" translate="no">{s.branch.code}</code>
+              <span class="b-text">{s.branch.text}</span>
+            </div>
+          )}
+        </li>
+      ))}
+    </ol>
   </div>
-  {caption && <figcaption>{caption}</figcaption>}
 </figure>
 
 <style>
   .journey { margin: 0; }
-  .rail { position: relative; }
-  ol { list-style: none; display: grid; gap: 28px; }
-  .track { position: absolute; inset-inline-start: 27px; inset-block: 28px; inline-size: 2px; background: var(--line); border-radius: 2px; overflow: hidden; }
+  .rail-wrap { position: relative; }
+  .rail { position: absolute; inset-inline-start: 21px; inset-block: 22px; inline-size: 2px; background: var(--line); border-radius: 2px; overflow: hidden; }
   .fill { position: absolute; inset: 0; background: var(--ink); transform-origin: top; }
-  .stage { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 16px; align-items: center; }
+  ol { list-style: none; display: grid; }
+  .jstep {
+    position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 18px; row-gap: 4px;
+    padding-block: 14px; align-items: start;
+  }
   .node {
-    grid-row: span 2; display: grid; place-items: center; inline-size: 56px; block-size: 56px; border-radius: 50%;
+    position: relative; z-index: 1; grid-row: span 3; display: grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: 50%;
     background: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink), 0 0 0 6px var(--bg);
+    font-family: var(--font-display); font-weight: 500; font-size: var(--fs-sm);
   }
-  .key .node {
-    background: var(--ink); color: #fff;
-    box-shadow: 0 0 0 3px var(--bg), 0 0 0 4.5px var(--gold), 0 0 0 10px var(--bg), var(--sh-2);
+  .key .node { background: var(--ink); color: #fff; box-shadow: 0 0 0 3px var(--bg), 0 0 0 4.5px var(--gold), 0 0 0 10px var(--bg), var(--sh-2); }
+  .name { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h4); line-height: 1.35; }
+  .actor { font-size: var(--fs-xs); color: var(--fg-muted); }
+  .text { color: var(--fg-muted); font-size: var(--fs-sm); max-inline-size: 52ch; }
+  .text:lang(ar) { font-size: 1rem; }
+  .key .name { color: var(--fg); }
+  .key .text { color: var(--fg); }
+  .branch {
+    grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-block-start: 8px;
+    padding: 10px 12px; border-radius: var(--r-sm); background: var(--fail-tint); font-size: var(--fs-xs); color: #4a3a34; justify-self: start;
   }
-  .label { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h4); line-height: 1.3; align-self: end; }
-  .sub { font-size: var(--fs-sm); color: var(--fg-muted); line-height: 1.45; align-self: start; }
-  .sub:lang(ar) { font-size: 0.9375rem; line-height: 1.7; }
-  figcaption { margin-block-start: 24px; font-size: var(--fs-sm); color: var(--fg-muted); }
+  .b-label { font-weight: 600; color: var(--fail); }
+  code { font-family: var(--font-body); font-weight: 600; font-size: 0.75rem; padding: 2px 6px; border-radius: 4px; background: #fff; color: var(--fail); }
 
-  @media (min-width: 760px) {
-    ol { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 12px; }
-    .track { inset-inline: calc(50% / var(--n)); inset-block: 27px auto; inline-size: auto; block-size: 2px; }
-    .fill { transform-origin: left; }
-    .fill:dir(rtl) { transform-origin: right; }
-    .stage { grid-template-columns: 1fr; justify-items: center; text-align: center; row-gap: 6px; }
-    .node { grid-row: auto; margin-block-end: 10px; }
-    .label { align-self: auto; }
+  @media (min-width: 900px) {
+    .jstep { grid-template-columns: 44px minmax(0, 0.9fr) minmax(0, 1.3fr); column-gap: 28px; align-items: center; padding-block: 16px; border-block-end: 1px solid var(--rule); }
+    .jstep:last-child { border-block-end: 0; }
+    .node { grid-row: span 2; }
+    .text { grid-column: 3; grid-row: 1; }
+    .branch { grid-column: 3; grid-row: 2; margin: 0; }
   }
 
   /* ---- Play once ---- */
-  :global(.live-ready) .journey:not(.is-live) .fill { transform: scale(1, 0); }
-  :global(.live-ready) .journey:not(.is-live) .stage:not(:first-child) .node { box-shadow: inset 0 0 0 1.5px var(--line-2), 0 0 0 6px var(--bg); color: var(--slate-2); background: var(--paper); }
-  .journey:global(.is-live) .fill { animation: fill-v 1500ms var(--ease-in-out) 200ms both; }
-  .journey:global(.is-live) .stage:not(:first-child) .node { animation: light 260ms var(--ease-out) both; animation-delay: calc(200ms + var(--i) * (1500ms / (var(--n) - 1)) - 120ms); }
+  :global(.live-ready) .journey:not(.is-live) .fill { transform: scaleY(0); }
+  :global(.live-ready) .journey:not(.is-live) .jstep:not(:first-child) .node { box-shadow: inset 0 0 0 1.5px var(--line-2), 0 0 0 6px var(--bg); color: var(--slate-2); background: var(--paper); }
+  :global(.live-ready) .journey:not(.is-live) .branch { opacity: 0; }
+  .journey:global(.is-live) .fill { animation: fill-v 1600ms var(--ease-in-out) 200ms both; }
+  .journey:global(.is-live) .jstep:not(:first-child) .node { animation: light 260ms var(--ease-out) both; animation-delay: calc(200ms + var(--i) * (1600ms / (var(--n) - 1)) - 120ms); }
   .journey:global(.is-live) .key .node { animation-name: light-key; }
-  @media (min-width: 760px) { .journey:global(.is-live) .fill { animation-name: fill-h; } :global(.live-ready) .journey:not(.is-live) .fill { transform: scale(0, 1); } }
-  @keyframes fill-v { from { transform: scale(1, 0); } to { transform: scale(1, 1); } }
-  @keyframes fill-h { from { transform: scale(0, 1); } to { transform: scale(1, 1); } }
+  .journey:global(.is-live) .branch { animation: fade 320ms ease both; animation-delay: 1900ms; }
+  @keyframes fill-v { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
   @keyframes light {
     from { box-shadow: inset 0 0 0 1.5px var(--line-2), 0 0 0 6px var(--bg); color: var(--slate-2); transform: scale(0.94); }
     to { transform: scale(1); }

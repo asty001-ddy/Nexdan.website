@@ -1,0 +1,13 @@
+---
+// Closing call to action.
+import CtaBand from '../ui/CtaBand.astro';
+import { ctaHref } from '../../lib/links';
+import type { CtaBandSection, Lang } from '../../i18n/types';
+interface Props { s: CtaBandSection; lang: Lang; tone?: 'sand' | 'ink' | 'mist' }
+const { s, lang, tone = 'sand' } = Astro.props;
+---
+<div id={s.id} class="cta-anchor">
+  <CtaBand tone={tone} title={s.heading} text={s.text} note={s.note}
+    primary={{ label: s.primary.label, href: ctaHref(lang, s.primary) }}
+    secondary={s.secondary && { label: s.secondary.label, href: ctaHref(lang, s.secondary) }} />
+</div>

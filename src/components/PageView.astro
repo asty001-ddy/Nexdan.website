@@ -1,0 +1,104 @@
+---
+// Shared page renderer. Each page view (src/views/*.astro) passes its copy (one language), its
+// hero variant and per-section options keyed by section id; this maps each section `kind` to its
+// component. Rhythm (tone, layout, texture) is set per page in the view, so no two pages stack
+// the same way. Head data (title, canonical, hreflang, breadcrumbs, JSON-LD) goes to Base.
+import Base from '../layouts/Base.astro';
+import Hero from './ui/Hero.astro';
+import SProblem from './sections/SProblem.astro';
+import SMechanism from './sections/SMechanism.astro';
+import SFeatures from './sections/SFeatures.astro';
+import SStats from './sections/SStats.astro';
+import SComparison from './sections/SComparison.astro';
+import SOffer from './sections/SOffer.astro';
+import SRisk from './sections/SRisk.astro';
+import SFounder from './sections/SFounder.astro';
+import SFaq from './sections/SFaq.astro';
+import SCta from './sections/SCta.astro';
+import SProse from './sections/SProse.astro';
+import STeam from './sections/STeam.astro';
+import SNameMeaning from './sections/SNameMeaning.astro';
+import SPartner from './sections/SPartner.astro';
+import SForm from './sections/SForm.astro';
+import SLinkList from './sections/SLinkList.astro';
+import SVisual from './sections/SVisual.astro';
+import { routes, type RouteKey } from '../i18n/routes';
+import { ctaHref } from '../lib/links';
+import type { Lang, Section, Meta, FaqSection } from '../i18n/types';
+
+interface PageData { meta: Meta; breadcrumb: string; h1: string; sections: readonly Section[] }
+interface Props {
+  lang: Lang;
+  route: RouteKey;
+  data: PageData;
+  /** Hero variant; `none` when the page draws its own header (guide, privacy). */
+  hero?: 'split' | 'statement' | 'compact' | 'focus' | 'none';
+  heroCenter?: boolean;
+  /** true when the view passes a `hero-visual` slot */
+  heroVisual?: boolean;
+  heroAside?: boolean;
+  /** Parent pages for the breadcrumb, e.g. ['agents'] for the receptionist. */
+  parents?: { key: RouteKey; label: string }[];
+  /** Per-section options keyed by section id. */
+  opts?: Record<string, Record<string, unknown>>;
+  /** Extra JSON-LD nodes for this page. FAQPage is added automatically when a FAQ is shown. */
+  jsonLd?: Record<string, unknown>[];
+  pageType?: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage';
+  ogType?: 'website' | 'article';
+}
+const { lang, route, data, hero = 'split', heroCenter = false, heroVisual = false, heroAside = false, parents = [], opts = {}, jsonLd = [], pageType = 'WebPage', ogType = 'website' } = Astro.props;
+const o = (id: string) => (opts[id] ?? {}) as any;
+const heroS = data.sections.find((x) => x.kind === 'hero');
+const rest = data.sections.filter((x) => x.kind !== 'hero');
+const isHome = route === 'home';
+const crumbs = isHome ? [] : [...parents.map((p) => ({ label: p.label, href: routes[p.key][lang] })), { label: data.breadcrumb, href: routes[route][lang] }];
+const faq = data.sections.find((x) => x.kind === 'faq') as FaqSection | undefined;
+const faqLd = faq ? [{ '@type': 'FAQPage', mainEntity: faq.items.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })) }] : [];
+const heroProps = heroS && heroS.kind === 'hero' ? {
+  variant: hero === 'none' ? 'split' : hero,
+  lang, title: data.h1, lead: heroS.lead, crumbs: isHome ? undefined : crumbs, center: heroCenter,
+  primary: { label: heroS.primary.label, href: ctaHref(lang, heroS.primary) },
+  secondary: heroS.secondary && { label: heroS.secondary.label, href: ctaHref(lang, heroS.secondary) },
+} : null;
+const note = heroS && heroS.kind === 'hero' ? heroS.note : undefined;
+---
+<Base lang={lang} title={data.meta.title} description={data.meta.description} page={route} noindex={!!data.meta.noindex}
+  breadcrumbs={crumbs} jsonLd={[...jsonLd, ...faqLd]} pageType={pageType} ogType={ogType} current={route}>
+  {heroProps && hero !== 'none' && (
+    heroVisual ? (
+      <Hero {...heroProps as any}>
+        {note && <p class="hero-note">{note}</p>}
+        <Fragment slot="visual"><slot name="hero-visual" /></Fragment>
+      </Hero>
+    ) : heroAside ? (
+      <Hero {...heroProps as any}>
+        {note && <p class="hero-note">{note}</p>}
+        <Fragment slot="aside"><slot name="hero-aside" /></Fragment>
+      </Hero>
+    ) : (
+      <Hero {...heroProps as any}>{note && <p class="hero-note">{note}</p>}</Hero>
+    )
+  )}
+  <slot name="before" />
+  {rest.map((s) => (
+    s.kind === 'problem' ? <SProblem s={s} {...o(s.id)} />
+    : s.kind === 'mechanism' ? <SMechanism s={s} {...o(s.id)} />
+    : s.kind === 'feature-bento' ? <SFeatures s={s} lang={lang} {...o(s.id)} />
+    : s.kind === 'stat-with-source' ? <SStats s={s} lang={lang} {...o(s.id)} />
+    : s.kind === 'comparison' ? <SComparison s={s} lang={lang} {...o(s.id)} />
+    : s.kind === 'offer-stack' ? <SOffer s={s} lang={lang} {...o(s.id)} />
+    : s.kind === 'risk-reversal' ? <SRisk s={s} lang={lang} {...o(s.id)} />
+    : s.kind === 'founder-note' ? <SFounder s={s} {...o(s.id)} />
+    : s.kind === 'faq' ? <SFaq s={s} {...o(s.id)} />
+    : s.kind === 'cta-band' ? <SCta s={s} lang={lang} {...o(s.id)} />
+    : s.kind === 'prose' ? <SProse s={s} lang={lang} {...o(s.id)} />
+    : s.kind === 'team' ? <STeam s={s} {...o(s.id)} />
+    : s.kind === 'name-meaning' ? <SNameMeaning s={s} {...o(s.id)} />
+    : s.kind === 'partner' ? <SPartner s={s} lang={lang} {...o(s.id)} />
+    : s.kind === 'form' ? <SForm s={s} lang={lang} />
+    : s.kind === 'link-list' ? <SLinkList s={s} lang={lang} {...o(s.id)} />
+    : s.kind === 'visual-aid' ? <SVisual s={s} lang={lang} {...o(s.id)} />
+    : null
+  ))}
+  <slot name="after" />
+</Base>

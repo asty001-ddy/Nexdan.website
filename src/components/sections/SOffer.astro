@@ -1,0 +1,45 @@
+---
+// Offer stack: what the client gets, each item tagged with who delivers it. Not a sequence.
+import Shell from './Shell.astro';
+import SectionHead from './SectionHead.astro';
+import Button from '../ui/Button.astro';
+import { iconSvg } from '../icons';
+import { ctaHref } from '../../lib/links';
+import type { OfferStackSection, Lang } from '../../i18n/types';
+interface Props { s: OfferStackSection; lang: Lang; tone?: 'white' | 'mist' | 'sand' | 'ink' }
+const { s, lang, tone = 'white' } = Astro.props;
+---
+<Shell id={s.id} tone={tone}>
+  <SectionHead id={s.id} heading={s.heading} intro={s.intro} />
+  <ul class="offer">
+    {s.items.map((it) => (
+      <li>
+        <span class="ic" set:html={iconSvg('check', 18)} />
+        <div>
+          <h3>{it.title}</h3>
+          <p>{it.text}</p>
+        </div>
+        <span class="by">{it.deliveredBy}</span>
+      </li>
+    ))}
+  </ul>
+  {(s.pricingNote || s.cta) && (
+    <div class="foot">
+      {s.pricingNote && <p class="price"><Fragment set:html={iconSvg('coins', 18)} />{s.pricingNote}</p>}
+      {s.cta && <Button href={ctaHref(lang, s.cta)} arrow>{s.cta.label}</Button>}
+    </div>
+  )}
+</Shell>
+<style>
+  .offer { list-style: none; display: grid; gap: 0; border-block-start: 1px solid var(--rule); }
+  @media (min-width: 900px) { .offer { grid-template-columns: 1fr 1fr; column-gap: var(--s-8); } }
+  .offer li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; padding-block: var(--s-5); border-block-end: 1px solid var(--rule); align-items: start; }
+  .ic { display: grid; place-items: center; inline-size: 32px; block-size: 32px; border-radius: 50%; background: var(--oasis-tint); color: var(--oasis); margin-block-start: 2px; }
+  h3 { font-size: var(--fs-h4); }
+  p { color: var(--fg-muted); font-size: var(--fs-sm); margin-block-start: 4px; }
+  p:lang(ar) { font-size: 1rem; }
+  .by { grid-column: 2; justify-self: start; margin-block-start: 6px; font-size: var(--fs-xs); font-weight: 500; padding: 3px 10px; border-radius: var(--r-xs); background: var(--surface-2); color: var(--fg-muted); }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-5); margin-block-start: var(--s-7); }
+  .price { display: flex; gap: 10px; align-items: flex-start; max-inline-size: 60ch; color: var(--fg-muted); }
+  .price :global(svg) { flex: none; margin-block-start: 4px; color: var(--gold-text); }
+</style>

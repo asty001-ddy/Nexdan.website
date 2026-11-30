@@ -1,0 +1,18 @@
+---
+// About: statement hero, the story, the name set large on sand, mission and values as a list,
+// the co-founders, the technical partner (the only place Finova appears), sand CTA.
+import PageView from '../components/PageView.astro';
+import { page } from '../i18n/pages/about';
+import type { Lang } from '../i18n/types';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = page[lang];
+---
+<PageView lang={lang} route="about" data={d} hero="statement" pageType="AboutPage" opts={{
+  story: { layout: 'side', tone: 'white', pad: 'default' },
+  name: { tone: 'sand' },
+  values: { layout: 'list', cols: 4, icons: ['shield', 'people', 'lock', 'growth'], tone: 'white' },
+  team: { tone: 'mist' },
+  partner: { tone: 'white' },
+  cta: { tone: 'sand' },
+}} />

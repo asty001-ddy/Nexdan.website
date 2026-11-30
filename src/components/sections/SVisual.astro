@@ -1,0 +1,83 @@
+---
+// Visual-aid section: heading and intro, the visual, then caption and visible source.
+// Layouts: stage (visual on a sand slab), split (heading beside the visual), wide (no slab).
+// `label` from the copy: a string = illustrative (tag shown), null = factual diagram.
+import Shell from './Shell.astro';
+import SectionHead from './SectionHead.astro';
+import Cite from './Cite.astro';
+import ClaimAudit from '../visuals/ClaimAudit.astro';
+import ClaimJourney from '../visuals/ClaimJourney.astro';
+import CallTranscript from '../visuals/CallTranscript.astro';
+import DocDraft from '../visuals/DocDraft.astro';
+import ReminderTimeline from '../visuals/ReminderTimeline.astro';
+import RoiCalculator from '../visuals/RoiCalculator.astro';
+import ResidencyDiagram from '../visuals/ResidencyDiagram.astro';
+import EinvoiceFlow from '../visuals/EinvoiceFlow.astro';
+import EscalationFlow from '../visuals/EscalationFlow.astro';
+import ReasonCodeTable from '../visuals/ReasonCodeTable.astro';
+import NetworkMap from '../NetworkMap.astro';
+import type { VisualAidSection, Lang } from '../../i18n/types';
+interface Props {
+  s: VisualAidSection; lang: Lang;
+  layout?: 'stage' | 'split' | 'wide';
+  tone?: 'white' | 'mist' | 'sand' | 'ink';
+  texture?: ('grid' | 'dunes' | 'grain' | 'light')[];
+  stageTone?: 'sand' | 'mist';
+  /** residency: boundary label */
+  region?: string;
+  /** einvoicing: illustrative invoice preview */
+  invoice?: { label: string; lines: string[] };
+  pad?: 'default' | 'tight' | 'flush-top';
+  /** put the visual on a sand/limestone slab; default: stage and split layouts */
+  slab?: boolean;
+}
+const { s, lang, layout = 'stage', tone = 'white', texture = [], stageTone = 'sand', region = '', invoice, pad = 'default', slab = layout !== 'wide' && s.visual !== 'claim-journey' } = Astro.props;
+const label = s.label;
+---
+<Shell id={s.id} tone={tone} texture={texture} pad={pad}>
+  <div class:list={['v', `l-${layout}`, `v-${s.visual}`]}>
+    <SectionHead id={s.id} heading={s.heading} intro={s.intro}>
+      {s.visual === 'saudi-map' && (
+        <ul class="points">{s.data.points.map((p) => <li><h3>{p.title}</h3><p>{p.text}</p></li>)}</ul>
+      )}
+    </SectionHead>
+    <div class:list={['v-body', { stage: slab, 'stage-mist': slab && stageTone === 'mist' }]}>
+      {s.visual === 'claims-audit-screen' && <ClaimAudit lang={lang} data={s.data} label={label} />}
+      {s.visual === 'claim-journey' && <ClaimJourney data={s.data} label={s.heading} />}
+      {s.visual === 'call-transcript' && <CallTranscript lang={lang} data={s.data} label={label} />}
+      {s.visual === 'documentation-draft' && <DocDraft lang={lang} data={s.data} label={label} />}
+      {s.visual === 'reminder-timeline' && <ReminderTimeline data={s.data} label={label} />}
+      {s.visual === 'roi-calculator' && <RoiCalculator lang={lang} data={s.data} id={`${s.id}-${lang}`} label={label} />}
+      {s.visual === 'data-residency' && <ResidencyDiagram label={s.heading} region={region} data={s.data} />}
+      {s.visual === 'einvoicing-flow' && <EinvoiceFlow label={s.heading} data={s.data} invoice={invoice} />}
+      {s.visual === 'escalation-flow' && <EscalationFlow label={s.heading} data={s.data} />}
+      {s.visual === 'reason-code-table' && <ReasonCodeTable data={s.data} id={s.id} />}
+      {s.visual === 'saudi-map' && <NetworkMap lang={lang} uid={s.id} label={s.heading} cities={s.data.cities} />}
+    </div>
+    {(s.caption || s.source) && (
+      <div class="v-foot">
+        {s.caption && <p class="caption">{s.caption}</p>}
+        {s.source && <Cite lang={lang} items={[s.source]} />}
+      </div>
+    )}
+  </div>
+</Shell>
+<style>
+  .v { display: grid; }
+  .v-body { min-inline-size: 0; }
+  .v-foot { display: grid; gap: 4px; margin-block-start: var(--s-4); max-inline-size: 80ch; }
+  .caption { font-size: var(--fs-sm); color: var(--fg-muted); }
+  .v-body.stage { padding: clamp(14px, 4vw, 48px); }
+  @media (min-width: 1000px) {
+    .l-split { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); column-gap: var(--s-9); align-items: start; }
+    .l-split > :global(.s-head) { position: sticky; inset-block-start: 110px; grid-row: span 2; }
+    .l-split .v-foot { grid-column: 2; }
+  }
+  .points { list-style: none; display: grid; gap: var(--s-5); margin-block-start: var(--s-4); }
+  .points li { display: grid; gap: 4px; padding-block-start: var(--s-4); border-block-start: 1px solid var(--rule); }
+  .points h3 { font-size: var(--fs-h4); }
+  .points p { color: var(--fg-muted); font-size: var(--fs-sm); }
+  .points p:lang(ar) { font-size: 1rem; }
+  .v-saudi-map .v-body { max-inline-size: 760px; justify-self: center; inline-size: 100%; }
+  .v-saudi-map .v-body.stage { padding: clamp(16px, 4vw, 40px); }
+</style>

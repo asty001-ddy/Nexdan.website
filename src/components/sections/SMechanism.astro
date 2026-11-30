@@ -1,0 +1,26 @@
+---
+// Mechanism: a real sequence (numbered). Layouts: horizontal (steps across), aside (heading at
+// the start, vertical steps beside it), vertical.
+import Shell from './Shell.astro';
+import SectionHead from './SectionHead.astro';
+import Steps from '../ui/Steps.astro';
+import type { MechanismSection } from '../../i18n/types';
+interface Props { s: MechanismSection; layout?: 'horizontal' | 'aside' | 'vertical'; tone?: 'white' | 'mist' | 'sand' | 'ink'; texture?: ('grid' | 'dunes' | 'grain' | 'light')[] }
+const { s, layout = 'horizontal', tone = 'white', texture = [] } = Astro.props;
+---
+<Shell id={s.id} tone={tone} texture={texture}>
+  {layout === 'aside' ? (
+    <div class="aside">
+      <SectionHead id={s.id} heading={s.heading} intro={s.intro} narrow />
+      <Steps items={s.steps} />
+    </div>
+  ) : (
+    <>
+      <SectionHead id={s.id} heading={s.heading} intro={s.intro} />
+      <Steps items={s.steps} layout={layout === 'horizontal' ? 'horizontal' : 'vertical'} />
+    </>
+  )}
+</Shell>
+<style>
+  @media (min-width: 960px) { .aside { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--s-9); align-items: start; } .aside :global(.s-head) { position: sticky; inset-block-start: 110px; } }
+</style>
