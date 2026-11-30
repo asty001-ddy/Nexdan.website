@@ -13,8 +13,10 @@
   # >=22.23.4); scripts/lockfile-check.mjs fails the build if the two disagree.
   NODE_VERSION = "22.23.4"
   NPM_FLAGS = "--no-audit --no-fund"
-  # Canonical origin. Leave unset to use https://nexdan.sa (astro.config.mjs). Set SITE_URL in the
-  # Netlify UI only to move the canonicals to another domain without a code change.
+  # Canonical origin. Until nexdan.sa is connected to this Netlify site, canonicals, OG images,
+  # sitemap and robots point at the netlify.app address so link previews work. When nexdan.sa
+  # serves HTTPS, delete this line (astro.config.mjs then defaults to https://nexdan.sa).
+  SITE_URL = "https://nexdansa.netlify.app"
 
 # ---------------------------------------------------------------------------------------------
 # Redirects. Netlify already 301s a folder URL without its slash (/en → /en/, /claims → /claims/),
