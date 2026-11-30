@@ -7,8 +7,34 @@
   # Astro 7 needs a recent Node 22 (see "engines" in package.json)
   NODE_VERSION = "22"
 
+# Security headers on every page.
+# - CSP: scripts only from this site (no inline scripts; JSON-LD is data and is not executed).
+#   Styles allow 'unsafe-inline' because Astro inlines the page CSS. data: covers the grain texture and the smallest font subsets, which Astro inlines.
+# - No framing (clickjacking), no MIME sniffing, a strict referrer, and no camera/mic/location access.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    Cross-Origin-Opener-Policy = "same-origin"
+
 # Fingerprinted assets (fonts, CSS) never change under the same name, so cache them for a year.
 [[headers]]
   for = "/_astro/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Brand images and the site script change rarely; cache for a week and revalidate after.
+[[headers]]
+  for = "/brand/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"

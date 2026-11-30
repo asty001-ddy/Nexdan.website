@@ -3,6 +3,9 @@
 :root {
   --night: #06112e;        /* page ground */
   --navy-raised: #0c1d4f;  /* land, raised surfaces on dark */
+  --navy-deep: #081a45;    /* middle of the products gradient */
+  /* Grain: a faint noise layer so large dark areas don't read as flat fills */
+  --noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .045 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   --navy-line: #1f3270;    /* hairlines on dark */
   --gold: #e4b04a;         /* action + network */
   --gold-deep: #8f6411;    /* gold text on light grounds (AA on mist and white) */
@@ -34,7 +37,7 @@ html { background-color: var(--night); }
 
 body {
   margin: 0;
-  background-color: var(--night);
+  background: var(--noise), var(--night);
   color: var(--white);
   font-family: var(--font);
   font-size: 1.0625rem;
@@ -55,8 +58,8 @@ img, svg { max-width: 100%; }
 h1, h2, h3 { margin: 0; font-weight: 600; text-wrap: balance; }
 p { margin: 0; text-wrap: pretty; }
 
-/* Long words break instead of overflowing at large text sizes; headings hyphenate */
-h1, h2, h3 { overflow-wrap: break-word; hyphens: auto; }
+/* Long words break instead of overflowing at large text sizes; headlines never hyphenate */
+h1, h2, h3 { overflow-wrap: break-word; hyphens: manual; }
 p { overflow-wrap: break-word; }
 
 /* Latin headings are set tighter; Arabic needs its natural spacing and taller lines */

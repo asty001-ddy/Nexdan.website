@@ -28,16 +28,19 @@ npm run preview   # preview the production build
 src/
   i18n/content.ts        All page copy, Arabic and English side by side
   layouts/Base.astro     <html> shell: lang, dir (rtl/ltr), meta tags, fonts
-  components/Home.astro  Home page: hero, services, process, name meaning, mission, contact
-  components/NetworkMap.astro  Hero map of Saudi Arabia with the network routes
-  components/ServiceDemo.astro Product-style screens for the three services (illustrative)
+  components/Home.astro        Page shell: header, hero, process, contact, footer
+  components/NetworkMap.astro  Hero map of Saudi Arabia with network routes and live event chips
+  components/Moat.astro        Why NEXDAN's AI fits the Kingdom (four points)
+  components/Products.astro    Claims accuracy platform and healthcare AI agents, with product screens
+  components/Solutions.astro   Business solutions delivered with Finova Solutions
   components/Ambition.astro    Infographic: 2030 targets of the National Strategy for Data and AI
-  components/Ecosystem.astro   Infographic: capabilities, pillars and who benefits
+  components/About.astro       Story, name, pillars, mission, founding partners, Powered by Finova
+  components/Logo.astro        NEXDAN logo (white or full colour)
   pages/index.astro      Arabic home page (/)
   pages/en/index.astro   English home page (/en/)
   pages/404.astro        Bilingual not-found page (noindex)
   styles/global.css      Brand tokens and shared styles
-public/                  Static files served as-is (favicon, share image og.jpg, robots.txt)
+public/                  Static files: brand/ logos, favicons, og.jpg, robots.txt, js/site.js
 docs/brand-reference/    Brand story posters supplied by NEXDAN (reference only)
 ```
 

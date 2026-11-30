@@ -1,0 +1,51 @@
+---
+// Why NEXDAN's AI is hard to copy: language, Saudi rules, data in the Kingdom, human review.
+import { content, type Lang } from '../i18n/content';
+import { iconSvg } from './icons';
+
+interface Props { lang: Lang }
+const m = content[Astro.props.lang].moat;
+---
+
+<section class="moat" aria-labelledby="moat-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="moat-title">{m.title}</h2>
+      <p>{m.intro}</p>
+    </div>
+    <ul>
+      {m.items.map((it) => (
+        <li>
+          <span class="ico" set:html={iconSvg(it.icon, 26)} />
+          <h3>{it.title}</h3>
+          <p>{it.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .moat { padding-block: 0 var(--section); }
+  .head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 48px; align-items: end; margin-block-end: clamp(32px, 5vw, 48px); }
+  .head p { color: var(--mist-on-dark); max-width: 48ch; font-size: 1.05rem; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--navy-line); }
+  li { padding: 28px 24px 32px; min-width: 0; display: grid; align-content: start; gap: 10px; }
+  li:first-child { padding-inline-start: 0; }
+  li + li { border-inline-start: 1px solid var(--navy-line); }
+  .ico { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; color: var(--gold); background: rgb(228 176 74 / 0.08); border: 1px solid rgb(228 176 74 / 0.25); margin-block-end: 8px; }
+  h3 { font-size: 1.1rem; }
+  li p { color: var(--mist-on-dark); font-size: 0.95rem; }
+  @media (max-width: 960px) {
+    .head { grid-template-columns: 1fr; }
+    ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    li:nth-child(3) { padding-inline-start: 0; }
+    li + li:nth-child(3) { border-inline-start: 0; }
+    li:nth-child(n + 3) { border-block-start: 1px solid var(--navy-line); }
+  }
+  @media (max-width: 560px) {
+    ul { grid-template-columns: 1fr; }
+    li, li + li, li + li:nth-child(3) { padding-inline: 0; border-inline-start: 0; }
+    li + li { border-block-start: 1px solid var(--navy-line); }
+  }
+</style>
