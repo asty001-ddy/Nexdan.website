@@ -6,12 +6,10 @@
 //  - list: plain text items under a top rule, no boxes (moat points, values, capabilities)
 //  - rows: full-width linked rows (the agents hub)
 //  - moat: the home Saudi-AI points as a 2x2 list beside the layered diagram (`diagram`)
+// Layout components (Bento + BentoTile for doors, Card for grid, the moat Diagram) are passed in
+// by the view, so pages that don't use those layouts don't ship their CSS.
 import Shell from './Shell.astro';
 import SectionHead from './SectionHead.astro';
-import Bento from '../ui/Bento.astro';
-import BentoTile from '../ui/BentoTile.astro';
-import Card from '../ui/Card.astro';
-import MoatStack from '../visuals/MoatStack.astro';
 import { iconSvg } from '../icons';
 import type { HomeMoatData } from '../../i18n/pages/home';
 import { href } from '../../i18n/routes';
@@ -26,8 +24,17 @@ interface Props {
   tone?: 'white' | 'mist' | 'sand' | 'ink';
   texture?: ('grid' | 'dunes' | 'grain' | 'light')[];
   headLayout?: 'top' | 'side';
+  /** doors: the Bento grid and tile components */
+  Bento?: any; BentoTile?: any;
+  /** grid: the Card component */
+  Card?: any;
+  /** moat: the layered diagram component (MoatStack) */
+  Diagram?: any;
 }
-const { s, lang, layout = 'grid', cols = 3, icons = [], tone = 'white', texture = [], headLayout = 'top', diagram } = Astro.props;
+const { s, lang, layout = 'grid', cols = 3, icons = [], tone = 'white', texture = [], headLayout = 'top', diagram, Bento, BentoTile, Card, Diagram } = Astro.props;
+if (layout === 'doors' && !(Bento && BentoTile)) throw new Error(`SFeatures(${s.id}): doors layout needs Bento and BentoTile`);
+if (layout === 'grid' && !Card) throw new Error(`SFeatures(${s.id}): grid layout needs Card`);
+if (layout === 'moat' && diagram && !Diagram) throw new Error(`SFeatures(${s.id}): moat layout needs Diagram`);
 const doorTone = ['sand', 'mist', 'paper'] as const;
 ---
 <Shell id={s.id} tone={tone} texture={texture}>
@@ -82,7 +89,7 @@ const doorTone = ['sand', 'mist', 'paper'] as const;
               </li>
             ))}
           </ul>
-          {diagram && <MoatStack data={diagram} />}
+          {diagram && <Diagram data={diagram} />}
         </div>
       )}
       {layout === 'rows' && (
@@ -128,7 +135,9 @@ const doorTone = ['sand', 'mist', 'paper'] as const;
   @media (min-width: 1000px) { .moat-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--s-9); } .moat-grid .list { grid-template-columns: repeat(2, 1fr); } }
   .rows { list-style: none; display: grid; border-block-start: 1px solid var(--rule); }
   .rows li { border-block-end: 1px solid var(--rule); }
-  .row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-3) var(--s-5); align-items: center; padding-block: var(--s-6); color: var(--fg); text-decoration: none; }
+  .row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-3) var(--s-5); align-items: center; padding-block: var(--s-6); color: var(--fg); text-decoration: none; transition: transform var(--t-press) var(--ease-out); }
+  .row:active { transform: scale(0.995); }
+  @media (prefers-reduced-motion: reduce) { .row:active { transform: none; } }
   .r-ic { display: grid; place-items: center; inline-size: 52px; block-size: 52px; border-radius: var(--r-md); background: var(--surface-2); color: var(--ink); transition: background-color var(--t-ui) ease, color var(--t-ui) ease; }
   .r-main { display: grid; gap: 4px; }
   .r-title { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 500; line-height: 1.3; }

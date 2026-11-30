@@ -3,6 +3,14 @@
 // limestone, capabilities as a plain list, the missed-calls calculator, the after-hours pilot,
 // FAQ, ink CTA.
 import PageView from '../components/PageView.astro';
+import SCta from '../components/sections/SCta.astro';
+import SFaq from '../components/sections/SFaq.astro';
+import SFeatures from '../components/sections/SFeatures.astro';
+import SProblem from '../components/sections/SProblem.astro';
+import SRisk from '../components/sections/SRisk.astro';
+import SVisual from '../components/sections/SVisual.astro';
+import CallTranscript from '../components/visuals/CallTranscript.astro';
+import RoiCalculator from '../components/visuals/RoiCalculator.astro';
 import { page } from '../i18n/pages/receptionist';
 import { site } from '../i18n/site';
 import { serviceLd } from '../lib/schema';
@@ -11,7 +19,8 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = page[lang];
 ---
-<PageView lang={lang} route="receptionist" data={d} hero="focus" parents={[{ key: 'agents', label: site[lang].nav.agents.label }]}
+<PageView parts={{ 'cta-band': SCta, 'faq': SFaq, 'feature-bento': SFeatures, 'problem': SProblem, 'risk-reversal': SRisk, 'visual-aid': SVisual }} visuals={{ 'call-transcript': CallTranscript, 'roi-calculator': RoiCalculator }}
+  lang={lang} route="receptionist" data={d} hero="focus" parents={[{ key: 'agents', label: site[lang].nav.agents.label }]}
   jsonLd={[serviceLd(lang, 'receptionist', d.productName, d.meta.description, lang === 'ar' ? 'موظف استقبال بالذكاء الاصطناعي للعيادات' : 'AI voice and WhatsApp receptionist for clinics')]}
   opts={{
     call: { layout: 'split', tone: 'white', texture: ['light'], pad: 'flush-top' },

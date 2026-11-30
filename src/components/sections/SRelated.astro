@@ -36,7 +36,7 @@ const r = related[lang];
     position: relative; display: grid; align-content: start; gap: 6px; block-size: 100%;
     padding: 22px 24px; padding-block-end: 56px; border-radius: var(--r-md);
     background: var(--surface); box-shadow: inset 0 0 0 1px var(--rule); color: var(--fg); text-decoration: none;
-    transition: box-shadow var(--t-ui) ease;
+    transition: box-shadow var(--t-ui) ease, transform var(--t-press) var(--ease-out);
   }
   .t { font-family: var(--font-display); font-size: var(--fs-h4); font-weight: 500; line-height: 1.4; }
   .x { color: var(--fg-muted); font-size: var(--fs-sm); }
@@ -47,5 +47,6 @@ const r = related[lang];
     .rl a:hover .go { color: var(--fg); translate: 3px 0; }
     .rl a:dir(rtl):hover .go, :global([dir='rtl']) .rl a:hover .go { translate: -3px 0; }
   }
-  @media (prefers-reduced-motion: reduce) { .rl a:hover .go { translate: none; } }
+  .rl a:active { transform: scale(0.99); }
+  @media (prefers-reduced-motion: reduce) { .rl a:hover .go { translate: none; } .rl a:active { transform: none; } }
 </style>

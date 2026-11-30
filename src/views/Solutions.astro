@@ -3,6 +3,15 @@
 // illustrative invoice, the four solution areas as cards, the readiness check, delivery steps,
 // FAQ, ink CTA.
 import PageView from '../components/PageView.astro';
+import Card from '../components/ui/Card.astro';
+import SCta from '../components/sections/SCta.astro';
+import SFaq from '../components/sections/SFaq.astro';
+import SFeatures from '../components/sections/SFeatures.astro';
+import SMechanism from '../components/sections/SMechanism.astro';
+import SRisk from '../components/sections/SRisk.astro';
+import SStats from '../components/sections/SStats.astro';
+import SVisual from '../components/sections/SVisual.astro';
+import EinvoiceFlow from '../components/visuals/EinvoiceFlow.astro';
 import { page } from '../i18n/pages/solutions';
 import { page as home } from '../i18n/pages/home';
 import { catalogLd } from '../lib/schema';
@@ -16,12 +25,13 @@ const invoice = doors.items.find((i) => i.to === 'solutions')?.preview;
 // Structured data: one Service with an OfferCatalog of the four visible solution areas.
 const areas = d.sections.find((s) => s.id === 'solutions') as FeatureBentoSection;
 ---
-<PageView lang={lang} route="solutions" data={d} hero="statement"
+<PageView parts={{ 'cta-band': SCta, 'faq': SFaq, 'feature-bento': SFeatures, 'mechanism': SMechanism, 'risk-reversal': SRisk, 'stat-with-source': SStats, 'visual-aid': SVisual }} visuals={{ 'einvoicing-flow': EinvoiceFlow }}
+  lang={lang} route="solutions" data={d} hero="statement"
   jsonLd={[catalogLd(lang, 'solutions', lang === 'ar' ? 'حلول الأعمال من نيكسدان' : 'NEXDAN business solutions', d.meta.description, lang === 'ar' ? 'الفوترة الإلكترونية وأتمتة الأعمال' : 'E-invoicing integration and business automation', areas.items)]}
   opts={{
     'wave-25': { layout: 'lead', tone: 'sand', texture: ['dunes'] },
     flow: { layout: 'wide', tone: 'white', invoice },
-    solutions: { layout: 'grid', cols: 4, icons: ['receipt', 'erp', 'flow', 'iot'], tone: 'mist', texture: ['grid'] },
+    solutions: { layout: 'grid', Card, cols: 4, icons: ['receipt', 'erp', 'flow', 'iot'], tone: 'mist', texture: ['grid'] },
     readiness: { tone: 'white' },
     delivery: { layout: 'horizontal', tone: 'white' },
     faq: { tone: 'mist' },

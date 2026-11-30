@@ -2,6 +2,12 @@
 // About: statement hero, the story, the name set large on sand, mission and values as a list,
 // the co-founders, the technical partner (the only place Finova appears), sand CTA.
 import PageView from '../components/PageView.astro';
+import SCta from '../components/sections/SCta.astro';
+import SFeatures from '../components/sections/SFeatures.astro';
+import SNameMeaning from '../components/sections/SNameMeaning.astro';
+import SPartner from '../components/sections/SPartner.astro';
+import SProse from '../components/sections/SProse.astro';
+import STeam from '../components/sections/STeam.astro';
 import { page } from '../i18n/pages/about';
 import { personLd } from '../lib/schema';
 import type { Lang, TeamSection } from '../i18n/types';
@@ -11,7 +17,8 @@ const d = page[lang];
 // Structured data: the co-founders exactly as shown (names and roles; no invented credentials).
 const team = d.sections.find((s) => s.kind === 'team') as TeamSection;
 ---
-<PageView lang={lang} route="about" data={d} hero="statement" pageType="AboutPage" jsonLd={personLd(lang, 'about', team.people)} opts={{
+<PageView parts={{ 'cta-band': SCta, 'feature-bento': SFeatures, 'name-meaning': SNameMeaning, 'partner': SPartner, 'prose': SProse, 'team': STeam }}
+  lang={lang} route="about" data={d} hero="statement" pageType="AboutPage" jsonLd={personLd(lang, 'about', team.people)} opts={{
   story: { layout: 'side', tone: 'white', pad: 'default' },
   name: { tone: 'sand' },
   values: { layout: 'list', cols: 4, icons: ['shield', 'people', 'lock', 'growth'], tone: 'white' },

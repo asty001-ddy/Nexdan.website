@@ -2,13 +2,25 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
+// The public origin used for canonicals, hreflang, og:url, JSON-LD @ids, the sitemap, robots.txt
+// and llms.txt. Defaults to the production domain. Set SITE_URL in the Netlify UI (or the shell)
+// only to switch domains without a code change, e.g. SITE_URL=https://www.nexdan.sa.
+// Do NOT point it at Netlify's own `URL` variable: before the domain is connected that is the
+// netlify.app address, and canonicals must always name the real domain.
+const SITE = (process.env.SITE_URL || 'https://nexdan.sa').trim().replace(/\/+$/, '');
+if (!/^https:\/\/[a-z0-9.-]+$/i.test(SITE)) throw new Error(`SITE_URL must be an https origin without a path, got "${SITE}"`);
+
 // Arabic is the default language (served at /), English lives under /en/.
 export default defineConfig({
-  site: 'https://nexdan.sa', // TODO: replace with the final domain
+  site: SITE,
+  // One URL per page: every page is a folder (claims/index.html) served at /claims/. Netlify
+  // 301s /claims to /claims/ on its own, and every internal link, canonical and sitemap entry
+  // already ends in a slash. 'always' makes `astro dev` flag a link without one.
+  trailingSlash: 'always',
   // Inline the page CSS: one request fewer before first paint. Measured against 'auto' (three
   // shared external stylesheets) on 30 Nov 2026: 'always' had the better cold-load FCP/LCP on
   // every tested page (see nexdan-work/perf-notes.md).
-  build: { inlineStylesheets: 'always' },
+  build: { format: 'directory', inlineStylesheets: 'always' },
   vite: {
     build: {
       // Never inline fonts as base64 into the page CSS (it would ship on every page, uncached, and
@@ -32,7 +44,7 @@ export default defineConfig({
       serialize(item) {
         const ar = item.links?.find((l) => l.lang === 'ar-SA');
         // Copy the array: the integration shares one links array between twin pages.
-        if (ar) item.links = [...item.links.filter((l) => l.lang !== 'x-default'), { lang: 'x-default', url: ar.url }];
+        if (ar) item.links = [...(item.links ?? []).filter((l) => l.lang !== 'x-default'), { lang: 'x-default', url: ar.url }];
         return item;
       },
     }),

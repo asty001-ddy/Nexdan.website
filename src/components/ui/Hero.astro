@@ -70,7 +70,7 @@ const toneClass = {
   .copy { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5); align-content: start; min-inline-size: 0; }
   .row { display: grid; gap: var(--s-6); }
   .lead { color: var(--fg-muted); }
-  .extra { font-size: var(--fs-sm); color: var(--fg-muted); max-inline-size: 56ch; }
+  .extra { font-size: var(--fs-sm); color: var(--fg-muted); max-inline-size: 56ch; text-wrap: balance; }
   .extra :global(.hero-note) { display: flex; gap: 8px; align-items: flex-start; }
   .extra :global(.hero-note)::before { content: ''; flex: none; inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--oasis); margin-block-start: 0.55em; }
   .visual { min-inline-size: 0; }
@@ -99,9 +99,10 @@ const toneClass = {
   .hero-focus { padding-block: clamp(40px, 6vw, 88px) clamp(40px, 5vw, 72px); }
   .hero-focus .copy { gap: var(--s-5); }
   .hero-focus h1 { max-inline-size: 18ch; font-size: clamp(2.2rem, 1.5rem + 2.8vw, 3.75rem); }
+  .hero-focus h1:lang(ar) { max-inline-size: 20ch; font-size: clamp(2.1rem, 1.4rem + 2.5vw, 3.4rem); }
   .hero-focus .row { gap: var(--s-5); }
   @media (min-width: 1000px) {
-    .hero-focus .copy { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: var(--s-9); align-items: end; }
+    .hero-focus .copy { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); column-gap: var(--s-9); align-items: end; }
     .hero-focus .copy > :global(.crumbs) { grid-column: 1 / -1; }
     .hero-focus .row, .hero-focus .extra { grid-column: 2; }
     .hero-focus h1 { grid-row: span 2; }
@@ -120,4 +121,8 @@ const toneClass = {
   .hero-compact.center .copy { justify-items: center; text-align: center; }
   .hero-compact.center h1 { margin-inline: auto; }
   .hero-compact.center .actions { justify-content: center; }
+  /* when the buttons wrap (phones), each fills its row so the pair reads as one stack */
+  .actions { inline-size: fit-content; max-inline-size: 100%; }
+  .hero-compact.center .actions { margin-inline: auto; }
+  .actions > :global(.btn) { flex: 1 1 auto; }
 </style>

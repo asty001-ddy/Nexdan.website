@@ -189,7 +189,7 @@ export const page = {
       lastReviewedLabel: 'آخر مراجعة',
       author: 'فريق نيكسدان',
       authorLabel: 'إعداد',
-      reviewer: null,
+      reviewer: null as GuidePage['article']['reviewer'],
       reviewerLabel: 'مراجعة طبية',
       takeawaysHeading: 'الخلاصة',
       takeaways: [
@@ -512,7 +512,7 @@ export const page = {
       lastReviewedLabel: 'Last reviewed',
       author: 'The NEXDAN team',
       authorLabel: 'Written by',
-      reviewer: null,
+      reviewer: null as GuidePage['article']['reviewer'],
       reviewerLabel: 'Medical review',
       takeawaysHeading: 'Key points',
       takeaways: [

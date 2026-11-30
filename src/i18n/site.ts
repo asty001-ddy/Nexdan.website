@@ -24,7 +24,8 @@ export const terms = {
 } as const;
 
 export const contactEmail = 'info@nexdan.sa';
-export const siteUrl = 'https://nexdan.sa';
+/** Public origin, no trailing slash. Comes from `site` in astro.config.mjs (env SITE_URL, default https://nexdan.sa). */
+export const siteUrl: string = (import.meta.env.SITE ?? 'https://nexdan.sa').replace(/\/+$/, '');
 
 export interface NavLink {
   key: RouteKey;

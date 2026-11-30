@@ -160,7 +160,9 @@ const showSecondary = !(current && ['claims', 'guideRejections', 'contact', 'tha
   @media (hover: hover) and (pointer: fine) { .cta-second:hover { text-decoration-color: currentColor; } }
   @media (min-width: 1300px) { .cta-second { display: inline-flex; } }
   @media (max-width: 1079px) {
-    .actions { gap: 6px; }
+    .bar { gap: var(--s-3); }
+    .actions { gap: 4px; }
+    .lang-link { min-inline-size: 36px; }
     .cta-bar { --btn-h: 40px; padding-inline: 12px; }
   }
   @media (max-width: 359px) { .cta-bar { display: none; } }
@@ -197,7 +199,9 @@ const showSecondary = !(current && ['claims', 'guideRejections', 'contact', 'tha
     .nav-desktop { display: block; }
     .menu { display: none; }
   }
-  @media (max-width: 380px) {
+  /* phones: logo, language, demo and menu must fit inside the 16px gutters (360px and up) */
+  @media (max-width: 420px) {
     .bar :global(.logo img) { block-size: 30px; }
+    .menu-btn { inline-size: 40px; }
   }
 </style>

@@ -6,6 +6,19 @@
 //     ([data-codes]) filters by search and group.
 (function () {
   'use strict';
+
+  /* ---------------- 0. Old single-page anchors ---------------- */
+  // The first site was one page with sections at /#products, /#about, /#contact... A hash never
+  // reaches the server, so bookmarks to those are sent to the page that replaced the section here.
+  // Only on the two home pages, and only for ids the new home page does not have.
+  (function () {
+    var p = location.pathname;
+    if (p !== '/' && p !== '/en/') return;
+    var to = { products: 'claims/', claims: 'claims/', agents: 'ai-agents/', solutions: 'solutions/',
+      moat: 'saudi-ai/', ambition: 'saudi-ai/', about: 'about/', team: 'about/', contact: 'contact/' }[location.hash.slice(1)];
+    if (to && !document.getElementById(location.hash.slice(1))) location.replace(p + to);
+  })();
+
   var root = document.documentElement;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var canLive = 'IntersectionObserver' in window && !reduce;

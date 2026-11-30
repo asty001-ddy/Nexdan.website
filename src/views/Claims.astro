@@ -3,6 +3,18 @@
 // mechanism, the check-to-code table, the claim journey, calculator, offer, free review, FAQ,
 // and the page's one ink band as the closing CTA.
 import PageView from '../components/PageView.astro';
+import SComparison from '../components/sections/SComparison.astro';
+import SCta from '../components/sections/SCta.astro';
+import SFaq from '../components/sections/SFaq.astro';
+import SMechanism from '../components/sections/SMechanism.astro';
+import SOffer from '../components/sections/SOffer.astro';
+import SProblem from '../components/sections/SProblem.astro';
+import SRisk from '../components/sections/SRisk.astro';
+import SStats from '../components/sections/SStats.astro';
+import SVisual from '../components/sections/SVisual.astro';
+import ClaimJourney from '../components/visuals/ClaimJourney.astro';
+import ClaimAudit from '../components/visuals/ClaimAudit.astro';
+import RoiCalculator from '../components/visuals/RoiCalculator.astro';
 import FlagStack from '../components/visuals/FlagStack.astro';
 import { page } from '../i18n/pages/claims';
 import { site } from '../i18n/site';
@@ -13,7 +25,8 @@ const { lang } = Astro.props;
 const d = page[lang];
 const audit = d.sections.find((s) => s.kind === 'visual-aid' && s.visual === 'claims-audit-screen') as ClaimsAuditVisual;
 ---
-<PageView lang={lang} route="claims" data={d} hero="split" heroVisual
+<PageView parts={{ 'comparison': SComparison, 'cta-band': SCta, 'faq': SFaq, 'mechanism': SMechanism, 'offer-stack': SOffer, 'problem': SProblem, 'risk-reversal': SRisk, 'stat-with-source': SStats, 'visual-aid': SVisual }} visuals={{ 'claim-journey': ClaimJourney, 'claims-audit-screen': ClaimAudit, 'roi-calculator': RoiCalculator }}
+  lang={lang} route="claims" data={d} hero="split" heroVisual
   jsonLd={[serviceLd(lang, 'claims', d.productName, d.meta.description, lang === 'ar' ? 'مراجعة مطالبات التأمين الطبي قبل الرفع' : 'Medical insurance claim pre-submission review')]}
   opts={{
     problem: { tone: 'white' },

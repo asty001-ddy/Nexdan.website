@@ -3,30 +3,18 @@
 // hero variant and per-section options keyed by section id; this maps each section `kind` to its
 // component. Rhythm (tone, layout, texture) is set per page in the view, so no two pages stack
 // the same way. Head data (title, canonical, hreflang, breadcrumbs, JSON-LD) goes to Base.
+//
+// Section and visual components are NOT imported here. Each view imports only the ones its page
+// renders and passes them in `parts` (by section kind) and `visuals` (by visual name). Astro
+// bundles a component's CSS into every page whose module graph imports it, so this keeps each
+// page's inline CSS to the components it actually uses. A section with no part fails the build.
 import Base from '../layouts/Base.astro';
 import Hero from './ui/Hero.astro';
-import SProblem from './sections/SProblem.astro';
-import SMechanism from './sections/SMechanism.astro';
-import SFeatures from './sections/SFeatures.astro';
-import SStats from './sections/SStats.astro';
-import SComparison from './sections/SComparison.astro';
-import SOffer from './sections/SOffer.astro';
-import SRisk from './sections/SRisk.astro';
-import SFounder from './sections/SFounder.astro';
-import SFaq from './sections/SFaq.astro';
-import SCta from './sections/SCta.astro';
-import SProse from './sections/SProse.astro';
-import STeam from './sections/STeam.astro';
-import SNameMeaning from './sections/SNameMeaning.astro';
-import SPartner from './sections/SPartner.astro';
-import SForm from './sections/SForm.astro';
-import SLinkList from './sections/SLinkList.astro';
-import SVisual from './sections/SVisual.astro';
 import SRelated from './sections/SRelated.astro';
 import { faqLd } from '../lib/schema';
 import { routes, type RouteKey } from '../i18n/routes';
 import { ctaHref } from '../lib/links';
-import type { Lang, Section, Meta, FaqSection } from '../i18n/types';
+import type { Lang, Section, Meta, FaqSection, SectionKind, VisualName } from '../i18n/types';
 
 interface PageData { meta: Meta; breadcrumb: string; h1: string; sections: readonly Section[] }
 interface Props {
@@ -49,12 +37,20 @@ interface Props {
   jsonLd?: Record<string, unknown>[];
   pageType?: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage';
   ogType?: 'website' | 'article';
+  /** Section components keyed by kind (hero excluded; the hero is built in). */
+  parts: Partial<Record<Exclude<SectionKind, 'hero'>, any>>;
+  /** Visual components keyed by visual name, for `visual-aid` sections (rendered by parts['visual-aid']). */
+  visuals?: Partial<Record<VisualName, any>>;
 }
-const { lang, route, data, hero = 'split', heroCenter = false, heroVisual = false, heroAside = false, heroActions = true, parents = [], opts = {}, jsonLd = [], pageType = 'WebPage', ogType = 'website' } = Astro.props;
+const { lang, route, data, hero = 'split', heroCenter = false, heroVisual = false, heroAside = false, heroActions = true, parents = [], opts = {}, jsonLd = [], pageType = 'WebPage', ogType = 'website', parts, visuals = {} } = Astro.props;
 const o = (id: string) => (opts[id] ?? {}) as any;
 const heroS = data.sections.find((x) => x.kind === 'hero');
 // A view can move a section elsewhere (opts[id].hidden), e.g. contact's next steps into the form aside.
 const rest = data.sections.filter((x) => x.kind !== 'hero' && !o(x.id).hidden);
+for (const x of rest) {
+  if (!parts[x.kind as Exclude<SectionKind, 'hero'>] && !o(x.id).component) throw new Error(`PageView(${route}): no component passed for section kind "${x.kind}" (${x.id})`);
+  if (x.kind === 'visual-aid' && !visuals[x.visual]) throw new Error(`PageView(${route}): no visual passed for "${x.visual}" (${x.id})`);
+}
 const isHome = route === 'home';
 const crumbs = isHome ? [] : [...parents.map((p) => ({ label: p.label, href: routes[p.key][lang] })), { label: data.breadcrumb, href: routes[route][lang] }];
 const faq = data.sections.find((x) => x.kind === 'faq') as FaqSection | undefined;
@@ -86,26 +82,12 @@ const note = heroS && heroS.kind === 'hero' ? heroS.note : undefined;
     )
   )}
   <slot name="before" />
-  {rest.map((s) => (
-    s.kind === 'problem' ? <SProblem s={s} {...o(s.id)} />
-    : s.kind === 'mechanism' ? <SMechanism s={s} {...o(s.id)} />
-    : s.kind === 'feature-bento' ? <SFeatures s={s} lang={lang} {...o(s.id)} />
-    : s.kind === 'stat-with-source' ? <SStats s={s} lang={lang} {...o(s.id)} />
-    : s.kind === 'comparison' ? <SComparison s={s} lang={lang} {...o(s.id)} />
-    : s.kind === 'offer-stack' ? <SOffer s={s} lang={lang} {...o(s.id)} />
-    : s.kind === 'risk-reversal' ? <SRisk s={s} lang={lang} {...o(s.id)} />
-    : s.kind === 'founder-note' ? <SFounder s={s} {...o(s.id)} />
-    : s.kind === 'faq' ? <SFaq s={s} {...o(s.id)} />
-    : s.kind === 'cta-band' ? <SCta s={s} lang={lang} {...o(s.id)} />
-    : s.kind === 'prose' ? <SProse s={s} lang={lang} {...o(s.id)} />
-    : s.kind === 'team' ? <STeam s={s} {...o(s.id)} />
-    : s.kind === 'name-meaning' ? <SNameMeaning s={s} {...o(s.id)} />
-    : s.kind === 'partner' ? <SPartner s={s} lang={lang} {...o(s.id)} />
-    : s.kind === 'form' ? <SForm s={s} lang={lang} {...o(s.id)} />
-    : s.kind === 'link-list' ? <SLinkList s={s} lang={lang} {...o(s.id)} />
-    : s.kind === 'visual-aid' ? <SVisual s={s} lang={lang} {...o(s.id)} />
-    : null
-  ))}
+  {rest.map((s) => {
+    const C = o(s.id).component ?? parts[s.kind as Exclude<SectionKind, 'hero'>];
+    return s.kind === 'visual-aid'
+      ? <C s={s} lang={lang} Visual={visuals[s.visual]} {...o(s.id)} />
+      : <C s={s} lang={lang} {...o(s.id)} />;
+  })}
   <slot name="after" />
   <SRelated lang={lang} route={route} />
 </Base>

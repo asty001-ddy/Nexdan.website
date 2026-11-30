@@ -22,6 +22,20 @@ import SProse from '../sections/SProse.astro';
 import SForm from '../sections/SForm.astro';
 import SNameMeaning from '../sections/SNameMeaning.astro';
 import SFounder from '../sections/SFounder.astro';
+import Bento from '../ui/Bento.astro';
+import BentoTile from '../ui/BentoTile.astro';
+import Card from '../ui/Card.astro';
+import ClaimAudit from '../visuals/ClaimAudit.astro';
+import ClaimJourney from '../visuals/ClaimJourney.astro';
+import CallTranscript from '../visuals/CallTranscript.astro';
+import DocDraft from '../visuals/DocDraft.astro';
+import ReminderTimeline from '../visuals/ReminderTimeline.astro';
+import RoiCalculator from '../visuals/RoiCalculator.astro';
+import ResidencyDiagram from '../visuals/ResidencyDiagram.astro';
+import EinvoiceFlow from '../visuals/EinvoiceFlow.astro';
+import EscalationFlow from '../visuals/EscalationFlow.astro';
+import ReasonCodeTable from '../visuals/ReasonCodeTable.astro';
+import NetworkMap from '../NetworkMap.astro';
 import { page as home } from '../../i18n/pages/home';
 import { page as claims } from '../../i18n/pages/claims';
 import { page as agents } from '../../i18n/pages/ai-agents';
@@ -44,6 +58,11 @@ const by = (p: any, id: string) => p[lang].sections.find((s: any) => s.id === id
 const auditS = by(claims, 'audit');
 const t = site[lang];
 const homeDoors = by(home, 'doors');
+const V: Record<string, any> = {
+  'claims-audit-screen': ClaimAudit, 'claim-journey': ClaimJourney, 'call-transcript': CallTranscript, 'documentation-draft': DocDraft,
+  'reminder-timeline': ReminderTimeline, 'roi-calculator': RoiCalculator, 'data-residency': ResidencyDiagram, 'einvoicing-flow': EinvoiceFlow,
+  'escalation-flow': EscalationFlow, 'reason-code-table': ReasonCodeTable, 'saudi-map': NetworkMap,
+};
 ---
 <div class="specimen lang-scope" lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} id={`sg-${lang}`}>
   <p class="sg-marker wrap">{L('English block (LTR)', 'القسم العربي (من اليمين إلى اليسار)')}</p>
@@ -80,26 +99,26 @@ const homeDoors = by(home, 'doors');
   </section>
 
   <p class="sg-label wrap">Features: doors (Bento, once on the site)</p>
-  <SFeatures s={homeDoors} lang={lang} layout="doors" />
+  <SFeatures s={homeDoors} lang={lang} layout="doors" Bento={Bento} BentoTile={BentoTile} />
   <p class="sg-label wrap">Features: list on mist + grid</p>
   <SFeatures s={by(home, 'saudi-ai')} lang={lang} layout="list" cols={4} icons={['voice', 'rules', 'server', 'people']} tone="mist" texture={['grid']} />
   <p class="sg-label wrap">Features: linked rows</p>
   <SFeatures s={by(agents, 'agents')} lang={lang} layout="rows" icons={['phone', 'doc', 'bell', 'voice']} headLayout="side" />
   <p class="sg-label wrap">Features: cards</p>
-  <SFeatures s={by(sol, 'solutions')} lang={lang} layout="grid" cols={4} icons={['receipt', 'erp', 'flow', 'iot']} tone="mist" />
+  <SFeatures s={by(sol, 'solutions')} lang={lang} layout="grid" Card={Card} cols={4} icons={['receipt', 'erp', 'flow', 'iot']} tone="mist" />
   <p class="sg-label wrap">Problem</p>
   <SProblem s={by(claims, 'problem')} />
   <p class="sg-label wrap">Stats (lead) on sand + dunes</p>
   <SStats s={by(claims, 'evidence')} lang={lang} layout="lead" />
   <p class="sg-label wrap">Visual: claims audit screen</p>
-  <SVisual s={auditS} lang={lang} />
+  <SVisual s={auditS} lang={lang} Visual={ClaimAudit} />
   <p class="sg-label wrap">Mechanism (horizontal) and comparison table</p>
   <SMechanism s={by(claims, 'how-it-works')} tone="mist" texture={['grid']} />
   <SComparison s={by(claims, 'checks')} lang={lang} codes />
   <p class="sg-label wrap">Visual: claim journey</p>
-  <SVisual s={by(claims, 'journey')} lang={lang} layout="split" tone="mist" />
+  <SVisual s={by(claims, 'journey')} Visual={V[by(claims, 'journey').visual]} lang={lang} layout="split" tone="mist" />
   <p class="sg-label wrap">Visual: calculator</p>
-  <SVisual s={by(claims, 'calculator')} lang={lang} layout="wide" />
+  <SVisual s={by(claims, 'calculator')} Visual={V[by(claims, 'calculator').visual]} lang={lang} layout="wide" />
   <p class="sg-label wrap">Offer and risk reversal</p>
   <SOffer s={by(claims, 'offer')} lang={lang} />
   <SRisk s={by(claims, 'free-review')} lang={lang} />
@@ -111,15 +130,15 @@ const homeDoors = by(home, 'doors');
     </Tabs>
   </section>
   <p class="sg-label wrap">Visuals: transcript, draft, timeline, escalation</p>
-  <SVisual s={by(rec, 'call')} lang={lang} layout="split" texture={['light']} />
-  <SVisual s={by(doc, 'draft')} lang={lang} />
-  <SVisual s={by(fu, 'timeline')} lang={lang} layout="split" stageTone="mist" />
-  <SVisual s={by(agents, 'escalation')} lang={lang} layout="wide" tone="sand" texture={['dunes']} />
+  <SVisual s={by(rec, 'call')} Visual={V[by(rec, 'call').visual]} lang={lang} layout="split" texture={['light']} />
+  <SVisual s={by(doc, 'draft')} Visual={V[by(doc, 'draft').visual]} lang={lang} />
+  <SVisual s={by(fu, 'timeline')} Visual={V[by(fu, 'timeline').visual]} lang={lang} layout="split" stageTone="mist" />
+  <SVisual s={by(agents, 'escalation')} Visual={V[by(agents, 'escalation').visual]} lang={lang} layout="wide" tone="sand" texture={['dunes']} />
   <p class="sg-label wrap">Visuals: map, residency, e-invoicing, code table</p>
-  <SVisual s={by(sai, 'map')} lang={lang} layout="split" stageTone="mist" />
-  <SVisual s={by(trust, 'residency')} lang={lang} layout="wide" region={by(home, 'saudi-ai').items[2].title} />
-  <SVisual s={by(sol, 'flow')} lang={lang} layout="wide" invoice={homeDoors.items[2].preview} />
-  <SVisual s={by(guide, 'codes')} lang={lang} layout="wide" tone="mist" />
+  <SVisual s={by(sai, 'map')} Visual={V[by(sai, 'map').visual]} lang={lang} layout="split" stageTone="mist" />
+  <SVisual s={by(trust, 'residency')} Visual={V[by(trust, 'residency').visual]} lang={lang} layout="wide" region={by(home, 'saudi-ai').items[2].title} />
+  <SVisual s={by(sol, 'flow')} Visual={V[by(sol, 'flow').visual]} lang={lang} layout="wide" invoice={homeDoors.items[2].preview} />
+  <SVisual s={by(guide, 'codes')} Visual={V[by(guide, 'codes').visual]} lang={lang} layout="wide" tone="mist" />
   <p class="sg-label wrap">Prose, name, founder note (ink)</p>
   <SProse s={by(trust, 'pdpl')} lang={lang} layout="side" tone="mist" pad="default" />
   <SNameMeaning s={by(about, 'name')} />

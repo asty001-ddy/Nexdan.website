@@ -24,7 +24,7 @@ const { title, text, primary, secondary, note, tone = 'sand' } = Astro.props;
   </div>
 </div>
 <style>
-  .cta-wrap { padding-block: var(--section); }
+  .cta-wrap { padding-block: clamp(56px, 7vw, 104px); }
   .band {
     display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6); align-items: end; overflow: hidden;
     padding: clamp(28px, 5vw, 64px); border-radius: var(--r-xl);
@@ -35,5 +35,11 @@ const { title, text, primary, secondary, note, tone = 'sand' } = Astro.props;
   .lead { color: var(--fg-muted); max-inline-size: 48ch; }
   .act { display: grid; gap: var(--s-4); justify-items: start; }
   .note { font-size: var(--fs-sm); color: var(--fg-muted); max-inline-size: 40ch; }
-  @media (min-width: 960px) { .band { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); } }
+  /* when the two buttons wrap, each fills the row so the stack reads as one block */
+  .cluster { inline-size: fit-content; max-inline-size: 100%; }
+  .cluster > :global(.btn) { flex: 1 1 auto; }
+  @media (min-width: 960px) {
+    .band { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+    .act { justify-items: end; text-align: end; }
+  }
 </style>

@@ -8,7 +8,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const root = process.argv[2] ?? 'dist';
-const SITE = 'https://nexdan.sa';
+const SITE = (process.env.SITE_URL || 'https://nexdan.sa').trim().replace(/\/+$/, ''); // same default as astro.config.mjs
 const out = [];
 const problems = [];
 const warn = (page, msg) => problems.push(`${page}: ${msg}`);
@@ -82,7 +82,8 @@ for (const p of Object.values(pages)) {
   if (!p.lang || !p.dir) warn(p.url, '<html> lacks lang or dir');
   if ((p.lang?.startsWith('ar') && p.dir !== 'rtl') || (p.lang?.startsWith('en') && p.dir !== 'ltr')) warn(p.url, `lang ${p.lang} with dir ${p.dir}`);
   const h1 = p.headings.filter((h) => h.level === 1).length;
-  if (h1 !== 1) warn(p.url, `${h1} <h1>`);
+  // The style guide is an internal, noindex specimen page that shows every heading style.
+  if (h1 !== 1 && p.url !== '/styleguide/') warn(p.url, `${h1} <h1>`);
   p.headings.reduce((prev, h) => { if (h.level > prev + 1) warn(p.url, `heading jumps h${prev}→h${h.level} at "${h.text.slice(0, 50)}"`); return h.level; }, 0);
   for (const img of p.imgs) if (attr(img, 'alt') === undefined) warn(p.url, `img without alt: ${attr(img, 'src')}`);
   if (p.ogImage) { const l = toLocal(p.ogImage); if (!exists(l)) warn(p.url, `og:image missing: ${p.ogImage}`); }
@@ -164,7 +165,7 @@ const smAlternates = (smXml.match(/xhtml:link/g) ?? []).length;
 const crawl = {};
 for (const f of ['robots.txt', 'llms.txt', 'llms-full.txt', 'sitemap-index.xml']) crawl[f] = existsSync(join(root, f));
 const robots = crawl['robots.txt'] ? readFileSync(join(root, 'robots.txt'), 'utf8') : '';
-if (!/Sitemap:\s*https:\/\/nexdan\.sa\/sitemap-index\.xml/.test(robots)) problems.push('robots.txt: no Sitemap line for https://nexdan.sa/sitemap-index.xml');
+if (!robots.split('\n').some((l) => l.trim() === `Sitemap: ${SITE}/sitemap-index.xml`)) problems.push(`robots.txt: no Sitemap line for ${SITE}/sitemap-index.xml`);
 if (/Disallow:\s*\/\s*$/m.test(robots)) problems.push('robots.txt: contains Disallow: /');
 if (crawl['llms.txt']) {
   const llms = readFileSync(join(root, 'llms.txt'), 'utf8');

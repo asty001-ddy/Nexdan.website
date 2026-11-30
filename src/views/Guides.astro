@@ -1,6 +1,7 @@
 ---
 // Guides index: compact hero and the guide list.
 import PageView from '../components/PageView.astro';
+import SLinkList from '../components/sections/SLinkList.astro';
 import { page } from '../i18n/pages/guides';
 import { itemListLd } from '../lib/schema';
 import type { Lang, LinkListSection } from '../i18n/types';
@@ -9,7 +10,8 @@ const { lang } = Astro.props;
 const d = page[lang];
 const list = d.sections.find((s) => s.kind === 'link-list') as LinkListSection;
 ---
-<PageView lang={lang} route="guides" data={d} hero="compact" pageType="CollectionPage"
+<PageView parts={{ 'link-list': SLinkList }}
+  lang={lang} route="guides" data={d} hero="compact" pageType="CollectionPage"
   jsonLd={[itemListLd(lang, 'guides', list.heading, list.items.map((i) => ({ name: i.title, to: i.to, description: i.text, type: 'Article' })))]} opts={{
   list: { tone: 'white', showHeading: false },
 }} />

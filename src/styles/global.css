@@ -352,6 +352,10 @@ html.menu-open { overflow: hidden; }
 /* Two sections of the same ground in a row share their padding instead of doubling it. */
 section.tone-white + section.tone-white, section.tone-mist + section.tone-mist, section.tone-sand + section.tone-sand,
 .cta-anchor + section.tone-white { padding-block-start: 0; }
+/* The closing CTA band sits in its own padded wrapper: after a white section it shares that
+   section's bottom padding, and the related links after it share the band's. */
+section.tone-white + .cta-wrap { padding-block-start: 0; }
+.cta-wrap + section.tone-white { padding-block-start: 0; }
 .hero-note { color: var(--fg-muted); }
 
 /* ============================ Background textures =========================== */

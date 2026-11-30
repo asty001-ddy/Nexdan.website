@@ -3,6 +3,12 @@
 // prose sections at reading width, the full 71-code table, evidence, checklist, FAQ, CTA and
 // the source list. Article + FAQPage structured data. No reviewer line while reviewer is null.
 import PageView from '../components/PageView.astro';
+import SCta from '../components/sections/SCta.astro';
+import SFaq from '../components/sections/SFaq.astro';
+import SProse from '../components/sections/SProse.astro';
+import SStats from '../components/sections/SStats.astro';
+import SVisual from '../components/sections/SVisual.astro';
+import ReasonCodeTable from '../components/visuals/ReasonCodeTable.astro';
 import DocHeader from '../components/sections/DocHeader.astro';
 import { page } from '../i18n/pages/guide-nphies-claim-rejections';
 import { page as guides } from '../i18n/pages/guides';
@@ -35,7 +41,8 @@ opts.evidence = { layout: 'row', tone: 'sand', texture: ['dunes'] };
 opts.faq = { tone: 'white' };
 opts.cta = { tone: 'sand' };
 ---
-<PageView lang={lang} route="guideRejections" data={d}
+<PageView parts={{ 'cta-band': SCta, 'faq': SFaq, 'prose': SProse, 'stat-with-source': SStats, 'visual-aid': SVisual }} visuals={{ 'reason-code-table': ReasonCodeTable }}
+  lang={lang} route="guideRejections" data={d}
   hero="none" parents={[{ key: 'guides', label: guides[lang].breadcrumb }]} ogType="article"
   jsonLd={[articleLd(lang, 'guideRejections', d.h1, d.meta.description, a.published, a.lastReviewed, {
     image: `/og/${lang}/guide-rejections.jpg`,

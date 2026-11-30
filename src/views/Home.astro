@@ -8,6 +8,14 @@
 //  4. the Saudi AI moat on the page's one ink band, with the layered diagram;
 //  5. how we start (limestone), FAQ, sand CTA.
 import PageView from '../components/PageView.astro';
+import Bento from '../components/ui/Bento.astro';
+import BentoTile from '../components/ui/BentoTile.astro';
+import MoatStack from '../components/visuals/MoatStack.astro';
+import SCta from '../components/sections/SCta.astro';
+import SFaq from '../components/sections/SFaq.astro';
+import SFeatures from '../components/sections/SFeatures.astro';
+import SMechanism from '../components/sections/SMechanism.astro';
+import SStats from '../components/sections/SStats.astro';
 import HomeConsole from '../components/visuals/HomeConsole.astro';
 import { page } from '../i18n/pages/home';
 import { site } from '../i18n/site';
@@ -16,10 +24,11 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = page[lang];
 ---
-<PageView lang={lang} route="home" data={d} hero="statement" heroVisual opts={{
+<PageView parts={{ 'cta-band': SCta, 'faq': SFaq, 'feature-bento': SFeatures, 'mechanism': SMechanism, 'stat-with-source': SStats }}
+  lang={lang} route="home" data={d} hero="statement" heroVisual opts={{
   evidence: { layout: 'band', tone: 'white', texture: [] },
-  doors: { layout: 'doors', tone: 'white', pad: 'flush-top' },
-  'saudi-ai': { layout: 'moat', icons: ['voice', 'rules', 'server', 'people'], tone: 'ink', texture: ['grain'], diagram: d.moat },
+  doors: { layout: 'doors', tone: 'white', pad: 'flush-top', Bento, BentoTile },
+  'saudi-ai': { layout: 'moat', icons: ['voice', 'rules', 'server', 'people'], tone: 'ink', texture: ['grain'], diagram: d.moat, Diagram: MoatStack },
   'how-we-start': { layout: 'horizontal', tone: 'mist' },
   faq: { tone: 'white' },
   cta: { tone: 'sand' },
