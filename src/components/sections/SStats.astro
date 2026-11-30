@@ -1,16 +1,19 @@
 ---
-// Statistics with visible sources. Layouts: row (equal), lead (first figure large, the rest beside).
+// Statistics with visible sources. Layouts: row (equal), lead (first figure large, the rest beside),
+// band (home: compact, heading beside the figures, hairlines between them).
 import Shell from './Shell.astro';
 import SectionHead from './SectionHead.astro';
 import Stat from '../ui/Stat.astro';
 import type { StatSection, Lang } from '../../i18n/types';
-interface Props { s: StatSection; lang: Lang; layout?: 'row' | 'lead'; tone?: 'white' | 'mist' | 'sand' | 'ink'; texture?: ('grid' | 'dunes' | 'grain' | 'light')[] }
+interface Props { s: StatSection; lang: Lang; layout?: 'row' | 'lead' | 'band'; tone?: 'white' | 'mist' | 'sand' | 'ink'; texture?: ('grid' | 'dunes' | 'grain' | 'light')[] }
 const { s, lang, layout = 'row', tone = 'sand', texture = ['dunes'] } = Astro.props;
 ---
-<Shell id={s.id} tone={tone} texture={texture}>
-  <SectionHead id={s.id} heading={s.heading} intro={s.intro} />
-  <div class:list={['stats', `l-${layout}`]}>
-    {s.stats.map((st, i) => <Stat lang={lang} value={st.value} label={st.label} context={st.context} source={st.source} size={layout === 'lead' && i === 0 ? 'lg' : 'md'} />)}
+<Shell id={s.id} tone={tone} texture={texture} pad={layout === 'band' ? 'tight' : 'default'}>
+  <div class:list={[{ band: layout === 'band' }]}>
+    <SectionHead id={s.id} heading={s.heading} intro={s.intro} />
+    <div class:list={['stats', `l-${layout}`]}>
+      {s.stats.map((st, i) => <Stat lang={lang} value={st.value} label={st.label} context={st.context} source={st.source} size={layout === 'lead' && i === 0 ? 'lg' : 'md'} />)}
+    </div>
   </div>
 </Shell>
 <style>
@@ -20,4 +23,15 @@ const { s, lang, layout = 'row', tone = 'sand', texture = ['dunes'] } = Astro.pr
     .l-lead > :global(*:first-child) { grid-row: span 3; }
   }
   .stats > :global(.stat) { padding-block-start: var(--s-5); border-block-start: 1px solid var(--rule); }
+  /* band: a compact proof strip under the home hero */
+  .band :global(.s-head h2) { font-size: var(--fs-h3); }
+  .band :global(.s-head .lead) { font-size: var(--fs-sm); }
+  .l-band :global(.value) { font-size: clamp(2.25rem, 1.7rem + 1.8vw, 3.25rem); }
+  .l-band :global(.label) { font-size: var(--fs-sm); }
+  @media (min-width: 1000px) {
+    .band { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 2.3fr); gap: var(--s-8); align-items: start; }
+    .band :global(.s-head) { margin-block-end: 0; }
+    .l-band { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+    .l-band > :global(.stat) { border-block-start: 0; padding-block: 0; padding-inline: var(--s-6); border-inline-start: 1px solid var(--rule); }
+  }
 </style>

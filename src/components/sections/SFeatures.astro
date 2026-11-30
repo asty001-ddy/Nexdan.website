@@ -5,25 +5,29 @@
 //  - grid: cards (linked cards get hover; static cards do not)
 //  - list: plain text items under a top rule, no boxes (moat points, values, capabilities)
 //  - rows: full-width linked rows (the agents hub)
+//  - moat: the home Saudi-AI points as a 2x2 list beside the layered diagram (`diagram`)
 import Shell from './Shell.astro';
 import SectionHead from './SectionHead.astro';
 import Bento from '../ui/Bento.astro';
 import BentoTile from '../ui/BentoTile.astro';
 import Card from '../ui/Card.astro';
+import MoatStack from '../visuals/MoatStack.astro';
 import { iconSvg } from '../icons';
+import type { HomeMoatData } from '../../i18n/pages/home';
 import { href } from '../../i18n/routes';
 import { ctaHref } from '../../lib/links';
 import type { FeatureBentoSection, Lang } from '../../i18n/types';
 interface Props {
   s: FeatureBentoSection; lang: Lang;
-  layout?: 'doors' | 'grid' | 'list' | 'rows';
+  layout?: 'doors' | 'grid' | 'list' | 'rows' | 'moat';
+  diagram?: HomeMoatData;
   cols?: 2 | 3 | 4;
   icons?: string[];
   tone?: 'white' | 'mist' | 'sand' | 'ink';
   texture?: ('grid' | 'dunes' | 'grain' | 'light')[];
   headLayout?: 'top' | 'side';
 }
-const { s, lang, layout = 'grid', cols = 3, icons = [], tone = 'white', texture = [], headLayout = 'top' } = Astro.props;
+const { s, lang, layout = 'grid', cols = 3, icons = [], tone = 'white', texture = [], headLayout = 'top', diagram } = Astro.props;
 const doorTone = ['sand', 'mist', 'paper'] as const;
 ---
 <Shell id={s.id} tone={tone} texture={texture}>
@@ -67,6 +71,20 @@ const doorTone = ['sand', 'mist', 'paper'] as const;
           ))}
         </ul>
       )}
+      {layout === 'moat' && (
+        <div class="moat-grid">
+          <ul class="list c-2">
+            {s.items.map((it, i) => (
+              <li>
+                {icons[i] && <span class="l-ic" set:html={iconSvg(icons[i], 20)} />}
+                <h3>{it.title}</h3>
+                <p>{it.text}</p>
+              </li>
+            ))}
+          </ul>
+          {diagram && <MoatStack data={diagram} />}
+        </div>
+      )}
       {layout === 'rows' && (
         <ul class="rows">
           {s.items.map((it, i) => (
@@ -105,6 +123,9 @@ const doorTone = ['sand', 'mist', 'paper'] as const;
   .l-ic { display: grid; place-items: center; inline-size: 40px; block-size: 40px; border-radius: var(--r-sm); background: var(--oasis-tint); color: var(--oasis); }
   :global(.tone-ink) .l-ic { background: rgb(111 194 173 / 0.12); color: var(--oasis-bright); }
 
+  .moat-grid { display: grid; gap: var(--s-8); }
+  @media (max-width: 999px) { .moat-grid .list { gap: var(--s-5); } .moat-grid .list li { padding-block-start: var(--s-4); } }
+  @media (min-width: 1000px) { .moat-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--s-9); } .moat-grid .list { grid-template-columns: repeat(2, 1fr); } }
   .rows { list-style: none; display: grid; border-block-start: 1px solid var(--rule); }
   .rows li { border-block-end: 1px solid var(--rule); }
   .row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-3) var(--s-5); align-items: center; padding-block: var(--s-6); color: var(--fg); text-decoration: none; }

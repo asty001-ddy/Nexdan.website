@@ -64,6 +64,8 @@ const year = new Date().getFullYear();
   }
   .legal a { color: var(--slate); text-underline-offset: 4px; min-block-size: 44px; display: inline-flex; align-items: center; }
   .legal .lang { margin-inline-start: auto; }
+  /* 'NX Label': a tiny subset of the same Plex glyphs (src/styles/fonts.css). */
+  .legal .lang:lang(ar) { font-family: 'NX Label', var(--font-body); }
   @media (min-width: 900px) {
     .top { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
   }

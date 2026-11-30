@@ -1,17 +1,28 @@
 ---
-// Home: statement hero, the three doors (the site's one Bento), the Saudi AI points as a plain
-// list on limestone, how we start, FAQ, sand CTA.
+// Home (the flagship hub). Rhythm:
+//  1. statement hero + a signature visual on a sand stage: one illustrative clinic day in which
+//     every product works, with the claim opened into the four pre-submission checks (the
+//     mechanism, so "why it works" is answered in the first screen);
+//  2. a compact sourced proof band (CHI coverage, the 71 NPHIES codes, the 47.3% study);
+//  3. the three doors (the site's one Bento);
+//  4. the Saudi AI moat on the page's one ink band, with the layered diagram;
+//  5. how we start (limestone), FAQ, sand CTA.
 import PageView from '../components/PageView.astro';
+import HomeConsole from '../components/visuals/HomeConsole.astro';
 import { page } from '../i18n/pages/home';
+import { site } from '../i18n/site';
 import type { Lang } from '../i18n/types';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = page[lang];
 ---
-<PageView lang={lang} route="home" data={d} hero="statement" opts={{
+<PageView lang={lang} route="home" data={d} hero="statement" heroVisual opts={{
+  evidence: { layout: 'band', tone: 'white', texture: [] },
   doors: { layout: 'doors', tone: 'white', pad: 'flush-top' },
-  'saudi-ai': { layout: 'list', cols: 4, icons: ['voice', 'rules', 'server', 'people'], tone: 'mist', texture: ['grid'] },
-  'how-we-start': { layout: 'horizontal', tone: 'white' },
+  'saudi-ai': { layout: 'moat', icons: ['voice', 'rules', 'server', 'people'], tone: 'ink', texture: ['grain'], diagram: d.moat },
+  'how-we-start': { layout: 'horizontal', tone: 'mist' },
   faq: { tone: 'white' },
   cta: { tone: 'sand' },
-}} />
+}}>
+  <HomeConsole slot="hero-visual" lang={lang} data={d.heroVisual} sourceLabel={site[lang].labels.source} />
+</PageView>

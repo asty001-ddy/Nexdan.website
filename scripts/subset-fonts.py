@@ -12,6 +12,11 @@ What it does:
   - Latin faces: copied unchanged (Fontsource's Latin subset is already tight).
   - woff2 only (every supported browser reads it).
 
+  - Label faces: English pages show Arabic only in the language switch ("ع" in the header,
+    "العربية" in the footer). Two tiny subsets cover those words (and "عربي"), so English pages
+    no longer download the full Arabic faces (about 60 KB) for eight glyphs. If the switch
+    label changes to letters outside LABEL_TEXT, add them here and re-run.
+
 The unicode-range values in src/styles/fonts.css must match ARABIC / LATIN below.
 Needs fonttools and brotli:  pip install fonttools brotli
 Run from the repo root:      python3 scripts/subset-fonts.py
@@ -26,6 +31,9 @@ NM = ROOT / 'node_modules'
 OUT = ROOT / 'src' / 'assets' / 'fonts'
 
 ARABIC = 'U+0600-06FF,U+200C-200F,U+2010-2011,U+204F,U+25CC,U+2E41,U+FD3E-FD3F,U+FDF2,U+FDFA,U+FDFC-FDFD'
+
+# Letters of the language-switch labels (see src/i18n/site.ts langSwitch); shaping closure kept.
+LABEL_TEXT = 'العربية عربي'
 
 PLEX = NM / '@fontsource' / 'ibm-plex-sans-arabic' / 'files'
 ALEX = NM / '@fontsource-variable' / 'alexandria' / 'files'
@@ -49,4 +57,15 @@ for src, name, arabic in JOBS:
         ], check=True)
     else:
         shutil.copyfile(src, dst)
+    print(f'{name:32} {src.stat().st_size:7,} -> {dst.stat().st_size:7,} bytes')
+
+for src, name in [
+    (ALEX / 'alexandria-arabic-wght-normal.woff2', 'label-alexandria-arabic-wght.woff2'),
+    (PLEX / 'ibm-plex-sans-arabic-arabic-400-normal.woff2', 'label-plex-arabic-400.woff2'),
+]:
+    dst = OUT / name
+    subprocess.run([
+        'pyftsubset', str(src), f'--text={LABEL_TEXT}', "--layout-features=*",
+        "--name-IDs=*", '--flavor=woff2', f'--output-file={dst}',
+    ], check=True)
     print(f'{name:32} {src.stat().st_size:7,} -> {dst.stat().st_size:7,} bytes')

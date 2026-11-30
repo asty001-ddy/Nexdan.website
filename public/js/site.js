@@ -304,7 +304,7 @@
     var n = parseInt(params.get('n') || '', 10);
     var msg = form.querySelector('textarea[name="message"]');
     var tpl = form.getAttribute('data-calc-msg');
-    if (msg && tpl && n > 0 && n < 10000000 && !msg.value) msg.value = tpl.replace('{n}', new Intl.NumberFormat('en-US').format(n));
+    if (msg && tpl && want === 'claims-review' && n > 0 && n < 10000000 && !msg.value) msg.value = tpl.replace('{n}', new Intl.NumberFormat('en-US').format(n));
 
     // Validation: on blur and on submit; while a field shows an error, re-check as they type
     // so the message clears the moment it is fixed (never shown on the first keystroke).

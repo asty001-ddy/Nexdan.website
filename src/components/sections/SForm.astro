@@ -16,7 +16,7 @@ const { s, lang, next } = Astro.props;
       <p class="intro">{s.intro}</p>
       <DemoForm lang={lang} submit={s.submit} />
     </div>
-    <aside class="aside" aria-labelledby={next ? `${s.id}-next-title` : undefined}>
+    <div class="aside">
       {next && (
         <div class="next">
           <h2 id={`${s.id}-next-title`} class="n-title">{next.heading}</h2>
@@ -27,7 +27,7 @@ const { s, lang, next } = Astro.props;
       )}
       <p class="a-row"><Fragment set:html={iconSvg('clock', 20)} /><span>{s.aside.responseTime}</span></p>
       <p class="a-row"><Fragment set:html={iconSvg('mail', 20)} /><span>{s.aside.emailLead} <a class="link" href={`mailto:${s.aside.email}`} dir="ltr">{s.aside.email}</a></span></p>
-    </aside>
+    </div>
   </div>
 </Shell>
 <style>

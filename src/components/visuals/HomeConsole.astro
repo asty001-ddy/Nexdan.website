@@ -70,7 +70,7 @@ const codeSplit = (t: string) => {
 </figure>
 
 <style>
-  .hc { margin: 0; display: grid; gap: var(--s-3); }
+  .hc { margin: 0 0 clamp(48px, 6vw, 96px); display: grid; gap: var(--s-3); }
   .hc-stage { padding: clamp(14px, 3.4vw, 48px); }
   .hc-body { display: grid; gap: 0; }
   @media (min-width: 900px) { .hc-body { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
@@ -121,6 +121,13 @@ const codeSplit = (t: string) => {
     .ev { grid-template-columns: auto minmax(0, 1fr); padding-inline: 8px; }
     .ev .ic { display: none; }
     .ck { padding: 9px 10px; }
+    /* Only the failing check keeps its detail line on phones; the passes read from the tick. */
+    .is-ok .ck-res { display: none; }
+    .is-ok { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+    .is-ok .ck-m { grid-row: auto; }
+    .hc-stage { padding: 10px; }
+    .feed { padding: 6px; }
+    .ev { padding-block: 10px; }
   }
 
   /* Start frame, only where site.js will play it (same gate as the other visuals). */

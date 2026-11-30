@@ -38,6 +38,7 @@ export const page = {
           'أربعة وكلاء يعملون مع فريقكم: موظف استقبال يرد ويحجز، ومساعد يكتب مسودة التوثيق، وتذكير ومتابعة للمرضى، ومراجعة لجودة المكالمات. لكل وكيل نطاق مكتوب، وكل ما يخرج عنه يُحوَّل إلى موظف.',
         primary: { label: 'اطلب عرضاً تجريبياً', to: 'contact' },
         secondary: { label: 'اطّلع على الأمان والامتثال', to: 'trust' },
+        note: 'ابدؤوا بوكيل واحد في فرع واحد، ويمكن إيقافه في أي وقت وتحويل المكالمات إلى فريقكم.',
       },
       {
         kind: 'problem',
@@ -181,6 +182,7 @@ export const page = {
           'Four agents that work with your team: a receptionist that answers and books, an assistant that drafts documentation, reminders and follow-up for patients, and call quality review. Each agent has a written scope, and anything outside it goes to a member of staff.',
         primary: { label: 'Request a demo', to: 'contact' },
         secondary: { label: 'See security and compliance', to: 'trust' },
+        note: 'Start with one agent on one branch. You can switch it off at any time and calls go back to your team.',
       },
       {
         kind: 'problem',

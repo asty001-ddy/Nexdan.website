@@ -145,7 +145,8 @@ const showSecondary = !(current && ['claims', 'guideRejections', 'contact', 'tha
     display: inline-grid; place-items: center; min-inline-size: 44px; min-block-size: 44px;
     font-size: var(--fs-sm); color: var(--slate); text-decoration: none; font-weight: 500;
   }
-  .lang-link:lang(ar) { font-family: var(--font-display); font-size: 1.0625rem; }
+  /* 'NX Label Display': a tiny subset of the same Alexandria glyphs (src/styles/fonts.css). */
+  .lang-link:lang(ar) { font-family: 'NX Label Display', var(--font-display); font-size: 1.0625rem; }
   @media (hover: hover) and (pointer: fine) { .lang-link:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; } }
   /* The primary action stays in the bar at every width (compact on phones); the secondary link
      only appears when there is room for it beside the full nav. */

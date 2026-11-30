@@ -118,6 +118,12 @@ export const page = {
           exampleNote: 'القيم الافتراضية أمثلة. استبدلها بأرقام عيادتك من سجل المكالمات.',
           disclaimer:
             'تحسب الحاسبة النتيجة من الأرقام التي تدخلها فقط. ولأن بعض المتصلين يعاودون الاتصال، فالنتيجة تقدير أعلى لما قد يضيع، وليست وعداً بعائد.',
+          next: {
+            lead: 'بحسب أرقامك، تفوت عيادتكم نحو {n} مكالمة كل شهر. اطلبوا عرضاً على خدماتكم ومواعيدكم، وابدؤوا بمكالمات ما بعد الدوام في فرع واحد.',
+            countFrom: 'missedCalls',
+            cta: { label: 'اطلب عرضاً تجريبياً', to: 'contact', interest: 'receptionist' },
+            note: 'يمكن إيقافه في أي وقت، وتعود المكالمات إلى فريقكم.',
+          },
         },
       },
       {
@@ -273,6 +279,12 @@ export const page = {
           exampleNote: 'Default values are examples. Replace them with figures from your call log.',
           disclaimer:
             'The calculator only multiplies the figures you enter. Some callers ring back, so the result is an upper estimate of what may be missed, not a promised return.',
+          next: {
+            lead: 'By your figures, your clinic misses about {n} calls a month. Request a demo on your own services and schedule, and start with after-hours calls on one branch.',
+            countFrom: 'missedCalls',
+            cta: { label: 'Request a demo', to: 'contact', interest: 'receptionist' },
+            note: 'You can switch it off at any time, and calls go back to your team.',
+          },
         },
       },
       {

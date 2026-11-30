@@ -38,6 +38,9 @@ const toneClass = {
   focus: 'tone-white tex tex-light',
 }[variant];
 ---
+{/* The statement hero's dune texture (a CSS background) is the page's LCP image: let the
+    preload scanner find it in the HTML and fetch it first. <link rel="preload"> is body-ok. */}
+{variant === 'statement' && <link rel="preload" as="image" href="/textures/contours-ink.svg" type="image/svg+xml" fetchpriority="high" />}
 <section class:list={['hero', `hero-${variant}`, toneClass, { 'has-visual': hasVisual, 'has-aside': hasAside, center }]} aria-labelledby="page-title">
   <div class="wrap inner">
     <div class="copy">
