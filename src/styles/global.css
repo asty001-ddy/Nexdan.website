@@ -192,6 +192,16 @@ hr { border: 0; border-block-start: 1px solid var(--rule); margin: var(--s-6) 0;
 
 /* ================================== Layout ================================== */
 
+/* Rendering work: the browser skips style, layout and paint for page sections (and the
+   footer) until they come near the viewport. Long pages (the guide's 71-code table) spent most
+   of their main-thread time laying out text nobody could see yet, and again on every web-font
+   swap. `auto` remembers each section's real size once rendered, so the scrollbar settles.
+   Content stays in the DOM and the accessibility tree, and find-in-page still reaches it. */
+main > .section:not(:first-child), .site-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
 .wrap { width: min(var(--max), 100% - 2 * var(--gutter)); margin-inline: auto; }
 .wrap-narrow { width: min(var(--narrow), 100% - 2 * var(--gutter)); margin-inline: auto; }
 .stack > * + * { margin-block-start: var(--stack, var(--s-4)); }
