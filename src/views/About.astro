@@ -3,12 +3,15 @@
 // the co-founders, the technical partner (the only place Finova appears), sand CTA.
 import PageView from '../components/PageView.astro';
 import { page } from '../i18n/pages/about';
-import type { Lang } from '../i18n/types';
+import { personLd } from '../lib/schema';
+import type { Lang, TeamSection } from '../i18n/types';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = page[lang];
+// Structured data: the co-founders exactly as shown (names and roles; no invented credentials).
+const team = d.sections.find((s) => s.kind === 'team') as TeamSection;
 ---
-<PageView lang={lang} route="about" data={d} hero="statement" pageType="AboutPage" opts={{
+<PageView lang={lang} route="about" data={d} hero="statement" pageType="AboutPage" jsonLd={personLd(lang, 'about', team.people)} opts={{
   story: { layout: 'side', tone: 'white', pad: 'default' },
   name: { tone: 'sand' },
   values: { layout: 'list', cols: 4, icons: ['shield', 'people', 'lock', 'growth'], tone: 'white' },

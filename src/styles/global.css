@@ -452,9 +452,11 @@ section.tone-white + section.tone-white, section.tone-mist + section.tone-mist, 
 .digit .strip > span { display: block; block-size: 1lh; }
 
 /* ================================ Motion ==================================== */
-/* [data-live] visuals play once in view: site.js adds .live-ready on <html> only when
-   motion is allowed, then .is-live on each visual. Without JS or with reduced motion,
-   every visual shows its finished state. */
+/* [data-live] visuals play once in view. Each visual hides its start frame only under
+   @media (scripting: enabled) and (prefers-reduced-motion: no-preference), so the gate is in
+   place from the first paint without a render-blocking script; site.js then adds .is-live on
+   each visual when it scrolls in. Without JS or with reduced motion, every visual shows its
+   finished state. */
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }

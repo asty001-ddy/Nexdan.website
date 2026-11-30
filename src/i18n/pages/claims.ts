@@ -56,8 +56,8 @@ export const page = {
         kind: 'hero',
         id: 'top',
         lead:
-          'تراجع «نيكسدان للمطالبات» كل مطالبة قبل رفعها: أهلية المستفيد، والموافقة المسبقة، واتساق الترميز، واكتمال التوثيق. وتظهر كل ملاحظة مع رمز الرفض المتوقع في نفيس، وما يلزم لتصحيحها.',
-        primary: { label: 'اطلب مراجعة مجانية لمطالباتك', to: 'contact' },
+          'تراجع «نيكسدان للمطالبات» كل مطالبة قبل رفعها: أهلية المستفيد، والموافقة المسبقة، واتساق الترميز، واكتمال التوثيق. وتظهر كل ملاحظة مع رمز الرفض المتوقع في منصة نفيس (NPHIES)، وما يلزم لتصحيحها.',
+        primary: { label: 'اطلب مراجعة مجانية لمطالباتك', to: 'contact', interest: 'claims-review' },
         secondary: { label: 'اقرأ دليل أسباب رفض المطالبات', to: 'guideRejections' },
         note: 'المراجعة الأولى مجانية، وتبدأ من ملف تصدير دون أي ربط تقني مع نظامكم.',
       },
@@ -253,6 +253,12 @@ export const page = {
           exampleNote: 'القيم الافتراضية أمثلة. استبدلها بأرقام منشأتك.',
           disclaimer:
             'تحسب الحاسبة النتيجة من الأرقام التي تدخلها فقط، ولا تتوقع أثر استخدام المنصة. ولا نعد بنسبة انخفاض محددة في الرفض.',
+          next: {
+            lead: 'بحسب أرقامك، تعود إلى فريقكم نحو {n} مطالبة مرفوضة كل شهر. أرسلوا لنا عينة منها، ونبيّن لكم أيّها كان يمكن اكتشافه قبل الرفع، وبأي فحص.',
+            countFrom: 'reworkClaims',
+            cta: { label: 'اطلب مراجعة مجانية لمطالباتك', to: 'contact', interest: 'claims-review' },
+            note: `مراجعة مجانية لعينة حتى ${terms.reviewSampleMax} مطالبة، دون أي التزام بعدها.`,
+          },
         },
       },
       {
@@ -294,7 +300,7 @@ export const page = {
         ],
         pricingNote:
           'نسعّر حسب حجم المطالبات الشهري أو عدد الفروع، ونقدّم عرض السعر بالريال بعد المراجعة المجانية، حين نعرف حجم العمل.',
-        cta: { label: 'اطلب مراجعة مجانية لمطالباتك', to: 'contact' },
+        cta: { label: 'اطلب مراجعة مجانية لمطالباتك', to: 'contact', interest: 'claims-review' },
       },
       {
         kind: 'risk-reversal',
@@ -307,7 +313,7 @@ export const page = {
           'نحذف الملف بعد تسليم النتائج، ونؤكد الحذف كتابياً.',
           `إن قررتم المتابعة، نبدأ بتجربة على فرع واحد لمدة ${terms.pilotMonths} أشهر ومؤشر نتفق عليه مسبقاً، فإن لم يتحقق المؤشر لا يُجدَّد الاشتراك.`,
         ],
-        cta: { label: 'اطلب مراجعة مجانية لمطالباتك', to: 'contact' },
+        cta: { label: 'اطلب مراجعة مجانية لمطالباتك', to: 'contact', interest: 'claims-review' },
       },
       {
         kind: 'faq',
@@ -349,7 +355,7 @@ export const page = {
         id: 'cta',
         heading: 'اعرفوا لماذا تُرفض مطالباتكم، من مطالباتكم أنتم',
         text: 'أرسلوا الطلب، وخلال يوم عمل واحد نرسل لكم قالب الملف وطريقة الإرسال الآمنة.',
-        primary: { label: 'اطلب مراجعة مجانية لمطالباتك', to: 'contact' },
+        primary: { label: 'اطلب مراجعة مجانية لمطالباتك', to: 'contact', interest: 'claims-review' },
         secondary: { label: 'اقرأ دليل أسباب رفض المطالبات', to: 'guideRejections' },
       },
     ],
@@ -370,7 +376,7 @@ export const page = {
         id: 'top',
         lead:
           'NEXDAN Claims reviews every claim before submission: beneficiary eligibility, prior authorisation, coding consistency and documentation. Each finding shows the NPHIES rejection code it would have caused, and what to fix.',
-        primary: { label: 'Request a free claims review', to: 'contact' },
+        primary: { label: 'Request a free claims review', to: 'contact', interest: 'claims-review' },
         secondary: { label: 'Read the claim rejections guide', to: 'guideRejections' },
         note: 'The first review is free and starts from an export file, with no technical integration.',
       },
@@ -566,6 +572,12 @@ export const page = {
           exampleNote: 'Default values are examples. Replace them with your own figures.',
           disclaimer:
             'The calculator only multiplies the figures you enter. It does not predict the result of using the platform, and we do not promise a specific fall in rejections.',
+          next: {
+            lead: 'By your figures, about {n} rejected claims come back to your team each month. Send us a sample and we will show which of them could have been caught before submission, and by which check.',
+            countFrom: 'reworkClaims',
+            cta: { label: 'Request a free claims review', to: 'contact', interest: 'claims-review' },
+            note: `A free review of a sample of up to ${terms.reviewSampleMax} claims, with no commitment afterwards.`,
+          },
         },
       },
       {
@@ -607,7 +619,7 @@ export const page = {
         ],
         pricingNote:
           'Pricing depends on monthly claim volume or number of branches. We quote in SAR after the free review, once we know the size of the work.',
-        cta: { label: 'Request a free claims review', to: 'contact' },
+        cta: { label: 'Request a free claims review', to: 'contact', interest: 'claims-review' },
       },
       {
         kind: 'risk-reversal',
@@ -620,7 +632,7 @@ export const page = {
           'We delete the file after delivering the findings and confirm the deletion in writing.',
           `If you decide to continue, we start with a ${terms.pilotMonths}-month pilot on one branch and a measure agreed in advance. If the measure is not met, the subscription is not renewed.`,
         ],
-        cta: { label: 'Request a free claims review', to: 'contact' },
+        cta: { label: 'Request a free claims review', to: 'contact', interest: 'claims-review' },
       },
       {
         kind: 'faq',
@@ -662,7 +674,7 @@ export const page = {
         id: 'cta',
         heading: 'Find out why your claims are rejected, from your own claims',
         text: 'Send a request and we reply within one working day with the file template and how to send it securely.',
-        primary: { label: 'Request a free claims review', to: 'contact' },
+        primary: { label: 'Request a free claims review', to: 'contact', interest: 'claims-review' },
         secondary: { label: 'Read the claim rejections guide', to: 'guideRejections' },
       },
     ],

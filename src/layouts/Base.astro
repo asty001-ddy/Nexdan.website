@@ -3,10 +3,8 @@
 // alternates, JSON-LD, font preloads per language, the site header and footer, and site.js.
 // The CSP forbids inline scripts: behaviour lives in /js/site.js (loaded with src). JSON-LD
 // blocks are data, not script, so the CSP does not apply to them.
-import '@fontsource/ibm-plex-sans-arabic/400.css';
-import '@fontsource/ibm-plex-sans-arabic/500.css';
-import '@fontsource/ibm-plex-sans-arabic/600.css';
-import '@fontsource-variable/alexandria/wght.css';
+// Fonts: Arabic + Latin subsets only, woff2 only (scripts/subset-fonts.py, src/styles/fonts.css).
+import '../styles/fonts.css';
 import '../styles/global.css';
 import type { Lang } from '../i18n/types';
 import { routes, type RouteKey } from '../i18n/routes';
@@ -14,10 +12,10 @@ import { site as siteText } from '../i18n/site';
 import Header from '../components/site/Header.astro';
 import Footer from '../components/site/Footer.astro';
 // Preload only what the first screen needs: the display face and the body regular, per script.
-import alexAr from '@fontsource-variable/alexandria/files/alexandria-arabic-wght-normal.woff2?url';
-import alexLa from '@fontsource-variable/alexandria/files/alexandria-latin-wght-normal.woff2?url';
-import plexAr from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2?url';
-import plexLa from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-400-normal.woff2?url';
+import alexAr from '../assets/fonts/alexandria-arabic-wght.woff2?url';
+import alexLa from '../assets/fonts/alexandria-latin-wght.woff2?url';
+import plexAr from '../assets/fonts/plex-arabic-400.woff2?url';
+import plexLa from '../assets/fonts/plex-latin-400.woff2?url';
 
 export interface Crumb { label: string; href: string }
 interface Props {
@@ -31,7 +29,9 @@ interface Props {
   /** false on pages without a language twin (404): no hreflang. */
   alternates?: boolean;
   noindex?: boolean;
-  /** Absolute or root-relative OG image; defaults to /og.jpg (1200x630). */
+  /** Social title (og:title, twitter:title); defaults to `title`. */
+  ogTitle?: string;
+  /** Absolute or root-relative OG image (1200x630). Defaults to /og/<lang>/<page>.jpg, made by scripts/og-images.mjs. */
   ogImage?: string;
   ogImageAlt?: string;
   ogType?: 'website' | 'article';
@@ -49,9 +49,14 @@ interface Props {
 
 const {
   lang, title, description, page, paths, alternates = true, noindex = false,
-  ogImage = '/og.jpg', ogImageAlt = 'NEXDAN | نيكسدان', ogType = 'website',
+  ogTitle = title, ogType = 'website',
   breadcrumbs = [], jsonLd, shell = true, current, pageType = 'WebPage',
 } = Astro.props;
+// Per-page social card (scripts/og-images.mjs writes one per page and language into public/og/).
+// Pages without their own card (thanks, 404, style guide) use the home card.
+const ogSlug = (page && page !== 'thanks' ? page : 'home').replace(/[A-Z]/g, (c) => '-' + c.toLowerCase());
+const ogImage = Astro.props.ogImage ?? `/og/${lang}/${ogSlug}.jpg`;
+const ogImageAlt = Astro.props.ogImageAlt ?? `${ogTitle} | ${lang === 'ar' ? 'نيكسدان' : 'NEXDAN'}`;
 
 const t = siteText[lang];
 const dir = lang === 'ar' ? 'rtl' : 'ltr';
@@ -63,18 +68,25 @@ const enPath = paths?.en ?? (page ? routes[page].en : lang === 'en' ? Astro.url.
 const selfPath = lang === 'ar' ? arPath : enPath;
 const canonical = abs(selfPath ?? Astro.url.pathname);
 const hasTwin = alternates && arPath && enPath;
+// hreflang only between indexable twins (research section C: ar-SA, en, x-default → Arabic).
+const showHreflang = hasTwin && !noindex;
 const otherPath = lang === 'ar' ? enPath : arPath;
 const ogImageUrl = abs(ogImage);
 const locale = lang === 'ar' ? 'ar_SA' : 'en_US';
 const altLocale = lang === 'ar' ? 'en_US' : 'ar_SA';
 const preloads = lang === 'ar' ? [alexAr, plexAr] : [alexLa, plexLa];
 
-// Structured data: one consistent entity everywhere (BRIEF gap 3). sameAs stays empty until
-// NEXDAN confirms its profiles.
+// Structured data: one consistent entity everywhere (BRIEF gap 3). The description is
+// site.ts orgDescription, the same string as the footer and llms.txt. sameAs is left out
+// (not faked) until NEXDAN's real profiles exist; add their URLs here then.
 const orgId = abs('/#organization');
 const pageId = canonical + '#webpage';
+const inLanguage = lang === 'ar' ? 'ar-SA' : 'en';
 const crumbs = [{ label: t.breadcrumb.home, href: lang === 'ar' ? '/' : '/en/' }, ...breadcrumbs];
 const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+// The page's main entity: the product/service, article or list the page is about.
+const main = extra.find((n) => ['Service', 'Article', 'ItemList'].includes(n['@type'] as string) && n['@id']);
+const faqNode = extra.find((n) => n['@type'] === 'FAQPage' && n['@id']);
 const graph: Record<string, unknown>[] = [
   {
     '@type': 'Organization',
@@ -83,15 +95,22 @@ const graph: Record<string, unknown>[] = [
     alternateName: ['نيكسدان', 'Next Digital Advancement Network'],
     url: abs('/'),
     email: 'info@nexdan.sa',
-    logo: abs('/brand/nexdan-logo-color.webp'),
+    logo: { '@type': 'ImageObject', '@id': abs('/#logo'), url: abs('/brand/nexdan-logo-color.webp'), contentUrl: abs('/brand/nexdan-logo-color.webp'), width: 541, height: 176, caption: 'NEXDAN' },
+    image: { '@id': abs('/#logo') },
     description: siteText[lang].orgDescription,
-    areaServed: { '@type': 'Country', name: 'Saudi Arabia' },
-    sameAs: [],
+    areaServed: { '@type': 'Country', name: 'Saudi Arabia', alternateName: 'المملكة العربية السعودية' },
+    contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: 'info@nexdan.sa', availableLanguage: ['ar', 'en'], areaServed: 'SA' },
   },
-  { '@type': 'WebSite', '@id': abs('/#website'), name: 'NEXDAN', alternateName: 'نيكسدان', url: abs('/'), inLanguage: ['ar', 'en'], publisher: { '@id': orgId } },
   {
-    '@type': pageType, '@id': pageId, url: canonical, name: title, description, inLanguage: lang,
+    '@type': 'WebSite', '@id': abs('/#website'), name: 'NEXDAN', alternateName: ['نيكسدان', 'Next Digital Advancement Network'], url: abs('/'),
+    description: siteText[lang].orgDescription, inLanguage: ['ar-SA', 'en'], publisher: { '@id': orgId },
+  },
+  {
+    '@type': pageType, '@id': pageId, url: canonical, name: title, description, inLanguage,
     isPartOf: { '@id': abs('/#website') }, about: { '@id': orgId },
+    primaryImageOfPage: { '@type': 'ImageObject', url: ogImageUrl, width: 1200, height: 630 },
+    ...(main ? { mainEntity: { '@id': main['@id'] } } : {}),
+    ...(faqNode ? { hasPart: { '@id': faqNode['@id'] } } : {}),
     ...(breadcrumbs.length ? { breadcrumb: { '@id': canonical + '#breadcrumb' } } : {}),
   },
   ...(breadcrumbs.length
@@ -110,34 +129,38 @@ const ld = { '@context': 'https://schema.org', '@graph': graph };
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script is:inline src="/js/boot.js"></script>
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
     {preloads.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {!noindex && <link rel="canonical" href={canonical} />}
-    {hasTwin && (
+    {showHreflang && (
       <>
-        <link rel="alternate" hreflang="ar" href={abs(arPath!)} />
+        <link rel="alternate" hreflang="ar-SA" href={abs(arPath!)} />
         <link rel="alternate" hreflang="en" href={abs(enPath!)} />
         <link rel="alternate" hreflang="x-default" href={abs(arPath!)} />
       </>
     )}
     <meta property="og:type" content={ogType} />
-    <meta property="og:site_name" content="NEXDAN" />
+    <meta property="og:site_name" content={lang === 'ar' ? 'نيكسدان NEXDAN' : 'NEXDAN'} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:title" content={title} />
+    <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content={locale} />
-    {hasTwin && <meta property="og:locale:alternate" content={altLocale} />}
+    {showHreflang && <meta property="og:locale:alternate" content={altLocale} />}
     <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     <meta name="theme-color" content="#ffffff" />
     <meta name="color-scheme" content="light" />
     {!noindex && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}

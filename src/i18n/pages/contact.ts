@@ -28,7 +28,7 @@ export const page = {
         kind: 'form',
         id: 'form',
         heading: 'بيانات الطلب',
-        intro: 'رقم الجوال والرسالة اختياريان. لا ترسل بيانات مرضى عبر هذا النموذج.',
+        intro: 'المطلوب أربعة حقول فقط، والباقي اختياري. لا ترسل بيانات مرضى عبر هذا النموذج.',
         submit: 'أرسل الطلب',
         aside: {
           responseTime: 'نرد على كل طلب خلال يوم عمل واحد.',
@@ -90,7 +90,7 @@ export const page = {
         kind: 'form',
         id: 'form',
         heading: 'Your request',
-        intro: 'Mobile number and message are optional. Please do not send patient data through this form.',
+        intro: 'Only four fields are required; the rest are optional. Please do not send patient data through this form.',
         submit: 'Send request',
         aside: {
           responseTime: 'We reply to every request within one working day.',

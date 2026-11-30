@@ -36,7 +36,7 @@ export const page = {
         id: 'top',
         lead:
           'رسائل واتساب ومكالمات تذكّر المريض بموعده وتتيح له التأكيد أو التغيير برد واحد. وحين يُلغى موعد، يُعرض على قائمة الانتظار. وبعد الزيارة متابعة إدارية، ومراجعة لجودة مكالمات الاستقبال وفق معاييركم.',
-        primary: { label: 'اطلب عرضاً تجريبياً', to: 'contact' },
+        primary: { label: 'اطلب عرضاً تجريبياً', to: 'contact', interest: 'follow-up' },
         secondary: { label: 'تعرّف على موظف الاستقبال الذكي', to: 'receptionist' },
       },
       {
@@ -127,7 +127,7 @@ export const page = {
         id: 'cta',
         heading: 'ابدؤوا بالتذكير على فرع واحد',
         text: 'نضبط أوقات الرسائل وصيغتها معكم، وتعتمدونها قبل أن تصل إلى أي مريض.',
-        primary: { label: 'اطلب عرضاً تجريبياً', to: 'contact' },
+        primary: { label: 'اطلب عرضاً تجريبياً', to: 'contact', interest: 'follow-up' },
         secondary: { label: 'تعرّف على مساعد التوثيق الطبي', to: 'documentation' },
       },
     ],
@@ -148,7 +148,7 @@ export const page = {
         id: 'top',
         lead:
           'WhatsApp messages and calls remind patients of their appointment and let them confirm or change it with one reply. When an appointment is cancelled, it is offered to the waiting list. After the visit there is administrative follow-up, and front-desk calls are reviewed against your standards.',
-        primary: { label: 'Request a demo', to: 'contact' },
+        primary: { label: 'Request a demo', to: 'contact', interest: 'follow-up' },
         secondary: { label: 'See the AI receptionist', to: 'receptionist' },
       },
       {
@@ -239,7 +239,7 @@ export const page = {
         id: 'cta',
         heading: 'Start with reminders on one branch',
         text: 'We set the message timing and wording with you, and you approve them before they reach any patient.',
-        primary: { label: 'Request a demo', to: 'contact' },
+        primary: { label: 'Request a demo', to: 'contact', interest: 'follow-up' },
         secondary: { label: 'See the documentation assistant', to: 'documentation' },
       },
     ],

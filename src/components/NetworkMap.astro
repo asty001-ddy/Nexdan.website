@@ -86,8 +86,11 @@ const clip = `sa-clip-${uid}`;
   text { fill: var(--ink); font-family: var(--font-display); font-size: 17px; font-weight: 500; stroke: #efe5d3; stroke-width: 5px; stroke-linejoin: round; paint-order: stroke; }
 
   /* ---- Play once in view; reduced motion and no-JS show the finished network ---- */
-  :global(.live-ready) .map:not(.is-live) .routes path { stroke-dasharray: 1; stroke-dashoffset: 1; }
-  :global(.live-ready) .map:not(.is-live) :is(.nodes circle, .city) { opacity: 0; }
+  /* Start frame, only where site.js will play it (no flash of the end state, no blocking script). */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .map:not(.is-live) .routes path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+    .map:not(.is-live) :is(.nodes circle, .city) { opacity: 0; }
+  }
   .map:global(.is-live) .routes path { stroke-dasharray: 1; animation: draw 900ms var(--ease-out) both; animation-delay: calc(var(--d) + 200ms); }
   .map:global(.is-live) .nodes circle { animation: appear 300ms ease-out both; animation-delay: calc(var(--d) + 200ms); }
   .map:global(.is-live) .city { animation: appear 320ms ease-out both; animation-delay: calc(var(--d) + 200ms); }

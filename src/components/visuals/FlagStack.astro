@@ -41,7 +41,10 @@ const flags = [
   .f-title { font-size: var(--fs-sm); font-weight: 500; line-height: 1.5; }
   .tagpos { justify-self: end; margin-block-start: 4px; }
   @media (max-width: 560px) { .flag { margin-inline-start: calc(var(--i) * 8px); } }
-  :global(.live-ready) .flags:not(.is-live) .flag { opacity: 0; transform: translateY(10px); }
+  /* Start frame, only where site.js will play it (no flash of the end state, no blocking script). */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .flags:not(.is-live) .flag { opacity: 0; transform: translateY(10px); }
+  }
   .flags:global(.is-live) .flag { animation: drop 420ms var(--ease-out) both; animation-delay: calc(250ms + var(--i) * 260ms); }
   @keyframes drop { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 </style>

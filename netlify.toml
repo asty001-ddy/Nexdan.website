@@ -38,3 +38,11 @@
   for = "/js/*"
   [headers.values]
     Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
+
+# Crawl files for search engines and AI assistants (SEO agent): UTF-8 so the Arabic in
+# llms.txt reads correctly, and a short cache so copy changes reach crawlers within a day.
+[[headers]]
+  for = "/*.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"

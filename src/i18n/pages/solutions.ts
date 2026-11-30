@@ -37,7 +37,7 @@ export const page = {
         id: 'top',
         lead:
           'نربط أنظمتكم بمنصة فاتورة في مرحلة الربط والتكامل، ونجهّز أنظمة ERP والمحاسبة، ونؤتمت الإجراءات التي تتكرر بين أنظمتكم، للمنشآت الصحية وغيرها من القطاعات.',
-        primary: { label: 'اطلب فحص جاهزية مجانياً', to: 'contact' },
+        primary: { label: 'اطلب فحص جاهزية مجانياً', to: 'contact', interest: 'solutions' },
         secondary: { label: 'تعرّف على مسار الفاتورة', to: 'solutions', hash: 'flow' },
       },
       {
@@ -99,7 +99,7 @@ export const page = {
           'قائمة خطوات مكتوبة بعد الجلسة.',
           'عرض سعر منفصل بالريال إن احتجتم إلى التنفيذ، دون أي التزام.',
         ],
-        cta: { label: 'اطلب فحص جاهزية مجانياً', to: 'contact' },
+        cta: { label: 'اطلب فحص جاهزية مجانياً', to: 'contact', interest: 'solutions' },
       },
       {
         kind: 'mechanism',
@@ -144,7 +144,7 @@ export const page = {
         id: 'cta',
         heading: 'اعرفوا اليوم ما يلزمكم قبل 1 فبراير 2027',
         text: 'جلسة واحدة، وقائمة خطوات مكتوبة. نرد على طلبكم خلال يوم عمل واحد.',
-        primary: { label: 'اطلب فحص جاهزية مجانياً', to: 'contact' },
+        primary: { label: 'اطلب فحص جاهزية مجانياً', to: 'contact', interest: 'solutions' },
         secondary: { label: 'تعرّف على فحص المطالبات', to: 'claims' },
       },
     ],
@@ -164,7 +164,7 @@ export const page = {
         id: 'top',
         lead:
           'We connect your systems to ZATCA’s Fatoora platform for the integration phase, set up ERP and accounting systems, and automate the work that repeats between your systems. For healthcare providers and other organisations.',
-        primary: { label: 'Request a free readiness check', to: 'contact' },
+        primary: { label: 'Request a free readiness check', to: 'contact', interest: 'solutions' },
         secondary: { label: 'See how an invoice moves', to: 'solutions', hash: 'flow' },
       },
       {
@@ -226,7 +226,7 @@ export const page = {
           'A written list of steps after the session.',
           'A separate quote in SAR if you need implementation, with no obligation.',
         ],
-        cta: { label: 'Request a free readiness check', to: 'contact' },
+        cta: { label: 'Request a free readiness check', to: 'contact', interest: 'solutions' },
       },
       {
         kind: 'mechanism',
@@ -271,7 +271,7 @@ export const page = {
         id: 'cta',
         heading: 'Find out today what you need before 1 February 2027',
         text: 'One session and a written list of steps. We reply to your request within one working day.',
-        primary: { label: 'Request a free readiness check', to: 'contact' },
+        primary: { label: 'Request a free readiness check', to: 'contact', interest: 'solutions' },
         secondary: { label: 'See the claims check', to: 'claims' },
       },
     ],

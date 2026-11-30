@@ -71,8 +71,11 @@ const finders = [[0, 0], [N - 7, 0], [0, N - 7]];
   .f-note :global(svg) { flex: none; margin-block-start: 3px; color: var(--oasis); }
 
   /* ---- Play once ---- */
-  :global(.live-ready) .einv:not(.is-live) :is(.cell, .stamp) { opacity: 0; }
-  :global(.live-ready) .einv:not(.is-live) .steps li { opacity: 0.4; }
+  /* Start frame, only where site.js will play it (no flash of the end state, no blocking script). */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .einv:not(.is-live) :is(.cell, .stamp) { opacity: 0; }
+    .einv:not(.is-live) .steps li { opacity: 0.4; }
+  }
   .einv:global(.is-live) .cell { animation: fade 160ms ease both; animation-delay: calc(200ms + var(--q) * 45ms); }
   .einv:global(.is-live) .stamp { animation: stamp 360ms var(--ease-out) both; animation-delay: 900ms; }
   .einv:global(.is-live) .steps li { animation: on 320ms var(--ease-out) both; animation-delay: calc(400ms + var(--i) * 260ms); }

@@ -142,10 +142,13 @@ const n = d.lines.length + d.claimFlags.length;
   .action { display: inline-flex; align-items: center; gap: 6px; min-block-size: 36px; padding-inline: 14px; border-radius: var(--r-sm); background: var(--ink); color: #fff; font-size: var(--fs-xs); font-weight: 500; }
 
   /* ---- Play once ---- */
-  :global(.live-ready) .audit:not(.is-live) .line { opacity: 0.45; }
-  :global(.live-ready) .audit:not(.is-live) .final, :global(.live-ready) .audit:not(.is-live) .c-res, :global(.live-ready) .audit:not(.is-live) .flag { opacity: 0; }
-  :global(.live-ready) .audit:not(.is-live) .pending { opacity: 1; }
-  :global(.live-ready) .audit:not(.is-live) .foot > * { opacity: 0; }
+  /* Start frame, only where site.js will play it (no flash of the end state, no blocking script). */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .audit:not(.is-live) .line { opacity: 0.45; }
+    .audit:not(.is-live) .final, .audit:not(.is-live) .c-res, .audit:not(.is-live) .flag { opacity: 0; }
+    .audit:not(.is-live) .pending { opacity: 1; }
+    .audit:not(.is-live) .foot > * { opacity: 0; }
+  }
   .audit:global(.is-live) .sweep {
     display: block; position: absolute; inset: 0; pointer-events: none;
     background: linear-gradient(to bottom, transparent 80%, rgb(30 107 92 / 0.10) 97%, var(--oasis) 100%);

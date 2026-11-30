@@ -36,7 +36,7 @@ export const page = {
         id: 'top',
         lead:
           '«نيكسدان للاستقبال» يرد على المكالمات ورسائل واتساب، وقد بُني ليفهم اللهجة السعودية. يحجز المواعيد ويعدّلها في نظام العيادة، ويحوّل كل ما هو طبي أو عاجل إلى فريقكم.',
-        primary: { label: 'اطلب عرضاً تجريبياً', to: 'contact' },
+        primary: { label: 'اطلب عرضاً تجريبياً', to: 'contact', interest: 'receptionist' },
         secondary: { label: 'اقرأ مثالاً لمكالمة حجز', to: 'receptionist', hash: 'call' },
         note: 'يمكنكم البدء بمكالمات ما بعد الدوام على فرع واحد، وإيقافه في أي وقت.',
       },
@@ -132,7 +132,7 @@ export const page = {
           'يمكنكم إيقافه في أي وقت، فتعود المكالمات إلى رقمكم المعتاد.',
           'نتولى الإعداد والربط بجدول المواعيد بأنفسنا.',
         ],
-        cta: { label: 'اطلب عرضاً تجريبياً', to: 'contact' },
+        cta: { label: 'اطلب عرضاً تجريبياً', to: 'contact', interest: 'receptionist' },
       },
       {
         kind: 'faq',
@@ -170,7 +170,7 @@ export const page = {
         id: 'cta',
         heading: 'اسمعوا الوكيل يحجز موعداً في عيادتكم',
         text: 'أرسلوا الطلب، ونجهّز عرضاً على قائمة خدماتكم وأطبائكم ودوامكم.',
-        primary: { label: 'اطلب عرضاً تجريبياً', to: 'contact' },
+        primary: { label: 'اطلب عرضاً تجريبياً', to: 'contact', interest: 'receptionist' },
         secondary: { label: 'تعرّف على المتابعة والتذكير', to: 'followUp' },
       },
     ],
@@ -191,7 +191,7 @@ export const page = {
         id: 'top',
         lead:
           'NEXDAN Reception answers calls and WhatsApp messages and is built to understand Saudi dialect. It books and changes appointments in the clinic system, and passes anything medical or urgent to your team.',
-        primary: { label: 'Request a demo', to: 'contact' },
+        primary: { label: 'Request a demo', to: 'contact', interest: 'receptionist' },
         secondary: { label: 'Read a sample booking call', to: 'receptionist', hash: 'call' },
         note: 'You can start with after-hours calls on one branch, and switch it off at any time.',
       },
@@ -287,7 +287,7 @@ export const page = {
           'You can switch it off at any time, and calls return to your usual number.',
           'We do the setup and the connection to your appointment schedule ourselves.',
         ],
-        cta: { label: 'Request a demo', to: 'contact' },
+        cta: { label: 'Request a demo', to: 'contact', interest: 'receptionist' },
       },
       {
         kind: 'faq',
@@ -325,7 +325,7 @@ export const page = {
         id: 'cta',
         heading: 'Hear the agent book an appointment at your clinic',
         text: 'Send a request and we prepare a demo on your services, doctors and opening hours.',
-        primary: { label: 'Request a demo', to: 'contact' },
+        primary: { label: 'Request a demo', to: 'contact', interest: 'receptionist' },
         secondary: { label: 'See follow-up and reminders', to: 'followUp' },
       },
     ],

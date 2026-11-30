@@ -12,6 +12,8 @@ interface Props {
   optionalLabel?: string;
   hint?: string;
   error?: string;
+  /** Message when a required field is left empty (site.js picks it); defaults to `error`. */
+  errorRequired?: string;
   autocomplete?: string;
   inputmode?: 'text' | 'email' | 'tel' | 'numeric' | 'decimal';
   dir?: 'ltr' | 'rtl' | 'auto';
@@ -24,7 +26,7 @@ interface Props {
   pattern?: string;
   maxlength?: number;
 }
-const { id, name, label, as = 'input', type = 'text', required = false, optionalLabel, hint, error, autocomplete, inputmode, dir, options = [], selectPlaceholder, placeholder, value, pattern, maxlength } = Astro.props;
+const { id, name, label, as = 'input', type = 'text', required = false, optionalLabel, hint, error, errorRequired, autocomplete, inputmode, dir, options = [], selectPlaceholder, placeholder, value, pattern, maxlength } = Astro.props;
 const describedBy = [hint && `${id}-hint`, error && `${id}-err`].filter(Boolean).join(' ') || undefined;
 const opts = options.map((o) => (typeof o === 'string' ? { value: o, label: o } : o));
 ---
@@ -41,5 +43,5 @@ const opts = options.map((o) => (typeof o === 'string' ? { value: o, label: o } 
     <input class="input" id={id} name={name} type={type} required={required} autocomplete={autocomplete} inputmode={inputmode} dir={dir} placeholder={placeholder} value={value} pattern={pattern} maxlength={maxlength} aria-describedby={describedBy} />
   )}
   {hint && <p class="hint" id={`${id}-hint`}>{hint}</p>}
-  {error && <p class="error" id={`${id}-err`}>{error}</p>}
+  {error && <p class="error" id={`${id}-err`} data-err-format={error} data-err-required={errorRequired ?? error}>{error}</p>}
 </div>

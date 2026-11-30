@@ -1,8 +1,11 @@
 ---
-// Thank-you page (noindex): centred compact hero, what happens now, two links.
+// Thank-you page (noindex). Peak-end: confirmation and one useful next action (the guide) in
+// the hero, then what to have ready for the call (tailored by site.js to the form choice; the
+// general list shows without JS), what happens now, and two links.
 import PageView from '../components/PageView.astro';
 import { page } from '../i18n/pages/thanks';
 import { page as contact } from '../i18n/pages/contact';
+import { iconSvg } from '../components/icons';
 import type { Lang } from '../i18n/types';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -13,4 +16,26 @@ const d = page[lang];
   opts={{
     next: { layout: 'horizontal', tone: 'white' },
     read: { tone: 'mist' },
-  }} />
+  }}>
+  <section slot="before" class="prepare tone-white" aria-labelledby="prepare-title" data-prepare>
+    <div class="wrap">
+      <div class="box">
+        <h2 id="prepare-title">{d.prepare.heading}</h2>
+        {d.prepare.groups.map((g) => (
+          <ul data-prepare-for={g.id} hidden={g.id !== 'general'}>
+            {g.items.map((t) => <li><Fragment set:html={iconSvg('check', 18)} /><span>{t}</span></li>)}
+          </ul>
+        ))}
+      </div>
+    </div>
+  </section>
+</PageView>
+<style>
+  .prepare { padding-block: clamp(40px, 5vw, 72px) 0; }
+  .box { max-inline-size: 760px; margin-inline: auto; display: grid; gap: var(--s-5); padding: clamp(20px, 3.5vw, 36px); border-radius: var(--r-lg); background: var(--sand); }
+  .box h2 { font-size: var(--fs-h3); }
+  ul { list-style: none; display: grid; gap: var(--s-3); }
+  ul[hidden] { display: none; }
+  li { display: flex; gap: 12px; align-items: flex-start; }
+  li :global(svg) { flex: none; color: var(--oasis); margin-block-start: 4px; }
+</style>

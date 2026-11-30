@@ -6,6 +6,7 @@ import Logo from '../Logo.astro';
 import { site } from '../../i18n/site';
 import { href, type RouteKey } from '../../i18n/routes';
 import { iconSvg } from '../icons';
+import { contactHref, pageInterest } from '../../lib/links';
 import type { Lang } from '../../i18n/types';
 
 interface Props { lang: Lang; current?: RouteKey; otherHref?: string }
@@ -18,6 +19,11 @@ const flat = [n.claims, n.solutions, n.why, n.about] as { key: RouteKey; label: 
 const other = t.langSwitch;
 const otherLink = otherHref ?? (other.lang === 'ar' ? '/' : '/en/');
 const cur = (k: RouteKey) => (current === k ? 'page' : undefined);
+// One primary action everywhere, same label; on a product page it arrives with that product
+// pre-selected in the form. The quiet secondary link is the zero-price offer (wide screens only;
+// hidden where it would repeat the page's own primary action).
+const ctaLink = contactHref(lang, current ? pageInterest[current] : undefined);
+const showSecondary = !(current && ['claims', 'guideRejections', 'contact', 'thanks'].includes(current));
 ---
 
 <header class="site-header">
@@ -51,7 +57,8 @@ const cur = (k: RouteKey) => (current === k ? 'page' : undefined);
 
     <div class="actions">
       <a class="lang-link" href={otherLink} hreflang={other.hreflang} lang={other.lang} title={other.title}>{other.label}</a>
-      <a class="btn btn-primary btn-sm cta-desktop" href={href(lang, 'contact')}>{t.cta.primary}</a>
+      {showSecondary && <a class="cta-second" href={contactHref(lang, 'claims-review')}>{t.cta.headerSecondary}</a>}
+      <a class="btn btn-primary btn-sm cta-bar" href={ctaLink}>{t.cta.primary}</a>
 
       <details class="menu" data-menu>
         <summary class="menu-btn">
@@ -72,7 +79,8 @@ const cur = (k: RouteKey) => (current === k ? 'page' : undefined);
               {flat.slice(1).map((i) => <li><a href={href(lang, i.key)} aria-current={cur(i.key)}>{i.label}</a></li>)}
             </ul>
           </nav>
-          <a class="btn btn-primary btn-lg menu-cta" href={href(lang, 'contact')}>{t.cta.primary}</a>
+          <a class="btn btn-primary btn-lg menu-cta" href={ctaLink}>{t.cta.primary}</a>
+          {showSecondary && <a class="link menu-second" href={contactHref(lang, 'claims-review')}>{t.cta.headerSecondary}</a>}
         </div>
       </details>
     </div>
@@ -139,7 +147,23 @@ const cur = (k: RouteKey) => (current === k ? 'page' : undefined);
   }
   .lang-link:lang(ar) { font-family: var(--font-display); font-size: 1.0625rem; }
   @media (hover: hover) and (pointer: fine) { .lang-link:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; } }
-  .cta-desktop { display: none; }
+  /* The primary action stays in the bar at every width (compact on phones); the secondary link
+     only appears when there is room for it beside the full nav. */
+  .cta-bar { white-space: nowrap; }
+  .cta-second {
+    display: none; align-items: center; min-block-size: 44px; padding-inline: 4px;
+    font-size: var(--fs-sm); font-weight: 500; color: var(--ink); white-space: nowrap;
+    text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--line-2);
+  }
+  .cta-second:lang(ar) { font-size: 0.9375rem; }
+  @media (hover: hover) and (pointer: fine) { .cta-second:hover { text-decoration-color: currentColor; } }
+  @media (min-width: 1300px) { .cta-second { display: inline-flex; } }
+  @media (max-width: 1079px) {
+    .actions { gap: 6px; }
+    .cta-bar { --btn-h: 40px; padding-inline: 12px; }
+  }
+  @media (max-width: 359px) { .cta-bar { display: none; } }
+  .menu-second { align-self: center; font-weight: 500; min-block-size: 44px; display: inline-flex; align-items: center; }
 
   /* Mobile menu */
   .menu > summary { list-style: none; }
@@ -170,7 +194,6 @@ const cur = (k: RouteKey) => (current === k ? 'page' : undefined);
 
   @media (min-width: 1080px) {
     .nav-desktop { display: block; }
-    .cta-desktop { display: inline-flex; }
     .menu { display: none; }
   }
   @media (max-width: 380px) {

@@ -1,13 +1,17 @@
 ---
-// Contact: compact hero, the form with its aside, what happens next, FAQ.
+// Contact: compact hero without buttons (the form is the action and starts right below it), the
+// form with "what happens next" beside it (the page's `next` steps, moved into the form aside so
+// the answer sits at the point of decision), then the objection FAQ.
 import PageView from '../components/PageView.astro';
 import { page } from '../i18n/pages/contact';
-import type { Lang } from '../i18n/types';
+import type { Lang, MechanismSection } from '../i18n/types';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = page[lang];
+const next = d.sections.find((s) => s.id === 'next') as MechanismSection;
 ---
-<PageView lang={lang} route="contact" data={d} hero="compact" pageType="ContactPage" opts={{
-  next: { layout: 'horizontal', tone: 'white' },
+<PageView lang={lang} route="contact" data={d} hero="compact" heroActions={false} pageType="ContactPage" opts={{
+  form: { next },
+  next: { hidden: true },
   faq: { tone: 'white' },
 }} />

@@ -1,8 +1,16 @@
 ---
 // Demo / free claims review request form. Netlify Forms: one form name for both languages
-// (`demo-request`) plus a hidden `language` field, data-netlify, a hidden form-name, the
-// `bot-field` honeypot, and action = the thank-you page in the visitor's language.
-// No JS needed; the browser validates required fields and the phone pattern.
+// (`demo-request`) plus hidden `language` and `source` fields, data-netlify, a hidden form-name,
+// the `bot-field` honeypot, and action = the thank-you page in the visitor's language.
+//
+// Order (form CRO): the routing choice first (it is pre-selected when the visitor arrives from a
+// product page, ?interest=), then the three required fields, then the optional ones. One column.
+// Without JS the browser validates required fields. With JS (/js/site.js, [data-form]):
+//  - errors in the page language, shown on blur and on submit, first error focused, summary in a
+//    live region; phone accepts spaces and Arabic-Indic digits and is normalised;
+//  - ?interest= (or the referring page) pre-selects the choice; ?n= from the claims calculator
+//    pre-fills an editable message line;
+//  - the submit label follows the choice (site.form.submitBy), so it repeats the CTA clicked.
 // All labels come from site.ts (site[lang].form).
 import Field from './Field.astro';
 import Button from './Button.astro';
@@ -15,32 +23,65 @@ const f = site[lang].form;
 const p = `${formName}-${lang}`;
 const mailto = `mailto:${contactEmail}?subject=${encodeURIComponent(f.mailtoSubject)}`;
 ---
-<form class="demo-form" name={formName} method="POST" action={href(lang, 'thanks')} data-netlify="true" netlify-honeypot="bot-field">
+<form class="demo-form" name={formName} method="POST" action={href(lang, 'thanks')} data-netlify="true" netlify-honeypot="bot-field"
+  data-form data-submit-by={JSON.stringify(f.submitBy)} data-calc-msg={f.calculatorMessage} data-sending={f.sending}>
   <input type="hidden" name="form-name" value={formName} />
   <input type="hidden" name="language" value={lang} />
+  <input type="hidden" name="source" value="" data-source />
   <p class="visually-hidden" aria-hidden="true">
     <label>{f.honeypot} <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
   </p>
-  <div class="grid">
-    <Field id={`${p}-name`} name="name" label={f.name.label} placeholder={f.name.placeholder} autocomplete={f.name.autocomplete} required maxlength={120} error={f.errors.required} />
-    <Field id={`${p}-org`} name="organisation" label={f.org.label} placeholder={f.org.placeholder} autocomplete={f.org.autocomplete} required maxlength={160} error={f.errors.required} />
-    <Field id={`${p}-role`} name="role" label={f.role.label} placeholder={f.role.placeholder} autocomplete={f.role.autocomplete} required maxlength={120} error={f.errors.required} />
-    <Field id={`${p}-email`} name="email" type="email" label={f.email.label} placeholder={f.email.placeholder} autocomplete={f.email.autocomplete} inputmode="email" dir="ltr" required hint={f.email.hint} error={f.errors.email} />
-    <Field id={`${p}-phone`} name="phone" type="tel" label={f.phone.label} placeholder={f.phone.placeholder} autocomplete={f.phone.autocomplete} inputmode="tel" dir="ltr" optionalLabel={f.optional} hint={f.phone.hint} pattern="(05[0-9]{8}|\+9665[0-9]{8}|009665[0-9]{8})" error={f.errors.phone} />
-    <Field id={`${p}-interest`} name="interest" as="select" label={f.interest.label} selectPlaceholder={f.interest.placeholder} options={f.interest.options} required error={f.errors.required} />
+  <p class="summary" data-form-summary role="alert" hidden>{f.errors.summary}</p>
+
+  <fieldset class="field choice" aria-describedby={`${p}-interest-err`}>
+    <legend>{f.interest.label}</legend>
+    <div class="choice-group">
+      {f.interest.options.map((o) => (
+        <label class="chip-choice"><input type="radio" name="interest" value={o.value} required /><span>{o.label}</span></label>
+      ))}
+    </div>
+    <p class="error" id={`${p}-interest-err`} data-err-format={f.errors.interestRequired} data-err-required={f.errors.interestRequired}>{f.errors.interestRequired}</p>
+  </fieldset>
+
+  <Field id={`${p}-name`} name="name" label={f.name.label} placeholder={f.name.placeholder} autocomplete={f.name.autocomplete} required maxlength={120} error={f.errors.nameRequired} />
+  <Field id={`${p}-email`} name="email" type="email" label={f.email.label} placeholder={f.email.placeholder} autocomplete={f.email.autocomplete} inputmode="email" dir="ltr" required hint={f.email.hint} error={f.errors.email} errorRequired={f.errors.emailRequired} />
+  <Field id={`${p}-org`} name="organisation" label={f.org.label} placeholder={f.org.placeholder} autocomplete={f.org.autocomplete} required maxlength={160} error={f.errors.orgRequired} />
+  <div class="pair">
+    <Field id={`${p}-role`} name="role" label={f.role.label} placeholder={f.role.placeholder} autocomplete={f.role.autocomplete} optionalLabel={f.optional} maxlength={120} />
+    <Field id={`${p}-phone`} name="phone" type="tel" label={f.phone.label} placeholder={f.phone.placeholder} autocomplete={f.phone.autocomplete} inputmode="tel" dir="ltr" optionalLabel={f.optional} hint={f.phone.hint} maxlength={20} error={f.errors.phone} />
   </div>
   <Field id={`${p}-msg`} name="message" as="textarea" label={f.message.label} placeholder={f.message.placeholder} optionalLabel={f.optional} maxlength={2000} error={f.errors.tooLong} />
   <p class="privacy">{f.privacyLine} <a class="link" href={href(lang, 'privacy')}>{f.privacyLinkLabel}</a></p>
   <div class="submit">
-    <Button type="submit" size="lg" arrow>{submit}</Button>
-    <p class="mailto">{f.mailtoLead} <a class="link" href={mailto} dir="ltr">{contactEmail}</a></p>
+    <Button type="submit" size="lg" arrow data-submit>{submit}</Button>
+    <p class="next-line">{f.next}</p>
   </div>
+  <p class="mailto">{f.mailtoLead} <a class="link" href={mailto} dir="ltr">{contactEmail}</a></p>
 </form>
 <style>
   .demo-form { display: grid; gap: var(--s-5); }
-  .grid { display: grid; gap: var(--s-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); align-items: start; }
+  .pair { display: grid; gap: var(--s-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); align-items: start; }
+  .choice { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
+  .choice legend { padding: 0; margin-block-end: 10px; }
+  .choice .choice-group { gap: 8px; }
+  .choice .chip-choice span { min-block-size: 44px; line-height: 1.35; padding-block: 8px; }
+  .choice .chip-choice span:lang(ar) { font-size: 0.9375rem; }
+  @media (hover: hover) and (pointer: fine) {
+    .choice .chip-choice input:not(:checked) + span:hover { box-shadow: inset 0 0 0 1px var(--slate-2); }
+  }
+  .choice.is-invalid .chip-choice span { box-shadow: inset 0 0 0 1px var(--fail); }
+  .summary { padding: 12px 14px; border-radius: var(--r-sm); background: var(--fail-tint); color: var(--fail); font-size: var(--fs-sm); font-weight: 500; }
   .privacy { font-size: var(--fs-sm); color: var(--fg-muted); max-inline-size: 68ch; }
   .privacy:lang(ar) { font-size: 0.9375rem; }
-  .submit { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); padding-block-start: var(--s-2); }
+  .submit { display: grid; gap: var(--s-3); justify-items: start; padding-block-start: var(--s-2); }
+  .next-line { font-size: var(--fs-sm); color: var(--fg-muted); max-inline-size: 60ch; }
   .mailto { font-size: var(--fs-sm); color: var(--fg-muted); }
+  .demo-form :global(.btn[aria-busy='true']) { opacity: 0.75; cursor: progress; }
+
+  /* With site.js: its own validation replaces :user-invalid, so messages are in the page
+     language and match the problem (empty vs wrong format). */
+  .demo-form:global(.js-validate) :global(.field:has(:user-invalid) .error) { display: none; }
+  .demo-form:global(.js-validate) :global(:is(.input, .select, .textarea):user-invalid) { box-shadow: inset 0 0 0 1px var(--line-2), 0 1px 2px rgb(12 27 51 / 0.04); }
+  .demo-form:global(.js-validate) :global(.field.is-invalid .error) { display: block; }
+  .demo-form:global(.js-validate) :global(.field.is-invalid :is(.input, .select, .textarea)) { box-shadow: inset 0 0 0 1.5px var(--fail); }
 </style>

@@ -83,8 +83,11 @@ const turns = d.lines.length;
   .outcome p { font-weight: 500; font-size: var(--fs-sm); line-height: 1.5; }
 
   /* ---- Play once ---- */
-  :global(.live-ready) .call:not(.is-live) :is(.turn, .event, .outcome) { opacity: 0; }
-  :global(.live-ready) .call:not(.is-live) .wave span { transform: scaleY(0.25); }
+  /* Start frame, only where site.js will play it (no flash of the end state, no blocking script). */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .call:not(.is-live) :is(.turn, .event, .outcome) { opacity: 0; }
+    .call:not(.is-live) .wave span { transform: scaleY(0.25); }
+  }
   .call:global(.is-live) :is(.turn, .event) { animation: turn-in 380ms var(--ease-out) both; animation-delay: calc(300ms + var(--i) * 520ms); }
   .call:global(.is-live) .outcome { animation: turn-in 420ms var(--ease-out) both; animation-delay: calc(500ms + var(--n) * 520ms); }
   .call:global(.is-live) .wave span {

@@ -5,7 +5,7 @@
 import PageView from '../components/PageView.astro';
 import { page } from '../i18n/pages/solutions';
 import { page as home } from '../i18n/pages/home';
-import { serviceLd } from '../lib/schema';
+import { catalogLd } from '../lib/schema';
 import type { Lang, FeatureBentoSection } from '../i18n/types';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -13,9 +13,11 @@ const d = page[lang];
 // The illustrative invoice reuses the home page's e-invoicing door preview (same copy).
 const doors = home[lang].sections.find((s) => s.id === 'doors') as FeatureBentoSection;
 const invoice = doors.items.find((i) => i.to === 'solutions')?.preview;
+// Structured data: one Service with an OfferCatalog of the four visible solution areas.
+const areas = d.sections.find((s) => s.id === 'solutions') as FeatureBentoSection;
 ---
 <PageView lang={lang} route="solutions" data={d} hero="statement"
-  jsonLd={[serviceLd(lang, 'solutions', d.meta.ogTitle, d.meta.description, lang === 'ar' ? 'الفوترة الإلكترونية وأتمتة الأعمال' : 'E-invoicing integration and business automation')]}
+  jsonLd={[catalogLd(lang, 'solutions', lang === 'ar' ? 'حلول الأعمال من نيكسدان' : 'NEXDAN business solutions', d.meta.description, lang === 'ar' ? 'الفوترة الإلكترونية وأتمتة الأعمال' : 'E-invoicing integration and business automation', areas.items)]}
   opts={{
     'wave-25': { layout: 'lead', tone: 'sand', texture: ['dunes'] },
     flow: { layout: 'wide', tone: 'white', invoice },

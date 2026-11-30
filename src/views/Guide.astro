@@ -37,7 +37,11 @@ opts.cta = { tone: 'sand' };
 ---
 <PageView lang={lang} route="guideRejections" data={d}
   hero="none" parents={[{ key: 'guides', label: guides[lang].breadcrumb }]} ogType="article"
-  jsonLd={[articleLd(lang, 'guideRejections', d.h1, d.meta.description, a.published, '2026-11-30', a.author)]}
+  jsonLd={[articleLd(lang, 'guideRejections', d.h1, d.meta.description, a.published, a.lastReviewed, {
+    image: `/og/${lang}/guide-rejections.jpg`,
+    about: lang === 'ar' ? ['منصة نفيس (NPHIES)', 'رفض المطالبات الطبية', 'رموز الرفض في نفيس'] : ['NPHIES', 'Medical claim rejections', 'NPHIES adjudication reason codes'],
+    citations: d.sources.items,
+  })]}
   opts={opts}>
   <DocHeader slot="before" lang={lang} crumbs={crumbs} h1={d.h1} lead={a.lead} meta={meta}
     takeaways={{ heading: a.takeawaysHeading, items: a.takeaways }} toc={{ label: a.tocLabel, items: toc }} />

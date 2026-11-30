@@ -22,6 +22,8 @@ import SPartner from './sections/SPartner.astro';
 import SForm from './sections/SForm.astro';
 import SLinkList from './sections/SLinkList.astro';
 import SVisual from './sections/SVisual.astro';
+import SRelated from './sections/SRelated.astro';
+import { faqLd } from '../lib/schema';
 import { routes, type RouteKey } from '../i18n/routes';
 import { ctaHref } from '../lib/links';
 import type { Lang, Section, Meta, FaqSection } from '../i18n/types';
@@ -37,6 +39,8 @@ interface Props {
   /** true when the view passes a `hero-visual` slot */
   heroVisual?: boolean;
   heroAside?: boolean;
+  /** false: no buttons in the hero (the contact page, where the form is the action). */
+  heroActions?: boolean;
   /** Parent pages for the breadcrumb, e.g. ['agents'] for the receptionist. */
   parents?: { key: RouteKey; label: string }[];
   /** Per-section options keyed by section id. */
@@ -46,24 +50,26 @@ interface Props {
   pageType?: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage';
   ogType?: 'website' | 'article';
 }
-const { lang, route, data, hero = 'split', heroCenter = false, heroVisual = false, heroAside = false, parents = [], opts = {}, jsonLd = [], pageType = 'WebPage', ogType = 'website' } = Astro.props;
+const { lang, route, data, hero = 'split', heroCenter = false, heroVisual = false, heroAside = false, heroActions = true, parents = [], opts = {}, jsonLd = [], pageType = 'WebPage', ogType = 'website' } = Astro.props;
 const o = (id: string) => (opts[id] ?? {}) as any;
 const heroS = data.sections.find((x) => x.kind === 'hero');
-const rest = data.sections.filter((x) => x.kind !== 'hero');
+// A view can move a section elsewhere (opts[id].hidden), e.g. contact's next steps into the form aside.
+const rest = data.sections.filter((x) => x.kind !== 'hero' && !o(x.id).hidden);
 const isHome = route === 'home';
 const crumbs = isHome ? [] : [...parents.map((p) => ({ label: p.label, href: routes[p.key][lang] })), { label: data.breadcrumb, href: routes[route][lang] }];
 const faq = data.sections.find((x) => x.kind === 'faq') as FaqSection | undefined;
-const faqLd = faq ? [{ '@type': 'FAQPage', mainEntity: faq.items.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })) }] : [];
+// FAQPage only for a FAQ that is visible on the page (it is rendered from the same items below).
+const faqNodes = faq ? [faqLd(lang, route, faq.items)] : [];
 const heroProps = heroS && heroS.kind === 'hero' ? {
   variant: hero === 'none' ? 'split' : hero,
   lang, title: data.h1, lead: heroS.lead, crumbs: isHome ? undefined : crumbs, center: heroCenter,
-  primary: { label: heroS.primary.label, href: ctaHref(lang, heroS.primary) },
-  secondary: heroS.secondary && { label: heroS.secondary.label, href: ctaHref(lang, heroS.secondary) },
+  primary: heroActions ? { label: heroS.primary.label, href: ctaHref(lang, heroS.primary) } : undefined,
+  secondary: heroActions && heroS.secondary ? { label: heroS.secondary.label, href: ctaHref(lang, heroS.secondary) } : undefined,
 } : null;
 const note = heroS && heroS.kind === 'hero' ? heroS.note : undefined;
 ---
-<Base lang={lang} title={data.meta.title} description={data.meta.description} page={route} noindex={!!data.meta.noindex}
-  breadcrumbs={crumbs} jsonLd={[...jsonLd, ...faqLd]} pageType={pageType} ogType={ogType} current={route}>
+<Base lang={lang} title={data.meta.title} description={data.meta.description} ogTitle={data.meta.ogTitle} page={route} noindex={!!data.meta.noindex}
+  breadcrumbs={crumbs} jsonLd={[...jsonLd, ...faqNodes]} pageType={pageType} ogType={ogType} current={route}>
   {heroProps && hero !== 'none' && (
     heroVisual ? (
       <Hero {...heroProps as any}>
@@ -95,10 +101,11 @@ const note = heroS && heroS.kind === 'hero' ? heroS.note : undefined;
     : s.kind === 'team' ? <STeam s={s} {...o(s.id)} />
     : s.kind === 'name-meaning' ? <SNameMeaning s={s} {...o(s.id)} />
     : s.kind === 'partner' ? <SPartner s={s} lang={lang} {...o(s.id)} />
-    : s.kind === 'form' ? <SForm s={s} lang={lang} />
+    : s.kind === 'form' ? <SForm s={s} lang={lang} {...o(s.id)} />
     : s.kind === 'link-list' ? <SLinkList s={s} lang={lang} {...o(s.id)} />
     : s.kind === 'visual-aid' ? <SVisual s={s} lang={lang} {...o(s.id)} />
     : null
   ))}
   <slot name="after" />
+  <SRelated lang={lang} route={route} />
 </Base>

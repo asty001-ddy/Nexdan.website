@@ -4,6 +4,12 @@ import { contactEmail, terms } from '../site.ts';
 
 export interface ThanksPage extends PageShell {
   sections: [HeroSection, MechanismSection, LinkListSection];
+  /** What to have ready for the first call. `general` shows by default; site.js swaps in the
+   *  group that matches the form choice (claims / agents / solutions). */
+  prepare: {
+    heading: string;
+    groups: { id: 'general' | 'claims' | 'agents' | 'solutions'; items: string[] }[];
+  };
 }
 
 export const page = {
@@ -17,6 +23,43 @@ export const page = {
     },
     breadcrumb: 'استلمنا طلبك',
     h1: 'استلمنا طلبك، شكراً لك',
+    prepare: {
+      heading: 'لتكون المكالمة مفيدة، جهّز ما يلي',
+      groups: [
+        {
+          id: 'general',
+          items: [
+            'المشكلة التي تريدون البدء بها',
+            'عدد الفروع، والأنظمة التي تستخدمونها اليوم',
+            'من سيحضر المكالمة من فريقكم',
+          ],
+        },
+        {
+          id: 'claims',
+          items: [
+            'عدد المطالبات التي ترفعونها شهرياً، ولو تقريباً',
+            'شركات التأمين التي تتعاملون معها أكثر',
+            'أكثر أسباب الرفض التي تلاحظونها. لا ترسلوا أي ملف قبل أن يصلكم القالب منا.',
+          ],
+        },
+        {
+          id: 'agents',
+          items: [
+            'قائمة خدماتكم وأوقات الدوام',
+            'عدد المكالمات اليومية تقريباً، والأوقات التي تزداد فيها',
+            'نظام المواعيد أو السجل الطبي الذي تستخدمونه',
+          ],
+        },
+        {
+          id: 'solutions',
+          items: [
+            'هل تجاوزت إيراداتكم الخاضعة للضريبة 187,500 ريال في أي سنة من 2022 إلى 2025',
+            'نظام الفوترة أو المحاسبة الذي تستخدمونه اليوم',
+            'عدد الفواتير الشهرية تقريباً',
+          ],
+        },
+      ],
+    },
     sections: [
       {
         kind: 'hero',
@@ -64,6 +107,43 @@ export const page = {
     },
     breadcrumb: 'Request received',
     h1: 'Your request has arrived. Thank you.',
+    prepare: {
+      heading: 'To make the call useful, have these to hand',
+      groups: [
+        {
+          id: 'general',
+          items: [
+            'The problem you want to start with',
+            'How many branches you have, and the systems you use today',
+            'Who from your team will join the call',
+          ],
+        },
+        {
+          id: 'claims',
+          items: [
+            'Roughly how many claims you submit each month',
+            'The insurers you deal with most',
+            'The rejection reasons you see most often. Please send no file until our template reaches you.',
+          ],
+        },
+        {
+          id: 'agents',
+          items: [
+            'Your service list and working hours',
+            'Roughly how many calls you get a day, and when they peak',
+            'The appointment or medical record system you use',
+          ],
+        },
+        {
+          id: 'solutions',
+          items: [
+            'Whether your VAT-subject revenue exceeded SAR 187,500 in any year from 2022 to 2025',
+            'The invoicing or accounting system you use today',
+            'Roughly how many invoices you issue each month',
+          ],
+        },
+      ],
+    },
     sections: [
       {
         kind: 'hero',

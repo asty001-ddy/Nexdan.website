@@ -40,7 +40,7 @@ export const page = {
         id: 'top',
         lead:
           '«نيكسدان للتوثيق» يستمع إلى الزيارة بموافقة المريض، ويكتب مسودة منظمة: الشكوى الرئيسية، وتاريخ المرض الحالي، والفحص، والخطة كما قالها الطبيب. وينبّه إلى ما لم يُذكر، مثل العلامات الحيوية، قبل أن يصبح سبب رفض.',
-        primary: { label: 'اطلب عرضاً تجريبياً', to: 'contact' },
+        primary: { label: 'اطلب عرضاً تجريبياً', to: 'contact', interest: 'documentation' },
         secondary: { label: 'كيف يرتبط التوثيق برفض المطالبات', to: 'claims' },
       },
       {
@@ -175,7 +175,7 @@ export const page = {
         id: 'cta',
         heading: 'جرّبوا المساعد على زيارة من تخصصكم',
         text: 'نجهّز عرضاً على حقول الملاحظة التي يستخدمها أطباؤكم، ويقيّمون المسودة بأنفسهم.',
-        primary: { label: 'اطلب عرضاً تجريبياً', to: 'contact' },
+        primary: { label: 'اطلب عرضاً تجريبياً', to: 'contact', interest: 'documentation' },
         secondary: { label: 'تعرّف على فحص المطالبات', to: 'claims' },
       },
     ],
@@ -196,7 +196,7 @@ export const page = {
         id: 'top',
         lead:
           'NEXDAN Notes listens to the visit with the patient’s consent and writes a structured draft: chief complaint, history of present illness, examination, and the plan as the doctor stated it. It flags what was not said, such as vital signs, before it becomes a rejection.',
-        primary: { label: 'Request a demo', to: 'contact' },
+        primary: { label: 'Request a demo', to: 'contact', interest: 'documentation' },
         secondary: { label: 'How documentation affects claim rejections', to: 'claims' },
       },
       {
@@ -331,7 +331,7 @@ export const page = {
         id: 'cta',
         heading: 'Try the assistant on a visit from your specialty',
         text: 'We prepare a demo on the note fields your doctors use, and they judge the draft themselves.',
-        primary: { label: 'Request a demo', to: 'contact' },
+        primary: { label: 'Request a demo', to: 'contact', interest: 'documentation' },
         secondary: { label: 'See the claims check', to: 'claims' },
       },
     ],

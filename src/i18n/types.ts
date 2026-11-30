@@ -18,7 +18,12 @@ export interface Cta {
   label: string;
   to: RouteKey;
   hash?: string;
+  /** Contact links only: pre-selects the form's "what to start with" choice (?interest=). */
+  interest?: Interest;
 }
+
+/** Stable values of the contact form's interest choice (also the Netlify field values). */
+export type Interest = 'claims-review' | 'receptionist' | 'documentation' | 'follow-up' | 'solutions' | 'other';
 
 export interface ExternalLink {
   label: string;
@@ -351,6 +356,12 @@ export interface RoiCalculatorData {
   outputs: CalculatorOutput[];
   exampleNote: string;
   disclaimer: string;
+  /**
+   * Optional next step under the result, built from the visitor's own figure only.
+   * `lead` contains `{n}`, replaced live with the value of output `countFrom`.
+   * The link goes to `cta.to` with ?interest and ?n so the form can carry the figure.
+   */
+  next?: { lead: string; countFrom: string; cta: Cta; note?: string };
 }
 
 export interface SaudiMapData {

@@ -72,9 +72,12 @@ const n = data.stages.length;
   }
 
   /* ---- Play once ---- */
-  :global(.live-ready) .journey:not(.is-live) .fill { transform: scaleY(0); }
-  :global(.live-ready) .journey:not(.is-live) .jstep:not(:first-child) .node { box-shadow: inset 0 0 0 1.5px var(--line-2), 0 0 0 6px var(--bg); color: var(--slate-2); background: var(--paper); }
-  :global(.live-ready) .journey:not(.is-live) .branch { opacity: 0; }
+  /* Start frame, only where site.js will play it (no flash of the end state, no blocking script). */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .journey:not(.is-live) .fill { transform: scaleY(0); }
+    .journey:not(.is-live) .jstep:not(:first-child) .node { box-shadow: inset 0 0 0 1.5px var(--line-2), 0 0 0 6px var(--bg); color: var(--slate-2); background: var(--paper); }
+    .journey:not(.is-live) .branch { opacity: 0; }
+  }
   .journey:global(.is-live) .fill { animation: fill-v 1600ms var(--ease-in-out) 200ms both; }
   .journey:global(.is-live) .jstep:not(:first-child) .node { animation: light 260ms var(--ease-out) both; animation-delay: calc(200ms + var(--i) * (1600ms / (var(--n) - 1)) - 120ms); }
   .journey:global(.is-live) .key .node { animation-name: light-key; }

@@ -1,11 +1,13 @@
 ---
-// The request form section with its aside (response time, email).
+// The request form section. The aside sits beside the form at the point of decision: what
+// happens after sending (the page's "next" steps, passed by the view), the response time, and
+// the email fallback. On narrow screens the aside follows the form.
 import Shell from './Shell.astro';
 import DemoForm from '../ui/DemoForm.astro';
 import { iconSvg } from '../icons';
-import type { FormSection, Lang } from '../../i18n/types';
-interface Props { s: FormSection; lang: Lang }
-const { s, lang } = Astro.props;
+import type { FormSection, MechanismSection, Lang } from '../../i18n/types';
+interface Props { s: FormSection; lang: Lang; next?: MechanismSection }
+const { s, lang, next } = Astro.props;
 ---
 <Shell id={s.id} tone="mist" texture={['grid']}>
   <div class="form-layout">
@@ -14,19 +16,45 @@ const { s, lang } = Astro.props;
       <p class="intro">{s.intro}</p>
       <DemoForm lang={lang} submit={s.submit} />
     </div>
-    <div class="aside">
+    <aside class="aside" aria-labelledby={next ? `${s.id}-next-title` : undefined}>
+      {next && (
+        <div class="next">
+          <h2 id={`${s.id}-next-title`} class="n-title">{next.heading}</h2>
+          <ol class="steps">
+            {next.steps.map((st) => <li><h3>{st.title}</h3><p>{st.text}</p></li>)}
+          </ol>
+        </div>
+      )}
       <p class="a-row"><Fragment set:html={iconSvg('clock', 20)} /><span>{s.aside.responseTime}</span></p>
       <p class="a-row"><Fragment set:html={iconSvg('mail', 20)} /><span>{s.aside.emailLead} <a class="link" href={`mailto:${s.aside.email}`} dir="ltr">{s.aside.email}</a></span></p>
-    </div>
+    </aside>
   </div>
 </Shell>
 <style>
   .form-layout { display: grid; gap: var(--s-6); }
-  @media (min-width: 1000px) { .form-layout { grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.7fr); align-items: start; } .aside { position: sticky; inset-block-start: 110px; } }
+  @media (min-width: 1000px) {
+    .form-layout { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr); align-items: start; column-gap: var(--s-8); }
+    .aside { position: sticky; inset-block-start: 110px; }
+  }
   .card { display: grid; gap: var(--s-4); padding: clamp(20px, 4vw, 44px); border-radius: var(--r-lg); background: var(--paper); box-shadow: var(--sh-2); }
   .card h2 { font-size: var(--fs-h3); font-weight: 500; }
   .intro { color: var(--slate); margin-block-end: var(--s-3); }
   .aside { display: grid; gap: var(--s-4); }
+  .next { display: grid; gap: var(--s-5); padding-block: var(--s-2) var(--s-4); }
+  .n-title { font-size: var(--fs-h3); font-weight: 500; }
+  /* A real sequence, so it is numbered; a thin rail joins the steps. */
+  .steps { list-style: none; counter-reset: s; display: grid; gap: var(--s-5); }
+  .steps li { counter-increment: s; position: relative; display: grid; gap: 4px; padding-inline-start: 44px; }
+  .steps li::before {
+    content: counter(s); position: absolute; inset-inline-start: 0; inset-block-start: 0;
+    display: grid; place-items: center; inline-size: 30px; block-size: 30px; border-radius: 50%;
+    background: var(--paper); box-shadow: inset 0 0 0 1px var(--line-2); font-size: var(--fs-xs); font-weight: 600; color: var(--ink);
+  }
+  .steps li:first-child::before { background: var(--ink); color: #fff; box-shadow: none; }
+  .steps li:not(:last-child)::after { content: ''; position: absolute; inset-inline-start: 14.5px; inset-block: 36px -18px; inline-size: 1px; background: var(--line-2); }
+  .steps h3 { font-size: var(--fs-h4); }
+  .steps p { font-size: var(--fs-sm); color: var(--slate); }
+  .steps p:lang(ar) { font-size: 0.9375rem; }
   .a-row { display: flex; gap: 12px; align-items: flex-start; padding: 18px; border-radius: var(--r-md); background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); font-size: var(--fs-sm); }
   .a-row :global(svg) { flex: none; color: var(--oasis); margin-block-start: 2px; }
 </style>

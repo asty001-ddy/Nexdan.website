@@ -22,7 +22,7 @@ const { data: d, id } = Astro.props;
   {d.groups.map((g) => (
     <section class="group" data-group-block={g.code} aria-labelledby={`${id}-${g.code}`}>
       <header class="g-head">
-        <h3 id={`${id}-${g.code}`}><span class="g-code" dir="ltr" translate="no">{g.code}</span>{g.name}<span class="g-count" dir="ltr">{g.count}</span></h3>
+        <h3 id={`${id}-${g.code}`}><span class="g-code" dir="ltr" translate="no">{g.code}</span><span class="visually-hidden">: </span>{g.name}<span class="visually-hidden"> (</span><span class="g-count" dir="ltr">{g.count}</span><span class="visually-hidden">)</span></h3>
         <p class="g-prev">{g.prevention}</p>
       </header>
       <table>

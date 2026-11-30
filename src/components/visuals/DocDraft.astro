@@ -83,9 +83,12 @@ const stateIcon = { drafted: 'mic', missing: 'alert', doctor: 'pen' } as const;
   .footer-line { flex-basis: 100%; font-size: var(--fs-xs); color: var(--slate); }
 
   /* ---- Play once: fields write in from the inline start ---- */
-  :global(.live-ready) .draft:not(.is-live) .sec :is(.val, .f-note) { clip-path: inset(0 100% 0 0); }
-  :global(.live-ready) .draft:not(.is-live) .sec :is(.val, .f-note):dir(rtl) { clip-path: inset(0 0 0 100%); }
-  :global(.live-ready) .draft:not(.is-live) :is(.state, .acts) { opacity: 0; }
+  /* Start frame, only where site.js will play it (no flash of the end state, no blocking script). */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .draft:not(.is-live) .sec :is(.val, .f-note) { clip-path: inset(0 100% 0 0); }
+    .draft:not(.is-live) .sec :is(.val, .f-note):dir(rtl) { clip-path: inset(0 0 0 100%); }
+    .draft:not(.is-live) :is(.state, .acts) { opacity: 0; }
+  }
   .draft:global(.is-live) .state { animation: fade 240ms ease both; animation-delay: calc(450ms + var(--i) * 420ms); }
   .draft:global(.is-live) .sec :is(.val, .f-note) { animation: write 560ms var(--ease-in-out) both; animation-delay: calc(250ms + var(--i) * 420ms); }
   .draft:global(.is-live) .sec :is(.val, .f-note):dir(rtl) { animation-name: write-rtl; }

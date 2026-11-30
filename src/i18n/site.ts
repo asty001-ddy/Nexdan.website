@@ -3,7 +3,7 @@
 // (enforced by `satisfies Bilingual<SiteCopy>`).
 //
 // Finova Solutions is deliberately absent here, footer included. It appears only in pages/about.ts.
-import type { Bilingual } from './types';
+import type { Bilingual, Interest } from './types';
 import type { RouteKey } from './routes';
 
 /**
@@ -55,6 +55,8 @@ export interface SiteCopy {
     claims: string;
     guide: string;
     contact: string;
+    /** Quiet text link beside the header's primary button (wide screens only). */
+    headerSecondary: string;
   };
   langSwitch: { label: string; title: string; lang: 'ar' | 'en'; hreflang: string };
   breadcrumb: { label: string; home: string };
@@ -101,7 +103,17 @@ export interface SiteCopy {
       phone: string;
       tooLong: string;
       network: string;
+      nameRequired: string;
+      orgRequired: string;
+      emailRequired: string;
+      interestRequired: string;
     };
+    /** Submit label per chosen interest, so the button repeats the CTA the visitor clicked. */
+    submitBy: Record<Interest, string>;
+    /** Microcopy under the submit button: what happens next and the response time. */
+    next: string;
+    /** Prefilled message when the visitor arrives from the claims calculator; {n} = their figure. */
+    calculatorMessage: string;
     mailtoLead: string;
     mailtoSubject: string;
   };
@@ -146,6 +158,7 @@ export const site = {
       claims: 'اطلب مراجعة مجانية لمطالباتك',
       guide: 'اقرأ دليل أسباب رفض المطالبات',
       contact: 'تواصل معنا',
+      headerSecondary: 'مراجعة مجانية للمطالبات',
     },
     langSwitch: { label: 'EN', title: 'English', lang: 'en', hreflang: 'en' },
     breadcrumb: { label: 'مسار التصفح', home: 'الرئيسية' },
@@ -244,10 +257,24 @@ export const site = {
         summary: 'راجع الحقول المحددة ثم أرسل الطلب مرة أخرى.',
         required: 'هذا الحقل مطلوب.',
         email: 'اكتب بريداً إلكترونياً صحيحاً، مثل name@clinic.sa',
-        phone: 'اكتب رقم الجوال بالأرقام فقط، مثل 0501234567 أو ‎+966501234567',
+        phone: 'اكتب رقم جوال سعودي صحيحاً، مثل 0501234567 أو ‎+966501234567',
         tooLong: 'النص أطول من الحد المسموح، فاختصره قليلاً.',
         network: 'تعذّر إرسال الطلب بسبب مشكلة في الاتصال. بياناتك محفوظة في النموذج، فأعد المحاولة أو راسلنا على info@nexdan.sa',
+        nameRequired: 'اكتب اسمك.',
+        orgRequired: 'اكتب اسم المنشأة.',
+        emailRequired: 'اكتب بريدك الإلكتروني للعمل لنرسل إليه الرد.',
+        interestRequired: 'اختر ما تودّ أن نبدأ به.',
       },
+      submitBy: {
+        'claims-review': 'اطلب المراجعة المجانية',
+        receptionist: 'اطلب العرض التجريبي',
+        documentation: 'اطلب العرض التجريبي',
+        'follow-up': 'اطلب العرض التجريبي',
+        solutions: 'اطلب فحص الجاهزية المجاني',
+        other: 'أرسل الطلب',
+      },
+      next: `بعد الإرسال نرد على بريدك خلال يوم عمل واحد لنحدد معك مكالمة مدتها ${terms.firstCallMinutes} دقيقة. لا يترتب على الطلب أي التزام.`,
+      calculatorMessage: 'لدينا نحو {n} مطالبة مرفوضة شهرياً، بحسب الأرقام التي أدخلتها في حاسبة الموقع.',
       mailtoLead: 'إن كنت تفضّل البريد الإلكتروني، راسلنا على',
       mailtoSubject: 'طلب عرض تجريبي من موقع نيكسدان',
     },
@@ -295,6 +322,7 @@ export const site = {
       claims: 'Request a free claims review',
       guide: 'Read the claim rejections guide',
       contact: 'Contact us',
+      headerSecondary: 'Free claims review',
     },
     langSwitch: { label: 'ع', title: 'العربية', lang: 'ar', hreflang: 'ar-SA' },
     breadcrumb: { label: 'Breadcrumb', home: 'Home' },
@@ -393,17 +421,31 @@ export const site = {
         summary: 'Check the highlighted fields and send again.',
         required: 'This field is required.',
         email: 'Enter a valid email address, such as name@clinic.sa',
-        phone: 'Enter the mobile number in digits only, such as 0501234567 or +966501234567',
+        phone: 'Enter a Saudi mobile number, such as 0501234567 or +966501234567',
         tooLong: 'This is longer than allowed. Please shorten it.',
         network: 'Your request did not arrive because of a connection problem. Your details are still in the form; try again or email info@nexdan.sa',
+        nameRequired: 'Enter your name.',
+        orgRequired: 'Enter your clinic or company name.',
+        emailRequired: 'Enter your work email so we can reply.',
+        interestRequired: 'Choose what you would like to start with.',
       },
+      submitBy: {
+        'claims-review': 'Request the free review',
+        receptionist: 'Request the demo',
+        documentation: 'Request the demo',
+        'follow-up': 'Request the demo',
+        solutions: 'Request the free readiness check',
+        other: 'Send request',
+      },
+      next: `After you send it, we reply to your email within one working day to arrange a ${terms.firstCallMinutes}-minute call. The request commits you to nothing.`,
+      calculatorMessage: 'We have about {n} rejected claims a month, from the figures I entered in the site calculator.',
       mailtoLead: 'Prefer email? Write to',
       mailtoSubject: 'Demo request from the NEXDAN website',
     },
     notFound: {
       title: 'Page not found | NEXDAN',
       h1: 'We could not find this page',
-      text: 'The link may have changed or the page may have been removed. These are the pages most people look for:',
+      text: 'The link may have changed or the page may have been removed. You may find what you are looking for here:',
       links: [
         { key: 'home', label: 'Home' },
         { key: 'claims', label: 'Pre-submission claims check' },

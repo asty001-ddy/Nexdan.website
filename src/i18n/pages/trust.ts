@@ -186,7 +186,7 @@ export const page = {
           },
           {
             q: 'هل لديكم شهادة ISO 27001؟',
-            a: 'ليس بعد، ونعمل للحصول عليها. لا نحمل اليوم أي شهادة أو اعتماد من جهة تنظيمية، ولا نذكر ما لا نملكه. يوضح جدول الالتزامات في هذه الصفحة ما هو قائم الآن وما نعمل عليه، ونجيب عن استبيانات الأمان لدى فرقكم بالتفصيل. ونحدّث الصفحة عند أي تغيير.',
+            a: 'ليس بعد، ونعمل للحصول عليها. لا نحمل اليوم أي شهادة أو اعتماد من جهة تنظيمية، ولا نذكر ما لا نملكه. القائم اليوم: تشفير الاتصال، وصلاحيات حسب الدور، وسجل لكل وصول. ونجيب عن استبيانات الأمان لدى فرقكم بالتفصيل. ونحدّث الصفحة عند أي تغيير.',
           },
         ],
       },
@@ -358,7 +358,7 @@ export const page = {
           },
           {
             q: 'Are you ISO 27001 certified?',
-            a: 'Not yet; we are working towards it. Today we hold no certification or accreditation from any regulator, and we do not mention what we do not have. The commitments table on this page shows what is in place now and what is in progress, and we answer your teams’ security questionnaires in detail.',
+            a: 'Not yet; we are working towards it. Today we hold no certification or accreditation from any regulator, and we do not mention what we do not have. In place today: encrypted connections, role-based access, and a log of every access. We answer your teams’ security questionnaires in detail.',
           },
         ],
       },

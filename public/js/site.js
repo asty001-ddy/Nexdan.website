@@ -17,8 +17,9 @@
   }
 
   /* ---------------- 1. Play once in view ---------------- */
+  // The start frames are gated in CSS by @media (scripting: enabled) and
+  // (prefers-reduced-motion: no-preference); this only has to add .is-live when in view.
   if (canLive) {
-    root.classList.add('live-ready');
     var counters = [];
     document.querySelectorAll('[data-count]').forEach(function (el) {
       if (prepRoll(el)) counters.push(el);
@@ -223,5 +224,167 @@
     });
     if (q) q.addEventListener('input', apply);
   });
+
+  /* ---------------- 5. Calculator → free review link ---------------- */
+  // The CTA under the claims calculator carries the visitor's own figure (?n=) so the form can
+  // mention it. Only their inputs are used; nothing here estimates a NEXDAN result.
+  document.querySelectorAll('[data-roi]').forEach(function (box) {
+    var link = box.querySelector('[data-roi-link]');
+    if (!link) return;
+    var base = link.getAttribute('href');
+    var out = box.querySelector('[data-roi-next] output');
+    function sync() {
+      var n = out ? parseInt(String(out.textContent).replace(/[^0-9]/g, ''), 10) : NaN;
+      var hash = base.indexOf('#') > -1 ? base.slice(base.indexOf('#')) : '';
+      var path = hash ? base.slice(0, base.indexOf('#')) : base;
+      link.setAttribute('href', n > 0 ? path + (path.indexOf('?') > -1 ? '&' : '?') + 'n=' + n + hash : base);
+    }
+    box.addEventListener('input', function () { requestAnimationFrame(sync); });
+    sync();
+  });
+
+  /* ---------------- 6. Request form ---------------- */
+  // Pre-select the interest from ?interest= or the referring page, carry the calculator figure,
+  // keep the submit label in step with the choice, and validate in the page's language.
+  var params = new URLSearchParams(location.search);
+  var refInterest = {
+    '/claims/': 'claims-review', '/guides/nphies-claim-rejections/': 'claims-review',
+    '/ai-agents/receptionist/': 'receptionist', '/ai-agents/documentation/': 'documentation',
+    '/ai-agents/patient-follow-up/': 'follow-up', '/solutions/': 'solutions'
+  };
+  function interestFromReferrer() {
+    try {
+      var r = new URL(document.referrer);
+      if (r.origin !== location.origin) return '';
+      return refInterest[r.pathname.replace(/^\/en\//, '/')] || '';
+    } catch (e) { return ''; }
+  }
+  function toLatinDigits(s) {
+    return String(s).replace(/[٠-٩]/g, function (d) { return d.charCodeAt(0) - 0x0660; })
+      .replace(/[۰-۹]/g, function (d) { return d.charCodeAt(0) - 0x06F0; });
+  }
+  function normPhone(v) {
+    v = toLatinDigits(v).trim();
+    var plus = v.charAt(0) === '+';
+    v = v.replace(/[^0-9]/g, '');
+    return (plus ? '+' : '') + v;
+  }
+  var phoneOk = /^(05\d{8}|5\d{8}|\+9665\d{8}|009665\d{8}|9665\d{8})$/;
+  var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  document.querySelectorAll('[data-form]').forEach(function (form) {
+    form.setAttribute('novalidate', '');
+    form.classList.add('js-validate');
+    var submitBy = {};
+    try { submitBy = JSON.parse(form.getAttribute('data-submit-by') || '{}'); } catch (e) {}
+    var btn = form.querySelector('[data-submit]');
+    var btnLabel = btn && btn.querySelector('span');
+    var summary = form.querySelector('[data-form-summary]');
+    var radios = Array.prototype.slice.call(form.querySelectorAll('input[name="interest"]'));
+    var choice = form.querySelector('.choice');
+    var source = form.querySelector('[data-source]');
+
+    // Where the visitor came from (path only), for the team's routing; never the query string.
+    if (source) {
+      try { var r = new URL(document.referrer); if (r.origin === location.origin) source.value = r.pathname; } catch (e) {}
+      if (params.get('n')) source.value = (source.value || '') + ' (calculator)';
+    }
+
+    function setLabel() {
+      var on = radios.filter(function (x) { return x.checked; })[0];
+      if (btnLabel && on && submitBy[on.value]) btnLabel.textContent = submitBy[on.value];
+    }
+    var want = params.get('interest') || interestFromReferrer();
+    radios.forEach(function (x) {
+      if (x.value === want) x.checked = true;
+      x.addEventListener('change', function () { setLabel(); check(choice, true); });
+    });
+    setLabel();
+
+    var n = parseInt(params.get('n') || '', 10);
+    var msg = form.querySelector('textarea[name="message"]');
+    var tpl = form.getAttribute('data-calc-msg');
+    if (msg && tpl && n > 0 && n < 10000000 && !msg.value) msg.value = tpl.replace('{n}', new Intl.NumberFormat('en-US').format(n));
+
+    // Validation: on blur and on submit; while a field shows an error, re-check as they type
+    // so the message clears the moment it is fixed (never shown on the first keystroke).
+    function fieldOf(el) { return el.closest('.field'); }
+    function problem(el) {
+      if (el.type === 'radio') return radios.some(function (x) { return x.checked; }) ? '' : 'required';
+      var v = el.value.trim();
+      if (!v) return el.required ? 'required' : '';
+      if (el.type === 'email' && !emailOk.test(v)) return 'format';
+      if (el.type === 'tel' && !phoneOk.test(normPhone(v))) return 'format';
+      if (el.maxLength > 0 && v.length > el.maxLength) return 'format';
+      return '';
+    }
+    function check(field, show) {
+      if (!field) return true;
+      var el = field.querySelector('input:not([type="hidden"]), select, textarea');
+      if (!el) return true;
+      var p = problem(el);
+      var err = field.querySelector('.error');
+      if (p && show) {
+        if (err) err.textContent = err.getAttribute(p === 'required' ? 'data-err-required' : 'data-err-format') || err.textContent;
+        field.classList.add('is-invalid');
+        (el.type === 'radio' ? radios : [el]).forEach(function (x) { x.setAttribute('aria-invalid', 'true'); });
+      } else if (!p) {
+        field.classList.remove('is-invalid');
+        (el.type === 'radio' ? radios : [el]).forEach(function (x) { x.removeAttribute('aria-invalid'); });
+      }
+      return !p;
+    }
+    var fields = Array.prototype.slice.call(form.querySelectorAll('.field'));
+    fields.forEach(function (field) {
+      var el = field.querySelector('input:not([type="radio"]):not([type="hidden"]), select, textarea');
+      if (!el) return;
+      el.addEventListener('blur', function () {
+        if (el.type === 'tel' && el.value.trim()) el.value = normPhone(el.value);
+        if (el.value.trim() || field.classList.contains('is-invalid')) check(field, true);
+      });
+      el.addEventListener('input', function () { if (field.classList.contains('is-invalid')) check(field, true); });
+    });
+
+    form.addEventListener('submit', function (e) {
+      var tel = form.querySelector('input[type="tel"]');
+      if (tel && tel.value.trim()) tel.value = normPhone(tel.value);
+      var first = null;
+      fields.forEach(function (f) { if (!check(f, true) && !first) first = f; });
+      if (first) {
+        e.preventDefault();
+        if (summary) { summary.hidden = false; }
+        var target = first.querySelector('input:not([type="hidden"]), select, textarea');
+        if (target) target.focus();
+        return;
+      }
+      if (summary) summary.hidden = true;
+      if (btn) {
+        btn.setAttribute('aria-busy', 'true');
+        if (btnLabel && form.getAttribute('data-sending')) btnLabel.textContent = form.getAttribute('data-sending');
+      }
+      // The thank-you page tailors "what to prepare" to the choice (a per-tab convenience only;
+      // the action URL stays exactly as Netlify expects).
+      var on = radios.filter(function (x) { return x.checked; })[0];
+      try { if (on) sessionStorage.setItem('nexdan-interest', on.value); } catch (err) {}
+    });
+    // Back/forward cache: restore the button if the visitor returns to the page.
+    var btnText = btnLabel ? btnLabel.textContent : '';
+    window.addEventListener('pageshow', function () {
+      if (btn) btn.removeAttribute('aria-busy');
+      if (btnLabel) btnLabel.textContent = btnText;
+      setLabel();
+    });
+  });
+
+  /* ---------------- 7. Thank-you page: what to prepare ---------------- */
+  var prep = document.querySelector('[data-prepare]');
+  if (prep) {
+    var i = params.get('interest') || '';
+    try { i = i || sessionStorage.getItem('nexdan-interest') || ''; } catch (err) {}
+    var group = { 'claims-review': 'claims', receptionist: 'agents', documentation: 'agents', 'follow-up': 'agents', solutions: 'solutions' }[i];
+    if (group) {
+      prep.querySelectorAll('[data-prepare-for]').forEach(function (b) { b.hidden = b.getAttribute('data-prepare-for') !== group; });
+    }
+  }
 
 })();

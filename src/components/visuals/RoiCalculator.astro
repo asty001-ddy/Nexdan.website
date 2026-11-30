@@ -4,15 +4,23 @@
 // Inputs and outputs come from the copy (RoiCalculatorData); each output has a plain arithmetic
 // formula over input ids, evaluated in /js/site.js ([data-roi]) and on the server for the
 // defaults, so the result reads correctly without JS. The last output is shown largest.
+// `next` (optional): the visitor's own figure carried into the free-review CTA. The link gets
+// ?n=<figure> from site.js so the form can mention it; no NEXDAN result is ever implied.
 import { evaluate } from '../../lib/formula';
+import { ctaHref } from '../../lib/links';
+import { iconSvg } from '../icons';
 import type { RoiCalculatorData, Lang } from '../../i18n/types';
 interface Props { lang: Lang; data: RoiCalculatorData; id: string; label?: string | null }
-const { data: d, id, label } = Astro.props;
+const { lang, data: d, id, label } = Astro.props;
+const next = d.next;
+const nextParts = next ? next.lead.split('{n}') : ['', ''];
+const nextFormula = next ? d.outputs.find((o) => o.id === next.countFrom)?.formula ?? '0' : '0';
 const fmt = (v: number) => new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(Math.round(v));
 const vars = Object.fromEntries(d.inputs.map((i) => [i.id, i.default]));
 const outs = d.outputs.map((o) => ({ ...o, value: evaluate(o.formula, vars) }));
 const main = outs[outs.length - 1];
 const rest = outs.slice(0, -1);
+const nextValue = evaluate(nextFormula, vars);
 const pct = (x: { min: number; max: number; default: number }) => (((x.default - x.min) / (x.max - x.min)) * 100).toFixed(1) + '%';
 ---
 <div class="roi" data-roi id={id}>
@@ -52,6 +60,15 @@ const pct = (x: { min: number; max: number; default: number }) => (((x.default -
     </div>
     <p class="disclaimer">{d.disclaimer}</p>
   </div>
+  {next && (
+    <div class="next" data-roi-next>
+      <p class="n-lead">{nextParts[0]}<span class="num" dir="ltr"><output data-formula={nextFormula}>{fmt(nextValue)}</output></span>{nextParts[1]}</p>
+      <div class="n-act">
+        <a class="btn btn-primary btn-lg" href={ctaHref(lang, next.cta)} data-roi-link={next.countFrom}>{next.cta.label}<Fragment set:html={iconSvg('arrow', 18, 'arrow')} /></a>
+        {next.note && <p class="n-note">{next.note}</p>}
+      </div>
+    </div>
+  )}
 </div>
 <style>
   .roi { display: grid; border-radius: var(--r-lg); background: var(--paper); box-shadow: var(--sh-3); overflow: hidden; color: var(--ink); }
@@ -92,4 +109,12 @@ const pct = (x: { min: number; max: number; default: number }) => (((x.default -
   .v { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; color: var(--ink); }
   .cur { font-size: 0.4em; font-weight: 400; color: var(--slate); letter-spacing: 0; }
   .disclaimer { font-size: var(--fs-xs); color: var(--slate); line-height: 1.6; padding-block-start: 12px; border-block-start: 1px solid var(--sand-2); }
+  /* Next step: spans both columns, ink text on paper, the visitor's figure in the sentence. */
+  .next { grid-column: 1 / -1; display: grid; gap: var(--s-5); padding: clamp(20px, 3vw, 32px); border-block-start: 1px solid var(--line); }
+  @media (min-width: 860px) { .next { grid-template-columns: minmax(0, 1.3fr) auto; align-items: center; column-gap: var(--s-8); } }
+  .n-lead { font-family: var(--font-display); font-size: var(--fs-h4); font-weight: 500; line-height: 1.5; max-inline-size: 52ch; }
+  .n-lead .num { font-variant-numeric: tabular-nums; color: var(--oasis-deep); unicode-bidi: isolate; }
+  .n-act { display: grid; gap: 8px; justify-items: start; }
+  .n-note { font-size: var(--fs-xs); color: var(--slate); }
+  .n-act :global(.arrow:dir(rtl)) { scale: -1 1; }
 </style>

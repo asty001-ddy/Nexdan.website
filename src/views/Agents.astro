@@ -3,14 +3,17 @@
 // sand, the scope table (#scope), the pilot as a sequence, FAQ, sand CTA.
 import PageView from '../components/PageView.astro';
 import { page } from '../i18n/pages/ai-agents';
-import { serviceLd } from '../lib/schema';
-import type { Lang } from '../i18n/types';
+import { itemListLd } from '../lib/schema';
+import type { Lang, FeatureBentoSection } from '../i18n/types';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = page[lang];
+// Structured data: the hub is a list of the agent services it links to (research section C).
+const agents = d.sections.find((s) => s.id === 'agents') as FeatureBentoSection;
+const agentItems = agents.items.filter((i) => i.to).map((i) => ({ name: i.title, to: i.to!, description: i.text, type: 'Service' }));
 ---
 <PageView lang={lang} route="agents" data={d} hero="focus"
-  jsonLd={[serviceLd(lang, 'agents', d.meta.ogTitle, d.meta.description, lang === 'ar' ? 'وكلاء ذكاء اصطناعي للمهام الإدارية في العيادات' : 'Administrative AI agents for clinics')]}
+  jsonLd={[itemListLd(lang, 'agents', agents.heading, agentItems)]}
   opts={{
     problem: { tone: 'white' },
     agents: { layout: 'rows', icons: ['phone', 'doc', 'bell', 'voice'], tone: 'white', headLayout: 'side' },

@@ -39,7 +39,7 @@ src/
   layouts/Base.astro       <html> shell: lang/dir, SEO tags, hreflang, JSON-LD, fonts, site.js
   pages/                   Thin route files (Arabic at /, English under /en/), 404, styleguide
   styles/global.css        Design tokens and shared styles
-public/                    Static files: brand/, textures/, js/boot.js, js/site.js, favicons, og.jpg, robots.txt
+public/                    Static files: brand/, textures/, js/site.js, favicons, og.jpg, robots.txt
 ```
 
 ## Editing content

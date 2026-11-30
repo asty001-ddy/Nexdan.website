@@ -1,0 +1,51 @@
+---
+// "Related pages": up to three internal links at the end of a page, from src/i18n/related.ts.
+// It links pages that answer each other's next question (claims ↔ guide, agents ↔ trust,
+// sibling agents). Whole cards are links, so hover is allowed (fine pointers only).
+import Shell from './Shell.astro';
+import { iconSvg } from '../icons';
+import { href, type RouteKey } from '../../i18n/routes';
+import { related, relatedMap } from '../../i18n/related';
+import type { Lang } from '../../i18n/types';
+interface Props { lang: Lang; route: RouteKey }
+const { lang, route } = Astro.props;
+const keys = relatedMap[route] ?? [];
+const r = related[lang];
+---
+{keys.length > 0 && (
+  <Shell id="related" tone="white" pad="tight" class="related">
+    <h2 id="related-title">{r.heading}</h2>
+    <ul class="rl">
+      {keys.map((k) => (
+        <li>
+          <a href={href(lang, k)}>
+            <span class="t">{r.pages[k].title}</span>
+            <span class="x">{r.pages[k].text}</span>
+            <span class="go" set:html={iconSvg('arrow', 18, 'arrow')} />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </Shell>
+)}
+<style>
+  .related { border-block-start: 1px solid var(--line); }
+  h2 { font-size: var(--fs-h3); margin-block-end: var(--s-5); }
+  .rl { list-style: none; display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  .rl a {
+    position: relative; display: grid; align-content: start; gap: 6px; block-size: 100%;
+    padding: 22px 24px; padding-block-end: 56px; border-radius: var(--r-md);
+    background: var(--surface); box-shadow: inset 0 0 0 1px var(--rule); color: var(--fg); text-decoration: none;
+    transition: box-shadow var(--t-ui) ease;
+  }
+  .t { font-family: var(--font-display); font-size: var(--fs-h4); font-weight: 500; line-height: 1.4; }
+  .x { color: var(--fg-muted); font-size: var(--fs-sm); }
+  .go { position: absolute; inset-inline-start: 24px; inset-block-end: 18px; display: inline-grid; color: var(--fg-muted); transition: color var(--t-ui) ease, translate var(--t-ui) var(--ease-out); }
+  .go :global(.arrow:dir(rtl)) { scale: -1 1; }
+  @media (hover: hover) and (pointer: fine) {
+    .rl a:hover { box-shadow: inset 0 0 0 1px var(--line-2), var(--sh-1); }
+    .rl a:hover .go { color: var(--fg); translate: 3px 0; }
+    .rl a:dir(rtl):hover .go, :global([dir='rtl']) .rl a:hover .go { translate: -3px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .rl a:hover .go { translate: none; } }
+</style>

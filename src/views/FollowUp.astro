@@ -5,14 +5,17 @@ import PageView from '../components/PageView.astro';
 import { page } from '../i18n/pages/patient-follow-up';
 import { site } from '../i18n/site';
 import { serviceLd } from '../lib/schema';
-import type { Lang } from '../i18n/types';
+import type { Lang, FeatureBentoSection } from '../i18n/types';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = page[lang];
+// The call review is the last capability card; its text describes the second service.
+const callReview = (d.sections.find((s) => s.id === 'capabilities') as FeatureBentoSection).items.at(-1)!;
 ---
 <PageView lang={lang} route="followUp" data={d} hero="focus" parents={[{ key: 'agents', label: site[lang].nav.agents.label }]}
   jsonLd={[
     serviceLd(lang, 'followUp', d.productNames.followUp, d.meta.description, lang === 'ar' ? 'تذكير المرضى بالمواعيد والمتابعة' : 'Patient appointment reminders and follow-up'),
+    serviceLd(lang, 'followUp', d.productNames.callReview, callReview.text, lang === 'ar' ? 'مراجعة جودة مكالمات الاستقبال' : 'Call quality review', 'call-review'),
   ]}
   opts={{
     timeline: { layout: 'split', tone: 'white', texture: ['light'], stageTone: 'mist', pad: 'flush-top' },

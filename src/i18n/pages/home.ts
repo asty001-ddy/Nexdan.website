@@ -1,13 +1,41 @@
 // / — the hub. Three doors (claims first), the Saudi AI moat, how we start, FAQ, CTA.
 // Signature visual: the three doors, each with a two-line illustrative preview of its product.
 import type {
-  Bilingual, PageShell, HeroSection, FeatureBentoSection, MechanismSection, FaqSection, CtaBandSection,
+  Bilingual, PageShell, HeroSection, StatSection, FeatureBentoSection, MechanismSection, FaqSection, CtaBandSection, Source,
 } from '../types';
 import { terms } from '../site.ts';
 
-export interface HomePage extends PageShell {
-  sections: [HeroSection, FeatureBentoSection, FeatureBentoSection, MechanismSection, FaqSection, CtaBandSection];
+/**
+ * Hero visual (CRO pass): one illustrative clinic day in which each product does its job, with
+ * the claim event opened into the four pre-submission checks. Made-up data, labelled as such.
+ */
+export interface HomeConsoleData {
+  title: string;
+  label: string;
+  events: { time: string; product: string; icon: string; text: string; result: string; tone: 'ok' | 'pending' | 'fail'; focus?: boolean }[];
+  focus: { title: string; claim: string; checks: { name: string; result: string; ok: boolean }[]; fix: string };
+  caption: string;
+  source: Source;
 }
+
+/** Moat diagram: what NEXDAN builds on top of general AI models, inside the hosting boundary. */
+export interface HomeMoatData {
+  base: { title: string; text: string };
+  layers: { title: string; chips: string[] }[];
+  boundary: string;
+  caption: string;
+}
+
+export interface HomePage extends PageShell {
+  heroVisual: HomeConsoleData;
+  moat: HomeMoatData;
+  sections: [HeroSection, StatSection, FeatureBentoSection, FeatureBentoSection, MechanismSection, FaqSection, CtaBandSection];
+}
+
+const NPHIES_CODES_URL = 'https://portal.nphies.sa/ig/CodeSystem-adjudication-reason.html';
+const STUDY_URL =
+  'https://www.dovepress.com/optimizing-health-insurance-claims-processing-the-role-of-clinical-doc-peer-reviewed-fulltext-article-RMHP';
+const CHI_URL = 'https://www.argaam.com/en/article/articledetail/id/1781050';
 
 export const page = {
   ar: {
@@ -19,6 +47,68 @@ export const page = {
     },
     breadcrumb: 'الرئيسية',
     h1: 'ذكاء اصطناعي سعودي يفحص مطالباتكم قبل رفعها، ويرد على مرضاكم',
+    heroVisual: {
+      title: 'يوم عمل في مجمع طبي',
+      label: 'مثال توضيحي',
+      events: [
+        {
+          time: '08:12',
+          product: 'موظف الاستقبال الذكي',
+          icon: 'phone',
+          text: 'مكالمة: «أبغى موعد تنظيف أسنان يوم الأربعاء»',
+          result: 'حُجز الأربعاء 4:30 م، وأُرسل التأكيد على واتساب',
+          tone: 'ok',
+        },
+        {
+          time: '10:40',
+          product: 'مساعد التوثيق الطبي',
+          icon: 'doc',
+          text: 'مسودة ملاحظة الزيارة: الشكوى والفحص والخطة',
+          result: 'بانتظار مراجعة الطبيب واعتماده',
+          tone: 'pending',
+        },
+        {
+          time: '13:05',
+          product: 'فحص المطالبات',
+          icon: 'rules',
+          text: 'رنين مغناطيسي للركبة · 1,450 ريال',
+          result: 'أُوقفت قبل الرفع · BE-1-4',
+          tone: 'fail',
+          focus: true,
+        },
+        {
+          time: '16:30',
+          product: 'الفوترة الإلكترونية',
+          icon: 'receipt',
+          text: 'فاتورة ضريبية INV-2026-0192 · 11,500 ريال',
+          result: 'أُرسلت إلى منصة فاتورة وعادت معتمدة',
+          tone: 'ok',
+        },
+      ],
+      focus: {
+        title: 'فحص ما قبل الرفع',
+        claim: 'CLM-2026-04817',
+        checks: [
+          { name: 'التحقق من الأهلية', result: 'التغطية سارية', ok: true },
+          { name: 'الموافقة المسبقة', result: 'BE-1-4 · الخدمة تتطلب الموافقة المسبقة ولم يتم الحصول عليها', ok: false },
+          { name: 'اتساق الترميز', result: 'التشخيص يتسق مع الخدمة', ok: true },
+          { name: 'اكتمال التوثيق', result: 'الحقول المطلوبة مكتملة', ok: true },
+        ],
+        fix: 'أرفق رقم الموافقة المسبقة، ثم أعد الفحص قبل الرفع.',
+      },
+      caption: 'بيانات افتراضية. الرمز BE-1-4 وصياغته من قائمة نفيس الرسمية.',
+      source: { label: 'دليل تنفيذ نفيس: رموز أسباب القرار', url: NPHIES_CODES_URL },
+    },
+    moat: {
+      base: { title: 'نماذج ذكاء اصطناعي عامة', text: 'متاحة للجميع' },
+      layers: [
+        { title: 'العربية أولاً', chips: ['اللهجة السعودية في المكالمات', 'عربية فصيحة في المستندات'] },
+        { title: 'أنظمة المملكة', chips: ['نفيس', 'ICD-10-AM', 'SBS', 'زاتكا', 'نظام حماية البيانات الشخصية'] },
+        { title: 'عمل المنشأة كما يراه الأطباء', chips: ['المطالبات', 'الاستقبال', 'التوثيق', 'الفوترة'] },
+      ],
+      boundary: 'مصمم للاستضافة داخل المملكة',
+      caption: 'رسم يوضح بنية المنتج، لا يمثل بيانات.',
+    },
     sections: [
       {
         kind: 'hero',
@@ -26,7 +116,31 @@ export const page = {
         lead:
           'نيكسدان شركة سعودية بقيادة أطباء. نبني للمنشآت الصحية منصة تفحص مطالبات التأمين وفق قواعد نفيس قبل رفعها، ووكلاء أذكياء يتولون المهام الإدارية: يردون على المكالمات، ويكتبون مسودات التوثيق، ويذكّرون المرضى بمواعيدهم.',
         primary: { label: 'اطلب عرضاً تجريبياً', to: 'contact' },
-        secondary: { label: 'ابدأ بمراجعة مجانية لمطالباتك', to: 'claims' },
+        secondary: { label: 'تعرّف على فحص المطالبات', to: 'claims' },
+        note: `يمكنكم البدء بمراجعة مجانية لعينة من مطالباتكم المرفوضة، حتى ${terms.reviewSampleMax} مطالبة، دون أي التزام.`,
+      },
+      {
+        kind: 'stat-with-source',
+        id: 'evidence',
+        heading: 'لماذا نبدأ من المطالبة',
+        intro: 'أرقام منشورة يمكن التحقق منها، ومصدر كل رقم تحته.',
+        stats: [
+          {
+            value: '+13 مليون',
+            label: 'مستفيد من التأمين الصحي الخاص في المملكة',
+            source: { label: 'أرقام، نقلاً عن مجلس الضمان الصحي، 2025', url: CHI_URL },
+          },
+          {
+            value: '71',
+            label: 'رمزاً رسمياً لأسباب رفض المطالبات في نفيس، لكل رفض رمز معلن',
+            source: { label: 'دليل تنفيذ نفيس: رموز أسباب القرار', url: NPHIES_CODES_URL },
+          },
+          {
+            value: '47.3%',
+            label: 'من المطالبات المرفوضة كان سببها التوثيق، في دراسة شملت مستشفيين في المنطقة الشرقية',
+            source: { label: 'العمران وآخرون، Risk Management and Healthcare Policy، أبريل 2026', url: STUDY_URL },
+          },
+        ],
       },
       {
         kind: 'feature-bento',
@@ -118,11 +232,11 @@ export const page = {
       {
         kind: 'faq',
         id: 'faq',
-        heading: 'أسئلة شائعة',
+        heading: 'أسئلة شائعة عن نيكسدان',
         items: [
           {
             q: 'وش تقدم نيكسدان للمستشفيات والعيادات؟',
-            a: 'نقدم ثلاثة حلول: منصة تفحص مطالبات التأمين الطبي وفق قواعد نفيس قبل رفعها، ووكلاء ذكاء اصطناعي للأعمال الإدارية مثل الرد على المكالمات وحجز المواعيد ومسودات التوثيق والتذكير، وحلول أعمال تشمل الفوترة الإلكترونية وأنظمة ERP. أغلب المنشآت تبدأ بالمراجعة المجانية للمطالبات المرفوضة.',
+            a: 'نقدم ثلاثة حلول: منصة تفحص مطالبات التأمين الطبي وفق قواعد نفيس قبل رفعها، ووكلاء ذكاء اصطناعي للأعمال الإدارية مثل الرد على المكالمات وحجز المواعيد ومسودات التوثيق والتذكير، وحلول أعمال تشمل الفوترة الإلكترونية وأنظمة ERP. ويمكنكم البدء بالمراجعة المجانية للمطالبات المرفوضة.',
           },
           {
             q: 'هل نيكسدان شركة سعودية؟',
@@ -161,6 +275,68 @@ export const page = {
     },
     breadcrumb: 'Home',
     h1: 'Saudi AI that checks your claims before submission and answers your patients',
+    heroVisual: {
+      title: 'A working day at a medical complex',
+      label: 'Illustrative example',
+      events: [
+        {
+          time: '08:12',
+          product: 'AI receptionist',
+          icon: 'phone',
+          text: 'Call: “I need a dental cleaning on Wednesday”',
+          result: 'Booked Wednesday 4:30 pm, confirmation sent on WhatsApp',
+          tone: 'ok',
+        },
+        {
+          time: '10:40',
+          product: 'Documentation assistant',
+          icon: 'doc',
+          text: 'Visit note drafted: complaint, examination and plan',
+          result: 'Waiting for the doctor to review and approve',
+          tone: 'pending',
+        },
+        {
+          time: '13:05',
+          product: 'Claims check',
+          icon: 'rules',
+          text: 'Knee MRI · SAR 1,450',
+          result: 'Held before submission · BE-1-4',
+          tone: 'fail',
+          focus: true,
+        },
+        {
+          time: '16:30',
+          product: 'E-invoicing',
+          icon: 'receipt',
+          text: 'Tax invoice INV-2026-0192 · SAR 11,500',
+          result: 'Sent to Fatoora and returned cleared',
+          tone: 'ok',
+        },
+      ],
+      focus: {
+        title: 'Pre-submission check',
+        claim: 'CLM-2026-04817',
+        checks: [
+          { name: 'Eligibility', result: 'Coverage active', ok: true },
+          { name: 'Prior authorisation', result: 'BE-1-4 · Preauthorization is required and was not obtained', ok: false },
+          { name: 'Coding consistency', result: 'Diagnosis matches the service', ok: true },
+          { name: 'Documentation', result: 'Required fields complete', ok: true },
+        ],
+        fix: 'Attach the prior authorisation number, then check again before submission.',
+      },
+      caption: 'Made-up data. The code BE-1-4 and its wording are from the official NPHIES list.',
+      source: { label: 'NPHIES Implementation Guide: Adjudication Reason code system', url: NPHIES_CODES_URL },
+    },
+    moat: {
+      base: { title: 'General AI models', text: 'Available to everyone' },
+      layers: [
+        { title: 'Arabic first', chips: ['Saudi dialect on calls', 'Modern Standard Arabic in documents'] },
+        { title: 'Saudi rules', chips: ['NPHIES', 'ICD-10-AM', 'SBS', 'ZATCA', 'PDPL'] },
+        { title: 'Clinic work as doctors see it', chips: ['Claims', 'Reception', 'Documentation', 'Invoicing'] },
+      ],
+      boundary: 'Designed for hosting inside the Kingdom',
+      caption: 'A diagram of how the product is built. It does not show data.',
+    },
     sections: [
       {
         kind: 'hero',
@@ -168,7 +344,31 @@ export const page = {
         lead:
           'NEXDAN is a Saudi company led by doctors. We build a platform that checks insurance claims against NPHIES rules before submission, and administrative AI agents that answer calls, draft visit notes and remind patients of their appointments.',
         primary: { label: 'Request a demo', to: 'contact' },
-        secondary: { label: 'Start with a free claims review', to: 'claims' },
+        secondary: { label: 'See the claims check', to: 'claims' },
+        note: `You can start with a free review of a sample of your rejected claims, up to ${terms.reviewSampleMax}, with no commitment.`,
+      },
+      {
+        kind: 'stat-with-source',
+        id: 'evidence',
+        heading: 'Why we start with the claim',
+        intro: 'Published figures you can check, each with its source beneath it.',
+        stats: [
+          {
+            value: '13M+',
+            label: 'people covered by private health insurance in the Kingdom',
+            source: { label: 'Argaam, citing the Council of Health Insurance, 2025', url: CHI_URL },
+          },
+          {
+            value: '71',
+            label: 'official NPHIES rejection reason codes: every rejection has a published code',
+            source: { label: 'NPHIES Implementation Guide: Adjudication Reason code system', url: NPHIES_CODES_URL },
+          },
+          {
+            value: '47.3%',
+            label: 'of rejected claims were documentation-related, in a study of two hospitals in the Eastern Province',
+            source: { label: 'Alumran et al., Risk Management and Healthcare Policy, April 2026', url: STUDY_URL },
+          },
+        ],
       },
       {
         kind: 'feature-bento',
@@ -260,11 +460,11 @@ export const page = {
       {
         kind: 'faq',
         id: 'faq',
-        heading: 'Common questions',
+        heading: 'Common questions about NEXDAN',
         items: [
           {
             q: 'What does NEXDAN offer hospitals and clinics?',
-            a: 'Three things: a platform that checks medical insurance claims against NPHIES rules before submission, AI agents for administrative work such as answering calls, booking appointments, drafting notes and sending reminders, and business solutions including e-invoicing and ERP. Most providers start with the free review of their rejected claims.',
+            a: 'Three things: a platform that checks medical insurance claims against NPHIES rules before submission, AI agents for administrative work such as answering calls, booking appointments, drafting notes and sending reminders, and business solutions including e-invoicing and ERP. You can start with the free review of your rejected claims.',
           },
           {
             q: 'Is NEXDAN a Saudi company?',

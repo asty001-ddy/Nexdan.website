@@ -1,0 +1,140 @@
+---
+// Home hero visual: one illustrative working day at a medical complex. Each NEXDAN product does
+// its job in a timed feed (call booked, note drafted, claim held, invoice cleared), and the
+// claim event opens into the four pre-submission checks, so the mechanism is visible in the
+// hero. Different from the claims hero (a stack of flags): this one shows the whole offer.
+// Plays once in view ([data-live]): events arrive in order, the checks resolve, the fix lands.
+// Without JS or with reduced motion it shows the finished day. Labelled illustrative.
+import { iconSvg } from '../icons';
+import type { HomeConsoleData } from '../../i18n/pages/home';
+import type { Lang } from '../../i18n/types';
+interface Props { lang: Lang; data: HomeConsoleData; sourceLabel: string }
+const { data: d, sourceLabel } = Astro.props;
+const mark = { ok: 'check', pending: 'clock', fail: 'alert' } as const;
+// Split "… · BE-1-4" so the code renders as an LTR chip inside the Arabic sentence.
+const codeSplit = (t: string) => {
+  const m = t.match(/^(.*?)(?:\s·\s)?([A-Z]{2}-\d-\d+)(?:\s·\s)?(.*)$/);
+  return m ? { before: m[1], code: m[2], after: m[3] } : null;
+};
+---
+<figure class="hc">
+  <div class="stage hc-stage" data-live>
+    <div class="screen hc-screen">
+      <div class="screen-bar">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="title">{d.title}</span>
+        <span class="illus-tag">{d.label}</span>
+      </div>
+      <div class="hc-body">
+        <ol class="feed">
+          {d.events.map((e, i) => {
+            const r = codeSplit(e.result);
+            return (
+              <li class:list={['ev', `t-${e.tone}`, { focus: e.focus }]} style={`--i:${i}`}>
+                <span class="time num" dir="ltr">{e.time}</span>
+                <span class="ic" set:html={iconSvg(e.icon, 18)} />
+                <div class="ev-main">
+                  <p class="prod">{e.product}</p>
+                  <p class="txt">{e.text}</p>
+                  <p class="res"><span class="m" set:html={iconSvg(mark[e.tone], 14)} />
+                    {r ? <span>{r.before}{r.before && ' · '}<code dir="ltr" translate="no">{r.code}</code>{r.after}</span> : <span>{e.result}</span>}
+                  </p>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+        <div class="hc-check" aria-label={d.focus.title}>
+          <div class="ck-head">
+            <p class="ck-title">{d.focus.title}</p>
+            <span class="ck-id num" dir="ltr" translate="no">{d.focus.claim}</span>
+          </div>
+          <ul class="ck-list">
+            {d.focus.checks.map((c, j) => {
+              const r = codeSplit(c.result);
+              return (
+                <li class:list={['ck', c.ok ? 'is-ok' : 'is-fail']} style={`--j:${j}`}>
+                  <span class="ck-m" set:html={iconSvg(c.ok ? 'check' : 'x', 14)} />
+                  <span class="ck-name">{c.name}</span>
+                  <span class="ck-res">{r ? <><code dir="ltr" translate="no">{r.code}</code> {r.after}</> : c.result}</span>
+                </li>
+              );
+            })}
+          </ul>
+          <p class="ck-fix"><span set:html={iconSvg('arrow', 16, 'arrow')} />{d.focus.fix}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <figcaption class="hc-cap">{d.caption} <span class="source">{sourceLabel}: <a href={d.source.url} rel="noopener" target="_blank">{d.source.label}</a></span></figcaption>
+</figure>
+
+<style>
+  .hc { margin: 0; display: grid; gap: var(--s-3); }
+  .hc-stage { padding: clamp(14px, 3.4vw, 48px); }
+  .hc-body { display: grid; gap: 0; }
+  @media (min-width: 900px) { .hc-body { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
+
+  /* Feed */
+  .feed { list-style: none; display: grid; padding: clamp(8px, 1.6vw, 16px); }
+  .ev { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 4px 12px; align-items: start; padding: 14px 12px; border-radius: var(--r-md); }
+  .ev + .ev { border-block-start: 1px solid var(--line); }
+  .ev.focus { background: var(--limestone); border-block-start-color: transparent; box-shadow: inset 0 0 0 1px var(--line); }
+  .ev.focus + .ev { border-block-start-color: transparent; }
+  .time { font-size: var(--fs-xs); color: var(--slate); font-weight: 500; padding-block-start: 8px; font-variant-numeric: tabular-nums; min-inline-size: 3.2em; }
+  .ic { display: grid; place-items: center; inline-size: 34px; block-size: 34px; border-radius: var(--r-sm); background: var(--oasis-tint); color: var(--oasis); }
+  .ev.focus .ic { background: var(--ink); color: #fff; }
+  .ev-main { display: grid; gap: 3px; min-inline-size: 0; }
+  .prod { font-size: var(--fs-xs); color: var(--slate); font-weight: 500; }
+  .txt { font-size: var(--fs-sm); color: var(--ink); line-height: 1.5; }
+  .txt:lang(ar) { font-size: 0.9375rem; }
+  .res { display: flex; gap: 6px; align-items: flex-start; font-size: var(--fs-xs); font-weight: 500; line-height: 1.5; margin-block-start: 2px; }
+  .res .m { flex: none; margin-block-start: 2px; }
+  .t-ok .res { color: var(--oasis-deep); }
+  .t-pending .res { color: var(--warn); }
+  .t-fail .res { color: var(--fail); }
+  code { font-family: var(--font-body); font-size: 0.92em; font-weight: 700; padding: 1px 6px; border-radius: var(--r-xs); background: var(--fail); color: #fff; unicode-bidi: isolate; }
+
+  /* The claim, opened into the four checks */
+  .hc-check { display: grid; gap: 14px; align-content: start; padding: clamp(18px, 2.4vw, 28px); background: #fbfbfa; border-block-start: 1px solid var(--line); }
+  @media (min-width: 900px) { .hc-check { border-block-start: 0; border-inline-start: 1px solid var(--line); } }
+  .ck-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .ck-title { font-family: var(--font-display); font-size: var(--fs-h4); font-weight: 500; color: var(--ink); }
+  .ck-id { font-size: var(--fs-xs); color: var(--slate); font-weight: 500; }
+  .ck-list { list-style: none; display: grid; gap: 8px; }
+  .ck { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; padding: 10px 12px; border-radius: var(--r-sm); background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+  .ck-m { grid-row: span 2; display: grid; place-items: center; inline-size: 22px; block-size: 22px; border-radius: 50%; margin-block-start: 1px; }
+  .is-ok .ck-m { background: var(--oasis-tint); color: var(--oasis-deep); }
+  .is-fail { background: var(--fail-tint); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fail) 30%, transparent); }
+  .is-fail .ck-m { background: var(--fail); color: #fff; }
+  .ck-name { font-size: var(--fs-sm); font-weight: 500; color: var(--ink); }
+  .ck-res { font-size: var(--fs-xs); color: var(--slate); line-height: 1.5; }
+  .is-fail .ck-res { color: var(--fail); font-weight: 500; }
+  .ck-fix { display: flex; gap: 8px; align-items: flex-start; padding: 12px 14px; border-radius: var(--r-sm); background: var(--ink); color: #fff; font-size: var(--fs-sm); font-weight: 500; line-height: 1.5; }
+  .ck-fix :global(.arrow) { flex: none; margin-block-start: 3px; color: var(--oasis-bright); }
+  .ck-fix :global(.arrow:dir(rtl)) { scale: -1 1; }
+
+  .hc-cap { font-size: var(--fs-xs); color: var(--slate); line-height: 1.6; }
+
+  /* Phones: keep the hero short; the feed shows the day, the check panel shows the mechanism. */
+  @media (max-width: 560px) {
+    .ev { grid-template-columns: auto minmax(0, 1fr); padding-inline: 8px; }
+    .ev .ic { display: none; }
+    .ck { padding: 9px 10px; }
+  }
+
+  /* Start frame, only where site.js will play it (same gate as the other visuals). */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .hc-stage:not(.is-live) .ev { opacity: 0; transform: translateY(8px); }
+    .hc-stage:not(.is-live) .ck { opacity: 0.35; }
+    .hc-stage:not(.is-live) .ck .ck-m, .hc-stage:not(.is-live) .ck-res { opacity: 0; }
+    .hc-stage:not(.is-live) .ck-fix { opacity: 0; transform: translateY(6px); }
+    .hc-stage:global(.is-live) .ev { animation: hc-in 420ms var(--ease-out) both; animation-delay: calc(200ms + var(--i) * 280ms); }
+    .hc-stage:global(.is-live) .ck { animation: hc-fade 300ms var(--ease-out) both; animation-delay: calc(1100ms + var(--j) * 220ms); }
+    .hc-stage:global(.is-live) :is(.ck-m, .ck-res) { animation: hc-show 260ms var(--ease-out) both; animation-delay: calc(1250ms + var(--j) * 220ms); }
+    .hc-stage:global(.is-live) .ck-fix { animation: hc-in 380ms var(--ease-out) both; animation-delay: 2150ms; }
+  }
+  @keyframes hc-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes hc-fade { from { opacity: 0.35; } to { opacity: 1; } }
+  @keyframes hc-show { from { opacity: 0; } to { opacity: 1; } }
+</style>
