@@ -6,15 +6,15 @@ import Shell from './Shell.astro';
 import DemoForm from '../ui/DemoForm.astro';
 import { iconSvg } from '../icons';
 import type { FormSection, MechanismSection, Lang } from '../../i18n/types';
-interface Props { s: FormSection; lang: Lang; next?: MechanismSection }
-const { s, lang, next } = Astro.props;
+interface Props { s: FormSection; lang: Lang; next?: MechanismSection; /** style guide: render the form without Netlify wiring */ specimen?: boolean }
+const { s, lang, next, specimen = false } = Astro.props;
 ---
 <Shell id={s.id} tone="mist" texture={['grid']}>
   <div class="form-layout">
     <div class="card">
       <h2 id={`${s.id}-title`}>{s.heading}</h2>
       <p class="intro">{s.intro}</p>
-      <DemoForm lang={lang} submit={s.submit} />
+      <DemoForm lang={lang} submit={s.submit} specimen={specimen} />
     </div>
     <div class="aside">
       {next && (

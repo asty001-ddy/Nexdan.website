@@ -371,6 +371,8 @@
         return;
       }
       if (summary) summary.hidden = true;
+      // The style guide's specimen form is not wired to Netlify: never send it anywhere.
+      if (form.hasAttribute('data-specimen')) { e.preventDefault(); return; }
       if (btn) {
         btn.setAttribute('aria-busy', 'true');
         if (btnLabel && form.getAttribute('data-sending')) btnLabel.textContent = form.getAttribute('data-sending');

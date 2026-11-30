@@ -17,15 +17,23 @@ import Button from './Button.astro';
 import { site, contactEmail } from '../../i18n/site';
 import { href } from '../../i18n/routes';
 import type { Lang } from '../../i18n/types';
-interface Props { lang: Lang; submit: string; formName?: string }
-const { lang, submit, formName = 'demo-request' } = Astro.props;
+interface Props {
+  lang: Lang; submit: string; formName?: string;
+  /** Style guide copy: no form name, action, Netlify attributes or form-name field, so Netlify's
+      form detection never sees it and a test submission goes nowhere (site.js stops it). */
+  specimen?: boolean;
+}
+const { lang, submit, formName = 'demo-request', specimen = false } = Astro.props;
+const live = specimen
+  ? { 'data-specimen': '' }
+  : { name: formName, method: 'POST', action: href(lang, 'thanks'), 'data-netlify': 'true', 'netlify-honeypot': 'bot-field' };
 const f = site[lang].form;
 const p = `${formName}-${lang}`;
 const mailto = `mailto:${contactEmail}?subject=${encodeURIComponent(f.mailtoSubject)}`;
 ---
-<form class="demo-form" name={formName} method="POST" action={href(lang, 'thanks')} data-netlify="true" netlify-honeypot="bot-field"
+<form class="demo-form" {...live}
   data-form data-submit-by={JSON.stringify(f.submitBy)} data-calc-msg={f.calculatorMessage} data-sending={f.sending}>
-  <input type="hidden" name="form-name" value={formName} />
+  {!specimen && <input type="hidden" name="form-name" value={formName} />}
   <input type="hidden" name="language" value={lang} />
   <input type="hidden" name="source" value="" data-source />
   <p class="visually-hidden" aria-hidden="true">

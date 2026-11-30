@@ -21,8 +21,10 @@ const { s, tone = 'sand' } = Astro.props;
 <style>
   .nm-h { margin-block-end: var(--s-7); }
   .parts-wrap { display: flex; }
-  .parts { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-2) clamp(16px, 3vw, 40px); align-items: flex-end; }
-  .parts li { display: grid; gap: 8px; }
+  .parts { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-2) clamp(16px, 3vw, 40px); align-items: stretch; }
+  /* letters on one line across the row; a part with a meaning line grows downwards, and the
+     rules under every part stay level (items stretch to the row's height) */
+  .parts li { display: grid; gap: 8px; grid-template-rows: auto auto 1fr; align-content: start; }
   .letters { font-family: var(--font-display); font-weight: 600; font-size: clamp(3.5rem, 2rem + 7vw, 8.5rem); line-height: 0.9; letter-spacing: -0.02em; color: var(--ink); }
   .parts li:nth-child(2) .letters { color: var(--gold-text); }
   .word { font-size: var(--fs-sm); color: var(--slate); padding-inline-start: 4px; }

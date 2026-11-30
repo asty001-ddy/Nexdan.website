@@ -1,4 +1,5 @@
 ---
+import type { HTMLAttributes } from 'astro/types';
 // A labelled form field: input, textarea or select. The error line shows only after the
 // visitor has interacted (:user-invalid), never on page load.
 // usage: <Field id="ar-email" name="email" label="..." type="email" required autocomplete="email" dir="ltr" />
@@ -7,7 +8,7 @@ interface Props {
   name: string;
   label: string;
   as?: 'input' | 'textarea' | 'select';
-  type?: string;
+  type?: HTMLAttributes<'input'>['type'];
   required?: boolean;
   optionalLabel?: string;
   hint?: string;
