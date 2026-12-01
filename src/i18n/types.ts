@@ -726,7 +726,8 @@ export interface JourneySection extends SectionBase {
   heading: string;
   intro?: string;
   label: string;
-  steps: { title: string; text: string; to: RouteKey; ui: { title: string; lines: string[]; status: string } }[];
+  /** `text` is optional: the card UI carries the step (home omits it to stay short). */
+  steps: { title: string; text?: string; to: RouteKey; ui: { title: string; lines: string[]; status: string } }[];
 }
 
 export interface MoatSection extends SectionBase {

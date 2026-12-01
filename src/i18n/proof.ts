@@ -8,7 +8,7 @@
 // - Figures: lib/about.ts ("26 projects across four regions and 7+ AI agents in production"; "founded in March 2025").
 // - Sirius: app/customers/sirius-solutions/page.tsx ("around 400 US clinics", "roughly fifty checks a day, up from
 //   twenty by hand", "writes every result straight into the record").
-// - NOT used: "represented Pakistan's AI ecosystem at LEAP 2026" — not found in the repo at 9aa8643.
+// - LEAP 2026: not in the repo at 9aa8643; added on the owner's direct statement (1 Dec 2026).
 // CONSENT: confirmed by the owner on 1 Dec 2026 for all four clients (Telecom Foundation, Sirius Solutions,
 // AdvanzaTech, KobiPal), including the Telecom Foundation quote.
 import type { Bilingual, TrackRecordSection, Source, PilotProof } from './types';
@@ -45,6 +45,9 @@ const ABOUT_URL = 'https://finovasolutions.tech/about/';
 const SIRIUS_URL = 'https://finovasolutions.tech/customers/sirius-solutions/';
 const profileAr: Source = { label: 'الملف التعريفي المنشور للشريك التقني', url: ABOUT_URL };
 const profileEn: Source = { label: 'The technical partner’s published company profile', url: ABOUT_URL };
+// LEAP 2026: stated by the owner (1 Dec 2026) and shown as fact on the earlier site, sourced to finovasolutions.tech.
+const leapAr: Source = { label: 'Finova Solutions، finovasolutions.tech', url: 'https://finovasolutions.tech' };
+const leapEn: Source = { label: 'Finova Solutions, finovasolutions.tech', url: 'https://finovasolutions.tech' };
 
 export const proof = {
   ar: {
@@ -53,6 +56,7 @@ export const proof = {
     figures: [
       { value: '26', label: 'مشروعاً في أربع مناطق', source: profileAr },
       { value: '7+', label: 'وكلاء ذكاء اصطناعي قيد التشغيل', source: profileAr },
+      { value: 'LEAP 2026', label: 'مثّل منظومة الذكاء الاصطناعي في باكستان، الرياض', source: leapAr },
     ],
     testimonialsHeading: 'بكلمات عملاء الفريق',
     translatedNote: 'مترجم من الإنجليزية',
@@ -106,6 +110,7 @@ export const proof = {
     figures: [
       { value: '26', label: 'projects in four regions', source: profileEn },
       { value: '7+', label: 'AI agents in production', source: profileEn },
+      { value: 'LEAP 2026', label: 'Represented Pakistan’s AI ecosystem, Riyadh', source: leapEn },
     ],
     testimonialsHeading: 'In the words of the team’s clients',
     translatedNote: 'Translated from English',

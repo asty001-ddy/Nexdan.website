@@ -150,10 +150,10 @@ export const page = {
         heading: 'الذكاء الاصطناعي في رحلة المريض',
         label: 'مثال توضيحي',
         steps: [
-          { title: 'الحجز', text: 'من مكالمة أو رسالة.', to: 'receptionist', ui: { title: 'موعد جديد', lines: ['الأربعاء 4:30 م', 'د. هند · أسنان'], status: 'محجوز' } },
-          { title: 'الزيارة', text: 'مسودة يعتمدها الطبيب.', to: 'documentation', ui: { title: 'ملاحظة الزيارة', lines: ['الشكوى · الفحص · الخطة', 'العلامات الحيوية: ناقصة'], status: 'للمراجعة' } },
-          { title: 'المطالبة', text: 'فحص قبل نفيس.', to: 'claims', ui: { title: 'CLM-04817', lines: ['بندان سليمان', 'BE-1-4: صُحّحت'], status: 'جاهزة' } },
-          { title: 'المتابعة', text: 'تذكير بالمراجعة.', to: 'followUp', ui: { title: 'تذكير', lines: ['المراجعة بعد أسبوعين', 'تأكيد · تغيير'], status: 'أُرسل' } },
+          { title: 'الحجز', to: 'receptionist', ui: { title: 'موعد جديد', lines: ['الأربعاء 4:30 م', 'د. هند · أسنان'], status: 'محجوز' } },
+          { title: 'الزيارة', to: 'documentation', ui: { title: 'ملاحظة الزيارة', lines: ['الشكوى · الفحص · الخطة', 'العلامات الحيوية: ناقصة'], status: 'للمراجعة' } },
+          { title: 'المطالبة', to: 'claims', ui: { title: 'CLM-04817', lines: ['بندان سليمان', 'BE-1-4: صُحّحت'], status: 'جاهزة' } },
+          { title: 'المتابعة', to: 'followUp', ui: { title: 'تذكير', lines: ['المراجعة بعد أسبوعين', 'تأكيد · تغيير'], status: 'أُرسل' } },
         ],
       },
       {
@@ -346,10 +346,10 @@ export const page = {
         heading: 'AI across the patient journey',
         label: 'Illustrative example',
         steps: [
-          { title: 'Booking', text: 'From a call or a message.', to: 'receptionist', ui: { title: 'New appointment', lines: ['Wednesday 4:30 pm', 'Dr Hind · Dental'], status: 'Booked' } },
-          { title: 'Visit', text: 'A draft the doctor approves.', to: 'documentation', ui: { title: 'Visit note', lines: ['Complaint · Exam · Plan', 'Vital signs: missing'], status: 'To review' } },
-          { title: 'Claim', text: 'Checked before NPHIES.', to: 'claims', ui: { title: 'CLM-04817', lines: ['2 items clear', 'BE-1-4: fixed'], status: 'Ready' } },
-          { title: 'Follow-up', text: 'A follow-up reminder.', to: 'followUp', ui: { title: 'Reminder', lines: ['Follow-up in two weeks', 'Confirm · Change'], status: 'Sent' } },
+          { title: 'Booking', to: 'receptionist', ui: { title: 'New appointment', lines: ['Wednesday 4:30 pm', 'Dr Hind · Dental'], status: 'Booked' } },
+          { title: 'Visit', to: 'documentation', ui: { title: 'Visit note', lines: ['Complaint · Exam · Plan', 'Vital signs: missing'], status: 'To review' } },
+          { title: 'Claim', to: 'claims', ui: { title: 'CLM-04817', lines: ['2 items clear', 'BE-1-4: fixed'], status: 'Ready' } },
+          { title: 'Follow-up', to: 'followUp', ui: { title: 'Reminder', lines: ['Follow-up in two weeks', 'Confirm · Change'], status: 'Sent' } },
         ],
       },
       {
