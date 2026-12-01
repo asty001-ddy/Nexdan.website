@@ -1,32 +1,21 @@
 ---
-// Saudi Arabia with a network linking cities across the Kingdom. Light styling: sand land with a
-// dot matrix, ink routes, gold marks on the labelled cities. NEXDAN claims no base city, so no
-// city is drawn as a hub. Geography never mirrors in RTL (physical SVG coordinates).
-// Plays once in view ([data-live]): routes draw out, then the city marks appear.
+// Saudi Arabia with its main cities marked, for orientation only. Light styling: sand land with a
+// dot matrix and gold marks on the labelled cities. No lines join the cities: the map must not
+// read as an operating network or a client footprint (QA H2), and NEXDAN claims no base city.
+// Geography never mirrors in RTL (physical SVG coordinates).
+// Plays once in view ([data-live]): the city marks appear one after another, east to west.
 // Props:
 //   label: accessible description
 //   cities: { id, name }[]  ids from sa-map.ts CITIES; only these get a label
 //   lang, uid (unique suffix when two maps share a page)
-import { SA_VIEWBOX, SA_PATH, CITIES, ROUTES } from './sa-map';
+import { SA_VIEWBOX, SA_PATH, CITIES } from './sa-map';
 
 interface Props { label: string; cities: { id: string; name: string }[]; lang: 'ar' | 'en'; uid?: string }
 const { label, cities, lang, uid = 'm' } = Astro.props;
 
-const curve = ([a, b]: [string, string]) => {
-  const [x1, y1] = CITIES[a];
-  const [x2, y2] = CITIES[b];
-  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
-  const dx = x2 - x1, dy = y2 - y1;
-  const cx = mx - dy * 0.14, cy = my + dx * 0.14;
-  return `M${x1} ${y1}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2} ${y2}`;
-};
-let t = 0;
-const routes = ROUTES.map(([a, b], i) => {
-  const delay = Math.round(t);
-  t += i < 6 ? 110 - i * 12 : 70 - (i - 6) * 6;
-  return { d: curve([a, b]), delay, to: b };
-});
-const arrival: Record<string, number> = Object.fromEntries(routes.map((r) => [r.to, r.delay + 700]));
+// Appearance order: by longitude, east first, 70ms apart.
+const order = Object.entries(CITIES).sort((a, b) => b[1][0] - a[1][0]).map(([n]) => n);
+const arrival: Record<string, number> = Object.fromEntries(order.map((n, i) => [n, i * 70]));
 // Label placement per city: [dx, dy, anchor]. Jeddah and Makkah sit close, so they split sides.
 const place: Record<string, [number, number, 'start' | 'end']> = {
   jeddah: [-13, 5, 'end'], makkah: [12, 20, 'start'], madinah: [-12, 5, 'end'], riyadh: [13, 6, 'start'],
@@ -50,9 +39,6 @@ const clip = `sa-clip-${uid}`;
     <path class="land" d={SA_PATH} />
     <rect class="dots" width="100%" height="100%" fill={`url(#${dots})`} clip-path={`url(#${clip})`} />
     <path class="coast" d={SA_PATH} />
-    <g class="routes">
-      {routes.map((r) => <path d={r.d} pathLength="1" style={`--d:${r.delay}ms`} />)}
-    </g>
     <g class="nodes">
       {Object.entries(CITIES).filter(([n]) => !labelledIds.has(n)).map(([n, [x, y]]) => (
         <circle cx={x} cy={y} r="3.5" style={`--d:${arrival[n] ?? 300}ms`} />
@@ -80,20 +66,16 @@ const clip = `sa-clip-${uid}`;
   .dots circle { fill: var(--ink); opacity: 0.09; }
   .dots { pointer-events: none; }
   .coast { fill: none; stroke: #c9b48f; stroke-width: 1.2; stroke-linejoin: round; }
-  .routes path { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; opacity: 0.5; }
   .nodes circle { fill: var(--ink); opacity: 0.7; }
   .core { fill: var(--gold); stroke: var(--ink); stroke-width: 2; }
   text { fill: var(--ink); font-family: var(--font-display); font-size: 17px; font-weight: 500; stroke: #efe5d3; stroke-width: 5px; stroke-linejoin: round; paint-order: stroke; }
 
-  /* ---- Play once in view; reduced motion and no-JS show the finished network ---- */
+  /* ---- Play once in view; reduced motion and no-JS show the finished map ---- */
   /* Start frame, only where site.js will play it (no flash of the end state, no blocking script). */
   @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-    .map:not(.is-live) .routes path { stroke-dasharray: 1; stroke-dashoffset: 1; }
     .map:not(.is-live) :is(.nodes circle, .city) { opacity: 0; }
   }
-  .map:global(.is-live) .routes path { stroke-dasharray: 1; animation: draw 900ms var(--ease-out) both; animation-delay: calc(var(--d) + 200ms); }
   .map:global(.is-live) .nodes circle { animation: appear 300ms ease-out both; animation-delay: calc(var(--d) + 200ms); }
   .map:global(.is-live) .city { animation: appear 320ms ease-out both; animation-delay: calc(var(--d) + 200ms); }
-  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
   @keyframes appear { from { opacity: 0; } }
 </style>

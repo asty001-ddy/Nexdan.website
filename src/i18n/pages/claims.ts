@@ -253,6 +253,7 @@ export const page = {
           exampleNote: 'القيم الافتراضية أمثلة. استبدلها بأرقام منشأتك.',
           disclaimer:
             'تحسب الحاسبة النتيجة من الأرقام التي تدخلها فقط، ولا تتوقع أثر استخدام المنصة. ولا نعد بنسبة انخفاض محددة في الرفض.',
+          rangeHint: 'أدخل رقماً بين {min} و{max}.',
           next: {
             lead: 'بحسب أرقامك، يعود إلى فريقك نحو {n} من المطالبات المرفوضة كل شهر. أرسل لنا عينة منها، ونبيّن لك أيّها كان يمكن اكتشافه قبل الرفع، وبأي فحص.',
             countFrom: 'reworkClaims',
@@ -572,6 +573,7 @@ export const page = {
           exampleNote: 'Default values are examples. Replace them with your own figures.',
           disclaimer:
             'The calculator only multiplies the figures you enter. It does not predict the result of using the platform, and we do not promise a specific fall in rejections.',
+          rangeHint: 'Enter a number between {min} and {max}.',
           next: {
             lead: 'By your figures, about {n} rejected claims come back to your team each month. Send us a sample and we will show which of them could have been caught before submission, and by which check.',
             countFrom: 'reworkClaims',

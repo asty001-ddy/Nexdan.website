@@ -17,7 +17,7 @@ const { data: d, id } = Astro.props;
       <button type="button" class="chip" aria-pressed="true" data-group="">{d.allGroups} <span class="c" dir="ltr">{d.rows.length}</span></button>
       {d.groups.map((g) => <button type="button" class="chip" aria-pressed="false" data-group={g.code}><span dir="ltr" translate="no">{g.code}</span> {g.name} <span class="c" dir="ltr">{g.count}</span></button>)}
     </div>
-    <p class="count" aria-live="polite"><span data-codes-count dir="ltr">{d.rows.length}</span> {d.countLabel}</p>
+    <p class="count" aria-live="polite">{d.countLabel}: <span data-codes-count dir="ltr">{d.rows.length}</span></p>
   </div>
   {d.groups.map((g) => (
     <section class="group" data-group-block={g.code} aria-labelledby={`${id}-${g.code}`}>

@@ -118,6 +118,7 @@ export const page = {
           exampleNote: 'القيم الافتراضية أمثلة. استبدلها بأرقام عيادتك من سجل المكالمات.',
           disclaimer:
             'تحسب الحاسبة النتيجة من الأرقام التي تدخلها فقط. ولأن بعض المتصلين يعاودون الاتصال، فالنتيجة تقدير أعلى لما قد يضيع، وليست وعداً بعائد.',
+          rangeHint: 'أدخل رقماً بين {min} و{max}.',
           next: {
             lead: 'بحسب أرقامك، يفوت عيادتك نحو {n} من المكالمات كل شهر. اطلب عرضاً على خدماتك ومواعيدك، وابدأ بمكالمات ما بعد الدوام في فرع واحد.',
             countFrom: 'missedCalls',
@@ -279,6 +280,7 @@ export const page = {
           exampleNote: 'Default values are examples. Replace them with figures from your call log.',
           disclaimer:
             'The calculator only multiplies the figures you enter. Some callers ring back, so the result is an upper estimate of what may be missed, not a promised return.',
+          rangeHint: 'Enter a number between {min} and {max}.',
           next: {
             lead: 'By your figures, your clinic misses about {n} calls a month. Request a demo on your own services and schedule, and start with after-hours calls on one branch.',
             countFrom: 'missedCalls',

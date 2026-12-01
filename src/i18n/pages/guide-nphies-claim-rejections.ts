@@ -296,7 +296,7 @@ export const page = {
           searchPlaceholder: 'مثال: BE-1-4 أو الموافقة المسبقة',
           allGroups: 'كل المجموعات',
           noResults: 'لا يوجد رمز يطابق بحثك.',
-          countLabel: 'رمزاً',
+          countLabel: 'الرموز المعروضة',
         },
       },
       {
@@ -619,7 +619,7 @@ export const page = {
           searchPlaceholder: 'e.g. BE-1-4 or preauthorization',
           allGroups: 'All groups',
           noResults: 'No code matches your search.',
-          countLabel: 'codes',
+          countLabel: 'Codes shown',
         },
       },
       {

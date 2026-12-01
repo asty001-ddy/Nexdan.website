@@ -46,7 +46,7 @@ const doorTone = ['sand', 'mist', 'paper'] as const;
       {layout === 'doors' && (
         <Bento class="doors">
           {s.items.map((it, i) => (
-            <BentoTile span={i === 0 ? 6 : 3} rows={1} tone={doorTone[i] ?? 'paper'} href={it.to ? href(lang, it.to) : undefined} title={it.title} text={it.text}>
+            <BentoTile span={i === 0 ? 6 : 3} rows={1} tone={doorTone[i] ?? 'paper'} href={it.to ? href(lang, it.to) + (it.hash ? '#' + it.hash : '') : undefined} title={it.title} text={it.text}>
               {it.preview && (
                 <div class="preview">
                   <span class="illus-tag">{it.preview.label}</span>
@@ -61,7 +61,7 @@ const doorTone = ['sand', 'mist', 'paper'] as const;
       {layout === 'grid' && (
         <div class:list={['grid', `c-${cols}`]}>
           {s.items.map((it, i) => (
-            <Card title={it.title} text={it.text} icon={icons[i]} href={it.to ? href(lang, it.to) : undefined} meta={it.to ? it.linkLabel : undefined}>
+            <Card title={it.title} text={it.text} icon={icons[i]} href={it.to ? href(lang, it.to) + (it.hash ? '#' + it.hash : '') : undefined} meta={it.to ? it.linkLabel : undefined}>
               {it.tag && <span class="tag" dir="ltr" translate="no">{it.tag}</span>}
             </Card>
           ))}
@@ -96,7 +96,7 @@ const doorTone = ['sand', 'mist', 'paper'] as const;
         <ul class="rows">
           {s.items.map((it, i) => (
             <li>
-              <a href={it.to ? href(lang, it.to) : undefined} class="row">
+              <a href={it.to ? href(lang, it.to) + (it.hash ? '#' + it.hash : '') : undefined} class="row">
                 {icons[i] && <span class="r-ic" set:html={iconSvg(icons[i], 22)} />}
                 <span class="r-main"><span class="r-title">{it.title}</span><span class="r-text">{it.text}</span></span>
                 {it.linkLabel && <span class="r-link">{it.linkLabel}<Fragment set:html={iconSvg('arrow', 16, 'arrow')} /></span>}
