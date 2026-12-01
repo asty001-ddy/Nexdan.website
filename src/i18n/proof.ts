@@ -46,8 +46,8 @@ const SIRIUS_URL = 'https://finovasolutions.tech/customers/sirius-solutions/';
 const profileAr: Source = { label: 'الملف التعريفي المنشور للشريك التقني', url: ABOUT_URL };
 const profileEn: Source = { label: 'The technical partner’s published company profile', url: ABOUT_URL };
 // LEAP 2026: stated by the owner (1 Dec 2026) and shown as fact on the earlier site, sourced to finovasolutions.tech.
-const leapAr: Source = { label: 'Finova Solutions، finovasolutions.tech', url: 'https://finovasolutions.tech' };
-const leapEn: Source = { label: 'Finova Solutions, finovasolutions.tech', url: 'https://finovasolutions.tech' };
+const leapAr: Source = { label: 'الموقع الرسمي للشريك التقني', url: 'https://finovasolutions.tech' };
+const leapEn: Source = { label: 'Technical partner’s website', url: 'https://finovasolutions.tech' };
 
 export const proof = {
   ar: {

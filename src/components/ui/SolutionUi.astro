@@ -5,13 +5,13 @@
 //   sensor-graph   a live temperature line staying inside its safe band
 // `lines` are the tiny strings the mock prints (from the copy). Plays once in view.
 import type { SolutionTileUi } from '../../i18n/types';
-interface Props { ui: SolutionTileUi; lines?: string[] }
-const { ui, lines = [] } = Astro.props;
+interface Props { ui: SolutionTileUi; lines?: string[]; size?: 'md' | 'lg' }
+const { ui, lines = [], size = 'md' } = Astro.props;
 const qr = ['1111111001', '1000001011', '1011101000', '1011101101', '1000001010', '1111111011', '0000000100', '1101011011', '0110100110', '1011011101'];
 const pts = [52, 48, 50, 44, 47, 41, 45, 49, 43, 46, 40, 44, 47, 42, 45];
 const path = pts.map((y, i) => `${i === 0 ? 'M' : 'L'}${8 + i * 20} ${y}`).join(' ');
 ---
-<div class:list={['sui', `sui-${ui}`]} data-live aria-hidden="true">
+<div class:list={['sui', `sui-${ui}`, `sz-${size}`]} data-live aria-hidden="true">
   {ui === 'invoice-qr' && (
     <div class="inv">
       <div class="inv-main">
@@ -47,6 +47,18 @@ const path = pts.map((y, i) => `${i === 0 ? 'M' : 'L'}${8 + i * 20} ${y}`).join(
 </div>
 <style>
   .sui { display: grid; padding: 14px; border-radius: 14px; background: #fff; box-shadow: var(--sh-2); color: var(--ink); font-size: var(--fs-xs); }
+  /* large (solution page heroes): everything scales up */
+  .sz-lg { padding: 22px; border-radius: 18px; font-size: 0.9375rem; box-shadow: var(--sh-3); }
+  .sz-lg :is(.l1, .stamp, .flow, .range, .name) { font-size: 0.9375rem; }
+  .sz-lg .amt { font-size: 1.5rem; }
+  .sz-lg .read { font-size: 1.75rem; }
+  .sz-lg .qr { inline-size: 96px; block-size: 96px; }
+  .sz-lg .inv { grid-template-columns: minmax(0, 1fr) 96px; gap: 18px; }
+  .sz-lg .srv { gap: 10px; }
+  .sz-lg .srv li { padding: 12px 12px; grid-template-columns: 12px minmax(0, 1fr) 96px; }
+  .sz-lg .spark { block-size: 26px; }
+  .sz-lg .graph { block-size: 110px; }
+  .sz-lg .sk { block-size: 7px; }
   .sk { display: block; block-size: 5px; border-radius: 3px; background: var(--ink); opacity: 0.1; }
   .w70 { inline-size: 70%; } .w50 { inline-size: 50%; } .w60 { inline-size: 60%; }
   /* invoice */
@@ -71,7 +83,7 @@ const path = pts.map((y, i) => `${i === 0 ? 'M' : 'L'}${8 + i * 20} ${y}`).join(
   .read { font-family: var(--font-display); font-size: 1.125rem; font-weight: 500; color: var(--oasis-deep); }
   .graph { inline-size: 100%; block-size: 64px; overflow: visible; }
   .band { fill: var(--oasis-tint); }
-  .line { fill: none; stroke: var(--oasis); stroke-width: 2.2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .line { fill: none; stroke: var(--oasis); stroke-width: 2.2; stroke-linejoin: round; }
   .now { fill: var(--oasis); stroke: #fff; stroke-width: 2; }
   .range { color: var(--slate); }
 

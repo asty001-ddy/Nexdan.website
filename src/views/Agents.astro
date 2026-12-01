@@ -31,10 +31,18 @@ const items = tiles.tiles.map((t) => ({ name: t.title, to: t.to, description: t.
     faq: { tone: 'mist' },
     cta: { tone: 'sand' },
   }}>
-  <div slot="hero-visual" class="hub-hero"><MiniUi kind="hub-mini" size="lg" /></div>
+  <div slot="hero-visual" class="hub-hero">
+    {tiles.tiles.slice(0, 4).map((t, i) => <span class="hh" style={`--i:${i}`}><MiniUi kind={t.preview} size="md" /></span>)}
+  </div>
 </PageView>
 <style>
-  .hub-hero { display: grid; place-items: center; padding: clamp(24px, 5vw, 56px); border-radius: var(--r-xl); background: linear-gradient(160deg, var(--limestone), var(--sand)); }
-  .hub-hero :global(.mini) { inline-size: min(100%, 460px); }
-  .hub-hero :global(.mini svg) { max-inline-size: none; }
+  /* the four AI fragments as one living collage, offset like stacked screens */
+  .hub-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: clamp(18px, 4vw, 40px); border-radius: var(--r-xl); background: linear-gradient(160deg, var(--limestone), var(--sand)); }
+  .hh { display: grid; place-items: center; padding: 10px; border-radius: 16px; background: rgb(255 255 255 / 0.55); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.8), var(--sh-1); }
+  .hh:nth-child(even) { translate: 0 18px; }
+  .hh :global(.mini), .hh :global(.mini svg) { inline-size: 100%; max-inline-size: none; }
+  @media (prefers-reduced-motion: no-preference) { .hh { animation: hh-in 600ms var(--ease-out) both; animation-delay: calc(var(--i) * 90ms); } }
+  @keyframes hh-in { from { opacity: 0; translate: 0 12px; } }
+  .hh:nth-child(even) { animation-name: hh-in-2; }
+  @keyframes hh-in-2 { from { opacity: 0; translate: 0 30px; } }
 </style>

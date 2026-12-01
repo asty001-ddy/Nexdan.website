@@ -22,8 +22,6 @@ import SProse from '../sections/SProse.astro';
 import SForm from '../sections/SForm.astro';
 import SNameMeaning from '../sections/SNameMeaning.astro';
 import SFounder from '../sections/SFounder.astro';
-import Bento from '../ui/Bento.astro';
-import BentoTile from '../ui/BentoTile.astro';
 import Card from '../ui/Card.astro';
 import ClaimAudit from '../visuals/ClaimAudit.astro';
 import ClaimJourney from '../visuals/ClaimJourney.astro';
@@ -36,6 +34,18 @@ import EinvoiceFlow from '../visuals/EinvoiceFlow.astro';
 import EscalationFlow from '../visuals/EscalationFlow.astro';
 import ReasonCodeTable from '../visuals/ReasonCodeTable.astro';
 import NetworkMap from '../NetworkMap.astro';
+import IntegrationMap from '../visuals/IntegrationMap.astro';
+import SensorDashboard from '../visuals/SensorDashboard.astro';
+import SHeroMap from '../home/SHeroMap.astro';
+import SOutcomes from '../home/SOutcomes.astro';
+import SFlagshipClaims from '../home/SFlagshipClaims.astro';
+import SFlagshipAssistant from '../home/SFlagshipAssistant.astro';
+import SJourney from '../home/SJourney.astro';
+import SMoat from '../home/SMoat.astro';
+import SSolutionsBand from '../home/SSolutionsBand.astro';
+import SFoundersStrip from '../home/SFoundersStrip.astro';
+import SSolutionTiles from '../sections/SSolutionTiles.astro';
+import MiniUi from '../ui/MiniUi.astro';
 import { page as home } from '../../i18n/pages/home';
 import { page as claims } from '../../i18n/pages/claims';
 import { page as agents } from '../../i18n/pages/ai-agents';
@@ -48,6 +58,9 @@ import { page as trust } from '../../i18n/pages/trust';
 import { page as about } from '../../i18n/pages/about';
 import { page as contact } from '../../i18n/pages/contact';
 import { page as guide } from '../../i18n/pages/guide-nphies-claim-rejections';
+import { page as it } from '../../i18n/pages/it';
+import { page as iot } from '../../i18n/pages/iot';
+import { page as software } from '../../i18n/pages/software';
 import { site } from '../../i18n/site';
 import type { Lang } from '../../i18n/types';
 
@@ -57,11 +70,14 @@ const L = (en: string, ar: string) => (lang === 'ar' ? ar : en);
 const by = (p: any, id: string) => p[lang].sections.find((s: any) => s.id === id);
 const auditS = by(claims, 'audit');
 const t = site[lang];
-const homeDoors = by(home, 'doors');
+const byKind = (p: any, kind: string) => p[lang].sections.find((s: any) => s.kind === kind);
+const moat = byKind(home, 'moat');
+const solTiles = byKind(sol, 'solution-tiles');
+const swTile = solTiles.tiles.find((x: any) => x.to === 'software');
 const V: Record<string, any> = {
   'claims-audit-screen': ClaimAudit, 'claim-journey': ClaimJourney, 'call-transcript': CallTranscript, 'documentation-draft': DocDraft,
   'reminder-timeline': ReminderTimeline, 'roi-calculator': RoiCalculator, 'data-residency': ResidencyDiagram, 'einvoicing-flow': EinvoiceFlow,
-  'escalation-flow': EscalationFlow, 'reason-code-table': ReasonCodeTable, 'saudi-map': NetworkMap,
+  'escalation-flow': EscalationFlow, 'reason-code-table': ReasonCodeTable, 'saudi-map': NetworkMap, 'integration-map': IntegrationMap, 'sensor-dashboard': SensorDashboard,
 };
 ---
 <div class="specimen lang-scope" lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} id={`sg-${lang}`}>
@@ -73,8 +89,10 @@ const V: Record<string, any> = {
     <p class="hero-note">{by(claims, 'top').note}</p>
     <div slot="visual"><FlagStack data={auditS.data} label={auditS.label} /></div>
   </Hero>
+  <p class="sg-label wrap">Home hero: living Saudi map (v2)</p>
+  <SHeroMap s={byKind(home, 'hero-map')} lang={lang} title={home[lang].h1} />
   <p class="sg-label wrap">Hero: statement</p>
-  <Hero variant="statement" lang={lang} title={home[lang].h1} lead={by(home, 'top').lead} primary={{ label: t.cta.primary, href: '#' }} />
+  <Hero variant="statement" lang={lang} title={sol[lang].h1} lead={by(sol, 'top').lead} primary={{ label: t.cta.primary, href: '#' }} />
   <p class="sg-label wrap">Hero: focus</p>
   <Hero variant="focus" lang={lang} title={agents[lang].h1} lead={by(agents, 'top').lead} crumbs={[{ label: agents[lang].breadcrumb, href: '#' }]} primary={{ label: t.cta.primary, href: '#' }} />
   <p class="sg-label wrap">Hero: compact with aside</p>
@@ -98,14 +116,25 @@ const V: Record<string, any> = {
     </div>
   </section>
 
-  <p class="sg-label wrap">Features: doors (Bento, once on the site)</p>
-  <SFeatures s={homeDoors} lang={lang} layout="doors" Bento={Bento} BentoTile={BentoTile} />
-  <p class="sg-label wrap">Features: list on mist + grid</p>
-  <SFeatures s={by(home, 'saudi-ai')} lang={lang} layout="list" cols={4} icons={['voice', 'rules', 'server', 'people']} tone="mist" texture={['grid']} />
-  <p class="sg-label wrap">Features: linked rows</p>
-  <SFeatures s={by(agents, 'agents')} lang={lang} layout="rows" icons={['phone', 'doc', 'bell', 'voice']} headLayout="side" />
+  <p class="sg-label wrap">Mini UI previews (nav, tiles): no icons</p>
+  <section class="wrap sg-pad sg-minis">
+    {(['claims-mini', 'receptionist-mini', 'documentation-mini', 'follow-up-mini', 'software-mini', 'it-mini', 'iot-mini', 'hub-mini'] as const).map((k) => <MiniUi kind={k} size="md" />)}
+  </section>
+  <p class="sg-label wrap">Home v2 sections</p>
+  <SOutcomes s={byKind(home, 'outcomes')} lang={lang} />
+  <SFlagshipClaims s={byKind(home, 'flagship-claims')} lang={lang} />
+  <SFlagshipAssistant s={byKind(home, 'flagship-assistant')} lang={lang} />
+  <SJourney s={byKind(home, 'journey')} lang={lang} />
+  <SMoat s={moat} lang={lang} />
+  {/* the track record is left out here: it may name the technical partner only on the home page */}
+  <SSolutionsBand s={byKind(home, 'solutions-band')} lang={lang} />
+  <SFoundersStrip s={byKind(home, 'founders-strip')} lang={lang} />
+  <p class="sg-label wrap">Hub tiles (AI hub, solutions hub)</p>
+  <SSolutionTiles s={byKind(agents, 'solution-tiles')} lang={lang} />
+  <p class="sg-label wrap">Features: list beside its heading</p>
+  <SFeatures s={byKind(it, 'feature-bento')} lang={lang} layout="list" cols={2} headLayout="side" tone="mist" texture={['grid']} />
   <p class="sg-label wrap">Features: cards</p>
-  <SFeatures s={by(sol, 'solutions')} lang={lang} layout="grid" Card={Card} cols={4} icons={['receipt', 'erp', 'flow', 'iot']} tone="mist" />
+  <SFeatures s={by(fu, 'capabilities')} lang={lang} layout="grid" Card={Card} cols={2} />
   <p class="sg-label wrap">Problem</p>
   <SProblem s={by(claims, 'problem')} />
   <p class="sg-label wrap">Stats (lead) on sand + dunes</p>
@@ -134,10 +163,12 @@ const V: Record<string, any> = {
   <SVisual s={by(doc, 'draft')} Visual={V[by(doc, 'draft').visual]} lang={lang} />
   <SVisual s={by(fu, 'timeline')} Visual={V[by(fu, 'timeline').visual]} lang={lang} layout="split" stageTone="mist" />
   <SVisual s={by(agents, 'escalation')} Visual={V[by(agents, 'escalation').visual]} lang={lang} layout="wide" tone="sand" texture={['dunes']} />
+  <SVisual s={byKind(it, 'visual-aid')} Visual={IntegrationMap} lang={lang} layout="wide" tone="mist" />
+  <SVisual s={byKind(iot, 'visual-aid')} Visual={SensorDashboard} lang={lang} layout="wide" />
   <p class="sg-label wrap">Visuals: map, residency, e-invoicing, code table</p>
   <SVisual s={by(sai, 'map')} Visual={V[by(sai, 'map').visual]} lang={lang} layout="split" stageTone="mist" />
-  <SVisual s={by(trust, 'residency')} Visual={V[by(trust, 'residency').visual]} lang={lang} layout="wide" region={by(home, 'saudi-ai').items[2].title} />
-  <SVisual s={by(sol, 'flow')} Visual={V[by(sol, 'flow').visual]} lang={lang} layout="wide" invoice={homeDoors.items[2].preview} />
+  <SVisual s={by(trust, 'residency')} Visual={V[by(trust, 'residency').visual]} lang={lang} layout="wide" region={(moat.layers.find((l: any) => l.tag === 'PDPL') ?? moat.layers[0]).title} />
+  <SVisual s={by(software, 'flow')} Visual={V[by(software, 'flow').visual]} lang={lang} layout="wide" invoice={{ label: swTile.title, lines: swTile.uiLines ?? [] }} />
   <SVisual s={by(guide, 'codes')} Visual={V[by(guide, 'codes').visual]} lang={lang} layout="wide" tone="mist" />
   <p class="sg-label wrap">Prose, name, founder note (ink)</p>
   <SProse s={by(trust, 'pdpl')} lang={lang} layout="side" tone="mist" pad="default" />
@@ -157,6 +188,7 @@ const V: Record<string, any> = {
   .sg-label { padding-block: 10px; font-size: 12px; color: var(--slate-2); font-family: ui-monospace, monospace; border-block-start: 1px dashed var(--line-2); }
   .sg-header :global(.site-header) { position: static; }
   .sg-pad { padding-block: var(--s-7); display: grid; gap: var(--s-5); }
+  .sg-minis { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
   .sg-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   .sg-callouts { display: grid; gap: var(--s-3); }
 </style>

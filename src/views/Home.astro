@@ -26,14 +26,14 @@ import SFaq from '../components/sections/SFaq.astro';
 import { page } from '../i18n/pages/home';
 import { site } from '../i18n/site';
 import { href } from '../i18n/routes';
-import type { Lang } from '../i18n/types';
+import type { Lang, MenuItem } from '../i18n/types';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = page[lang];
 const m = site[lang].menus;
 const marquee = {
   label: site[lang].nav.label,
-  items: [...m.ai.items, ...m.solutions.items].map((i) => ({ label: i.label, href: href(lang, i.key) + (i.hash ? '#' + i.hash : '') })),
+  items: ([...m.ai.items, ...m.solutions.items] as MenuItem[]).map((i) => ({ label: i.label, href: href(lang, i.key) + (i.hash ? '#' + i.hash : '') })),
 };
 ---
 <PageView parts={{

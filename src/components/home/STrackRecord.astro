@@ -3,6 +3,8 @@
 // a card with a before/after bar, the testimonial carousel, the optional pilot slot, and the one
 // attribution line naming the technical partner (the only Finova mention on the home page).
 // Everything here is the team's work before NEXDAN existed; the heading and attribution say so.
+// Sources are named in text, not linked: their URLs are on the partner's domain, and the home page
+// may name the partner only once (the attribution line). The linked sources are on Astafa's page.
 import Shell from '../sections/Shell.astro';
 import Mixed from '../ui/Mixed.astro';
 import PilotProof from '../ui/PilotProof.astro';
@@ -33,7 +35,7 @@ const max = Math.max(before, after) || 1;
         <li class="fig">
           <span class="fv" dir="ltr">{p ? <><span data-count={p.n} data-group="false">{p.text}</span>{p.rest && <span class="fx">{p.rest}</span>}</> : fg.value}</span>
           <span class="fl">{fg.label}</span>
-          <span class="fs">{L.source}: <a href={fg.source.url} rel="noopener" target="_blank"><Mixed text={fg.source.label} /></a></span>
+          <span class="fs">{L.source}: <Mixed text={fg.source.label} /></span>
         </li>
       );
     })}
@@ -55,7 +57,7 @@ const max = Math.max(before, after) || 1;
           <p class="m-unit">{f.metric.unit}</p>
         </div>
       )}
-      <p class="c-src">{L.source}: <a href={f.source.url} rel="noopener" target="_blank"><Mixed text={f.source.label} /></a></p>
+      <p class="c-src">{L.source}: <Mixed text={f.source.label} /></p>
     </article>
     <div class="voices">
       <h3 class="v-h">{s.testimonialsHeading}</h3>

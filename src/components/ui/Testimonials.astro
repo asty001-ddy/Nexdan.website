@@ -11,14 +11,14 @@ const initials = (n: string) => n.split(/\s+/).map((w) => w[0]).slice(0, 2).join
 <div class="tm" data-carousel>
   <div class="panels">
     {items.map((t, i) => (
-      <figure class="q" role="tabpanel" id={`${uid}-p-${i}`} aria-labelledby={`${uid}-t-${i}`}>
+      <div class="q" role="tabpanel" id={`${uid}-p-${i}`} aria-labelledby={`${uid}-t-${i}`}>
         <blockquote><p>{t.quote}</p></blockquote>
-        <figcaption>
+        <p class="cap">
           <span class="who" dir="auto">{t.name}</span>
           <span class="org">{[t.role, t.company, t.location].filter(Boolean).map((x) => <span dir="auto">{x}</span>)}</span>
           {t.translated && translatedNote && <span class="tn">{translatedNote}</span>}
-        </figcaption>
-      </figure>
+        </p>
+      </div>
     ))}
   </div>
   <div class="people" role="tablist" aria-label={lang === 'ar' ? 'العملاء' : 'Clients'}>
@@ -38,7 +38,7 @@ const initials = (n: string) => n.split(/\s+/).map((w) => w[0]).slice(0, 2).join
   blockquote:lang(ar) { line-height: 1.8; }
   blockquote p::before { content: open-quote; color: var(--oasis); }
   blockquote p::after { content: close-quote; color: var(--oasis); }
-  figcaption { display: grid; gap: 2px; font-size: var(--fs-sm); }
+  .cap { display: grid; gap: 2px; font-size: var(--fs-sm); }
   .who { font-weight: 600; }
   .org { display: flex; flex-wrap: wrap; gap: 0 10px; color: var(--slate); }
   .org span + span::before { content: ''; display: inline-block; inline-size: 3px; block-size: 3px; border-radius: 50%; background: currentColor; margin-inline-end: 10px; vertical-align: middle; opacity: 0.6; }

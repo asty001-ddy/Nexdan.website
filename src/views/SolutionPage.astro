@@ -62,10 +62,9 @@ for (const s of d.sections) if (s.kind === 'feature-bento' && !opts[s.id]) opts[
   parents={[{ key: 'solutions', label: hub[lang].breadcrumb }]}
   jsonLd={[serviceLd(lang, route, d.h1, d.meta.description, tile?.title ?? d.breadcrumb)]}
   opts={opts}>
-  <div slot="hero-visual" class="sol-hero"><div class="sh-card"><SolutionUi ui={ui} lines={tile?.uiLines} /></div></div>
+  <div slot="hero-visual" class="sol-hero"><div class="sh-card"><SolutionUi ui={ui} lines={tile?.uiLines} size="lg" /></div></div>
 </PageView>
 <style>
-  .sol-hero { display: grid; place-items: center; padding: clamp(28px, 6vw, 72px) clamp(20px, 5vw, 56px); border-radius: var(--r-xl); background: radial-gradient(120% 100% at 20% 0%, #fbf7f0, var(--sand)); }
-  .sh-card { inline-size: min(100%, 420px); scale: 1.08; }
-  @media (max-width: 600px) { .sh-card { scale: 1; } }
+  .sol-hero { display: grid; place-items: center; padding: clamp(24px, 4vw, 48px) clamp(16px, 4vw, 40px); border-radius: var(--r-xl); background: radial-gradient(120% 100% at 20% 0%, #fbf7f0, var(--sand)); }
+  .sh-card { inline-size: min(100%, 480px); }
 </style>
