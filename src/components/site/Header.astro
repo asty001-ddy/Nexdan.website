@@ -1,85 +1,134 @@
 ---
-// Site header: logo, primary nav with an "AI agents" disclosure, a quiet language link and
-// one primary action. Below 1080px the nav moves into a <details> menu, so it works without
-// JS; site.js adds Escape/outside-click closing. Navigation never animates.
+// Site header (v2): logo, an AI mega-menu (each item carries a tiny live UI preview, not an
+// icon), Solutions and About dropdowns, Why NEXDAN, a quiet language link, a WhatsApp button
+// (only when company.whatsapp is set) and one primary action. Every dropdown is a <details>, so
+// it works without JS; site.js adds Escape (focus back to the summary), outside click, focus-out
+// and one-open-at-a-time. Below 1080px everything moves into the <details> menu panel.
+// Navigation never animates beyond a 140ms opacity/scale when a panel opens.
 import Logo from '../Logo.astro';
-import { site } from '../../i18n/site';
+import MiniUi from '../ui/MiniUi.astro';
+import { site, company } from '../../i18n/site';
+import { people } from '../../i18n/people';
 import { href, type RouteKey } from '../../i18n/routes';
 import { iconSvg } from '../icons';
 import { contactHref, pageInterest } from '../../lib/links';
-import type { Lang } from '../../i18n/types';
+import type { Lang, MenuItem, MenuGroup } from '../../i18n/types';
 
 interface Props { lang: Lang; current?: RouteKey; otherHref?: string }
 const { lang, current, otherHref } = Astro.props;
 const t = site[lang];
-const n = t.nav;
-const agentKeys: RouteKey[] = ['agents', ...n.agents.items.map((i) => i.key)];
-const agentsCurrent = current ? agentKeys.includes(current) : false;
-const flat = [n.claims, n.solutions, n.why, n.about] as { key: RouteKey; label: string }[];
+const m = t.menus;
 const other = t.langSwitch;
 const otherLink = otherHref ?? (other.lang === 'ar' ? '/' : '/en/');
-const cur = (k: RouteKey) => (current === k ? 'page' : undefined);
+const link = (i: MenuItem) => href(lang, i.key) + (i.hash ? '#' + i.hash : '');
+const cur = (i: MenuItem) => (current === i.key && !i.hash ? 'page' : undefined);
+const inGroup = (g: MenuGroup) => !!current && (g.key === current || g.overview.key === current || g.items.some((i) => i.key === current));
 // One primary action everywhere, same label; on a product page it arrives with that product
 // pre-selected in the form. The quiet secondary link is the zero-price offer (wide screens only;
 // hidden where it would repeat the page's own primary action).
-const ctaLink = contactHref(lang, current ? pageInterest[current] : undefined);
+const ctaLink = contactHref(lang, current ? (pageInterest as Record<string, any>)[current] : undefined);
 const showSecondary = !(current && ['claims', 'guideRejections', 'contact', 'thanks'].includes(current));
+const wa = company.whatsapp ? `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(company.whatsappMessage[lang])}` : '';
+const person = (key: RouteKey) => people.find((p) => p.route === key);
+const chev = iconSvg('chevron', 16, 'chev');
 ---
 
 <header class="site-header">
   <div class="wrap bar">
     <Logo href={href(lang, 'home')} variant="color" height={36} alt={lang === 'ar' ? 'نيكسدان، الصفحة الرئيسية' : 'NEXDAN home'} />
 
-    <nav class="nav-desktop" aria-label={n.label}>
+    <nav class="nav-desktop" aria-label={t.nav.label}>
       <ul>
-        <li><a href={href(lang, n.claims.key)} aria-current={cur(n.claims.key)}>{n.claims.label}</a></li>
         <li>
           <details class="drop" data-drop>
-            <summary class:list={[{ 'is-current': agentsCurrent }]}>{n.agents.label}<Fragment set:html={iconSvg('chevron', 16, 'chev')} /></summary>
-            <div class="drop-panel">
-              <ul>
-                {n.agents.items.map((i) => (
-                  <li>
-                    <a href={href(lang, i.key)} aria-current={cur(i.key)}>
-                      <strong>{i.label}</strong>
-                      <span>{i.text}</span>
-                    </a>
-                  </li>
+            <summary class:list={[{ 'is-current': inGroup(m.ai) }]}>{m.ai.label}<Fragment set:html={chev} /></summary>
+            <div class="drop-panel mega">
+              <ul class="mega-grid">
+                {m.ai.items.map((i) => (
+                  <li><a href={link(i)} aria-current={cur(i)} class="mega-item">
+                    {i.preview && <span class="pv"><MiniUi kind={i.preview} /></span>}
+                    <span class="mi-t"><strong>{i.label}</strong>{i.text && <span>{i.text}</span>}</span>
+                  </a></li>
                 ))}
               </ul>
-              <a class="drop-all" href={href(lang, 'agents')} aria-current={cur('agents')}>{n.agents.overview}<Fragment set:html={iconSvg('arrow', 16, 'arrow')} /></a>
+              <a class="drop-all" href={link(m.ai.overview)} aria-current={cur(m.ai.overview)}><span>{m.ai.overview.label}{m.ai.overview.text && <span class="da-sub">{m.ai.overview.text}</span>}</span><Fragment set:html={iconSvg('arrow', 16, 'arrow')} /></a>
             </div>
           </details>
         </li>
-        {flat.slice(1).map((i) => <li><a href={href(lang, i.key)} aria-current={cur(i.key)}>{i.label}</a></li>)}
+        <li>
+          <details class="drop" data-drop>
+            <summary class:list={[{ 'is-current': inGroup(m.solutions) }]}>{m.solutions.label}<Fragment set:html={chev} /></summary>
+            <div class="drop-panel mega sol">
+              <ul class="mega-grid three">
+                {m.solutions.items.map((i) => (
+                  <li><a href={link(i)} aria-current={cur(i)} class="mega-item col">
+                    {i.preview && <span class="pv"><MiniUi kind={i.preview} /></span>}
+                    <span class="mi-t"><strong>{i.label}</strong>{i.text && <span>{i.text}</span>}</span>
+                  </a></li>
+                ))}
+              </ul>
+              <a class="drop-all" href={link(m.solutions.overview)} aria-current={cur(m.solutions.overview)}><span>{m.solutions.overview.label}</span><Fragment set:html={iconSvg('arrow', 16, 'arrow')} /></a>
+            </div>
+          </details>
+        </li>
+        <li><a href={href(lang, m.why.key)} aria-current={current === m.why.key ? 'page' : undefined}>{m.why.label}</a></li>
+        <li>
+          <details class="drop" data-drop>
+            <summary class:list={[{ 'is-current': inGroup(m.about) }]}>{m.about.label}<Fragment set:html={chev} /></summary>
+            <div class="drop-panel list">
+              <ul>
+                {m.about.items.map((i) => {
+                  const p = person(i.key);
+                  return (
+                    <li><a href={link(i)} aria-current={cur(i)} class:list={['li-item', { person: p }]}>
+                      {p && <span class="av" lang={lang}>{p.initials?.[lang] ?? p.name[lang].slice(0, 1)}</span>}
+                      <span class="mi-t"><strong>{i.label}</strong>{i.text && <span>{i.text}</span>}{p?.title && !i.text && <span>{p.title[lang]}</span>}</span>
+                    </a></li>
+                  );
+                })}
+              </ul>
+              <a class="drop-all" href={link(m.about.overview)} aria-current={cur(m.about.overview)}><span>{m.about.overview.label}</span><Fragment set:html={iconSvg('arrow', 16, 'arrow')} /></a>
+            </div>
+          </details>
+        </li>
       </ul>
     </nav>
 
     <div class="actions">
       <a class="lang-link" href={otherLink} hreflang={other.hreflang} lang={other.lang} title={other.title}>{other.label}</a>
+      {wa && <a class="wa-btn" href={wa} target="_blank" rel="noopener" aria-label={t.companyLabels.whatsappButton} title={t.companyLabels.whatsappButton}><Fragment set:html={iconSvg('whatsapp', 20)} /></a>}
       {showSecondary && <a class="cta-second" href={contactHref(lang, 'claims-review')}>{t.cta.headerSecondary}</a>}
       <a class="btn btn-primary btn-sm cta-bar" href={ctaLink}>{t.cta.primary}</a>
 
       <details class="menu" data-menu>
         <summary class="menu-btn">
-          <span class="visually-hidden">{n.menu}</span>
+          <span class="visually-hidden">{t.nav.menu}</span>
           <Fragment set:html={iconSvg('menu', 22, 'i-open')} />
           <Fragment set:html={iconSvg('x', 22, 'i-close')} />
         </summary>
         <div class="menu-panel">
-          <nav aria-label={n.menu}>
+          <nav aria-label={t.nav.menu}>
             <ul class="menu-list">
-              <li><a href={href(lang, n.claims.key)} aria-current={cur(n.claims.key)}>{n.claims.label}</a></li>
+              {[m.ai, m.solutions].map((g) => (
+                <li>
+                  <a href={link(g.overview)} aria-current={cur(g.overview)}>{g.label}</a>
+                  <ul class="menu-sub">
+                    {g.items.map((i) => <li><a href={link(i)} aria-current={cur(i)}>{i.preview && <span class="pv-s"><MiniUi kind={i.preview} /></span>}<span>{i.label}</span></a></li>)}
+                  </ul>
+                </li>
+              ))}
+              <li><a href={href(lang, m.why.key)} aria-current={current === m.why.key ? 'page' : undefined}>{m.why.label}</a></li>
               <li>
-                <a href={href(lang, 'agents')} aria-current={cur('agents')}>{n.agents.label}</a>
+                <a href={link(m.about.items[0])} aria-current={cur(m.about.items[0])}>{m.about.label}</a>
                 <ul class="menu-sub">
-                  {n.agents.items.map((i) => <li><a href={href(lang, i.key)} aria-current={cur(i.key)}>{i.label}</a></li>)}
+                  {m.about.items.slice(1).map((i) => <li><a href={link(i)} aria-current={cur(i)}><span>{i.label}</span></a></li>)}
+                  <li><a href={link(m.about.overview)} aria-current={cur(m.about.overview)}><span>{m.about.overview.label}</span></a></li>
                 </ul>
               </li>
-              {flat.slice(1).map((i) => <li><a href={href(lang, i.key)} aria-current={cur(i.key)}>{i.label}</a></li>)}
             </ul>
           </nav>
           <a class="btn btn-primary btn-lg menu-cta" href={ctaLink}>{t.cta.primary}</a>
+          {wa && <a class="btn btn-secondary btn-lg menu-cta" href={wa} target="_blank" rel="noopener"><Fragment set:html={iconSvg('whatsapp', 20)} />{t.companyLabels.whatsappButton}</a>}
           {showSecondary && <a class="link menu-second" href={contactHref(lang, 'claims-review')}>{t.cta.headerSecondary}</a>}
         </div>
       </details>
@@ -123,11 +172,29 @@ const showSecondary = !(current && ['claims', 'guideRejections', 'contact', 'tha
   .drop-panel {
     position: absolute; inset-block-start: calc(100% + 8px); inset-inline-start: -8px; z-index: 5;
     inline-size: 340px; padding: 8px; background: #fff; border-radius: var(--r-md); box-shadow: var(--sh-pop);
+    transform-origin: top; animation: panel-in 140ms var(--ease-out);
   }
+  @keyframes panel-in { from { opacity: 0; scale: 0.98; } }
+  @media (prefers-reduced-motion: reduce) { .drop-panel { animation: none; } }
+  /* AI and Solutions mega panels: live UI fragments instead of icons */
+  .drop-panel.mega { inline-size: 600px; padding: 10px; border-radius: var(--r-lg); }
+  .drop-panel.sol { inline-size: 640px; }
+  .mega-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .mega-grid.three { grid-template-columns: repeat(3, 1fr); }
+  .mega-item { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px; border-radius: var(--r-md); text-decoration: none; }
+  .mega-item.col { grid-template-columns: 1fr; gap: 10px; align-items: start; }
+  .pv { display: grid; place-items: center; padding: 8px; border-radius: 10px; background: var(--limestone); }
+  .col .pv { padding: 10px 14px; }
+  .mi-t { display: grid; gap: 3px; }
+  .av { display: grid; place-items: center; inline-size: 32px; block-size: 32px; border-radius: 50%; background: var(--sand); color: var(--ink); font: 500 0.8125rem/1 var(--font-display); box-shadow: inset 0 0 0 1px var(--sand-2); flex: none; }
+  .li-item.person { display: flex !important; align-items: center; gap: 12px; }
+  .drop-panel.list li a.li-item:not(.person) { padding-inline-start: 12px; }
+  .da-sub { display: block; font-size: var(--fs-xs); color: var(--slate); font-weight: 400; }
   .drop-panel ul { list-style: none; }
   .drop-panel li a { display: grid; gap: 2px; padding: 10px 12px; border-radius: var(--r-sm); text-decoration: none; }
+  .drop-panel .mega-item { padding: 10px; }
   .drop-panel strong { font-size: var(--fs-sm); font-weight: 500; color: var(--ink); }
-  .drop-panel span { font-size: var(--fs-xs); color: var(--slate); line-height: 1.45; }
+  .mi-t > span { font-size: var(--fs-xs); color: var(--slate); line-height: 1.45; }
   .drop-panel li a[aria-current='page'] { background: var(--oasis-tint); }
   .drop-all {
     display: flex; align-items: center; justify-content: space-between; margin-block-start: 6px;
@@ -137,7 +204,13 @@ const showSecondary = !(current && ['claims', 'guideRejections', 'contact', 'tha
   .drop-all :global(.arrow:dir(rtl)) { scale: -1 1; }
   @media (hover: hover) and (pointer: fine) {
     .drop-panel li a:hover, .drop-all:hover { background: var(--limestone); }
+    .mega-item:hover .pv { background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
   }
+
+  /* WhatsApp: a quiet round button beside the language link (desktop; phones use the float) */
+  .wa-btn { display: none; place-items: center; inline-size: 40px; block-size: 40px; border-radius: 50%; color: #128c4a; box-shadow: inset 0 0 0 1px var(--line-2); }
+  @media (min-width: 1080px) { .wa-btn { display: grid; } }
+  @media (hover: hover) and (pointer: fine) { .wa-btn:hover { background: #e9f7ee; } }
 
   /* Actions */
   .actions { display: flex; align-items: center; gap: var(--s-3); }
@@ -192,7 +265,9 @@ const showSecondary = !(current && ['claims', 'guideRejections', 'contact', 'tha
   }
   .menu-list a[aria-current='page'] { color: var(--oasis); }
   .menu-sub { list-style: none; padding-block-end: var(--s-3); }
-  .menu-sub a { min-block-size: 44px; font-family: var(--font-body); font-size: 1rem; font-weight: 400; color: var(--slate); padding-inline-start: var(--s-4); }
+  .menu-sub a { min-block-size: 48px; gap: 12px; font-family: var(--font-body); font-size: 1rem; font-weight: 400; color: var(--slate); padding-inline-start: var(--s-2); }
+  .pv-s { inline-size: 56px; flex: none; padding: 4px; border-radius: 8px; background: var(--limestone); }
+  .menu-cta { display: inline-flex; gap: 10px; }
   .menu-cta { inline-size: 100%; }
 
   @media (min-width: 1080px) {

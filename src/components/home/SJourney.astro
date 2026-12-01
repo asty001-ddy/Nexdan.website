@@ -1,0 +1,92 @@
+---
+// "AI across the patient journey": a horizontal scroller of small UI cards (booking, visit note,
+// claim, follow-up), each a link to its page. A real sequence, so the steps are numbered and a
+// rail joins them. Scroll-snap; previous/next buttons (site.js [data-scroller]) follow the
+// reading direction; every card is a focusable link, so the keyboard moves through it too.
+import Shell from '../sections/Shell.astro';
+import { href } from '../../i18n/routes';
+import { iconSvg } from '../icons';
+import type { JourneySection, Lang } from '../../i18n/types';
+interface Props { s: JourneySection; lang: Lang; prevLabel?: string; nextLabel?: string }
+const { s, lang, prevLabel = lang === 'ar' ? 'السابق' : 'Previous', nextLabel = lang === 'ar' ? 'التالي' : 'Next' } = Astro.props;
+---
+<Shell id={s.id} tone="white">
+  <div class="jr" data-scroller>
+    <div class="jr-head">
+      <h2 id={`${s.id}-title`}>{s.heading}</h2>
+      {s.intro && <p class="lead">{s.intro}</p>}
+      <div class="jr-nav">
+        <button type="button" class="nb" data-prev aria-label={prevLabel}><Fragment set:html={iconSvg('arrow', 18, 'arrow back')} /></button>
+        <button type="button" class="nb" data-next aria-label={nextLabel}><Fragment set:html={iconSvg('arrow', 18, 'arrow')} /></button>
+      </div>
+    </div>
+    <ol class="track" data-track>
+      {s.steps.map((st, i) => (
+        <li class="step" style={`--i:${i}`}>
+          <a href={href(lang, st.to)} class="card" data-spot>
+            <span class="num" aria-hidden="true">{i + 1}</span>
+            <span class="ui" aria-hidden="true">
+              <span class="ui-top"><span class="ui-title" dir="auto">{st.ui.title}</span><span class="ui-st">{st.ui.status}</span></span>
+              {st.ui.lines.map((l) => <span class="ui-line" dir="auto">{l}</span>)}
+            </span>
+            <span class="c-title">{st.title}</span>
+            <span class="c-text">{st.text}</span>
+            <span class="c-go"><Fragment set:html={iconSvg('arrow', 16, 'arrow')} /></span>
+          </a>
+        </li>
+      ))}
+    </ol>
+    <p class="illus-tag jr-tag">{s.label}</p>
+  </div>
+</Shell>
+<style>
+  .jr { display: grid; gap: var(--s-6); }
+  .jr-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-3) var(--s-6); align-items: end; }
+  .jr-head h2 { max-inline-size: 18ch; }
+  .jr-head .lead { grid-column: 1; }
+  .jr-nav { grid-column: 2; grid-row: 1 / span 2; display: none; gap: 8px; }
+  :global(.has-js) > .jr-head > .jr-nav, .jr:global(.has-js) .jr-nav { display: flex; }
+  .nb { display: grid; place-items: center; inline-size: 44px; block-size: 44px; border: 0; border-radius: 50%; background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2); cursor: pointer; transition: background-color var(--t-ui) ease, opacity var(--t-ui) ease, transform var(--t-press) var(--ease-out); }
+  .nb:active { transform: scale(0.94); }
+  .nb:disabled { opacity: 0.35; cursor: default; }
+  .nb :global(.back) { scale: -1 1; }
+  .nb :global(.arrow:dir(rtl)) { scale: -1 1; }
+  .nb :global(.back:dir(rtl)) { scale: 1 1; }
+  @media (hover: hover) and (pointer: fine) { .nb:not(:disabled):hover { background: var(--limestone); } }
+
+  .track {
+    list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 1fr); gap: 16px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 2px; overscroll-behavior-x: contain;
+    padding: 4px 2px 18px; margin: -4px -2px 0; scrollbar-width: thin;
+    position: relative;
+  }
+  @media (min-width: 1100px) { .track { grid-auto-columns: calc((100% - 48px) / 4); } }
+  .step { scroll-snap-align: start; position: relative; }
+  /* the rail joining the steps */
+  .step:not(:last-child)::after { content: ''; position: absolute; inset-block-start: 34px; inset-inline-start: 56px; inset-inline-end: -16px; block-size: 1px; background: linear-gradient(90deg, var(--oasis), var(--teal)); opacity: 0.4; z-index: 0; }
+  .card {
+    position: relative; z-index: 1; display: grid; gap: 10px; block-size: 100%; padding: 18px; border-radius: var(--r-lg);
+    background: #fff; box-shadow: inset 0 0 0 1px var(--line); color: var(--fg); text-decoration: none;
+    transition: box-shadow var(--t-ui) ease, transform var(--t-press) var(--ease-out);
+    background-image: radial-gradient(280px circle at var(--mx, 50%) var(--my, 0%), rgb(42 157 143 / 0.07), transparent 60%);
+  }
+  .card:active { transform: scale(0.99); }
+  .num { display: grid; place-items: center; inline-size: 32px; block-size: 32px; border-radius: 50%; background: var(--ink); color: #fff; font: 500 var(--fs-sm)/1 var(--font-display); }
+  .ui { display: grid; gap: 6px; padding: 12px; border-radius: 12px; background: var(--limestone); box-shadow: inset 0 0 0 1px var(--line); }
+  .ui-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .ui-title { font-weight: 600; font-size: var(--fs-sm); }
+  .ui-st { padding: 2px 8px; border-radius: 999px; background: var(--oasis-tint); color: var(--oasis-deep); font-size: 0.72rem; font-weight: 600; white-space: nowrap; }
+  .ui-line { font-size: var(--fs-xs); color: var(--slate); }
+  .c-title { font-family: var(--font-display); font-size: var(--fs-h4); font-weight: 500; margin-block-start: 4px; }
+  .c-text { color: var(--fg-muted); font-size: var(--fs-sm); }
+  .c-text:lang(ar) { font-size: 1rem; }
+  .c-go { color: var(--fg-muted); margin-block-start: auto; transition: translate var(--t-ui) var(--ease-out), color var(--t-ui) ease; }
+  .c-go :global(.arrow:dir(rtl)) { scale: -1 1; }
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover { box-shadow: inset 0 0 0 1px var(--line-2), var(--sh-2); }
+    .card:hover .c-go { color: var(--fg); translate: 4px 0; }
+    .card:dir(rtl):hover .c-go { translate: -4px 0; }
+  }
+  .jr-tag { justify-self: start; }
+  @media (prefers-reduced-motion: reduce) { .card:active { transform: none; } }
+</style>

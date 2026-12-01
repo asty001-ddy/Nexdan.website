@@ -3,7 +3,7 @@
 // (enforced by `satisfies Bilingual<SiteCopy>`).
 //
 // Finova Solutions is deliberately absent here, footer included. It appears only in pages/about.ts.
-import type { Bilingual, Interest } from './types';
+import type { Bilingual, Interest, Company, CompanyLabels, MenuGroup } from './types';
 import type { RouteKey } from './routes';
 
 /**
@@ -26,6 +26,24 @@ export const terms = {
 export const contactEmail = 'info@nexdan.sa';
 /** Public origin, no trailing slash. Comes from `site` in astro.config.mjs (env SITE_URL, default https://nexdan.sa). */
 export const siteUrl: string = (import.meta.env.SITE ?? 'https://nexdan.sa').replace(/\/+$/, '');
+
+/**
+ * Local company details (BRIEF-v2). All empty until the owner sends them.
+ * Footer, contact page, Organization schema and the floating WhatsApp button render only the fields that are set.
+ */
+export const company: Company = {
+  legalNameAr: '', // TODO(owner): registered Arabic name
+  legalNameEn: '', // TODO(owner): registered English name
+  cr: '', // TODO(owner): Commercial Registration number
+  city: { ar: '', en: '' }, // TODO(owner): e.g. { ar: 'جدة', en: 'Jeddah' }
+  address: { ar: '', en: '' }, // TODO(owner)
+  phone: '', // TODO(owner): E.164, e.g. +9665XXXXXXXX
+  whatsapp: '', // TODO(owner): digits only for wa.me, e.g. 9665XXXXXXXX
+  whatsappMessage: {
+    ar: 'السلام عليكم، أود معرفة المزيد عن حلول نيكسدان.',
+    en: 'Hello, I would like to know more about NEXDAN’s solutions.',
+  },
+};
 
 export interface NavLink {
   key: RouteKey;
@@ -51,6 +69,14 @@ export interface SiteCopy {
     why: NavLink;
     about: NavLink;
   };
+  /** v2 nav: AI mega-menu, Solutions and About dropdowns. The old `nav` stays until the new Header ships. */
+  menus: {
+    ai: MenuGroup;
+    solutions: MenuGroup;
+    about: MenuGroup;
+    why: NavLink;
+  };
+  companyLabels: CompanyLabels;
   cta: {
     primary: string;
     claims: string;
@@ -153,6 +179,51 @@ export const site = {
       solutions: { key: 'solutions', label: 'حلول الأعمال' },
       why: { key: 'saudiAi', label: 'لماذا نيكسدان' },
       about: { key: 'about', label: 'من نحن' },
+    },
+    menus: {
+      ai: {
+        label: 'الذكاء الاصطناعي',
+        key: 'agents',
+        items: [
+          { key: 'claims', label: 'مراجعة المطالبات', text: 'فحص كل مطالبة وفق قواعد نفيس قبل رفعها', preview: 'claims-mini' },
+          { key: 'receptionist', label: 'موظف الاستقبال الذكي', text: 'يرد على المكالمات وواتساب ويحجز المواعيد', preview: 'receptionist-mini' },
+          { key: 'documentation', label: 'التوثيق الطبي', text: 'مسودة ملاحظة الزيارة يعتمدها الطبيب', preview: 'documentation-mini' },
+          { key: 'followUp', label: 'متابعة المرضى', text: 'تذكير بالمواعيد ومراجعة جودة المكالمات', preview: 'follow-up-mini' },
+        ],
+        overview: { key: 'agents', label: 'كل حلول الذكاء الاصطناعي', text: 'الذكاء الاصطناعي للرعاية الصحية', preview: 'hub-mini' },
+      },
+      solutions: {
+        label: 'الحلول',
+        key: 'solutions',
+        items: [
+          { key: 'software', label: 'البرمجيات والفوترة الإلكترونية', text: 'أنظمة مخصصة وERP وربط مع منصة فاتورة', preview: 'software-mini' },
+          { key: 'it', label: 'حلول تقنية المعلومات', text: 'السحابة وربط الأنظمة والأمن والدعم', preview: 'it-mini' },
+          { key: 'iot', label: 'إنترنت الأشياء', text: 'مراقبة الأجهزة وسلسلة التبريد والمرافق', preview: 'iot-mini' },
+        ],
+        overview: { key: 'solutions', label: 'كل الحلول', preview: 'hub-mini' },
+      },
+      about: {
+        label: 'من نحن',
+        key: 'about',
+        items: [
+          { key: 'about', label: 'عن نيكسدان', text: 'قصتنا ورسالتنا وشريكنا التقني' },
+          { key: 'about', hash: 'founders', label: 'المؤسسون', text: 'أطباء سعوديون وشريك تقني' },
+          { key: 'founderWisam', label: 'د. وسام' },
+          { key: 'founderAbdulRahman', label: 'د. عبدالرحمن' },
+          { key: 'founderAstafa', label: 'Astafa Ali' },
+        ],
+        overview: { key: 'trust', label: 'الأمان والامتثال' },
+      },
+      why: { key: 'saudiAi', label: 'لماذا نيكسدان' },
+    },
+    companyLabels: {
+      legalName: 'الاسم النظامي',
+      cr: 'السجل التجاري',
+      city: 'المدينة',
+      address: 'العنوان',
+      phone: 'الهاتف',
+      whatsapp: 'واتساب',
+      whatsappButton: 'تواصل معنا عبر واتساب',
     },
     cta: {
       primary: 'اطلب عرضاً تجريبياً',
@@ -317,6 +388,51 @@ export const site = {
       solutions: { key: 'solutions', label: 'Business solutions' },
       why: { key: 'saudiAi', label: 'Why NEXDAN' },
       about: { key: 'about', label: 'About' },
+    },
+    menus: {
+      ai: {
+        label: 'AI',
+        key: 'agents',
+        items: [
+          { key: 'claims', label: 'Claims review', text: 'Every claim checked against NPHIES rules before submission', preview: 'claims-mini' },
+          { key: 'receptionist', label: 'AI receptionist', text: 'Answers calls and WhatsApp, and books appointments', preview: 'receptionist-mini' },
+          { key: 'documentation', label: 'Clinical documentation', text: 'A draft visit note the doctor approves', preview: 'documentation-mini' },
+          { key: 'followUp', label: 'Patient follow-up', text: 'Appointment reminders and call quality review', preview: 'follow-up-mini' },
+        ],
+        overview: { key: 'agents', label: 'All AI solutions', text: 'AI for healthcare', preview: 'hub-mini' },
+      },
+      solutions: {
+        label: 'Solutions',
+        key: 'solutions',
+        items: [
+          { key: 'software', label: 'Software and e-invoicing', text: 'Custom systems, ERP and Fatoora integration', preview: 'software-mini' },
+          { key: 'it', label: 'IT solutions', text: 'Cloud, systems integration, security and support', preview: 'it-mini' },
+          { key: 'iot', label: 'IoT', text: 'Equipment, cold chain and facility monitoring', preview: 'iot-mini' },
+        ],
+        overview: { key: 'solutions', label: 'All solutions', preview: 'hub-mini' },
+      },
+      about: {
+        label: 'About',
+        key: 'about',
+        items: [
+          { key: 'about', label: 'About NEXDAN', text: 'Our story, mission and technical partner' },
+          { key: 'about', hash: 'founders', label: 'Founders', text: 'Saudi doctors and a technical partner' },
+          { key: 'founderWisam', label: 'Dr Wisam' },
+          { key: 'founderAbdulRahman', label: 'Dr Abdul Rahman' },
+          { key: 'founderAstafa', label: 'Astafa Ali' },
+        ],
+        overview: { key: 'trust', label: 'Security and compliance' },
+      },
+      why: { key: 'saudiAi', label: 'Why NEXDAN' },
+    },
+    companyLabels: {
+      legalName: 'Registered name',
+      cr: 'Commercial Registration',
+      city: 'City',
+      address: 'Address',
+      phone: 'Phone',
+      whatsapp: 'WhatsApp',
+      whatsappButton: 'Message us on WhatsApp',
     },
     cta: {
       primary: 'Request a demo',

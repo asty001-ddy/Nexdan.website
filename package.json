@@ -15,6 +15,7 @@
     "check:lock": "node scripts/lockfile-check.mjs",
     "check:seo": "node scripts/seo-check.mjs",
     "check:names": "node scripts/forbidden-names.mjs",
+    "test:names": "node scripts/forbidden-names.mjs --self-test",
     "check:deploy": "node scripts/deploy-check.mjs"
   },
   "dependencies": {

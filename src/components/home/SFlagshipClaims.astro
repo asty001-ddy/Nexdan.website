@@ -1,0 +1,107 @@
+---
+// Flagship 1: one product moment. A claim is scanned line by line (a light sweeps each row),
+// the flagged line opens with its NPHIES code and issue, then the fix lands and the claim's
+// status turns from "one finding" to "ready". Two lines of copy and a link beside it.
+// Plays once in view ([data-live]); reduced motion and no-JS show the fixed, ready state.
+import Shell from '../sections/Shell.astro';
+import { href } from '../../i18n/routes';
+import { iconSvg } from '../icons';
+import type { FlagshipClaimsSection, Lang } from '../../i18n/types';
+interface Props { s: FlagshipClaimsSection; lang: Lang }
+const { s, lang } = Astro.props;
+const m = s.moment;
+const n = m.lines.length;
+---
+<Shell id={s.id} tone="white">
+  <div class="fc">
+    <div class="fc-copy">
+      <h2 id={`${s.id}-title`}>{s.heading}</h2>
+      <p class="lead">{s.text}</p>
+      <a class="more link" href={href(lang, s.link.to)}>{s.link.label}<Fragment set:html={iconSvg('arrow', 16, 'arrow')} /></a>
+    </div>
+    <div class="fc-stage" data-parallax="0.05">
+      <div class="scan" data-live style={`--n:${n}`}>
+        <div class="sc-head">
+          <span class="illus-tag">{s.label}</span>
+          <span class="sc-id" dir="ltr" translate="no">{m.claimId}</span>
+          <span class="sc-payer">{m.payer}</span>
+          <span class="sc-status">
+            <span class="st st-before">{m.before}</span>
+            <span class="st st-after"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>{m.after}</span>
+          </span>
+        </div>
+        <ol class="sc-lines">
+          {m.lines.map((l, i) => (
+            <li class:list={['ln', l.state]} style={`--i:${i}`}>
+              <span class="ln-mark" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" /></svg></span>
+              <span class="ln-item">{l.item}</span>
+              <span class="ln-amt">{l.amount}</span>
+              {l.state === 'flag' && (
+                <span class="ln-issue">
+                  <span class="iss"><code dir="ltr" translate="no">{l.code}</code>{l.issue}</span>
+                  {l.fix && <span class="fix"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>{l.fix}</span>}
+                </span>
+              )}
+            </li>
+          ))}
+        </ol>
+        <span class="sweep" aria-hidden="true"></span>
+      </div>
+    </div>
+  </div>
+</Shell>
+<style>
+  .fc { display: grid; gap: var(--s-7); align-items: center; }
+  @media (min-width: 1000px) { .fc { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--s-9); } }
+  .fc-copy { display: grid; gap: var(--s-4); align-content: start; }
+  .fc-copy h2 { max-inline-size: 16ch; }
+  .fc-copy .lead { max-inline-size: 40ch; }
+  .more { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; min-block-size: 44px; justify-self: start; }
+  .more :global(.arrow:dir(rtl)) { scale: -1 1; }
+  .fc-stage { position: relative; padding: clamp(18px, 4vw, 44px); border-radius: var(--r-xl); background: var(--sand); translate: 0 var(--py, 0); }
+  .fc-stage::before { content: ''; position: absolute; inset: 10% 8% -6% 8%; z-index: -1; border-radius: inherit; background: var(--sand-2); opacity: 0.5; }
+
+  .scan { position: relative; overflow: hidden; border-radius: var(--r-lg); background: #fff; box-shadow: var(--sh-3); }
+  .sc-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 16px 18px; border-block-end: 1px solid var(--line); }
+  .sc-id { font-family: var(--font-display); font-weight: 500; letter-spacing: 0.01em; }
+  .sc-payer { font-size: var(--fs-xs); color: var(--slate); }
+  .sc-status { display: grid; margin-inline-start: auto; }
+  .st { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: var(--fs-xs); font-weight: 600; white-space: nowrap; transition: opacity 260ms ease; }
+  .st-before { background: #fdecea; color: var(--fail); opacity: 0; }
+  .st-after { background: var(--oasis-tint); color: var(--oasis-deep); }
+  .st svg, .fix svg, .ln-mark svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .sc-lines { list-style: none; display: grid; }
+  .ln { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 14px 18px; border-block-end: 1px solid var(--line); font-size: var(--fs-sm); }
+  .ln:last-child { border: 0; }
+  .ln-mark { display: grid; place-items: center; inline-size: 22px; block-size: 22px; border-radius: 50%; background: var(--oasis-tint); color: var(--oasis); }
+  .ln-amt { font-variant-numeric: tabular-nums; color: var(--slate); white-space: nowrap; }
+  .ln.flag { background: linear-gradient(90deg, #fff 0, #fff 100%); }
+  .ln-issue { grid-column: 2 / -1; display: grid; }
+  .iss, .fix { grid-area: 1 / 1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 8px; font-size: var(--fs-xs); font-weight: 500; transition: opacity 300ms ease, translate 360ms var(--ease-out); }
+  .iss { background: #fdecea; color: var(--fail); opacity: 0; }
+  .iss code { padding: 1px 6px; border-radius: 5px; background: var(--fail); color: #fff; font-weight: 600; }
+  .fix { background: var(--oasis-tint); color: var(--oasis-deep); }
+  .sweep { position: absolute; inset-inline: 0; inset-block-start: 0; block-size: 44px; pointer-events: none; opacity: 0;
+    background: linear-gradient(180deg, transparent, rgb(42 157 143 / 0.10) 45%, rgb(42 157 143 / 0.22) 50%, rgb(42 157 143 / 0.10) 55%, transparent); }
+
+  /* Sequence: rows tick in order as the light passes; the flagged row shows its issue, then
+     the fix replaces it and the header status turns ready. */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .scan:not(:global(.is-live)) .ln-mark { opacity: 0; scale: 0.5; }
+    .scan:not(:global(.is-live)) .st-after { opacity: 0; }
+    .scan:not(:global(.is-live)) .fix { opacity: 0; }
+    .scan:global(.is-live) .sweep { animation: sc-sweep calc(var(--n) * 520ms + 200ms) linear 200ms both; }
+    .scan:global(.is-live) .ln-mark { animation: sc-pop 280ms var(--ease-out) both; animation-delay: calc(300ms + var(--i) * 520ms); }
+    .scan:global(.is-live) .ln.flag .ln-mark { background: #fdecea; color: var(--fail); animation-name: sc-pop, sc-flag-mark; animation-duration: 280ms, 400ms; animation-delay: calc(300ms + var(--i) * 520ms), calc(var(--n) * 520ms + 1500ms); animation-fill-mode: both, forwards; }
+    .scan:global(.is-live) .iss { animation: sc-show 2000ms var(--ease-out) both; animation-delay: calc(380ms + var(--i) * 520ms); }
+    .scan:global(.is-live) .fix { animation: sc-in 360ms var(--ease-out) both; animation-delay: calc(var(--n) * 520ms + 1500ms); }
+    .scan:global(.is-live) .st-before { animation: sc-show calc(var(--n) * 520ms + 1300ms) ease both; animation-delay: 300ms; }
+    .scan:global(.is-live) .st-after { animation: sc-in 320ms var(--ease-out) both; animation-delay: calc(var(--n) * 520ms + 1600ms); }
+  }
+  @keyframes sc-sweep { from { opacity: 1; translate: 0 56px; } 95% { opacity: 1; } to { opacity: 0; translate: 0 calc(var(--n) * 50px + 56px); } }
+  @keyframes sc-pop { from { opacity: 0; scale: 0.5; } to { opacity: 1; scale: 1; } }
+  @keyframes sc-flag-mark { to { background: var(--oasis-tint); color: var(--oasis); } }
+  /* visible, then hand over to the fix */
+  @keyframes sc-show { 0% { opacity: 0; translate: 0 4px; } 12%, 85% { opacity: 1; translate: 0 0; } 100% { opacity: 0; } }
+  @keyframes sc-in { from { opacity: 0; translate: 0 4px; } to { opacity: 1; translate: 0 0; } }
+</style>

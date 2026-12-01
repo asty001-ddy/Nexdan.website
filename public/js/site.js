@@ -440,4 +440,164 @@
     }
   }
 
+
+  /* ---------------- 8. v2 motion ---------------- */
+  // All of it is decoration on top of finished HTML: without JS or with reduced motion the
+  // page shows the final states. Transforms and opacity only; nothing runs off screen.
+  var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // 8a. Hero map: chips appear and resolve in turn while the map is on screen, then keep
+  // cycling (one chip re-runs every few seconds), and the chip's city lights up. Paused when
+  // off screen or when the tab is hidden.
+  document.querySelectorAll('[data-hero-map]').forEach(function (map) {
+    if (!canLive) return;
+    var chips = Array.prototype.slice.call(map.querySelectorAll('.chip'));
+    if (!chips.length) return;
+    var timer = 0, step = 0, visible = false, started = false;
+    function city(c, on) {
+      var g = map.querySelector('[data-city="' + c.getAttribute('data-chip') + '"]');
+      if (g) g.classList.toggle('hot', on);
+    }
+    function activate(c) {
+      chips.forEach(function (o) { o.classList.toggle('active', o === c); city(o, o === c); });
+    }
+    function tick() {
+      if (!visible || document.hidden) return;
+      var first = step < chips.length;
+      var c = chips[step % chips.length];
+      if (first) c.classList.add('in'); else c.classList.remove('done');
+      activate(c);
+      timer = setTimeout(function () {
+        c.classList.add('done');
+        step++;
+        timer = setTimeout(tick, first ? 650 : 2400);
+      }, 1500);
+    }
+    function play() { if (!timer) timer = setTimeout(tick, started ? 300 : 1300); started = true; }
+    function stop() { clearTimeout(timer); timer = 0; }
+    new IntersectionObserver(function (en) {
+      visible = en[0].isIntersecting;
+      map.classList.toggle('is-paused', !visible);
+      if (visible) play(); else stop();
+    }, { threshold: 0.15 }).observe(map);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else if (visible) play(); });
+  });
+
+  // 8b. Soft parallax: [data-parallax] gets --py (px) from its position in the viewport.
+  // Only while on screen, one rAF per scroll frame, transforms only (no layout).
+  (function () {
+    if (reduce) return;
+    var els = Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
+    if (!els.length) return;
+    var on = new Set(), raf = 0;
+    function frame() {
+      raf = 0;
+      var vh = innerHeight;
+      on.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        var k = parseFloat(el.getAttribute('data-parallax')) || 0.1;
+        var p = (r.top + r.height / 2 - vh / 2) * -k;
+        el.style.setProperty('--py', Math.max(-60, Math.min(60, p)).toFixed(1) + 'px');
+      });
+    }
+    var po = new IntersectionObserver(function (en) {
+      en.forEach(function (e) { if (e.isIntersecting) on.add(e.target); else on.delete(e.target); });
+      if (!raf) raf = requestAnimationFrame(frame);
+    });
+    els.forEach(function (el) { po.observe(el); });
+    addEventListener('scroll', function () { if (!raf && on.size) raf = requestAnimationFrame(frame); }, { passive: true });
+  })();
+
+  // 8c. Spotlight and tilt on clickable cards ([data-spot]), fine pointers only: a soft light
+  // follows the pointer (--mx/--my) and the card tilts by at most 3 degrees.
+  if (fine && !reduce) {
+    document.querySelectorAll('[data-spot]').forEach(function (card) {
+      var raf = 0, ev = null;
+      function paint() {
+        raf = 0;
+        var r = card.getBoundingClientRect();
+        var x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+        card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+        card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+        if (card.hasAttribute('data-tilt')) {
+          card.style.setProperty('--rx', ((0.5 - y) * 4).toFixed(2) + 'deg');
+          card.style.setProperty('--ry', ((x - 0.5) * 6).toFixed(2) + 'deg');
+        }
+      }
+      card.addEventListener('pointermove', function (e) { ev = e; if (!raf) raf = requestAnimationFrame(paint); });
+      card.addEventListener('pointerleave', function () {
+        card.style.removeProperty('--rx'); card.style.removeProperty('--ry');
+      });
+    });
+  }
+
+  // 8d. Horizontal scrollers ([data-scroller]): previous/next buttons move by one card, are
+  // disabled at the ends, and follow the reading direction (RTL scrolls the other way).
+  document.querySelectorAll('[data-scroller]').forEach(function (box) {
+    var track = box.querySelector('[data-track]');
+    var prev = box.querySelector('[data-prev]'), next = box.querySelector('[data-next]');
+    if (!track) return;
+    var rtl = getComputedStyle(track).direction === 'rtl';
+    function stepSize() { var c = track.firstElementChild; return c ? c.getBoundingClientRect().width + 16 : 320; }
+    function state() {
+      var max = track.scrollWidth - track.clientWidth, x = Math.abs(track.scrollLeft);
+      if (prev) prev.disabled = x <= 2;
+      if (next) next.disabled = x >= max - 2;
+      box.classList.toggle('at-start', x <= 2);
+      box.classList.toggle('at-end', x >= max - 2);
+    }
+    function go(dir) { track.scrollBy({ left: dir * stepSize() * (rtl ? -1 : 1), behavior: reduce ? 'auto' : 'smooth' }); }
+    if (prev) prev.addEventListener('click', function () { go(-1); });
+    if (next) next.addEventListener('click', function () { go(1); });
+    track.addEventListener('scroll', function () { requestAnimationFrame(state); }, { passive: true });
+    addEventListener('resize', state);
+    box.classList.add('has-js');
+    state();
+  });
+
+  // 8e. Testimonial carousel ([data-carousel]): ARIA tabs; every quote stays in the DOM in one
+  // grid cell (height never jumps), the active one fades in. Arrow keys follow the direction.
+  document.querySelectorAll('[data-carousel]').forEach(function (box) {
+    var tabs = Array.prototype.slice.call(box.querySelectorAll('[role="tab"]'));
+    var panels = Array.prototype.slice.call(box.querySelectorAll('[role="tabpanel"]'));
+    if (!tabs.length) return;
+    var rtl = getComputedStyle(box).direction === 'rtl';
+    function show(i, focus) {
+      tabs.forEach(function (t, j) {
+        var on = i === j;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        panels[j].hidden = false;
+        panels[j].classList.toggle('is-on', on);
+        panels[j].setAttribute('aria-hidden', on ? 'false' : 'true');
+        panels[j].inert = !on;
+      });
+      if (focus) tabs[i].focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { show(i); });
+      t.addEventListener('keydown', function (e) {
+        var d = { ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1, Home: -99, End: 99 }[e.key];
+        if (d === undefined) return;
+        e.preventDefault();
+        var n = d === -99 ? 0 : d === 99 ? tabs.length - 1 : (i + d + tabs.length) % tabs.length;
+        show(n, true);
+      });
+    });
+    box.classList.add('has-js');
+    show(0);
+  });
+
+  // 8f. WhatsApp float: hide while a form or the closing CTA is on screen, so it never covers them.
+  (function () {
+    var fab = document.querySelector('[data-wa-float]');
+    if (!fab || !('IntersectionObserver' in window)) return;
+    var seen = new Set();
+    var o = new IntersectionObserver(function (en) {
+      en.forEach(function (e) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
+      fab.classList.toggle('is-tucked', seen.size > 0);
+    });
+    document.querySelectorAll('form, .cta-anchor, .site-footer').forEach(function (el) { o.observe(el); });
+  })();
+
 })();

@@ -1,0 +1,199 @@
+---
+// Home hero centrepiece: the Kingdom as a living network (illustrative, one small caption).
+// Layers, back to front: a soft sand plate, the land (dot matrix + coast), arcs that draw between
+// cities in sequence with a light travelling along each, pulsing city marks, and floating UI chips
+// that appear and resolve in turn (claim caught then fixed, booking confirmed, note drafted, sensor
+// reading in range). site.js ([data-hero-map]) runs the chip sequence while the map is on screen
+// and drives a soft parallax (--py). Reduced motion and no-JS show the finished, resolved state.
+// Geography never mirrors in RTL: positions are physical (SVG viewBox and left/top percentages).
+import { SA_VIEWBOX, SA_PATH, CITIES } from '../sa-map';
+import type { Lang, MapChip } from '../../i18n/types';
+
+export interface HeroMapData {
+  /** accessible description of the whole visual */
+  label: string;
+  /** one small caption, e.g. "Illustrative: our vision of a connected healthcare network" */
+  caption: string;
+  /** labelled cities (others show as quiet dots) */
+  cities: { id: string; name: string }[];
+  /** up to four chips; each appears with a short "working" bar, then resolves into its status */
+  chips: (MapChip & { resolved?: string })[];
+}
+interface Props { lang: Lang; data: HeroMapData }
+const { lang, data } = Astro.props;
+
+const [, , VW, VH] = SA_VIEWBOX.split(' ').map(Number);
+// Arcs, drawn in this order (a network across the Kingdom; illustrative, no base city implied).
+const ARCS: [string, string][] = [
+  ['riyadh', 'jeddah'], ['jeddah', 'madinah'], ['riyadh', 'dammam'], ['jeddah', 'abha'],
+  ['riyadh', 'qassim'], ['madinah', 'tabuk'], ['abha', 'jazan'], ['dammam', 'ahsa'], ['qassim', 'hail'], ['tabuk', 'neom'],
+];
+const arc = (a: string, b: string) => {
+  const [x1, y1] = CITIES[a], [x2, y2] = CITIES[b];
+  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1;
+  const len = Math.hypot(dx, dy);
+  // bow every arc "upwards" (towards the north) by a share of its length
+  const nx = -dy / len, ny = dx / len;
+  const s = ny > 0 ? -1 : 1;
+  const k = len * 0.22 * s;
+  return `M${x1} ${y1}Q${(mx + nx * k).toFixed(1)} ${(my + ny * k).toFixed(1)} ${x2} ${y2}`;
+};
+const arcs = ARCS.filter(([a, b]) => CITIES[a] && CITIES[b]).map(([a, b], i) => ({ d: arc(a, b), i }));
+const named = new Map(data.cities.map((c) => [c.id, c.name]));
+// label side per city ([dx, dy, anchor]); Jeddah and Makkah sit close, so they split sides
+const place: Record<string, [number, number, 'start' | 'end']> = {
+  jeddah: [-14, 5, 'end'], makkah: [12, 20, 'start'], madinah: [-13, 5, 'end'], riyadh: [14, 6, 'start'],
+  dammam: [13, -8, 'start'], tabuk: [12, -9, 'start'], hail: [12, -7, 'start'], qassim: [12, 6, 'start'],
+  abha: [-13, 5, 'end'], jazan: [12, 8, 'start'], neom: [10, -9, 'start'], alula: [12, 5, 'start'], ahsa: [12, 14, 'start'],
+};
+// chip boxes, as % of the figure [left, top], placed beside each chip's city; fallback slots by order
+const NEAR: Record<string, [number, number]> = {
+  riyadh: [57, 33], jeddah: [-3, 63], dammam: [64, 10], madinah: [-5, 27], abha: [38, 79], tabuk: [6, 8], qassim: [40, 14],
+};
+const SLOTS: [number, number][] = [[57, 33], [-3, 63], [64, 10], [-5, 27], [38, 79]];
+const uid = 'hm';
+---
+<figure class="hmap" data-hero-map data-live>
+  <p class="visually-hidden">{data.label}</p>
+  <div class="plate" aria-hidden="true"></div>
+  <div class="map-layer" aria-hidden="true">
+    <svg viewBox={SA_VIEWBOX} focusable="false">
+      <defs>
+        <pattern id={`${uid}-dots`} width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.05" /></pattern>
+        <clipPath id={`${uid}-clip`}><path d={SA_PATH} /></clipPath>
+        <linearGradient id={`${uid}-arc`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1e6b5c" /><stop offset="1" stop-color="#2a9d8f" /></linearGradient>
+      </defs>
+      <path class="land" d={SA_PATH} />
+      <rect class="dots" width={VW} height={VH} fill={`url(#${uid}-dots)`} clip-path={`url(#${uid}-clip)`} />
+      <path class="coast" d={SA_PATH} />
+      <g class="arcs" stroke={`url(#${uid}-arc)`}>
+        {arcs.map((a) => <path class="arc" d={a.d} pathLength="1" style={`--i:${a.i}`} />)}
+      </g>
+      <g class="sparks">
+        {arcs.map((a) => <path class="spark" d={a.d} pathLength="1" style={`--i:${a.i}`} />)}
+      </g>
+      <g class="cities">
+        {Object.entries(CITIES).map(([id, [x, y]], i) => {
+          const name = named.get(id);
+          const [dx, dy, anchor] = place[id] ?? [12, 5, 'start'];
+          return (
+            <g class:list={['city', { named: name }]} data-city={id} style={`--i:${i}`}>
+              <circle class="ring" cx={x} cy={y} r={name ? 7 : 5} />
+              <circle class="core" cx={x} cy={y} r={name ? 5 : 3.2} />
+              {name && <text x={x + dx} y={y + dy} text-anchor={anchor} lang={lang} direction="ltr">{name}</text>}
+            </g>
+          );
+        })}
+      </g>
+    </svg>
+  </div>
+  <div class="chips" aria-hidden="true">
+    {data.chips.slice(0, 5).map((c, i) => {
+      const [x, y] = NEAR[c.city] ?? SLOTS[i];
+      return (
+      <div class:list={['chip', `k-${c.kind}`, `t-${c.tone}`]} data-chip={c.city} style={`left:${x}%;top:${y}%;--i:${i}`}>
+        <span class="c-title"><span class="c-dot"></span>{c.title}</span>
+        <span class="c-detail">{c.detail}</span>
+        <span class="c-states">
+          <span class="c-s s1"><span class="bar"></span></span>
+          <span class="c-s s2"><span class="pill" dir="auto">{c.tone === 'ok' && <svg class="tick" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 8.5l3 3 6-7" /></svg>}{c.status}</span>{c.resolved && <span class="resolved"><svg class="tick" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 8.5l3 3 6-7" /></svg>{c.resolved}</span>}</span>
+        </span>
+      </div>
+      );
+    })}
+  </div>
+  <figcaption class="hm-cap">{data.caption}</figcaption>
+</figure>
+
+<style>
+  .hmap { position: relative; margin: 0; inline-size: 100%; aspect-ratio: 600 / 520; --py: 0px; }
+  .plate {
+    position: absolute; inset: 4% 2% 10% 6%; border-radius: 40px;
+    background: radial-gradient(120% 90% at 30% 20%, #fbf7f0 0%, var(--sand) 55%, #f1e8d9 100%);
+    box-shadow: inset 0 0 0 1px rgb(201 180 143 / 0.35);
+    translate: 0 calc(var(--py) * 0.3);
+  }
+  .map-layer { position: absolute; inset: 0 0 8% 0; translate: 0 calc(var(--py) * 0.6); }
+  svg { display: block; inline-size: 100%; block-size: 100%; overflow: visible; }
+  .land { fill: #efe3cc; }
+  .dots circle { fill: var(--ink); opacity: 0.1; }
+  .coast { fill: none; stroke: #c4ab80; stroke-width: 1.1; stroke-linejoin: round; }
+  .arc { fill: none; stroke-width: 1.6; stroke-linecap: round; opacity: 0.75; }
+  .arcs { fill: none; }
+  .spark { fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 0.06 1; stroke-dashoffset: 1.06; opacity: 0; filter: drop-shadow(0 0 2px rgb(42 157 143 / 0.9)); }
+  .core { fill: var(--ink); }
+  .named .core { fill: var(--gold); stroke: var(--ink); stroke-width: 2; }
+  .ring { fill: none; stroke: var(--oasis); stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
+  text {
+    fill: var(--ink); font-family: var(--font-display); font-size: 16px; font-weight: 500;
+    stroke: #efe3cc; stroke-width: 5px; stroke-linejoin: round; paint-order: stroke;
+  }
+  .city.hot .core { fill: var(--oasis); }
+
+  /* Chips: small glass-white panels with layered shadow; physical positions over the map */
+  .chips { position: absolute; inset: 0; translate: 0 calc(var(--py) * 1.1); pointer-events: none; }
+  .chip {
+    position: absolute; display: grid; gap: 6px; inline-size: max-content; max-inline-size: 15.5rem;
+    padding: 10px 14px 11px; border-radius: 14px;
+    background: rgb(255 255 255 / 0.9); color: var(--ink);
+    box-shadow: 0 0 0 1px rgb(12 27 51 / 0.06), 0 2px 4px rgb(12 27 51 / 0.05), 0 12px 32px -8px rgb(12 27 51 / 0.22);
+    -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2);
+    transition: opacity 320ms var(--ease-out), translate 420ms var(--ease-out), scale 420ms var(--ease-out), box-shadow 300ms ease;
+  }
+  .c-title { display: flex; align-items: center; gap: 8px; font-size: 0.72rem; color: var(--slate); font-weight: 500; }
+  .c-dot { inline-size: 7px; block-size: 7px; border-radius: 50%; background: var(--oasis); flex: none; transition: background-color 300ms ease; }
+  .t-warn .c-dot { background: var(--warn); }
+  .k-claim.t-warn .c-dot { background: var(--fail); }
+  .c-detail { font-size: 0.875rem; font-weight: 500; line-height: 1.35; }
+  .c-states { display: grid; min-block-size: 22px; align-items: center; }
+  .c-s { grid-area: 1 / 1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; transition: opacity 240ms ease, translate 360ms var(--ease-out); }
+  .bar { position: relative; inline-size: 100%; block-size: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+  .bar::after { content: ''; position: absolute; inset: 0; inline-size: 40%; border-radius: inherit; background: linear-gradient(90deg, transparent, #2a9d8f, transparent); }
+  .pill { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; background: var(--oasis-tint); color: var(--oasis-deep); }
+  .t-warn .pill { background: var(--warn-tint); color: var(--warn); }
+  .k-claim.t-warn .pill { background: #fdecea; color: var(--fail); }
+  .t-info .pill { background: var(--limestone); color: var(--ink); }
+  .resolved { display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 600; color: var(--oasis-deep); }
+  .tick { flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  /* final state (no JS, reduced motion): status shown, bar hidden */
+  .s1 { opacity: 0; }
+  .hm-cap { position: absolute; inset-block-end: 0; inset-inline: 0; text-align: center; font-size: var(--fs-xs); color: var(--slate); }
+  .hm-cap::before { content: ''; display: inline-block; inline-size: 6px; block-size: 6px; border-radius: 50%; background: var(--gold); margin-inline-end: 8px; vertical-align: middle; }
+
+  @media (max-width: 640px) {
+    .hmap { aspect-ratio: 600 / 560; }
+    .chip { max-inline-size: 11.5rem; padding: 8px 10px 9px; border-radius: 12px; }
+    .c-title { font-size: 0.6875rem; }
+    .c-detail { font-size: 0.78rem; }
+    text { font-size: 19px; }
+  }
+
+  /* ---- Motion (only where site.js runs it and motion is welcome) ---- */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .hmap:not(.is-live) .arc { stroke-dasharray: 1; stroke-dashoffset: 1; }
+    .hmap:not(.is-live) .chip { opacity: 0; translate: 0 10px; scale: 0.96; }
+    /* chips start hidden; site.js adds .in (appear, working bar) then .done (status) */
+    .hmap.is-live .chip:not(.in) { opacity: 0; translate: 0 10px; scale: 0.96; }
+    .hmap.is-live .chip:not(.done) .s1 { opacity: 1; }
+    .hmap.is-live .chip:not(.done) .s2 { opacity: 0; translate: 0 5px; }
+    .hmap.is-live .chip:not(.done) .bar::after { animation: hm-work 900ms linear infinite; }
+    .hmap.is-live .chip:not(.done) .c-dot { background: var(--slate-2, #9aa3b5); }
+    .hmap.is-live .chip.active { box-shadow: 0 0 0 1px rgb(30 107 92 / 0.35), 0 2px 4px rgb(12 27 51 / 0.05), 0 18px 40px -10px rgb(12 27 51 / 0.3); }
+    .hmap.is-live .chip .resolved { opacity: 0; transition: opacity 260ms ease 700ms; }
+    .hmap.is-live .chip.done .resolved { opacity: 1; }
+  }
+  .hmap:global(.is-live) .arc { stroke-dasharray: 1; animation: hm-draw 900ms var(--ease-out) both; animation-delay: calc(250ms + var(--i) * 260ms); }
+  .hmap:global(.is-live) .spark { animation: hm-spark 3.6s linear infinite; animation-delay: calc(1400ms + var(--i) * 700ms); }
+  .hmap:global(.is-live) .ring { animation: hm-ping 3.2s var(--ease-out) infinite; animation-delay: calc(var(--i) * 410ms); }
+  .hmap:global(.is-paused) :is(.spark, .ring) { animation-play-state: paused; }
+  @keyframes hm-work { from { translate: -100% 0; } to { translate: 250% 0; } }
+  @keyframes hm-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes hm-spark { 0% { stroke-dashoffset: 1.06; opacity: 0; } 8% { opacity: 1; } 55% { opacity: 1; } 70%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @keyframes hm-ping { 0% { opacity: 0.55; scale: 1; } 70%, 100% { opacity: 0; scale: 2.8; } }
+  @media (prefers-reduced-motion: reduce) {
+    .plate, .map-layer, .chips { translate: none; }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .chip { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  }
+</style>

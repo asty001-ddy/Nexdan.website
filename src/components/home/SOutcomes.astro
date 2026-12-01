@@ -1,0 +1,119 @@
+---
+// Outcome strip: three business outcomes, each shown by a purpose-built UI fragment (no icons):
+// a claim ticker (revenue), a note filling in (time), a calendar filling up (experience).
+// The fragments play once in view ([data-live]); reduced motion and no-JS show them finished.
+// A sourced figure sits under an outcome only when the copy provides one (Stat shows the source).
+import Shell from '../sections/Shell.astro';
+import Stat from '../ui/Stat.astro';
+import type { OutcomesSection, Lang } from '../../i18n/types';
+interface Props { s: OutcomesSection; lang: Lang }
+const { s, lang } = Astro.props;
+---
+<Shell id={s.id} tone="white" pad="tight">
+  <h2 id={`${s.id}-title`} class="o-h">{s.heading}</h2>
+  <ol class="outcomes">
+    {s.items.map((it, n) => (
+      <li class:list={['oc', `oc-${it.id}`]}>
+        <div class="frag" data-live style={`--n:${n}`}>
+          <span class="illus-tag">{s.label}</span>
+          {it.visual.type === 'claim-ticker' && (
+            <ul class="ticker">
+              {it.visual.rows.map((r, i) => (
+                <li class:list={['tk', r.state]} style={`--i:${i}`}>
+                  <code dir="ltr" translate="no">{r.code}</code><span>{r.text}</span>
+                  <span class="mark" aria-hidden="true">{r.state === 'clear'
+                    ? <svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" /></svg>
+                    : <svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 4v5M8 11.5v.5" /></svg>}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {it.visual.type === 'mini-note' && (
+            <dl class="note">
+              {it.visual.fields.map((f, i) => (
+                <div class:list={['nf', { miss: f.missing }]} style={`--i:${i}`}>
+                  <dt>{f.label}</dt><dd><span class="type">{f.value}</span></dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          {it.visual.type === 'calendar-fill' && (
+            <div class="cal">
+              <p class="day">{it.visual.day}</p>
+              <ul>
+                {it.visual.slots.map((sl, i) => (
+                  <li class:list={['slot', { on: sl.filled }]} style={`--i:${i}`}>
+                    <span class="t" dir="ltr">{sl.time}</span>
+                    <span class="b">{sl.label}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+        <h3>{it.title}</h3>
+        <p class="t-text">{it.text}</p>
+        {it.stat && <div class="o-stat"><Stat lang={lang} value={it.stat.value} label={it.stat.label} source={it.stat.source} prefix={it.stat.prefix} /></div>}
+      </li>
+    ))}
+  </ol>
+</Shell>
+<style>
+  .o-h { font-size: var(--fs-h2); max-inline-size: 20ch; margin-block-end: var(--s-7); }
+  .outcomes { list-style: none; display: grid; gap: var(--s-7) var(--s-6); }
+  @media (min-width: 900px) { .outcomes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .oc { display: grid; gap: var(--s-3); align-content: start; }
+  .oc h3 { font-size: var(--fs-h3); margin-block-start: var(--s-3); }
+  .t-text { color: var(--fg-muted); max-inline-size: 36ch; }
+  .frag {
+    position: relative; display: grid; gap: 12px; align-content: start; min-block-size: 214px;
+    padding: 18px; border-radius: var(--r-lg); background: var(--limestone);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .frag .illus-tag { justify-self: start; }
+  /* claim ticker */
+  .ticker { list-style: none; display: grid; gap: 8px; }
+  .tk { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 10px; background: #fff; box-shadow: var(--sh-1); font-size: var(--fs-sm); }
+  .tk code { font-size: 0.75rem; font-weight: 600; padding: 2px 7px; border-radius: 6px; background: #fdecea; color: var(--fail); }
+  .tk.clear code { background: var(--oasis-tint); color: var(--oasis-deep); }
+  .tk .mark svg { display: block; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke: var(--fail); }
+  .tk.clear .mark svg { stroke: var(--oasis); }
+  .tk > span:nth-child(2) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* mini note */
+  .note { display: grid; gap: 8px; margin: 0; padding: 14px; border-radius: 10px; background: #fff; box-shadow: var(--sh-1); }
+  .nf { display: grid; gap: 2px; padding-block-end: 8px; border-block-end: 1px solid var(--line); }
+  .nf:last-child { border: 0; padding: 0; }
+  dt { font-size: var(--fs-xs); color: var(--slate); }
+  dd { margin: 0; font-size: var(--fs-sm); font-weight: 500; }
+  .nf.miss dd { color: var(--warn); }
+  .nf.miss .type { padding: 1px 8px; border-radius: 6px; background: var(--warn-tint); }
+  /* calendar */
+  .cal { display: grid; gap: 8px; padding: 14px; border-radius: 10px; background: #fff; box-shadow: var(--sh-1); }
+  .day { font-size: var(--fs-xs); font-weight: 600; color: var(--slate); }
+  .cal ul { list-style: none; display: grid; gap: 6px; }
+  .slot { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px; align-items: center; font-size: var(--fs-sm); }
+  .slot .t { color: var(--slate); font-variant-numeric: tabular-nums; }
+  .slot .b { min-block-size: 26px; display: flex; align-items: center; padding-inline: 10px; border-radius: 7px; background: repeating-linear-gradient(135deg, var(--limestone) 0 6px, #fff 6px 12px); box-shadow: inset 0 0 0 1px var(--line); font-size: var(--fs-xs); font-weight: 500; }
+  .slot.on .b { background: var(--oasis-tint); color: var(--oasis-deep); box-shadow: inset 3px 0 0 var(--oasis); }
+  .slot.on .b:dir(rtl) { box-shadow: inset -3px 0 0 var(--oasis); }
+  .o-stat { margin-block-start: var(--s-3); padding-block-start: var(--s-4); border-block-start: 1px solid var(--rule); }
+  .o-stat :global(.value) { font-size: clamp(2rem, 1.6rem + 1.4vw, 2.75rem); }
+
+  /* Play once in view, staggered inside each fragment (start frames only where it will play) */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .frag:not(:global(.is-live)) :is(.tk, .nf, .slot.on .b) { opacity: 0; }
+    .frag:not(:global(.is-live)) .tk { translate: 0 8px; }
+    .frag:not(:global(.is-live)) .slot.on .b { scale: 0.6 1; }
+    .frag:global(.is-live) .tk { animation: oc-in 420ms var(--ease-out) both; animation-delay: calc(var(--n) * 120ms + var(--i) * 260ms); }
+    .frag:global(.is-live) .nf { animation: oc-in 380ms var(--ease-out) both; animation-delay: calc(var(--n) * 120ms + var(--i) * 300ms); }
+    .frag:global(.is-live) .nf .type { animation: oc-type 700ms steps(14, end) both; animation-delay: calc(var(--n) * 120ms + var(--i) * 300ms + 120ms); }
+    .frag:global(.is-live) .nf .type:dir(rtl) { animation-name: oc-type-rtl; }
+    .frag:global(.is-live) .slot.on .b { transform-origin: left; animation: oc-fill 460ms var(--ease-out) both; animation-delay: calc(var(--n) * 120ms + var(--i) * 280ms); }
+    .frag:global(.is-live) .slot.on .b:dir(rtl) { transform-origin: right; }
+  }
+  @keyframes oc-in { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+  @keyframes oc-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes oc-fill { from { opacity: 0; scale: 0.6 1; } to { opacity: 1; scale: 1 1; } }
+  .nf .type { display: inline-block; }
+  @keyframes oc-type-rtl { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+</style>

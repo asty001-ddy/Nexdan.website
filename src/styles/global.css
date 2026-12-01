@@ -21,6 +21,8 @@
   --oasis-deep: #154e43;     /* accent text on tints */
   --oasis-tint: #e5f0ec;     /* accent wash */
   --oasis-bright: #6fc2ad;   /* accent on ink */
+  --teal: #2a9d8f;           /* v2: data accent, only inside visuals (arcs, sparklines, scan light) */
+  --data-grad: linear-gradient(90deg, var(--oasis), var(--teal));
   --gold: #c49a46;           /* logo gold: marks only, never text on light */
   --gold-text: #8a6416;      /* gold as text on light (5.4:1) */
   --gold-on-ink: #e2bd6e;    /* gold on the ink band */

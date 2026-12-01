@@ -1,0 +1,86 @@
+---
+// Flagship 2: the clinic assistant. A call card with a live voice waveform; the conversation
+// lines arrive in turn; then a WhatsApp-style confirmation slides in with its reply chips.
+// The 997 notice sits under the call (the agent states it at the start of every call).
+// Plays once in view; reduced motion and no-JS show the whole exchange.
+import Shell from '../sections/Shell.astro';
+import { href } from '../../i18n/routes';
+import { iconSvg } from '../icons';
+import type { FlagshipAssistantSection, Lang } from '../../i18n/types';
+interface Props { s: FlagshipAssistantSection; lang: Lang }
+const { s, lang } = Astro.props;
+const c = s.conversation;
+const bars = [8, 16, 24, 12, 30, 20, 10, 26, 18, 8, 22, 14, 28, 12, 18, 9, 24, 16, 10, 20];
+---
+<Shell id={s.id} tone="mist">
+  <div class="fa">
+    <div class="fa-copy">
+      <h2 id={`${s.id}-title`}>{s.heading}</h2>
+      <p class="lead">{s.text}</p>
+      <a class="more link" href={href(lang, s.link.to)}>{s.link.label}<Fragment set:html={iconSvg('arrow', 16, 'arrow')} /></a>
+    </div>
+    <div class="fa-stage" data-live style={`--n:${c.lines.length}`}>
+      <div class="call">
+        <div class="call-head">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span class="cl">{c.callLabel}</span>
+          <span class="illus-tag">{s.label}</span>
+        </div>
+        <div class="wave" aria-hidden="true">{bars.map((h, i) => <span style={`--h:${h}px;--i:${i}`}></span>)}</div>
+        <ol class="talk">
+          {c.lines.map((l, i) => <li class:list={['msg', l.speaker]} style={`--i:${i}`}>{l.text}</li>)}
+        </ol>
+        <p class="notice">{c.notice}</p>
+      </div>
+      <div class="wa" aria-label={c.whatsapp.title}>
+        <p class="wa-head"><span class="wa-av" aria-hidden="true"></span>{c.whatsapp.title}</p>
+        <p class="wa-body">{c.whatsapp.body}<span class="wa-ticks" aria-hidden="true"><svg viewBox="0 0 20 12" width="18" height="11"><path d="M1 6.5l3 3 6-7M8 9.5l1 1 6-7" /></svg></span></p>
+        <p class="wa-actions">{c.whatsapp.actions.map((a) => <span>{a}</span>)}</p>
+      </div>
+    </div>
+  </div>
+</Shell>
+<style>
+  .fa { display: grid; gap: var(--s-7); align-items: center; }
+  @media (min-width: 1000px) { .fa { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: var(--s-9); } .fa-copy { order: 2; } }
+  .fa-copy { display: grid; gap: var(--s-4); align-content: start; }
+  .fa-copy h2 { max-inline-size: 16ch; }
+  .fa-copy .lead { max-inline-size: 40ch; }
+  .more { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; min-block-size: 44px; justify-self: start; }
+  .more :global(.arrow:dir(rtl)) { scale: -1 1; }
+
+  .fa-stage { position: relative; display: grid; gap: 0; padding-block-end: 56px; }
+  .call { position: relative; display: grid; gap: 14px; padding: 18px; border-radius: var(--r-lg); background: var(--ink); color: #fff; box-shadow: var(--sh-3); max-inline-size: 460px; }
+  .call-head { display: flex; align-items: center; gap: 10px; font-size: var(--fs-sm); }
+  .call-head .illus-tag { margin-inline-start: auto; color: var(--fog); }
+  .live-dot { inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--oasis-bright); box-shadow: 0 0 0 4px rgb(111 194 173 / 0.18); }
+  .cl { font-weight: 500; }
+  .wave { display: flex; align-items: center; gap: 3px; block-size: 34px; }
+  .wave span { inline-size: 3px; block-size: var(--h); border-radius: 2px; background: var(--oasis-bright); opacity: 0.85; transform-origin: center; }
+  .talk { list-style: none; display: grid; gap: 8px; }
+  .msg { max-inline-size: 86%; padding: 9px 12px; border-radius: 12px; font-size: var(--fs-sm); line-height: 1.5; }
+  .msg.patient { justify-self: start; background: rgb(255 255 255 / 0.1); }
+  .msg.agent { justify-self: end; background: var(--oasis); }
+  .notice { font-size: var(--fs-xs); color: var(--fog); padding-block-start: 10px; border-block-start: 1px solid var(--night-line); }
+  .wa {
+    position: relative; justify-self: end; margin-block-start: -36px; margin-inline-end: -6px; inline-size: min(300px, 82%);
+    display: grid; gap: 8px; padding: 12px; border-radius: 16px; background: #efeae2; box-shadow: var(--sh-3);
+  }
+  .wa-head { display: flex; align-items: center; gap: 8px; font-size: var(--fs-xs); font-weight: 600; color: var(--ink); }
+  .wa-av { inline-size: 22px; block-size: 22px; border-radius: 50%; background: var(--oasis); }
+  .wa-body { position: relative; padding: 9px 12px 18px; border-radius: 10px; background: #d9fdd3; font-size: var(--fs-sm); color: #111b21; }
+  .wa-ticks { position: absolute; inset-block-end: 4px; inset-inline-end: 8px; color: #53bdeb; }
+  .wa-ticks svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .wa-actions { display: flex; gap: 6px; }
+  .wa-actions span { flex: 1; text-align: center; padding: 7px 8px; border-radius: 8px; background: #fff; font-size: var(--fs-xs); font-weight: 600; color: #027eb5; }
+
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .fa-stage:not(:global(.is-live)) :is(.msg, .wa) { opacity: 0; }
+    .fa-stage:global(.is-live) .wave span { animation: fa-wave 700ms ease-in-out infinite alternate; animation-delay: calc(var(--i) * -63ms); animation-iteration-count: 8; }
+    .fa-stage:global(.is-live) .msg { animation: fa-in 380ms var(--ease-out) both; animation-delay: calc(400ms + var(--i) * 900ms); }
+    .fa-stage:global(.is-live) .wa { animation: fa-wa 520ms var(--ease-out) both; animation-delay: calc(500ms + var(--n) * 900ms); }
+  }
+  @keyframes fa-wave { from { scale: 1 0.35; } to { scale: 1 1; } }
+  @keyframes fa-in { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+  @keyframes fa-wa { from { opacity: 0; translate: 0 24px; scale: 0.96; } to { opacity: 1; translate: 0 0; scale: 1; } }
+</style>

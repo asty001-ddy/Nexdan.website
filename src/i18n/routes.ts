@@ -18,6 +18,14 @@ export const routes = {
   guides: { ar: '/guides/', en: '/en/guides/' },
   guideRejections: { ar: '/guides/nphies-claim-rejections/', en: '/en/guides/nphies-claim-rejections/' },
   privacy: { ar: '/privacy/', en: '/en/privacy/' },
+  // v2: solution pages
+  software: { ar: '/solutions/software/', en: '/en/solutions/software/' },
+  it: { ar: '/solutions/it/', en: '/en/solutions/it/' },
+  iot: { ar: '/solutions/iot/', en: '/en/solutions/iot/' },
+  // v2: founder pages. Slugs live here and in people.ts (`slug`); change both together when real names arrive.
+  founderWisam: { ar: '/about/dr-wisam/', en: '/en/about/dr-wisam/' },
+  founderAbdulRahman: { ar: '/about/dr-abdul-rahman/', en: '/en/about/dr-abdul-rahman/' },
+  founderAstafa: { ar: '/about/astafa-ali/', en: '/en/about/astafa-ali/' },
 } as const;
 
 export type RouteKey = keyof typeof routes;
