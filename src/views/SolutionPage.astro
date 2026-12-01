@@ -1,0 +1,71 @@
+---
+// One view for the three solution pages (software, IT, IoT), each with its own rhythm and
+// signature visual, chosen by `route`:
+//  - software: split hero with the invoice + QR mock; Wave 25 figures (sand); the e-invoicing
+//    flow (wide, white, the signature); capabilities as a plain two-column list; readiness offer;
+//    steps; FAQ; ink CTA.
+//  - it: split hero with the status panel; capabilities list beside its heading; the integration
+//    map with animated beams (signature, limestone grid); steps; FAQ; sand CTA.
+//  - iot: split hero with the live sensor graph; capabilities list; the sensor dashboard (the
+//    signature, a dark live panel on white); steps on limestone; FAQ; sand CTA.
+// No icon tiles: capabilities are text lists; the visuals are product fragments.
+import PageView from '../components/PageView.astro';
+import SolutionUi from '../components/ui/SolutionUi.astro';
+import SCta from '../components/sections/SCta.astro';
+import SFaq from '../components/sections/SFaq.astro';
+import SFeatures from '../components/sections/SFeatures.astro';
+import SMechanism from '../components/sections/SMechanism.astro';
+import SRisk from '../components/sections/SRisk.astro';
+import SStats from '../components/sections/SStats.astro';
+import SVisual from '../components/sections/SVisual.astro';
+import EinvoiceFlow from '../components/visuals/EinvoiceFlow.astro';
+import IntegrationMap from '../components/visuals/IntegrationMap.astro';
+import SensorDashboard from '../components/visuals/SensorDashboard.astro';
+import { page as software } from '../i18n/pages/software';
+import { page as it } from '../i18n/pages/it';
+import { page as iot } from '../i18n/pages/iot';
+import { page as hub } from '../i18n/pages/solutions';
+import { serviceLd } from '../lib/schema';
+import type { Lang, SolutionTilesSection, SolutionTileUi } from '../i18n/types';
+interface Props { lang: Lang; route: 'software' | 'it' | 'iot' }
+const { lang, route } = Astro.props;
+const d = ({ software, it, iot } as any)[route][lang];
+const tiles = (hub[lang].sections.find((s: any) => s.kind === 'solution-tiles') as SolutionTilesSection).tiles;
+const tile = tiles.find((t) => t.to === route);
+const ui: SolutionTileUi = route === 'software' ? 'invoice-qr' : route === 'it' ? 'server-status' : 'sensor-graph';
+const invoice = route === 'software' && tile ? { label: tile.title, lines: tile.uiLines ?? [] } : undefined;
+const common = { faq: { tone: route === 'software' ? 'mist' : 'white' }, delivery: { layout: 'horizontal', tone: route === 'iot' ? 'mist' : 'white' } };
+const opts: Record<string, Record<string, unknown>> = route === 'software' ? {
+  ...common,
+  'wave-25': { layout: 'lead', tone: 'sand', texture: ['dunes'] },
+  flow: { layout: 'wide', tone: 'white', invoice },
+  solutions: { layout: 'list', cols: 2, tone: 'white', headLayout: 'side' },
+  readiness: { tone: 'white' },
+  cta: { tone: 'ink' },
+} : route === 'it' ? {
+  ...common,
+  services: { layout: 'list', cols: 2, tone: 'white', headLayout: 'side' },
+  integration: { layout: 'wide', tone: 'mist', texture: ['grid'] },
+  cta: { tone: 'sand' },
+} : {
+  ...common,
+  services: { layout: 'list', cols: 2, tone: 'white', headLayout: 'side' },
+  dashboard: { layout: 'wide', tone: 'white' },
+  cta: { tone: 'sand' },
+};
+// any feature-bento id not listed above gets the plain list layout (no icon tiles)
+for (const s of d.sections) if (s.kind === 'feature-bento' && !opts[s.id]) opts[s.id] = { layout: 'list', cols: 2, tone: 'white', headLayout: 'side' };
+---
+<PageView parts={{ 'cta-band': SCta, faq: SFaq, 'feature-bento': SFeatures, mechanism: SMechanism, 'risk-reversal': SRisk, 'stat-with-source': SStats, 'visual-aid': SVisual }}
+  visuals={{ 'einvoicing-flow': EinvoiceFlow, 'integration-map': IntegrationMap, 'sensor-dashboard': SensorDashboard }}
+  lang={lang} route={route} data={d} hero="split" heroVisual
+  parents={[{ key: 'solutions', label: hub[lang].breadcrumb }]}
+  jsonLd={[serviceLd(lang, route, d.h1, d.meta.description, tile?.title ?? d.breadcrumb)]}
+  opts={opts}>
+  <div slot="hero-visual" class="sol-hero"><div class="sh-card"><SolutionUi ui={ui} lines={tile?.uiLines} /></div></div>
+</PageView>
+<style>
+  .sol-hero { display: grid; place-items: center; padding: clamp(28px, 6vw, 72px) clamp(20px, 5vw, 56px); border-radius: var(--r-xl); background: radial-gradient(120% 100% at 20% 0%, #fbf7f0, var(--sand)); }
+  .sh-card { inline-size: min(100%, 420px); scale: 1.08; }
+  @media (max-width: 600px) { .sh-card { scale: 1; } }
+</style>

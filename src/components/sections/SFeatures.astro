@@ -10,15 +10,15 @@
 // by the view, so pages that don't use those layouts don't ship their CSS.
 import Shell from './Shell.astro';
 import SectionHead from './SectionHead.astro';
+import PilotProof from '../ui/PilotProof.astro';
 import { iconSvg } from '../icons';
-import type { HomeMoatData } from '../../i18n/pages/home';
 import { href } from '../../i18n/routes';
 import { ctaHref } from '../../lib/links';
-import type { FeatureBentoSection, Lang } from '../../i18n/types';
+import type { FeatureBentoSection, Lang, PilotProof as Pilot } from '../../i18n/types';
 interface Props {
   s: FeatureBentoSection; lang: Lang;
   layout?: 'doors' | 'grid' | 'list' | 'rows' | 'moat';
-  diagram?: HomeMoatData;
+  diagram?: unknown;
   cols?: 2 | 3 | 4;
   icons?: string[];
   tone?: 'white' | 'mist' | 'sand' | 'ink';
@@ -30,8 +30,10 @@ interface Props {
   Card?: any;
   /** moat: the layered diagram component (MoatStack) */
   Diagram?: any;
+  /** optional pilot proof under the items (renders only when permitted) */
+  pilot?: Pilot;
 }
-const { s, lang, layout = 'grid', cols = 3, icons = [], tone = 'white', texture = [], headLayout = 'top', diagram, Bento, BentoTile, Card, Diagram } = Astro.props;
+const { s, lang, layout = 'grid', cols = 3, tone = 'white', texture = [], headLayout = 'top', diagram, Bento, BentoTile, Card, Diagram, pilot } = Astro.props;
 if (layout === 'doors' && !(Bento && BentoTile)) throw new Error(`SFeatures(${s.id}): doors layout needs Bento and BentoTile`);
 if (layout === 'grid' && !Card) throw new Error(`SFeatures(${s.id}): grid layout needs Card`);
 if (layout === 'moat' && diagram && !Diagram) throw new Error(`SFeatures(${s.id}): moat layout needs Diagram`);
@@ -61,7 +63,7 @@ const doorTone = ['sand', 'mist', 'paper'] as const;
       {layout === 'grid' && (
         <div class:list={['grid', `c-${cols}`]}>
           {s.items.map((it, i) => (
-            <Card title={it.title} text={it.text} icon={icons[i]} href={it.to ? href(lang, it.to) + (it.hash ? '#' + it.hash : '') : undefined} meta={it.to ? it.linkLabel : undefined}>
+            <Card title={it.title} text={it.text} href={it.to ? href(lang, it.to) + (it.hash ? '#' + it.hash : '') : undefined} meta={it.to ? it.linkLabel : undefined}>
               {it.tag && <span class="tag" dir="ltr" translate="no">{it.tag}</span>}
             </Card>
           ))}
@@ -71,7 +73,6 @@ const doorTone = ['sand', 'mist', 'paper'] as const;
         <ul class:list={['list', `c-${cols}`]}>
           {s.items.map((it, i) => (
             <li>
-              {icons[i] && <span class="l-ic" set:html={iconSvg(icons[i], 20)} />}
               <h3>{it.title}{it.tag && <span class="tag" dir="ltr" translate="no">{it.tag}</span>}</h3>
               <p>{it.text}</p>
             </li>
@@ -83,8 +84,7 @@ const doorTone = ['sand', 'mist', 'paper'] as const;
           <ul class="list c-2">
             {s.items.map((it, i) => (
               <li>
-                {icons[i] && <span class="l-ic" set:html={iconSvg(icons[i], 20)} />}
-                <h3>{it.title}</h3>
+                  <h3>{it.title}</h3>
                 <p>{it.text}</p>
               </li>
             ))}
@@ -97,7 +97,6 @@ const doorTone = ['sand', 'mist', 'paper'] as const;
           {s.items.map((it, i) => (
             <li>
               <a href={it.to ? href(lang, it.to) + (it.hash ? '#' + it.hash : '') : undefined} class="row">
-                {icons[i] && <span class="r-ic" set:html={iconSvg(icons[i], 22)} />}
                 <span class="r-main"><span class="r-title">{it.title}</span><span class="r-text">{it.text}</span></span>
                 {it.linkLabel && <span class="r-link">{it.linkLabel}<Fragment set:html={iconSvg('arrow', 16, 'arrow')} /></span>}
               </a>
@@ -107,6 +106,7 @@ const doorTone = ['sand', 'mist', 'paper'] as const;
       )}
     </div>
   </div>
+  {pilot && <div class="f-pilot"><PilotProof pilot={pilot} /></div>}
   {s.cta && headLayout !== 'side' && <p class="cta-line"><a class="more link" href={ctaHref(lang, s.cta)}>{s.cta.label}<Fragment set:html={iconSvg('arrow', 16, 'arrow')} /></a></p>}
 </Shell>
 <style>
@@ -116,6 +116,7 @@ const doorTone = ['sand', 'mist', 'paper'] as const;
   .more { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; min-block-size: 44px; }
   .more :global(.arrow:dir(rtl)) { scale: -1 1; }
   .cta-line { margin-block-start: var(--s-6); }
+  .f-pilot:not(:empty) { margin-block-start: var(--s-7); }
 
   .grid { display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
   @media (min-width: 1000px) { .grid.c-2 { grid-template-columns: repeat(2, 1fr); } .grid.c-4 { grid-template-columns: repeat(4, 1fr); } }
@@ -135,17 +136,17 @@ const doorTone = ['sand', 'mist', 'paper'] as const;
   @media (min-width: 1000px) { .moat-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--s-9); } .moat-grid .list { grid-template-columns: repeat(2, 1fr); } }
   .rows { list-style: none; display: grid; border-block-start: 1px solid var(--rule); }
   .rows li { border-block-end: 1px solid var(--rule); }
-  .row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-3) var(--s-5); align-items: center; padding-block: var(--s-6); color: var(--fg); text-decoration: none; transition: transform var(--t-press) var(--ease-out); }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3) var(--s-5); align-items: center; padding-block: var(--s-6); color: var(--fg); text-decoration: none; transition: transform var(--t-press) var(--ease-out); }
   .row:active { transform: scale(0.995); }
   @media (prefers-reduced-motion: reduce) { .row:active { transform: none; } }
   .r-ic { display: grid; place-items: center; inline-size: 52px; block-size: 52px; border-radius: var(--r-md); background: var(--surface-2); color: var(--ink); transition: background-color var(--t-ui) ease, color var(--t-ui) ease; }
   .r-main { display: grid; gap: 4px; }
   .r-title { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 500; line-height: 1.3; }
   .r-text { color: var(--fg-muted); max-inline-size: 60ch; }
-  .r-link { grid-column: 2; display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-sm); font-weight: 500; }
+  .r-link { grid-column: 1; display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-sm); font-weight: 500; }
   .r-link :global(.arrow) { transition: translate var(--t-ui) var(--ease-out); }
   .r-link :global(.arrow:dir(rtl)) { scale: -1 1; }
-  @media (min-width: 860px) { .row { grid-template-columns: auto minmax(0, 1fr) auto; } .r-link { grid-column: 3; } }
+  @media (min-width: 860px) { .row { grid-template-columns: minmax(0, 1fr) auto; } .r-link { grid-column: 2; } }
   @media (hover: hover) and (pointer: fine) {
     .row:hover .r-ic { background: var(--ink); color: #fff; }
     .row:hover .r-link :global(.arrow) { translate: 4px 0; }

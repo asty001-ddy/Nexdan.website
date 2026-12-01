@@ -81,7 +81,7 @@ const n = d.lines.length + d.claimFlags.length;
     <dl class="summary">
       {d.summary.map((s, i) => <div class:list={[{ risk: i === 1 }]}><dt>{s.label}</dt><dd class="num" dir="auto">{s.value}</dd></div>)}
     </dl>
-    <span class="action" aria-hidden="true"><Fragment set:html={iconSvg('rules', 14)} />{d.action}</span>
+    <span class="action" aria-hidden="true">{d.action}</span>
   </div>
 </figure>
 

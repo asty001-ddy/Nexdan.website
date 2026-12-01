@@ -25,7 +25,7 @@ const { s, lang, tone = 'white' } = Astro.props;
   </ul>
   {(s.pricingNote || s.cta) && (
     <div class="foot">
-      {s.pricingNote && <p class="price"><Fragment set:html={iconSvg('coins', 18)} />{s.pricingNote}</p>}
+      {s.pricingNote && <p class="price">{s.pricingNote}</p>}
       {s.cta && <Button href={ctaHref(lang, s.cta)} arrow>{s.cta.label}</Button>}
     </div>
   )}

@@ -1,13 +1,14 @@
-// /about/ — the NEXDAN story, the name, mission and values, the co-founders, and the technical partner.
-// This is the ONLY file on the site that may name Finova Solutions (partner section, one paragraph, one link).
+// /about/ (v2) — the NEXDAN story, the name, mission and values, the founders (cards from people.ts, linking to
+// each founder page) and the technical partner. Finova may be named here (BRIEF-v2).
+// Replaces pages/about.ts once views/About.astro renders the `founders-strip` kind.
 // The story is written generically on purpose: the founders must confirm it before launch (see content-notes.md).
 import type {
-  Bilingual, PageShell, HeroSection, ProseSection, NameMeaningSection, FeatureBentoSection, TeamSection,
+  Bilingual, PageShell, HeroSection, ProseSection, NameMeaningSection, FeatureBentoSection, FoundersStripSection,
   PartnerSection, CtaBandSection,
 } from '../types';
 
-export interface AboutPage extends PageShell {
-  sections: [HeroSection, ProseSection, NameMeaningSection, FeatureBentoSection, TeamSection, PartnerSection, CtaBandSection];
+export interface AboutV2Page extends PageShell {
+  sections: [HeroSection, ProseSection, NameMeaningSection, FeatureBentoSection, FoundersStripSection, PartnerSection, CtaBandSection];
 }
 
 const FINOVA_URL = 'https://finovasolutions.tech';
@@ -27,7 +28,7 @@ export const page = {
         kind: 'hero',
         id: 'top',
         lead:
-          'نبني ذكاءً اصطناعياً للمنشآت الصحية والأعمال في المملكة: منصة تفحص المطالبات قبل رفعها، ووكلاء يتولون العمل الإداري، وحلول أعمال متوافقة مع أنظمة المملكة.',
+          'نبني ذكاءً اصطناعياً للمنشآت الصحية والأعمال في المملكة: منصة تفحص المطالبات قبل رفعها، ووكلاء يتولون العمل الإداري، وحلول في البرمجيات وتقنية المعلومات وإنترنت الأشياء.',
         primary: { label: 'اطلب عرضاً تجريبياً', to: 'contact' },
         secondary: { label: 'لماذا نيكسدان', to: 'saudiAi' },
       },
@@ -76,14 +77,12 @@ export const page = {
         ],
       },
       {
-        kind: 'team',
-        id: 'team',
-        heading: 'الشركاء المؤسسون',
-        people: [
-          { name: 'د. وسام', initials: 'و', role: 'شريك مؤسس' },
-          { name: 'د. عبدالرحمن', initials: 'ع', role: 'شريك مؤسس' },
-          { name: 'Astafa Ali', initials: 'AA', role: 'شريك مؤسس والشريك التقني، الرئيس التنفيذي لشركة Finova Solutions' },
-        ],
+        kind: 'founders-strip',
+        id: 'founders',
+        heading: 'المؤسسون',
+        text: 'طبيبان سعوديان عايشا عمل العيادة من الداخل، وشريك تقني يقود الفريق الذي يبني منتجاتنا.',
+        people: ['dr-wisam', 'dr-abdul-rahman', 'astafa-ali'],
+        cardLabels: { scfhs: 'رقم التسجيل في الهيئة السعودية للتخصصات الصحية', specialty: 'التخصص', linkedin: 'لينكدإن', profile: 'الملف الشخصي' },
       },
       {
         kind: 'partner',
@@ -116,7 +115,7 @@ export const page = {
         kind: 'hero',
         id: 'top',
         lead:
-          'We build AI for healthcare providers and businesses in the Kingdom: a platform that checks claims before submission, agents that handle administrative work, and business solutions that fit Saudi regulations.',
+          'We build AI for healthcare providers and businesses in the Kingdom: a platform that checks claims before submission, agents that handle administrative work, and software, IT and IoT solutions.',
         primary: { label: 'Request a demo', to: 'contact' },
         secondary: { label: 'Why NEXDAN', to: 'saudiAi' },
       },
@@ -165,14 +164,12 @@ export const page = {
         ],
       },
       {
-        kind: 'team',
-        id: 'team',
-        heading: 'Co-founders',
-        people: [
-          { name: 'Dr Wisam', initials: 'W', role: 'Co-founder' },
-          { name: 'Dr Abdul Rahman', initials: 'AR', role: 'Co-founder' },
-          { name: 'Astafa Ali', initials: 'AA', role: 'Co-founder and technical partner, CEO of Finova Solutions' },
-        ],
+        kind: 'founders-strip',
+        id: 'founders',
+        heading: 'Founders',
+        text: 'Two Saudi doctors who know clinic work from the inside, and a technical partner who leads the team that builds our products.',
+        people: ['dr-wisam', 'dr-abdul-rahman', 'astafa-ali'],
+        cardLabels: { scfhs: 'SCFHS registration no.', specialty: 'Specialty', linkedin: 'LinkedIn', profile: 'Profile' },
       },
       {
         kind: 'partner',
@@ -191,4 +188,4 @@ export const page = {
       },
     ],
   },
-} satisfies Bilingual<AboutPage>;
+} satisfies Bilingual<AboutV2Page>;

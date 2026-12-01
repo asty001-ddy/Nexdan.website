@@ -1,34 +1,40 @@
 ---
-// AI agents hub: focus hero, problem, the four agents as linked rows, the escalation diagram on
-// sand, the scope table (#scope), the pilot as a sequence, FAQ, sand CTA.
+// AI hub (v2): "AI for healthcare". Rhythm: focus hero with the hub mini UI; the four AI
+// solutions as a bento of live UI tiles (claims and follow-up wide) with Dr Wisam's pilot under
+// them (renders only when permitted, with its disclosure); the escalation flow on sand (the
+// signature); the scope table; FAQ; sand CTA.
 import PageView from '../components/PageView.astro';
+import MiniUi from '../components/ui/MiniUi.astro';
 import SComparison from '../components/sections/SComparison.astro';
 import SCta from '../components/sections/SCta.astro';
 import SFaq from '../components/sections/SFaq.astro';
-import SFeatures from '../components/sections/SFeatures.astro';
-import SMechanism from '../components/sections/SMechanism.astro';
-import SProblem from '../components/sections/SProblem.astro';
+import SSolutionTiles from '../components/sections/SSolutionTiles.astro';
 import SVisual from '../components/sections/SVisual.astro';
 import EscalationFlow from '../components/visuals/EscalationFlow.astro';
 import { page } from '../i18n/pages/ai-agents';
+import { pilot } from '../i18n/proof';
 import { itemListLd } from '../lib/schema';
-import type { Lang, FeatureBentoSection } from '../i18n/types';
+import type { Lang, SolutionTilesSection } from '../i18n/types';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = page[lang];
-// Structured data: the hub is a list of the agent services it links to (research section C).
-const agents = d.sections.find((s) => s.id === 'agents') as FeatureBentoSection;
-const agentItems = agents.items.filter((i) => i.to).map((i) => ({ name: i.title, to: i.to!, description: i.text, type: 'Service' }));
+const tiles = d.sections.find((s) => s.kind === 'solution-tiles') as SolutionTilesSection;
+const items = tiles.tiles.map((t) => ({ name: t.title, to: t.to, description: t.text, type: 'Service' }));
 ---
-<PageView parts={{ 'comparison': SComparison, 'cta-band': SCta, 'faq': SFaq, 'feature-bento': SFeatures, 'mechanism': SMechanism, 'problem': SProblem, 'visual-aid': SVisual }} visuals={{ 'escalation-flow': EscalationFlow }}
-  lang={lang} route="agents" data={d} hero="focus"
-  jsonLd={[itemListLd(lang, 'agents', agents.heading, agentItems)]}
+<PageView parts={{ comparison: SComparison, 'cta-band': SCta, faq: SFaq, 'solution-tiles': SSolutionTiles, 'visual-aid': SVisual }} visuals={{ 'escalation-flow': EscalationFlow }}
+  lang={lang} route="agents" data={d as any} hero="split" heroVisual
+  jsonLd={[itemListLd(lang, 'agents', tiles.heading, items)]}
   opts={{
-    problem: { tone: 'white' },
-    agents: { layout: 'rows', icons: ['phone', 'doc', 'bell', 'voice'], tone: 'white', headLayout: 'side' },
+    solutions: { tone: 'white', feature: true, pilot: pilot[lang] },
     escalation: { layout: 'wide', tone: 'sand', texture: ['dunes'] },
     scope: { tone: 'white' },
-    pilot: { layout: 'aside', tone: 'mist' },
-    faq: { tone: 'white' },
+    faq: { tone: 'mist' },
     cta: { tone: 'sand' },
-  }} />
+  }}>
+  <div slot="hero-visual" class="hub-hero"><MiniUi kind="hub-mini" size="lg" /></div>
+</PageView>
+<style>
+  .hub-hero { display: grid; place-items: center; padding: clamp(24px, 5vw, 56px); border-radius: var(--r-xl); background: linear-gradient(160deg, var(--limestone), var(--sand)); }
+  .hub-hero :global(.mini) { inline-size: min(100%, 460px); }
+  .hub-hero :global(.mini svg) { max-inline-size: none; }
+</style>

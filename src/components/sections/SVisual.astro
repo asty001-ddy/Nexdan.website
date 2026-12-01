@@ -45,6 +45,8 @@ const label = s.label;
       {s.visual === 'einvoicing-flow' && <Visual label={s.heading} data={s.data} invoice={invoice} />}
       {s.visual === 'escalation-flow' && <Visual label={s.heading} data={s.data} />}
       {s.visual === 'reason-code-table' && <Visual data={s.data} id={s.id} />}
+      {s.visual === 'integration-map' && <Visual lang={lang} data={s.data} label={label} />}
+      {s.visual === 'sensor-dashboard' && <Visual lang={lang} data={s.data} label={label} />}
       {s.visual === 'saudi-map' && <Visual lang={lang} uid={s.id} label={s.heading} cities={s.data.cities} />}
     </div>
     {(s.caption || s.source) && (

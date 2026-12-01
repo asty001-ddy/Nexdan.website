@@ -1,39 +1,22 @@
 ---
-// Business solutions: statement hero, Wave 25 evidence, the e-invoicing flow (#flow) with an
-// illustrative invoice, the four solution areas as cards, the readiness check, delivery steps,
-// FAQ, ink CTA.
+// Solutions hub (v2): statement hero; software, IT and IoT as three large live UI tiles on a
+// limestone survey grid; ink CTA. Short page: each solution has its own page.
 import PageView from '../components/PageView.astro';
-import Card from '../components/ui/Card.astro';
 import SCta from '../components/sections/SCta.astro';
-import SFaq from '../components/sections/SFaq.astro';
-import SFeatures from '../components/sections/SFeatures.astro';
-import SMechanism from '../components/sections/SMechanism.astro';
-import SRisk from '../components/sections/SRisk.astro';
-import SStats from '../components/sections/SStats.astro';
-import SVisual from '../components/sections/SVisual.astro';
-import EinvoiceFlow from '../components/visuals/EinvoiceFlow.astro';
+import SSolutionTiles from '../components/sections/SSolutionTiles.astro';
 import { page } from '../i18n/pages/solutions';
-import { page as home } from '../i18n/pages/home';
-import { catalogLd } from '../lib/schema';
-import type { Lang, FeatureBentoSection } from '../i18n/types';
+import { itemListLd } from '../lib/schema';
+import type { Lang, SolutionTilesSection } from '../i18n/types';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = page[lang];
-// The illustrative invoice reuses the home page's e-invoicing door preview (same copy).
-const doors = home[lang].sections.find((s) => s.id === 'doors') as FeatureBentoSection;
-const invoice = doors.items.find((i) => i.to === 'solutions')?.preview;
-// Structured data: one Service with an OfferCatalog of the four visible solution areas.
-const areas = d.sections.find((s) => s.id === 'solutions') as FeatureBentoSection;
+const tiles = d.sections.find((s) => s.kind === 'solution-tiles') as SolutionTilesSection;
+const items = tiles.tiles.map((t) => ({ name: t.title, to: t.to, description: t.text, type: 'Service' }));
 ---
-<PageView parts={{ 'cta-band': SCta, 'faq': SFaq, 'feature-bento': SFeatures, 'mechanism': SMechanism, 'risk-reversal': SRisk, 'stat-with-source': SStats, 'visual-aid': SVisual }} visuals={{ 'einvoicing-flow': EinvoiceFlow }}
-  lang={lang} route="solutions" data={d} hero="statement"
-  jsonLd={[catalogLd(lang, 'solutions', lang === 'ar' ? 'حلول الأعمال من نيكسدان' : 'NEXDAN business solutions', d.meta.description, lang === 'ar' ? 'الفوترة الإلكترونية وأتمتة الأعمال' : 'E-invoicing integration and business automation', areas.items)]}
+<PageView parts={{ 'cta-band': SCta, 'solution-tiles': SSolutionTiles }}
+  lang={lang} route="solutions" data={d as any} hero="statement"
+  jsonLd={[itemListLd(lang, 'solutions', tiles.heading, items)]}
   opts={{
-    'wave-25': { layout: 'lead', tone: 'sand', texture: ['dunes'] },
-    flow: { layout: 'wide', tone: 'white', invoice },
-    solutions: { layout: 'grid', Card, cols: 4, icons: ['receipt', 'erp', 'flow', 'iot'], tone: 'mist', texture: ['grid'] },
-    readiness: { tone: 'white' },
-    delivery: { layout: 'horizontal', tone: 'white' },
-    faq: { tone: 'mist' },
+    solutions: { tone: 'mist', texture: ['grid'], feature: false },
     cta: { tone: 'ink' },
   }} />

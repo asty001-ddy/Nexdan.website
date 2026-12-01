@@ -12,7 +12,7 @@ const channelIcon = (c: string) => (/call|مكالمة|اتصال/i.test(c) ? 'p
 ---
 <figure class="timeline" data-live aria-label={label ? `${label}: ${d.appointment}` : d.appointment} style={`--n:${n}`}>
   <figcaption class="t-head">
-    <span class="appt"><Fragment set:html={iconSvg('calendar', 16)} />{d.appointment}</span>
+    <span class="appt">{d.appointment}</span>
     {label && <span class="illus-tag">{label}</span>}
   </figcaption>
   <div class="rail-wrap">
@@ -22,7 +22,7 @@ const channelIcon = (c: string) => (/call|مكالمة|اتصال/i.test(c) ? 'p
         <li class="item" style={`--i:${i}`}>
           <span class="dot" aria-hidden="true" set:html={iconSvg('check', 13)} />
           <div class="card">
-            <p class="meta"><span class="when">{e.when}</span><span class="tag"><Fragment set:html={iconSvg(channelIcon(e.channel), 12)} />{e.channel}</span></p>
+            <p class="meta"><span class="when">{e.when}</span><span class="tag">{e.channel}</span></p>
             <p class="text">{e.message}</p>
             <p class="outcome"><Fragment set:html={iconSvg('arrow', 12, 'arr')} />{e.outcome}</p>
           </div>

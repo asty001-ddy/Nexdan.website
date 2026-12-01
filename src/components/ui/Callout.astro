@@ -8,14 +8,17 @@ const { tone = 'note', title, icon } = Astro.props;
 const defaults = { note: 'doc', source: 'globe', caution: 'alert', promise: 'shield' } as const;
 ---
 <div class:list={['callout', `c-${tone}`]} role="note">
-  <span class="ic" set:html={iconSvg(icon ?? defaults[tone], 20)} />
   <div class="body">
     {title && <p class="title">{title}</p>}
     <div class="text"><slot /></div>
   </div>
 </div>
 <style>
-  .callout { display: flex; gap: 14px; padding: 18px 20px; border-radius: var(--r-md); background: var(--surface-2); color: var(--fg); max-inline-size: 68ch; }
+  .callout { display: flex; gap: 14px; padding: 18px 20px; border-radius: var(--r-md); background: var(--surface-2); color: var(--fg); max-inline-size: 68ch; box-shadow: inset 3px 0 0 var(--rule); }
+  .callout:dir(rtl) { box-shadow: inset -3px 0 0 var(--rule); }
+  .c-caution { --edge: var(--warn); } .c-promise { --edge: var(--oasis); }
+  .c-caution, .c-promise { box-shadow: inset 3px 0 0 var(--edge); }
+  .c-caution:dir(rtl), .c-promise:dir(rtl) { box-shadow: inset -3px 0 0 var(--edge); }
   .ic { flex: none; display: grid; place-items: center; inline-size: 36px; block-size: 36px; border-radius: var(--r-sm); background: var(--surface); color: var(--fg-muted); }
   .body { display: grid; gap: 4px; min-inline-size: 0; }
   .title { font-weight: 600; }

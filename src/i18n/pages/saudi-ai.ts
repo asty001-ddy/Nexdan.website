@@ -212,7 +212,8 @@ export const page = {
             source: { label: 'Vision 2030: Health Sector Transformation Program', url: VISION_URL },
           },
           {
-            value: '31M+',
+            prefix: 'More than',
+            value: '31 million',
             label: 'people have benefited from the Sehhaty app, according to the Health Sector Transformation Report 2025',
             source: { label: 'Ministry of Health, 20 June 2026', url: MOH_URL },
           },

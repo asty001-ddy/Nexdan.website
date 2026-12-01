@@ -1,0 +1,177 @@
+---
+// Founder page (v2), one per person in people.ts. Layout: a profile header on sand (large photo or
+// initials avatar, name, role, specialty, the SCFHS badge, LinkedIn and other links, each shown
+// only when present); the role at NEXDAN; bio / focus / education / experience when provided,
+// otherwise one quiet "more details soon" line; Astafa only: the technical partner and the team's
+// track record (Finova is allowed on this page); Dr Wisam only: his clinic's pilot with its
+// disclosure; the other founders; a CTA. Person JSON-LD with sameAs from the given links only.
+import Base from '../layouts/Base.astro';
+import Breadcrumb from '../components/ui/Breadcrumb.astro';
+import FounderCard from '../components/ui/FounderCard.astro';
+import PilotProof from '../components/ui/PilotProof.astro';
+import Mixed from '../components/ui/Mixed.astro';
+import CtaBand from '../components/ui/CtaBand.astro';
+import SRelated from '../components/sections/SRelated.astro';
+import { founderPages, labels as L } from '../i18n/pages/founders';
+import { page as about } from '../i18n/pages/about';
+import { people, personBySlug } from '../i18n/people';
+import { href, routes, type RouteKey } from '../i18n/routes';
+import { site } from '../i18n/site';
+import { ctaHref } from '../lib/links';
+import { abs, orgRef, pageUrl } from '../lib/schema';
+import { iconSvg } from '../components/icons';
+import type { Lang, FoundersStripSection } from '../i18n/types';
+interface Props { lang: Lang; slug: string }
+const { lang, slug } = Astro.props;
+const p = personBySlug(slug)!;
+const d = (founderPages as any)[slug][lang];
+const l = (L as any)[lang];
+const route = p.route as RouteKey;
+const name = p.name[lang];
+const initials = p.initials?.[lang] ?? name.split(/\s+/).map((w) => w[0]).slice(0, 2).join('');
+const crumbs = [{ label: about[lang].breadcrumb, href: href(lang, 'about') }, { label: d.breadcrumb, href: href(lang, route) }];
+const fs = about[lang].sections.find((s) => s.kind === 'founders-strip') as FoundersStripSection;
+const others = people.filter((x) => x.slug !== slug);
+const sameAs = [p.linkedin, ...(p.links ?? []).map((x) => x.url)].filter(Boolean) as string[];
+const bio = p.bio?.[lang] ?? [];
+const focus = p.focus?.[lang] ?? [];
+const education = p.education?.[lang] ?? [];
+const experience = p.experience?.[lang] ?? [];
+const hasDetails = bio.length + focus.length + education.length + experience.length > 0 || !!p.shortBio;
+const personNode = {
+  '@type': 'Person', '@id': pageUrl('ar', route) + '#person', name, url: abs(routes[route][lang]),
+  ...(p.title ? { jobTitle: p.title[lang] } : {}), worksFor: orgRef,
+  ...(p.photo ? { image: abs(p.photo.src) } : {}),
+  ...(sameAs.length ? { sameAs } : {}),
+  ...(p.specialty ? { knowsAbout: p.specialty[lang] } : {}),
+};
+const linkLabel = (k: string) => ({ linkedin: 'LinkedIn', researchgate: 'ResearchGate', orcid: 'ORCID', x: 'X', website: lang === 'ar' ? 'الموقع' : 'Website', other: lang === 'ar' ? 'رابط' : 'Link' } as Record<string, string>)[k];
+const src = site[lang].labels.source;
+---
+<Base lang={lang} title={d.meta.title} description={d.meta.description} ogTitle={d.meta.ogTitle} page={route} breadcrumbs={crumbs} pageType="AboutPage" jsonLd={[personNode]} current={route}>
+  <header class="fh">
+    <div class="wrap fh-in">
+      <Breadcrumb lang={lang} items={crumbs} />
+      <div class="prof">
+        <div class="ph">
+          {p.photo
+            ? <img src={p.photo.src} width={p.photo.width} height={p.photo.height} alt={p.photo.alt[lang]} decoding="async" fetchpriority="high" />
+            : <span class="ini" aria-hidden="true" dir="auto">{initials}</span>}
+          <span class="ring" aria-hidden="true"></span>
+        </div>
+        <div class="id">
+          <h1 id="page-title" dir="auto">{d.h1}</h1>
+          <p class="lead">{d.lead}</p>
+          <dl class="facts">
+            {p.title && <div><dt>{l.role}</dt><dd>{p.title[lang]}</dd></div>}
+            {p.specialty && <div><dt>{l.specialty}</dt><dd>{p.specialty[lang]}</dd></div>}
+            {p.scfhsClassification && <div><dt>{l.classification}</dt><dd>{p.scfhsClassification[lang]}</dd></div>}
+          </dl>
+          {p.scfhsNumber && <p class="badge"><span class="b-k">{l.scfhs}</span><span class="b-v" dir="ltr">{p.scfhsNumber}</span><span class="b-n">{l.scfhsNote}</span></p>}
+          {(p.linkedin || p.links?.length) && (
+            <p class="links">
+              {p.linkedin && <a class="btn btn-primary" href={p.linkedin} rel="noopener" target="_blank">{l.linkedin}</a>}
+              {p.links?.map((x) => <a class="btn btn-secondary" href={x.url} rel="noopener" target="_blank">{x.label?.[lang] ?? linkLabel(x.kind)}</a>)}
+            </p>
+          )}
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section tone-white sec" aria-labelledby="role-title">
+    <div class="wrap two">
+      <h2 id="role-title">{d.roleHeading}</h2>
+      <div class="col">
+        <p class="big">{d.roleText}</p>
+        {p.shortBio && <p>{p.shortBio[lang]}</p>}
+        {bio.map((b: string) => <p>{b}</p>)}
+        {focus.length > 0 && <><h3>{l.focus}</h3><ul class="chips">{focus.map((f: string) => <li>{f}</li>)}</ul></>}
+        {education.length > 0 && <><h3>{l.education}</h3><ul class="plain">{education.map((e: string) => <li>{e}</li>)}</ul></>}
+        {experience.length > 0 && <><h3>{l.experience}</h3><ol class="exp">{experience.map((e: any) => <li><strong>{e.role}</strong><span>{e.org}</span>{e.years && <span class="yr" dir="ltr">{e.years}</span>}</li>)}</ol></>}
+        {!hasDetails && <p class="pending">{l.pending}</p>}
+      </div>
+    </div>
+  </section>
+
+  {d.pilot && d.pilot.permission && (
+    <section class="section tone-white sec flush" aria-label={d.pilot.heading ?? name}>
+      <div class="wrap"><PilotProof pilot={d.pilot} /></div>
+    </section>
+  )}
+
+  {d.partner && (
+    <section class="section tone-mist sec" aria-labelledby="partner-title">
+      <div class="wrap">
+        <div class="two">
+          <h2 id="partner-title">{d.partner.heading}</h2>
+          <div class="col">
+            <p class="big">{d.partner.text}</p>
+            <p><a class="link" href={d.partner.link.url} rel="noopener" target="_blank">{d.partner.link.label}</a></p>
+          </div>
+        </div>
+        <ul class="figs">
+          {d.partner.figures.map((f: any) => (
+            <li><span class="fv" dir="ltr">{f.value}</span><span class="fl">{f.label}</span><span class="fs">{src}: <a href={f.source.url} rel="noopener" target="_blank"><Mixed text={f.source.label} /></a></span></li>
+          ))}
+        </ul>
+        <p class="attr">{d.partner.attribution}</p>
+      </div>
+    </section>
+  )}
+
+  <section class="section tone-white sec" aria-labelledby="others-title">
+    <div class="wrap">
+      <div class="o-head"><h2 id="others-title">{fs.heading}</h2><a class="link" href={href(lang, 'about') + '#founders'}>{l.backToFounders}</a></div>
+      <ul class="cards">{others.map((o) => <li><FounderCard lang={lang} person={o} labels={fs.cardLabels} /></li>)}</ul>
+    </div>
+  </section>
+
+  <div class="cta-anchor"><CtaBand tone="sand" title={d.cta.heading} text={d.cta.text} primary={{ label: d.cta.primary.label, href: ctaHref(lang, d.cta.primary) }} /></div>
+  <SRelated lang={lang} route={route} />
+</Base>
+<style>
+  .fh { position: relative; overflow: clip; padding-block: clamp(24px, 4vw, 48px) clamp(40px, 6vw, 80px); background: linear-gradient(180deg, var(--sand), #fff); }
+  .fh-in { display: grid; gap: var(--s-7); }
+  .prof { display: grid; gap: var(--s-6); align-items: center; }
+  @media (min-width: 860px) { .prof { grid-template-columns: auto minmax(0, 1fr); gap: var(--s-8); } }
+  .ph { position: relative; inline-size: clamp(140px, 20vw, 220px); aspect-ratio: 1; }
+  .ph img, .ini { inline-size: 100%; block-size: 100%; border-radius: 50%; object-fit: cover; }
+  .ini { display: grid; place-items: center; background: radial-gradient(circle at 30% 25%, #fff, var(--sand) 70%); color: var(--ink); font: 500 clamp(2.5rem, 2rem + 3vw, 4.5rem)/1 var(--font-display); box-shadow: var(--sh-3); }
+  .ring { position: absolute; inset: -10px; border-radius: 50%; border: 1.5px solid var(--gold); opacity: 0.7; }
+  .id { display: grid; gap: var(--s-4); align-content: start; }
+  .id h1 { font-size: var(--fs-h1); }
+  .facts { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); margin: 0; }
+  .facts div { display: grid; gap: 2px; }
+  dt { font-size: var(--fs-xs); color: var(--slate); }
+  dd { margin: 0; font-weight: 500; }
+  .badge { justify-self: start; display: grid; grid-template-columns: auto auto; gap: 2px 10px; padding: 10px 14px; border-radius: 12px; background: var(--oasis-tint); color: var(--oasis-deep); font-size: var(--fs-sm); }
+  .b-v { font-weight: 600; }
+  .b-n { grid-column: 1 / -1; font-size: var(--fs-xs); color: var(--slate); }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .sec { padding-block: clamp(56px, 7vw, 104px); }
+  .flush { padding-block-start: 0; }
+  .two { display: grid; gap: var(--s-5); }
+  @media (min-width: 1000px) { .two { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: var(--s-9); } }
+  .col { display: grid; gap: var(--s-4); align-content: start; max-inline-size: 64ch; }
+  .col h3 { font-size: var(--fs-h4); margin-block-start: var(--s-4); }
+  .big { font-size: var(--fs-lead); line-height: 1.6; }
+  .pending { color: var(--fg-muted); font-size: var(--fs-sm); padding: 12px 14px; border-radius: 10px; background: var(--limestone); justify-self: start; }
+  .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips li { padding: 6px 12px; border-radius: 999px; background: var(--limestone); font-size: var(--fs-sm); }
+  .plain { display: grid; gap: 6px; padding-inline-start: 1.2em; }
+  .exp { list-style: none; display: grid; gap: 10px; }
+  .exp li { display: grid; gap: 2px; padding-inline-start: 14px; border-inline-start: 2px solid var(--oasis-tint); }
+  .yr { font-size: var(--fs-xs); color: var(--slate); }
+  .figs { list-style: none; display: grid; gap: var(--s-5); margin-block-start: var(--s-7); }
+  @media (min-width: 760px) { .figs { grid-template-columns: repeat(3, 1fr); } }
+  .figs li { display: grid; gap: 4px; padding-block-start: var(--s-4); border-block-start: 1px solid var(--rule); }
+  .fv { justify-self: start; font-family: var(--font-display); font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem); font-weight: 500; line-height: 1; }
+  .fl { font-weight: 500; }
+  .fs, .attr { font-size: var(--fs-xs); color: var(--fg-muted); }
+  .fs a { color: inherit; }
+  .attr { margin-block-start: var(--s-5); }
+  .o-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-3); margin-block-end: var(--s-6); }
+  .o-head .link { min-block-size: 44px; display: inline-flex; align-items: center; font-weight: 500; }
+  .cards { list-style: none; display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+</style>

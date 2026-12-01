@@ -10,13 +10,13 @@ import SVisual from '../components/sections/SVisual.astro';
 import ResidencyDiagram from '../components/visuals/ResidencyDiagram.astro';
 import { page } from '../i18n/pages/trust';
 import { page as home } from '../i18n/pages/home';
-import type { Lang, FeatureBentoSection } from '../i18n/types';
+import type { Lang, MoatSection } from '../i18n/types';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = page[lang];
 // Boundary label: the home page's own wording for this design goal.
-const moat = home[lang].sections.find((s) => s.id === 'saudi-ai') as FeatureBentoSection;
-const region = moat.items[2].title;
+const moat = home[lang].sections.find((s) => s.kind === 'moat') as MoatSection;
+const region = (moat.layers.find((l) => l.tag === 'PDPL') ?? moat.layers[0]).title;
 ---
 <PageView parts={{ 'comparison': SComparison, 'cta-band': SCta, 'faq': SFaq, 'prose': SProse, 'visual-aid': SVisual }} visuals={{ 'data-residency': ResidencyDiagram }}
   lang={lang} route="trust" data={d} hero="compact" opts={{

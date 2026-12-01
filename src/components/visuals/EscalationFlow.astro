@@ -11,17 +11,17 @@ const [inN, check, agent, staff] = [by('in'), by('check'), by('agent'), by('staf
 ---
 <figure class="esc" aria-label={label}>
   <div class="tree">
-    <div class="node t-agent n-in"><span class="ic" set:html={iconSvg('phone', 18)} /><div><p class="t">{inN.title}</p><p class="x">{inN.text}</p></div></div>
+    <div class="node t-agent n-in"><span class="ic" aria-hidden="true"></span><div><p class="t">{inN.title}</p><p class="x">{inN.text}</p></div></div>
     <span class="v" aria-hidden="true"></span>
-    <div class="node t-decision"><span class="ic" set:html={iconSvg('rules', 18)} /><div><p class="t">{check.title}</p><p class="x">{check.text}</p></div></div>
+    <div class="node t-decision"><span class="ic" aria-hidden="true"></span><div><p class="t">{check.title}</p><p class="x">{check.text}</p></div></div>
     <div class="fork" aria-hidden="true"><span></span></div>
     <div class="branches">
-      <div class="node t-agent2"><span class="ic" set:html={iconSvg('calendar', 18)} /><div><p class="t">{agent.title}</p><p class="x">{agent.text}</p></div></div>
-      <div class="node t-staff"><span class="ic" set:html={iconSvg('people', 18)} /><div><p class="t">{staff.title}</p><p class="x">{staff.text}</p></div></div>
+      <div class="node t-agent2"><span class="ic" aria-hidden="true"></span><div><p class="t">{agent.title}</p><p class="x">{agent.text}</p></div></div>
+      <div class="node t-staff"><span class="ic" aria-hidden="true"></span><div><p class="t">{staff.title}</p><p class="x">{staff.text}</p></div></div>
     </div>
   </div>
   <ul class="rules">
-    {d.rules.map((r) => <li><Fragment set:html={iconSvg('shield', 16)} /><span>{r}</span></li>)}
+    {d.rules.map((r) => <li><span class="r-dot" aria-hidden="true"></span><span>{r}</span></li>)}
   </ul>
 </figure>
 <style>
@@ -29,15 +29,17 @@ const [inN, check, agent, staff] = [by('in'), by('check'), by('agent'), by('staf
   @media (min-width: 1000px) { .esc { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; } }
   .tree { display: grid; justify-items: center; }
   .node { display: flex; gap: 12px; align-items: flex-start; inline-size: 100%; max-inline-size: 460px; padding: 16px 18px; border-radius: var(--r-md); background: var(--paper); box-shadow: var(--sh-2); color: var(--ink); }
-  .ic { flex: none; display: grid; place-items: center; inline-size: 36px; block-size: 36px; border-radius: var(--r-sm); background: var(--limestone); color: var(--ink); }
+  /* state dots instead of pictograms: ink = incoming, gold ring = decision, oasis = done by the agent, amber = handed to staff */
+  .ic { flex: none; inline-size: 12px; block-size: 12px; margin-block-start: 6px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 4px var(--limestone); }
+  .r-dot { flex: none; inline-size: 6px; block-size: 6px; margin-block-start: 0.6em; border-radius: 50%; background: var(--oasis); }
   .t { font-weight: 600; font-size: var(--fs-sm); line-height: 1.45; }
   .x { font-size: var(--fs-xs); color: var(--slate); line-height: 1.6; margin-block-start: 2px; }
   .x:lang(ar) { font-size: 0.875rem; }
   .t-decision { background: var(--ink); color: #fff; box-shadow: var(--sh-2); }
-  .t-decision .ic { background: rgb(255 255 255 / 0.1); color: var(--gold-on-ink); }
+  .t-decision .ic { background: transparent; box-shadow: inset 0 0 0 2px var(--gold-on-ink), 0 0 0 4px rgb(255 255 255 / 0.08); }
   .t-decision .x { color: var(--fog); }
-  .t-agent2 .ic { background: var(--oasis-tint); color: var(--oasis); }
-  .t-staff .ic { background: var(--warn-tint); color: var(--warn); }
+  .t-agent2 .ic { background: var(--oasis); box-shadow: 0 0 0 4px var(--oasis-tint); }
+  .t-staff .ic { background: var(--warn); box-shadow: 0 0 0 4px var(--warn-tint); }
   .t-agent2 { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--oasis) 40%, transparent), var(--sh-1); }
   .t-staff { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--warn) 35%, transparent), var(--sh-1); }
   .v { inline-size: 2px; block-size: 28px; background: var(--line-2); }

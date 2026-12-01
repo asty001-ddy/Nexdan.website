@@ -21,7 +21,6 @@ const H = `h${level}` as 'h2' | 'h3' | 'h4';
 const Tag = href ? 'a' : 'article';
 ---
 <Tag class:list={['card', `card-${tone}`, { 'is-link': !!href }, cls]} href={href}>
-  {icon && <span class="ic" set:html={iconSvg(icon, 22)} />}
   <H class="title">{title}</H>
   {text && <p class="text">{text}</p>}
   <slot />

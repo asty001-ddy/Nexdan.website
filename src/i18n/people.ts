@@ -31,7 +31,7 @@ export const people: PersonProfile[] = [
     route: 'founderAstafa',
     name: { ar: 'Astafa Ali', en: 'Astafa Ali' }, // TODO(owner): confirm whether he wants an Arabic spelling
     initials: { ar: 'AA', en: 'AA' },
-    title: { ar: 'شريك مؤسس وشريك تقني', en: 'Co-founder and technical partner' },
+    title: { ar: 'شريك مؤسس والشريك التقني', en: 'Co-founder and technical partner' },
     organisation: {
       name: 'Finova Solutions',
       url: 'https://finovasolutions.tech',

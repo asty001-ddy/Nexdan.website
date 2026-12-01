@@ -17,7 +17,7 @@ const n = data.stages.length;
         <li class:list={['jstep', { key: s.nexdan }]} style={`--i:${i}`}>
           <span class="node" aria-hidden="true"><span class="n">{i + 1}</span></span>
           <div class="who">
-            <p class="name">{s.nexdan && <span class="k-ic" aria-hidden="true" set:html={iconSvg('rules', 18)} />}{s.name}</p>
+            <p class="name">{s.name}</p>
             <p class="actor">{s.actor}</p>
           </div>
           <p class="text">{s.text}</p>

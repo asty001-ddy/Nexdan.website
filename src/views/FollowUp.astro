@@ -13,6 +13,7 @@ import ReminderTimeline from '../components/visuals/ReminderTimeline.astro';
 import { page } from '../i18n/pages/patient-follow-up';
 import { site } from '../i18n/site';
 import { serviceLd } from '../lib/schema';
+import { pilot } from '../i18n/proof';
 import type { Lang, FeatureBentoSection } from '../i18n/types';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -29,7 +30,7 @@ const callReview = (d.sections.find((s) => s.id === 'capabilities') as FeatureBe
   opts={{
     timeline: { layout: 'split', tone: 'white', texture: ['light'], stageTone: 'mist', pad: 'flush-top' },
     problem: { tone: 'mist' },
-    capabilities: { layout: 'grid', Card, cols: 2, icons: ['bell', 'calendar', 'chat', 'voice'], tone: 'white' },
+    capabilities: { layout: 'grid', Card, cols: 2, tone: 'white', pilot: pilot[lang] },
     'call-review': { tone: 'white' },
     faq: { tone: 'mist' },
     cta: { tone: 'sand' },

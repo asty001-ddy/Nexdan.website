@@ -18,10 +18,13 @@ import { page as contact } from '../i18n/pages/contact';
 import { page as guides } from '../i18n/pages/guides';
 import { page as guide } from '../i18n/pages/guide-nphies-claim-rejections';
 import { page as privacy } from '../i18n/pages/privacy';
+import { page as software } from '../i18n/pages/software';
+import { page as it } from '../i18n/pages/it';
+import { page as iot } from '../i18n/pages/iot';
 
 interface AnyPage { meta: Meta; h1: string; breadcrumb: string; sections: readonly Section[] }
 type Pages = Partial<Record<RouteKey, { ar: AnyPage; en: AnyPage }>>;
-const pages: Pages = { home, claims, agents, receptionist, documentation, followUp, solutions, saudiAi, trust, about, contact, guides, guideRejections: guide, privacy };
+const pages: Pages = { home, claims, agents, receptionist, documentation, followUp, solutions, software, it, iot, saudiAi, trust, about, contact, guides, guideRejections: guide, privacy } as Pages;
 
 const url = (lang: Lang, key: RouteKey) => new URL(routes[key][lang], siteUrl).href;
 const shortTitle = (m: Meta) => m.title.replace(/\s*\|\s*(NEXDAN|نيكسدان)\s*$/, '');
@@ -31,7 +34,7 @@ const link = (lang: Lang, key: RouteKey) => {
 };
 
 const groups: { en: string; ar: string; keys: RouteKey[] }[] = [
-  { en: 'Products and services', ar: 'المنتجات والخدمات', keys: ['claims', 'agents', 'receptionist', 'documentation', 'followUp', 'solutions'] },
+  { en: 'Products and services', ar: 'المنتجات والخدمات', keys: ['claims', 'agents', 'receptionist', 'documentation', 'followUp', 'solutions', 'software', 'it', 'iot'] },
   { en: 'Guides', ar: 'الأدلة', keys: ['guideRejections', 'guides'] },
   { en: 'Company and trust', ar: 'الشركة والثقة', keys: ['home', 'saudiAi', 'trust', 'about', 'contact'] },
 ];

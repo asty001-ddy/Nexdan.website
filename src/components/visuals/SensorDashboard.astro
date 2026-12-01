@@ -1,0 +1,83 @@
+---
+// IoT page signature: a live sensor panel (illustrative). Each sensor card draws its recent
+// series as a sparkline inside its allowed band; the out-of-range one turns amber and an alert
+// card slides in. Plays once in view; reduced motion shows the final state.
+import type { SensorDashboardData, Lang } from '../../i18n/types';
+interface Props { lang: Lang; data: SensorDashboardData; label?: string | null }
+const { data: d, label } = Astro.props;
+const W = 160, H = 44;
+const spark = (s: number[]) => {
+  const min = Math.min(...s), max = Math.max(...s);
+  const pad = (max - min) * 0.6 || 1;
+  const lo = min - pad, hi = max + pad;
+  const pts = s.map((v, i) => [(i / (s.length - 1)) * W, H - ((v - lo) / (hi - lo)) * H]);
+  return { d: pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), last: pts[pts.length - 1] };
+};
+---
+<figure class="sd" data-live>
+  <div class="sd-head">
+    <span class="live" aria-hidden="true"></span><span class="t" dir="auto">{d.title}</span>
+    {label && <span class="illus-tag">{label}</span>}
+  </div>
+  <ul class="grid">
+    {d.sensors.map((s, i) => {
+      const sp = spark(s.series);
+      return (
+        <li class:list={['sensor', s.state]} style={`--i:${i}`}>
+          <span class="s-top"><span class="s-n">{s.name}</span><span class="s-p">{s.place}</span></span>
+          <span class="s-v" dir="ltr">{s.value}<small>{s.unit}</small></span>
+          <svg class="sp" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
+            <rect class="band" x="0" y={H * 0.25} width={W} height={H * 0.5} />
+            <path class="ln" d={sp.d} pathLength="1" />
+            <circle class="dot" cx={sp.last[0]} cy={sp.last[1]} r="3.5" />
+          </svg>
+          <span class="s-r" dir="auto">{s.range}</span>
+        </li>
+      );
+    })}
+  </ul>
+  <div class="alert" role="note">
+    <span class="a-dot" aria-hidden="true"></span>
+    <span class="a-t">{d.alert.title}</span>
+    <span class="a-x">{d.alert.text}</span>
+    <span class="a-time" dir="ltr">{d.alert.time}</span>
+  </div>
+</figure>
+<style>
+  .sd { margin: 0; display: grid; gap: 14px; padding: clamp(16px, 3vw, 24px); border-radius: var(--r-xl); background: var(--ink); color: #fff; box-shadow: var(--sh-3); }
+  .sd-head { display: flex; align-items: center; gap: 10px; font-size: var(--fs-sm); }
+  .sd-head .illus-tag { margin-inline-start: auto; color: var(--fog); }
+  .live { inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--oasis-bright); box-shadow: 0 0 0 4px rgb(111 194 173 / 0.18); }
+  .t { font-weight: 500; }
+  .grid { list-style: none; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+  .sensor { display: grid; gap: 6px; padding: 14px; border-radius: 14px; background: var(--night-2); box-shadow: inset 0 0 0 1px var(--night-line); }
+  .s-top { display: flex; justify-content: space-between; gap: 8px; font-size: var(--fs-xs); }
+  .s-n { font-weight: 600; }
+  .s-p { color: var(--fog); }
+  .s-v { font-family: var(--font-display); font-size: 1.75rem; font-weight: 500; line-height: 1.1; color: var(--oasis-bright); justify-self: start; }
+  .s-v small { font-size: 0.5em; margin-inline-start: 3px; color: var(--fog); }
+  .warn .s-v { color: #f5b74e; }
+  .sp { inline-size: 100%; block-size: 44px; overflow: visible; }
+  .band { fill: rgb(111 194 173 / 0.12); }
+  .ln { fill: none; stroke: var(--oasis-bright); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .warn .ln { stroke: #f5b74e; }
+  .dot { fill: var(--oasis-bright); }
+  .warn .dot { fill: #f5b74e; }
+  .s-r { font-size: var(--fs-xs); color: var(--fog); }
+  .alert { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; padding: 12px 14px; border-radius: 12px; background: rgb(245 183 78 / 0.12); box-shadow: inset 0 0 0 1px rgb(245 183 78 / 0.35); }
+  .a-dot { grid-row: span 2; inline-size: 10px; block-size: 10px; border-radius: 50%; background: #f5b74e; }
+  .a-t { font-weight: 600; font-size: var(--fs-sm); }
+  .a-x { grid-column: 2; font-size: var(--fs-xs); color: var(--fog); }
+  .a-time { grid-column: 3; grid-row: 1 / span 2; font-size: var(--fs-xs); color: var(--fog); }
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .sd:not(:global(.is-live)) .alert { opacity: 0; }
+    .sd:global(.is-live) .ln { stroke-dasharray: 1; animation: sd-draw 1.4s var(--ease-out) both; animation-delay: calc(var(--i) * 150ms); }
+    .sd:global(.is-live) .dot { animation: sd-in 300ms ease-out both; animation-delay: calc(1.2s + var(--i) * 150ms); }
+    .sd:global(.is-live) .alert { animation: sd-up 460ms var(--ease-out) 2.1s both; }
+    .sd:global(.is-live) .warn .dot { animation: sd-in 300ms ease-out both, sd-pulse 1.2s ease-in-out 1.8s 4; }
+  }
+  @keyframes sd-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes sd-in { from { opacity: 0; } }
+  @keyframes sd-up { from { opacity: 0; translate: 0 10px; } }
+  @keyframes sd-pulse { 50% { opacity: 0.3; } }
+</style>

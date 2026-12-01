@@ -1,0 +1,67 @@
+---
+// IT page signature: the integration map. The integration layer sits in the middle; the clinic's
+// systems on one side and the national platforms (external) on the other, joined by animated
+// beams carrying a labelled flow (an "animated beam" pattern, rebuilt in SVG + CSS). Illustrative.
+import type { IntegrationMapData, Lang } from '../../i18n/types';
+interface Props { lang: Lang; data: IntegrationMapData; label?: string | null }
+const { data: d, label } = Astro.props;
+const inside = d.nodes.filter((n) => !n.external);
+const outside = d.nodes.filter((n) => n.external);
+const flow = (id: string) => d.flows.find((f) => f.to === id)?.label;
+---
+<figure class="im" data-live>
+  {label && <span class="illus-tag im-tag">{label}</span>}
+  <div class="cols">
+    <ul class="side in">
+      {inside.map((n, i) => (
+        <li class="node" style={`--i:${i}`}><span class="n-t">{n.title}</span><span class="n-x">{n.text}</span>{flow(n.id) && <span class="flow" dir="auto">{flow(n.id)}</span>}<span class="beam" aria-hidden="true"><i></i></span></li>
+      ))}
+    </ul>
+    <div class="hub">
+      <span class="hub-core" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="h-t">{d.hub.title}</span>
+      <span class="h-x">{d.hub.text}</span>
+    </div>
+    <ul class="side out">
+      {outside.map((n, i) => (
+        <li class="node ext" style={`--i:${i + inside.length}`}><span class="n-t">{n.title}</span><span class="n-x">{n.text}</span>{flow(n.id) && <span class="flow" dir="auto">{flow(n.id)}</span>}<span class="beam" aria-hidden="true"><i></i></span></li>
+      ))}
+    </ul>
+  </div>
+  <figcaption class="im-note">{d.note}</figcaption>
+</figure>
+<style>
+  .im { margin: 0; display: grid; gap: var(--s-5); padding: clamp(18px, 3vw, 32px); border-radius: var(--r-xl); background: #fff; box-shadow: var(--sh-3); }
+  .im-tag { justify-self: start; }
+  .cols { display: grid; gap: 28px; align-items: center; }
+  @media (min-width: 900px) { .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1fr); gap: 56px; } }
+  .side { list-style: none; display: grid; gap: 12px; }
+  .node { position: relative; display: grid; gap: 2px; padding: 12px 14px; border-radius: 12px; background: var(--limestone); box-shadow: inset 0 0 0 1px var(--line); }
+  .node.ext { background: #fff; box-shadow: inset 0 0 0 1px var(--line-2); }
+  .n-t { font-weight: 600; font-size: var(--fs-sm); }
+  .n-x { font-size: var(--fs-xs); color: var(--slate); }
+  .flow { justify-self: start; margin-block-start: 6px; padding: 2px 8px; border-radius: 999px; background: var(--oasis-tint); color: var(--oasis-deep); font-size: 0.72rem; font-weight: 600; }
+  /* beams: from each node towards the hub (inline end for the clinic side, start for external) */
+  .beam { display: none; }
+  @media (min-width: 900px) {
+    .beam { display: block; position: absolute; inset-block-start: 50%; block-size: 2px; inline-size: 56px; background: var(--line-2); overflow: hidden; }
+    .in .beam { inset-inline-start: 100%; }
+    .out .beam { inset-inline-end: 100%; }
+    .beam i { position: absolute; inset-block: 0; inline-size: 40%; background: linear-gradient(90deg, transparent, var(--teal), transparent); }
+  }
+  .hub { position: relative; display: grid; justify-items: center; gap: 6px; padding: 26px 18px; border-radius: 20px; text-align: center; color: #fff; background: radial-gradient(circle at 50% 0%, #1f7a69, var(--oasis-deep)); box-shadow: 0 20px 40px -20px rgb(21 78 67 / 0.7); }
+  .hub-core { position: relative; inline-size: 52px; block-size: 52px; display: grid; place-items: center; margin-block-end: 6px; }
+  .hub-core span { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgb(255 255 255 / 0.5); }
+  .hub-core span:nth-child(2) { inset: 10px; border-color: rgb(255 255 255 / 0.7); }
+  .hub-core span:nth-child(3) { inset: 20px; background: #fff; border: 0; }
+  .h-t { font-family: var(--font-display); font-size: var(--fs-h4); font-weight: 500; }
+  .h-x { font-size: var(--fs-sm); color: rgb(255 255 255 / 0.8); }
+  .im-note { font-size: var(--fs-xs); color: var(--slate); }
+  @media (prefers-reduced-motion: no-preference) {
+    .im:global(.is-live) .beam i { animation: im-beam 2.4s linear infinite; animation-delay: calc(var(--i) * 300ms); animation-iteration-count: 4; }
+    .im:global(.is-live) .in .beam:dir(rtl) i, .im:global(.is-live) .out .beam:dir(ltr) i { animation-direction: reverse; }
+    .im:global(.is-live) .hub-core span:first-child { animation: im-ping 2.4s var(--ease-out) infinite; animation-iteration-count: 4; }
+  }
+  @keyframes im-beam { from { translate: -100% 0; } to { translate: 250% 0; } }
+  @keyframes im-ping { 0% { scale: 0.8; opacity: 1; } 100% { scale: 1.5; opacity: 0; } }
+</style>

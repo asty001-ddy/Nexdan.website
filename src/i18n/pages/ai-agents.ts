@@ -1,21 +1,17 @@
-// /ai-agents/ — hub for the four administrative agents.
+// /ai-agents/ (v2) — "AI for healthcare" hub: claims review plus the three administrative agents.
+// Replaces pages/ai-agents.ts once views/Agents.astro renders the `solution-tiles` kind.
 // Signature visual: the escalation flow (what the agent does, and when it hands over to staff).
 import type {
-  Bilingual, PageShell, HeroSection, ProblemSection, FeatureBentoSection, EscalationFlowVisual,
-  ComparisonSection, MechanismSection, FaqSection, CtaBandSection,
+  Bilingual, PageShell, HeroSection, SolutionTilesSection, EscalationFlowVisual, ComparisonSection, FaqSection,
+  CtaBandSection,
 } from '../types';
+import type { PilotProof } from '../types';
+import { pilot } from '../proof.ts';
 
-export interface AgentsPage extends PageShell {
-  sections: [
-    HeroSection,
-    ProblemSection,
-    FeatureBentoSection,
-    EscalationFlowVisual,
-    ComparisonSection,
-    MechanismSection,
-    FaqSection,
-    CtaBandSection,
-  ];
+export interface AiHubPage extends PageShell {
+  /** Dr Wisam's pilot (reported summary, with disclosure). Render near the top of the proof area; see proof.ts. */
+  pilot: PilotProof;
+  sections: [HeroSection, SolutionTilesSection, EscalationFlowVisual, ComparisonSection, FaqSection, CtaBandSection];
 }
 
 const SFDA_URL = 'https://sfda.gov.sa/sites/default/files/2026-08/MDS-G027.pdf';
@@ -23,62 +19,34 @@ const SFDA_URL = 'https://sfda.gov.sa/sites/default/files/2026-08/MDS-G027.pdf';
 export const page = {
   ar: {
     meta: {
-      title: 'ذكاء اصطناعي للعيادات: وكلاء أذكياء للعمل الإداري | نيكسدان',
+      title: 'الذكاء الاصطناعي في الرعاية الصحية بالسعودية | نيكسدان',
       description:
-        'وكلاء ذكاء اصطناعي للعيادات في السعودية: موظف استقبال يحجز المواعيد، ومساعد توثيق، وتذكير للمرضى، ومراجعة جودة المكالمات. للعمل الإداري فقط، والطب للأطباء.',
-      ogTitle: 'ذكاء اصطناعي للعيادات يتولى العمل الإداري',
+        'حلول ذكاء اصطناعي للمنشآت الصحية في السعودية: مراجعة المطالبات وفق قواعد نفيس، وموظف استقبال ذكي، وتوثيق طبي، ومتابعة للمرضى، للعمل الإداري فقط.',
+      ogTitle: 'الذكاء الاصطناعي للرعاية الصحية في المملكة',
     },
-    breadcrumb: 'الوكلاء الأذكياء',
-    h1: 'ذكاء اصطناعي للعيادات يتولى العمل الإداري، ويترك الطب للأطباء',
+    breadcrumb: 'الذكاء الاصطناعي',
+    h1: 'الذكاء الاصطناعي للرعاية الصحية: يتولى العمل الإداري، ويترك الطب للأطباء',
+    pilot: pilot.ar,
     sections: [
       {
         kind: 'hero',
         id: 'top',
         lead:
-          'أربعة وكلاء يعملون مع فريقكم: موظف استقبال يرد ويحجز، ومساعد يكتب مسودة التوثيق، وتذكير ومتابعة للمرضى، ومراجعة لجودة المكالمات. لكل وكيل نطاق مكتوب، وكل ما يخرج عنه يُحوَّل إلى موظف.',
+          'مطالبات تُراجع قبل رفعها، ومكالمات يُرد عليها، وملاحظات جاهزة للطبيب، ومرضى يصلهم التذكير. لكل حل نطاق إداري مكتوب، وكل ما يخرج عنه يُحوَّل إلى موظف.',
         primary: { label: 'اطلب عرضاً تجريبياً', to: 'contact' },
         secondary: { label: 'اطّلع على الأمان والامتثال', to: 'trust' },
         note: 'ابدؤوا بوكيل واحد في فرع واحد، ويمكنكم إيقافه في أي وقت لتعود المكالمات إلى فريقكم.',
       },
       {
-        kind: 'problem',
-        id: 'problem',
-        heading: 'مكتب الاستقبال يحمل أكثر مما يحتمل',
-        body: [
-          'في ساعة الذروة يرن الهاتف، ويقف مريض أمام موظف الاستقبال، وتنتظر رسائل واتساب منذ الصباح. وبعد آخر مريض، يجلس الطبيب ليكمل ملاحظات اليوم.',
-          'أغلب هذا عمل إداري متكرر، ويمكن أن يتولاه وكيل ذكي بنطاق واضح، ليتفرغ فريقكم للمريض الذي أمامه وللقرارات التي تحتاج إلى إنسان.',
-        ],
-      },
-      {
-        kind: 'feature-bento',
-        id: 'agents',
-        heading: 'الوكلاء الأربعة',
-        items: [
-          {
-            title: 'موظف الاستقبال الذكي',
-            text: 'يرد على المكالمات ورسائل واتساب، ويحجز المواعيد ويعدّلها في نظام العيادة، ويجيب عن أسئلة الدوام والموقع والتأمين.',
-            to: 'receptionist',
-            linkLabel: 'تفاصيل موظف الاستقبال',
-          },
-          {
-            title: 'مساعد التوثيق الطبي',
-            text: 'يكتب مسودة ملاحظة الزيارة من حوار الطبيب والمريض، وينبّه إلى الحقول الناقصة، ثم يراجعها الطبيب ويعتمدها.',
-            to: 'documentation',
-            linkLabel: 'تفاصيل مساعد التوثيق',
-          },
-          {
-            title: 'المتابعة والتذكير',
-            text: 'يذكّر المرضى بمواعيدهم عبر واتساب والمكالمات، ويعيد جدولة ما يُلغى، ويتابع إدارياً بعد الزيارة.',
-            to: 'followUp',
-            linkLabel: 'تفاصيل المتابعة والتذكير',
-          },
-          {
-            title: 'مراجعة جودة المكالمات',
-            text: 'يقيّم مكالمات الاستقبال وفق معايير الخدمة التي تحددونها، ويرسل إلى المشرف تقريراً أسبوعياً.',
-            to: 'followUp',
-            hash: 'call-review',
-            linkLabel: 'تفاصيل مراجعة المكالمات',
-          },
+        kind: 'solution-tiles',
+        id: 'solutions',
+        heading: 'حلول الذكاء الاصطناعي',
+        label: 'مثال توضيحي',
+        tiles: [
+          { to: 'claims', title: 'مراجعة المطالبات', text: 'فحص كل مطالبة وفق قواعد نفيس قبل رفعها، مع رمز الرفض المتوقع وطريقة التصحيح.', preview: 'claims-mini', uiLines: ['رنين مغناطيسي · 1,450 ريال', 'BE-1-4 · تم التصحيح'], linkLabel: 'نيكسدان للمطالبات' },
+          { to: 'receptionist', title: 'موظف الاستقبال الذكي', text: 'يرد على المكالمات وواتساب، ويحجز المواعيد في نظام العيادة.', preview: 'receptionist-mini', uiLines: ['مكالمة واردة', 'الأربعاء 4:30 م · محجوز'], linkLabel: 'نيكسدان للاستقبال' },
+          { to: 'documentation', title: 'التوثيق الطبي', text: 'مسودة ملاحظة الزيارة من الحوار، يراجعها الطبيب ويعتمدها.', preview: 'documentation-mini', uiLines: ['الشكوى · الفحص · الخطة', 'العلامات الحيوية: ناقصة'], linkLabel: 'نيكسدان للتوثيق' },
+          { to: 'followUp', title: 'متابعة المرضى', text: 'تذكير بالمواعيد وإعادة جدولة، ومراجعة لجودة المكالمات.', preview: 'follow-up-mini', uiLines: ['تذكير بموعد الأحد', 'تأكيد · تغيير'], linkLabel: 'نيكسدان للمتابعة' },
         ],
       },
       {
@@ -116,19 +84,8 @@ export const page = {
           ['مراجعة جودة المكالمات', 'تقييم المكالمات وفق معايير الخدمة التي تحددها العيادة', 'تقييم القرارات السريرية للأطباء'],
         ],
         caption:
-          'هذا النطاق مقصود. إرشادات الهيئة العامة للغذاء والدواء تستثني من تعريف الجهاز الطبي أنظمة المعلومات الصحية المخصصة للدعم الإداري والتواصل فقط، مثل جدولة المواعيد ومعالجة الفوترة والمراسلة.',
+          'هذا النطاق مقصود. تستثني إرشادات الهيئة العامة للغذاء والدواء من تعريف الجهاز الطبي أنظمة المعلومات الصحية المخصصة للدعم الإداري والتواصل فقط، مثل جدولة المواعيد ومعالجة الفوترة والمراسلة.',
         source: { label: 'الهيئة العامة للغذاء والدواء، إرشادات منتجات الصحة الرقمية MDS-G27، البند 1.2.4', url: SFDA_URL },
-      },
-      {
-        kind: 'mechanism',
-        id: 'pilot',
-        heading: 'كيف تبدأ التجربة',
-        steps: [
-          { title: 'اختاروا وكيلاً واحداً', text: 'ابدؤوا بما يضغط عليكم أكثر، مثل مكالمات ما بعد الدوام أو التذكير بالمواعيد.' },
-          { title: 'نجهّزه على بيانات عيادتكم', text: 'نُدخل قائمة الخدمات والأطباء والدوام والأسئلة المتكررة، ونربطه بجدول المواعيد لديكم.' },
-          { title: 'تراجعون النصوص وتعتمدونها', text: 'لا يعمل الوكيل قبل أن يعتمد فريقكم ما سيقوله، ومتى يحوّل إلى موظف.' },
-          { title: 'يبدأ على فرع واحد', text: 'نراجع معكم النتائج أسبوعياً. ويمكن إيقافه في أي وقت، فتعود المكالمات إلى فريقكم.' },
-        ],
       },
       {
         kind: 'faq',
@@ -148,10 +105,6 @@ export const page = {
             a: 'يطلب الوكيل من المريض التوضيح مرة واحدة. فإن لم يتضح الطلب، يحوّل المكالمة إلى موظف خلال الدوام، أو يسجّل طلب اتصال بعد الدوام ويخبر المريض متى سيتصل به الفريق. وصُمم الوكيل ليحفظ تسجيلاً ونصاً مكتوباً لكل محادثة، نستخدمهما مع فريقكم لتحسين نصوصه.',
           },
           {
-            q: 'هل نقدر نوقف الوكيل في أي وقت؟',
-            a: 'نعم. يمكن للعيادة إيقاف أي وكيل في أي وقت، فتعود المكالمات والرسائل إلى فريقكم كما كانت. ونتفق معكم مسبقاً على طريقة الإيقاف ومن يملك صلاحيته. ولهذا نبدأ بتجربة على فرع واحد ونطاق واحد، مثل مكالمات ما بعد الدوام، حتى تروا النتائج قبل أي توسع.',
-          },
-          {
             q: 'هل يفهم الوكيل اللهجة السعودية؟',
             a: 'بُني الوكيل ليفهم اللهجة السعودية ويرد بها في المكالمات، وليكتب بالفصحى في الرسائل إن رغبتم. ولأن اللهجات تختلف بين المناطق، يجري العرض التجريبي على قائمة خدماتكم وأسئلة مرضاكم المتكررة، فتسمعون أداءه بأنفسكم قبل أي اتفاق، ونعدّل النصوص حسب ملاحظاتكم قبل التشغيل.',
           },
@@ -169,62 +122,34 @@ export const page = {
   },
   en: {
     meta: {
-      title: 'AI for Clinics: Administrative AI Agents | NEXDAN',
+      title: 'AI for Healthcare in Saudi Arabia | NEXDAN',
       description:
-        'AI agents for clinics in Saudi Arabia: a receptionist that books appointments, a documentation assistant, patient reminders and call quality review.',
-      ogTitle: 'AI for clinics that handles the admin work',
+        'AI for healthcare providers in Saudi Arabia: NPHIES claims review, an AI receptionist, clinical documentation and patient follow-up. Administrative only.',
+      ogTitle: 'AI for healthcare in the Kingdom',
     },
-    breadcrumb: 'AI agents',
-    h1: 'AI for clinics that handles the admin and leaves medicine to doctors',
+    breadcrumb: 'AI',
+    h1: 'AI for healthcare that handles the admin and leaves medicine to doctors',
+    pilot: pilot.en,
     sections: [
       {
         kind: 'hero',
         id: 'top',
         lead:
-          'Four agents that work with your team: a receptionist that answers and books, an assistant that drafts documentation, reminders and follow-up for patients, and call quality review. Each agent has a written scope, and anything outside it goes to a member of staff.',
+          'Claims reviewed before submission, calls answered, notes ready for the doctor, and reminders that reach patients. Each solution has a written administrative scope, and anything outside it goes to a member of staff.',
         primary: { label: 'Request a demo', to: 'contact' },
         secondary: { label: 'See security and compliance', to: 'trust' },
         note: 'Start with one agent on one branch. You can switch it off at any time and calls go back to your team.',
       },
       {
-        kind: 'problem',
-        id: 'problem',
-        heading: 'The front desk carries more than it can',
-        body: [
-          'At peak hour the phone rings, a patient is waiting at the counter, and WhatsApp messages have been waiting since the morning. After the last patient, the doctor sits down to finish the day’s notes.',
-          'Most of this is repetitive administrative work. An AI agent with a clear scope can take it on, and your team stays with the patient in front of them and the decisions that need a person.',
-        ],
-      },
-      {
-        kind: 'feature-bento',
-        id: 'agents',
-        heading: 'The four agents',
-        items: [
-          {
-            title: 'AI receptionist',
-            text: 'Answers calls and WhatsApp messages, books and changes appointments in the clinic system, and answers questions about opening hours, location and insurance.',
-            to: 'receptionist',
-            linkLabel: 'About the receptionist',
-          },
-          {
-            title: 'Documentation assistant',
-            text: 'Drafts the visit note from the doctor–patient conversation and flags missing fields. The doctor reviews and approves it.',
-            to: 'documentation',
-            linkLabel: 'About the documentation assistant',
-          },
-          {
-            title: 'Follow-up and reminders',
-            text: 'Reminds patients of appointments by WhatsApp and phone, reschedules cancellations, and follows up administratively after the visit.',
-            to: 'followUp',
-            linkLabel: 'About follow-up and reminders',
-          },
-          {
-            title: 'Call quality review',
-            text: 'Scores front-desk calls against the service standards you set and sends the supervisor a weekly report.',
-            to: 'followUp',
-            hash: 'call-review',
-            linkLabel: 'About call review',
-          },
+        kind: 'solution-tiles',
+        id: 'solutions',
+        heading: 'AI solutions',
+        label: 'Illustrative example',
+        tiles: [
+          { to: 'claims', title: 'Claims review', text: 'Every claim checked against NPHIES rules before submission, with the expected rejection code and the fix.', preview: 'claims-mini', uiLines: ['MRI · SAR 1,450', 'BE-1-4 · fixed'], linkLabel: 'NEXDAN Claims' },
+          { to: 'receptionist', title: 'AI receptionist', text: 'Answers calls and WhatsApp, and books appointments in the clinic system.', preview: 'receptionist-mini', uiLines: ['Incoming call', 'Wed 4:30 pm · Booked'], linkLabel: 'NEXDAN Reception' },
+          { to: 'documentation', title: 'Clinical documentation', text: 'A draft visit note from the conversation, which the doctor reviews and approves.', preview: 'documentation-mini', uiLines: ['Complaint · Exam · Plan', 'Vital signs: missing'], linkLabel: 'NEXDAN Notes' },
+          { to: 'followUp', title: 'Patient follow-up', text: 'Appointment reminders, rescheduling and call quality review.', preview: 'follow-up-mini', uiLines: ['Reminder for Sunday', 'Confirm · Change'], linkLabel: 'NEXDAN Follow-up' },
         ],
       },
       {
@@ -266,17 +191,6 @@ export const page = {
         source: { label: 'Saudi FDA, Guidance on Digital Health Products MDS-G27, section 1.2.4', url: SFDA_URL },
       },
       {
-        kind: 'mechanism',
-        id: 'pilot',
-        heading: 'How a pilot starts',
-        steps: [
-          { title: 'Choose one agent', text: 'Start with what puts most pressure on you, such as after-hours calls or appointment reminders.' },
-          { title: 'We set it up on your clinic’s data', text: 'We load your services, doctors, hours and common questions, and connect it to your appointment schedule.' },
-          { title: 'You review and approve the scripts', text: 'The agent does not go live until your team approves what it will say and when it hands over to staff.' },
-          { title: 'It starts on one branch', text: 'We review results with you every week. You can switch it off at any time and calls return to your team.' },
-        ],
-      },
-      {
         kind: 'faq',
         id: 'faq',
         heading: 'Questions about AI in clinics',
@@ -294,10 +208,6 @@ export const page = {
             a: 'The agent asks the patient to clarify once. If the request is still unclear, it transfers the call to staff during working hours, or records a callback request after hours and tells the patient when the team will call. The agent is designed to keep a recording and transcript of every conversation, used with your team to improve its scripts.',
           },
           {
-            q: 'Can we switch the agent off at any time?',
-            a: 'Yes. The clinic can switch off any agent at any time, and calls and messages go back to your team as before. We agree with you in advance how it is switched off and who can do it. That is why we start with a pilot on one branch and one scope, such as after-hours calls, before rolling out further.',
-          },
-          {
             q: 'Does the agent understand Saudi dialect?',
             a: 'The agent is built to understand Saudi dialect and reply in it on calls, and to use Modern Standard Arabic in written messages if you prefer. Because dialects vary between regions, the demo runs on your own services and your patients’ common questions, so you hear it before you agree, and we adjust the scripts to your feedback before go-live.',
           },
@@ -313,4 +223,4 @@ export const page = {
       },
     ],
   },
-} satisfies Bilingual<AgentsPage>;
+} satisfies Bilingual<AiHubPage>;

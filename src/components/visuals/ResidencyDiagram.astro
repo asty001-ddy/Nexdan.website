@@ -15,12 +15,12 @@ const icon: Record<string, string> = { clinic: 'building', platform: 'server' };
 ---
 <figure class="residency" data-live aria-label={label}>
   <div class="region">
-    <p class="region-label"><Fragment set:html={iconSvg('pin', 16)} />{region}</p>
+    <p class="region-label">{region}</p>
     <div class="zones">
       {inside.map((z, i) => (
         <>
           <section class="zone">
-            <h3><span class="ic" set:html={iconSvg(icon[z.id] ?? 'layers', 20)} />{z.title}</h3>
+            <h3>{z.title}</h3>
             <ul>{z.items.map((it) => <li>{it}</li>)}</ul>
           </section>
           {i < inside.length - 1 && (
@@ -39,11 +39,11 @@ const icon: Record<string, string> = { clinic: 'building', platform: 'server' };
   </div>
   {outside.map((z) => (
     <section class="zone outside">
-      <h3><span class="ic" set:html={iconSvg('globe', 20)} />{z.title}</h3>
+      <h3>{z.title}</h3>
       <ul>{z.items.map((it) => <li>{it}</li>)}</ul>
     </section>
   ))}
-  <figcaption class="r-note"><Fragment set:html={iconSvg('shield', 16)} />{d.note}</figcaption>
+  <figcaption class="r-note">{d.note}</figcaption>
 </figure>
 <style>
   .residency { margin: 0; display: grid; gap: var(--s-4); }

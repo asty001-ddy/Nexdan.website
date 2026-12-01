@@ -30,7 +30,6 @@ const turns = d.lines.length;
     {d.lines.map((l, i) => (
       l.speaker === 'event' ? (
         <li class="event" style={`--i:${i}`}>
-          <Fragment set:html={iconSvg(i === d.lines.length - 1 ? 'people' : 'calendar', 14)} />
           <span><span class="visually-hidden">{d.speakers.event}: </span>{l.text}</span>
         </li>
       ) : (

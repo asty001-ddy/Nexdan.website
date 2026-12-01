@@ -11,7 +11,7 @@ export const orgRef = { '@id': abs('/#organization') };
 export const websiteRef = { '@id': abs('/#website') };
 /** BCP 47 code used in hreflang, the sitemap and schema inLanguage. */
 export const langTag = (lang: Lang) => (lang === 'ar' ? 'ar-SA' : 'en');
-const pageUrl = (lang: Lang, key: RouteKey) => abs(routes[key][lang]);
+export const pageUrl = (lang: Lang, key: RouteKey) => abs(routes[key][lang]);
 const saudi = { '@type': 'Country', name: 'Saudi Arabia', alternateName: 'المملكة العربية السعودية' };
 
 const audiences = {

@@ -1,234 +1,198 @@
-// / — the hub. Three doors (claims first), the Saudi AI moat, how we start, FAQ, CTA.
-// Signature visual: the three doors, each with a two-line illustrative preview of its product.
+// / (v2) — AI for healthcare in the Kingdom. Short copy; the UI visuals carry the story.
+// Replaces pages/home.ts once views/Home.astro renders the v2 section kinds (see content-notes.md "v2 shapes").
+// Finova appears here only in the track-record `attribution` line (BRIEF-v2 proof rules).
 import type {
-  Bilingual, PageShell, HeroSection, StatSection, FeatureBentoSection, MechanismSection, FaqSection, CtaBandSection, Source,
+  Bilingual, PageShell, HeroMapSection, OutcomesSection, FlagshipClaimsSection, FlagshipAssistantSection,
+  JourneySection, MoatSection, TrackRecordSection, SolutionsBandSection, FoundersStripSection, FaqSection,
+  CtaBandSection, Source,
 } from '../types';
-import { terms } from '../site.ts';
+import { proof } from '../proof.ts';
 
-/**
- * Hero visual (CRO pass): one illustrative clinic day in which each product does its job, with
- * the claim event opened into the four pre-submission checks. Made-up data, labelled as such.
- */
-export interface HomeConsoleData {
-  title: string;
-  label: string;
-  events: { time: string; product: string; icon: string; text: string; result: string; tone: 'ok' | 'pending' | 'fail'; focus?: boolean }[];
-  focus: { title: string; claim: string; checks: { name: string; result: string; ok: boolean }[]; fix: string };
-  caption: string;
-  source: Source;
-}
-
-/** Moat diagram: what NEXDAN builds on top of general AI models, inside the hosting boundary. */
-export interface HomeMoatData {
-  base: { title: string; text: string };
-  layers: { title: string; chips: string[] }[];
-  boundary: string;
-  caption: string;
-}
-
-export interface HomePage extends PageShell {
-  heroVisual: HomeConsoleData;
-  moat: HomeMoatData;
-  sections: [HeroSection, StatSection, FeatureBentoSection, FeatureBentoSection, MechanismSection, FaqSection, CtaBandSection];
+export interface HomeV2Page extends PageShell {
+  sections: [
+    HeroMapSection,
+    OutcomesSection,
+    FlagshipClaimsSection,
+    FlagshipAssistantSection,
+    JourneySection,
+    MoatSection,
+    TrackRecordSection,
+    SolutionsBandSection,
+    FoundersStripSection,
+    FaqSection,
+    CtaBandSection,
+  ];
 }
 
 const NPHIES_CODES_URL = 'https://portal.nphies.sa/ig/CodeSystem-adjudication-reason.html';
-const STUDY_URL =
-  'https://www.dovepress.com/optimizing-health-insurance-claims-processing-the-role-of-clinical-doc-peer-reviewed-fulltext-article-RMHP';
-const CHI_URL = 'https://www.argaam.com/en/article/articledetail/id/1781050';
+const VISION_URL = 'https://www.vision2030.gov.sa/en/explore/programs/health-sector-transformation-program';
+const codesAr: Source = { label: 'دليل تنفيذ نفيس: رموز أسباب القرار', url: NPHIES_CODES_URL };
+const codesEn: Source = { label: 'NPHIES Implementation Guide: Adjudication Reason code system', url: NPHIES_CODES_URL };
+const FOUNDERS = ['dr-wisam', 'dr-abdul-rahman', 'astafa-ali'];
 
 export const page = {
   ar: {
     meta: {
-      title: 'نيكسدان | ذكاء اصطناعي سعودي للمنشآت الصحية',
+      title: 'نيكسدان | ذكاء اصطناعي سعودي للرعاية الصحية',
       description:
-        'نيكسدان شركة سعودية بقيادة أطباء: فحص مطالبات التأمين وفق قواعد نفيس قبل رفعها، وموظف استقبال ذكي بُني للهجة السعودية، وتوثيق طبي، وفوترة إلكترونية.',
-      ogTitle: 'نيكسدان: ذكاء اصطناعي سعودي يفحص المطالبات ويرد على المرضى',
+        'نيكسدان شركة سعودية للذكاء الاصطناعي في الرعاية الصحية: مراجعة المطالبات وفق قواعد نفيس قبل رفعها، وموظف استقبال ذكي، وتوثيق طبي، وحلول تقنية.',
+      ogTitle: 'نيكسدان: رعاية صحية أذكى في المملكة',
     },
     breadcrumb: 'الرئيسية',
-    h1: 'ذكاء اصطناعي سعودي يفحص مطالباتكم قبل رفعها، ويرد على مرضاكم',
-    heroVisual: {
-      title: 'يوم عمل في مجمع طبي',
-      label: 'مثال توضيحي',
-      events: [
-        {
-          time: '08:12',
-          product: 'موظف الاستقبال الذكي',
-          icon: 'phone',
-          text: 'مكالمة: «أبغى موعد تنظيف أسنان يوم الأربعاء»',
-          result: 'حُجز الموعد الأربعاء 4:30 م، وأُرسل التأكيد على واتساب',
-          tone: 'ok',
-        },
-        {
-          time: '10:40',
-          product: 'مساعد التوثيق الطبي',
-          icon: 'doc',
-          text: 'مسودة ملاحظة الزيارة: الشكوى والفحص والخطة',
-          result: 'بانتظار مراجعة الطبيب واعتماده',
-          tone: 'pending',
-        },
-        {
-          time: '13:05',
-          product: 'فحص المطالبات',
-          icon: 'rules',
-          text: 'رنين مغناطيسي للركبة · 1,450 ريال',
-          result: 'أُوقفت قبل الرفع · BE-1-4',
-          tone: 'fail',
-          focus: true,
-        },
-        {
-          time: '16:30',
-          product: 'الفوترة الإلكترونية',
-          icon: 'receipt',
-          text: 'فاتورة ضريبية INV-2026-0192 · 11,500 ريال',
-          result: 'أُرسلت إلى منصة فاتورة وعادت معتمدة',
-          tone: 'ok',
-        },
-      ],
-      focus: {
-        title: 'فحص ما قبل الرفع',
-        claim: 'CLM-2026-04817',
-        checks: [
-          { name: 'التحقق من الأهلية', result: 'التغطية سارية', ok: true },
-          { name: 'الموافقة المسبقة', result: 'BE-1-4 · الخدمة تتطلب الموافقة المسبقة ولم يتم الحصول عليها', ok: false },
-          { name: 'اتساق الترميز', result: 'التشخيص متسق مع الخدمة', ok: true },
-          { name: 'اكتمال التوثيق', result: 'الحقول المطلوبة مكتملة', ok: true },
-        ],
-        fix: 'أضف رقم الموافقة المسبقة، ثم أعد الفحص قبل الرفع.',
-      },
-      caption: 'بيانات افتراضية. الرمز BE-1-4 وصياغته من قائمة نفيس الرسمية.',
-      source: { label: 'دليل تنفيذ نفيس: رموز أسباب القرار', url: NPHIES_CODES_URL },
-    },
-    moat: {
-      base: { title: 'نماذج ذكاء اصطناعي عامة', text: 'متاحة للجميع' },
-      layers: [
-        { title: 'العربية أولاً', chips: ['اللهجة السعودية في المكالمات', 'عربية فصيحة في المستندات'] },
-        { title: 'أنظمة المملكة', chips: ['نفيس', 'ICD-10-AM', 'SBS', 'زاتكا', 'نظام حماية البيانات الشخصية'] },
-        { title: 'عمل المنشأة بعين الطبيب', chips: ['المطالبات', 'الاستقبال', 'التوثيق', 'الفوترة'] },
-      ],
-      boundary: 'مصمم للاستضافة داخل المملكة',
-      caption: 'رسم توضيحي لبنية المنتج، وليس بيانات فعلية.',
-    },
+    h1: 'رعاية صحية أذكى في المملكة: إيرادات محفوظة، ووقت أكثر للمرضى',
     sections: [
       {
-        kind: 'hero',
+        kind: 'hero-map',
         id: 'top',
-        lead:
-          'نيكسدان شركة سعودية بقيادة أطباء. نبني للمنشآت الصحية منصة تفحص مطالبات التأمين وفق قواعد نفيس قبل رفعها، ووكلاء أذكياء يتولون المهام الإدارية: يردون على المكالمات، ويكتبون مسودات التوثيق، ويذكّرون المرضى بمواعيدهم.',
+        lead: 'ذكاء اصطناعي سعودي يراجع المطالبات، ويرد على المرضى، ويكتب مسودات التوثيق، انسجاماً مع رؤية 2030.',
         primary: { label: 'اطلب عرضاً تجريبياً', to: 'contact' },
-        secondary: { label: 'تعرّف على فحص المطالبات', to: 'claims' },
-        note: `يمكنكم البدء بمراجعة مجانية لعينة من مطالباتكم المرفوضة، حتى ${terms.reviewSampleMax} مطالبة، دون أي التزام.`,
-      },
-      {
-        kind: 'stat-with-source',
-        id: 'evidence',
-        heading: 'لماذا نبدأ بالمطالبات',
-        intro: 'أرقام منشورة يمكن التحقق منها، ومصدر كل رقم مذكور تحته.',
-        stats: [
-          {
-            prefix: 'أكثر من',
-            value: '13 مليون',
-            label: 'مستفيد من التأمين الصحي الخاص في المملكة',
-            source: { label: 'موقع أرقام، نقلاً عن مجلس الضمان الصحي، 2025', url: CHI_URL },
-          },
-          {
-            value: '71',
-            label: 'رمزاً رسمياً لأسباب رفض المطالبات في نفيس، فلكل رفض رمز معلن',
-            source: { label: 'دليل تنفيذ نفيس: رموز أسباب القرار', url: NPHIES_CODES_URL },
-          },
-          {
-            value: '47.3%',
-            label: 'من المطالبات المرفوضة كان سببها التوثيق، في دراسة شملت مستشفيين في شرق المملكة',
-            source: { label: 'العمران وآخرون، Risk Management and Healthcare Policy، أبريل 2026', url: STUDY_URL },
-          },
+        secondary: { label: 'ابدأ بمراجعة مجانية للمطالبات', to: 'contact', interest: 'claims-review' },
+        caption: 'توضيحي: رؤيتنا لشبكة رعاية صحية ذكية في المملكة',
+        mapLabel: 'خريطة المملكة مع أمثلة توضيحية لعمل نيكسدان في المدن',
+        chips: [
+          { id: 'claim', city: 'riyadh', kind: 'claim', title: 'مطالبة قبل الرفع على نفيس', detail: 'رنين مغناطيسي · 1,450 ريال', status: 'رُصد BE-1-4', tone: 'warn' },
+          { id: 'booking', city: 'jeddah', kind: 'booking', title: 'موعد حجزه موظف الاستقبال الذكي', detail: 'الأربعاء 4:30 م · أسنان', status: 'تم الحجز', tone: 'ok' },
+          { id: 'note', city: 'dammam', kind: 'note', title: 'مسودة ملاحظة زيارة', detail: 'بانتظار توقيع الطبيب', status: 'جاهزة', tone: 'info' },
+          { id: 'iot', city: 'madinah', kind: 'iot', title: 'مستشعر سلسلة التبريد', detail: 'ثلاجة اللقاحات · 4.2°م', status: 'ضمن النطاق', tone: 'ok' },
+          { id: 'invoice', city: 'abha', kind: 'invoice', title: 'فاتورة مرسلة إلى منصة فاتورة', detail: 'INV-0192 · 11,500 ريال', status: 'معتمدة', tone: 'ok' },
         ],
       },
       {
-        kind: 'feature-bento',
-        id: 'doors',
-        heading: 'من أين تبدأ منشأتكم؟',
+        kind: 'outcomes',
+        id: 'outcomes',
+        heading: 'ما يغيّره الذكاء الاصطناعي في منشأتك',
+        label: 'مثال توضيحي',
         items: [
           {
-            title: 'فحص المطالبات قبل الرفع',
-            text: 'نفحص كل مطالبة وفق قواعد نفيس قبل رفعها، وتظهر كل ملاحظة مع رمز الرفض المتوقع وطريقة تصحيحها.',
-            to: 'claims',
-            linkLabel: 'تعرّف على فحص المطالبات',
-            tag: 'BE-1-4',
-            preview: {
-              label: 'مثال توضيحي',
-              lines: ['رنين مغناطيسي للركبة · 1,450 ريال', 'BE-1-4 · لم يتم الحصول على الموافقة المسبقة'],
+            id: 'revenue',
+            title: 'إيرادات محفوظة',
+            text: 'يُكتشف سبب الرفض قبل رفع المطالبة.',
+            visual: {
+              type: 'claim-ticker',
+              rows: [
+                { code: 'BE-1-4', text: 'موافقة مسبقة مفقودة', state: 'caught' },
+                { code: 'SE-1-1', text: 'علامات حيوية غير مسجلة', state: 'caught' },
+                { code: 'AD-1-4', text: 'التشخيص متسق مع الإجراء', state: 'clear' },
+              ],
+            },
+            stat: { value: '71', label: 'رمزاً رسمياً لأسباب الرفض في نفيس', source: codesAr },
+          },
+          {
+            id: 'time',
+            title: 'وقت يعود إلى فريقك',
+            text: 'المسودة جاهزة، والاعتماد للطبيب.',
+            visual: {
+              type: 'mini-note',
+              fields: [
+                { label: 'الشكوى الرئيسية', value: 'ألم في الحلق منذ 3 أيام' },
+                { label: 'الفحص', value: 'التهاب اللوزتين' },
+                { label: 'العلامات الحيوية', value: 'لم تُذكر', missing: true },
+              ],
             },
           },
           {
-            title: 'وكلاء أذكياء للعيادات',
-            text: 'موظف استقبال يرد على المكالمات وواتساب ويحجز المواعيد، ومساعد يكتب مسودة ملاحظة الزيارة ليراجعها الطبيب، وتذكير يصل المريض قبل موعده.',
-            to: 'agents',
-            linkLabel: 'تعرّف على الوكلاء الأذكياء',
-            preview: {
-              label: 'مثال توضيحي',
-              lines: ['المريض: أبغى موعد تنظيف أسنان الأربعاء', 'تم الحجز: الأربعاء 4:30 م، وأُرسل التأكيد على واتساب'],
-            },
-          },
-          {
-            title: 'حلول الأعمال',
-            text: 'الربط مع منصة فاتورة للفوترة الإلكترونية، وأنظمة ERP والمحاسبة، وأتمتة الإجراءات بين أنظمتكم، والتطبيقات وإنترنت الأشياء.',
-            to: 'solutions',
-            linkLabel: 'تعرّف على حلول الأعمال',
-            tag: 'ZATCA',
-            preview: {
-              label: 'مثال توضيحي',
-              lines: ['فاتورة ضريبية INV-2026-0192 · 11,500 ريال', 'أُرسلت إلى فاتورة وعادت معتمدة'],
+            id: 'experience',
+            title: 'مرضى يجدون من يرد',
+            text: 'رد فوري، وتذكير قبل الموعد.',
+            visual: {
+              type: 'calendar-fill',
+              day: 'الأحد',
+              slots: [
+                { time: '9:00', filled: true, label: 'تأكيد' },
+                { time: '10:30', filled: true, label: 'حجز جديد' },
+                { time: '12:00', filled: true, label: 'إعادة جدولة' },
+                { time: '16:00', filled: false },
+              ],
             },
           },
         ],
       },
       {
-        kind: 'feature-bento',
-        id: 'saudi-ai',
-        heading: 'ذكاء اصطناعي صُمم في المملكة، للمملكة',
-        intro: 'نماذج الذكاء الاصطناعي العامة متاحة للجميع، والفرق فيما نبنيه عليها لمنشآت المملكة وأنظمتها.',
-        items: [
-          {
-            title: 'عربي أولاً',
-            text: 'بُني ليفهم اللهجة السعودية في المكالمات، ويكتب المستندات بعربية فصيحة واضحة.',
-          },
-          {
-            title: 'أنظمة المملكة في صلب المنتج',
-            text: 'رموز الرفض في نفيس، ومعايير الترميز المعتمدة، ومتطلبات زاتكا، ونظام حماية البيانات الشخصية.',
-          },
-          {
-            title: 'مصمم للاستضافة داخل المملكة',
-            text: 'صُممت البنية لتُستضاف بيانات منشأتكم داخل المملكة، بما يتوافق مع نظام حماية البيانات الشخصية.',
-          },
-          {
-            title: 'بقيادة أطباء سعوديين',
-            text: 'شركاؤنا المؤسسون أطباء عايشوا رفض المطالبات وضغط مكاتب الاستقبال من داخل العيادة.',
-          },
-        ],
-        cta: { label: 'لماذا نيكسدان', to: 'saudiAi' },
+        kind: 'flagship-claims',
+        id: 'claims',
+        heading: 'مراجعة المطالبات قبل الرفع',
+        text: 'نفحص كل مطالبة وفق قواعد نفيس، ونبيّن رمز الرفض المتوقع وطريقة التصحيح.',
+        link: { label: 'تعرّف على نيكسدان للمطالبات', to: 'claims' },
+        label: 'مثال توضيحي',
+        moment: {
+          claimId: 'CLM-2026-04817',
+          payer: 'شركة تأمين (مثال)',
+          lines: [
+            { item: 'استشارة أخصائي', amount: '300 ريال', state: 'ok' },
+            { item: 'أشعة سينية', amount: '180 ريال', state: 'ok' },
+            { item: 'رنين مغناطيسي', amount: '1,450 ريال', state: 'flag', code: 'BE-1-4', issue: 'الموافقة المسبقة مفقودة', fix: 'أُضيف رقم الموافقة' },
+          ],
+          before: 'ملاحظة واحدة قبل الرفع',
+          after: 'جاهزة للرفع',
+        },
       },
       {
-        kind: 'mechanism',
-        id: 'how-we-start',
-        heading: 'كيف نبدأ معكم',
+        kind: 'flagship-assistant',
+        id: 'assistant',
+        heading: 'مساعد العيادة الذكي',
+        text: 'بُني ليفهم اللهجة السعودية: يرد ويحجز ويرسل التأكيد على واتساب.',
+        link: { label: 'تعرّف على نيكسدان للاستقبال', to: 'receptionist' },
+        label: 'مثال توضيحي',
+        conversation: {
+          callLabel: 'مكالمة واردة',
+          lines: [
+            { speaker: 'patient', text: 'أبغى موعد تنظيف أسنان يوم الأربعاء.' },
+            { speaker: 'agent', text: 'أبشر، الأربعاء 4:30 العصر مع د. هند. يناسبك؟' },
+            { speaker: 'patient', text: 'إيه، زين.' },
+          ],
+          whatsapp: { title: 'عيادة الأسنان (مثال)', body: 'تم حجز موعدك الأربعاء 4:30 م مع د. هند.', actions: ['تأكيد', 'تغيير الموعد'] },
+          notice: 'تبدأ كل مكالمة بتنبيه: للحالات الطارئة اتصل على 997.',
+        },
+      },
+      {
+        kind: 'journey',
+        id: 'journey',
+        heading: 'الذكاء الاصطناعي في رحلة المريض',
+        label: 'مثال توضيحي',
         steps: [
-          {
-            title: 'مكالمة تعارف',
-            text: `مكالمة مدتها ${terms.firstCallMinutes} دقيقة نفهم فيها منشأتكم والمشكلة التي تريدون البدء بها.`,
-          },
-          {
-            title: 'مراجعة أو عرض على بياناتكم',
-            text: 'مراجعة مجانية لعينة من مطالباتكم المرفوضة، أو عرض لموظف الاستقبال الذكي على قائمة خدماتكم ومواعيدكم.',
-          },
-          {
-            title: 'تجربة على فرع واحد',
-            text: 'نتولى الإعداد بأنفسنا، ونتفق معكم على مؤشر واضح قبل البدء.',
-          },
-          {
-            title: 'التوسع بعد النتيجة',
-            text: 'ننتقل إلى بقية الفروع بعد أن تروا النتيجة في أرقامكم.',
-          },
+          { title: 'الحجز', to: 'receptionist', ui: { title: 'موعد جديد', lines: ['الأربعاء 4:30 م', 'د. هند · أسنان'], status: 'محجوز' } },
+          { title: 'الزيارة', to: 'documentation', ui: { title: 'ملاحظة الزيارة', lines: ['الشكوى · الفحص · الخطة', 'العلامات الحيوية: ناقصة'], status: 'للمراجعة' } },
+          { title: 'المطالبة', to: 'claims', ui: { title: 'CLM-04817', lines: ['بندان سليمان', 'BE-1-4: تم التصحيح'], status: 'جاهزة' } },
+          { title: 'المتابعة', to: 'followUp', ui: { title: 'تذكير', lines: ['المراجعة بعد أسبوعين', 'تأكيد · تغيير'], status: 'أُرسل' } },
         ],
+      },
+      {
+        kind: 'moat',
+        id: 'saudi-ai',
+        heading: 'صُمم في المملكة، للمملكة',
+        text: 'عربي أولاً، ومبني حول أنظمة المملكة، ويخدم تحوّل القطاع الصحي في رؤية 2030.',
+        layers: [
+          { title: 'استضافة مصممة داخل المملكة', text: 'وفق نظام حماية البيانات الشخصية', tag: 'PDPL' },
+          { title: 'أنظمة المملكة في صلب المنتج', text: 'نفيس ومعايير الترميز وزاتكا', tag: 'NPHIES' },
+          { title: 'عربي أولاً', text: 'بُني ليفهم اللهجة السعودية' },
+          { title: 'بقيادة أطباء سعوديين', text: 'خبرة من داخل العيادة' },
+        ],
+        stat: {
+          value: '100%',
+          label: 'من السكان هو المستهدف لتغطيتهم بسجل طبي رقمي موحد في رؤية 2030',
+          source: { label: 'رؤية 2030: برنامج تحول القطاع الصحي', url: VISION_URL },
+        },
+      },
+      { kind: 'track-record', id: 'track-record', ...proof.ar },
+      {
+        kind: 'solutions-band',
+        id: 'solutions',
+        heading: 'وحلول تقنية تكمل الصورة',
+        label: 'مثال توضيحي',
+        tiles: [
+          { to: 'software', title: 'البرمجيات والفوترة الإلكترونية', text: 'أنظمة مخصصة، وERP، والربط مع فاتورة.', ui: 'invoice-qr', uiLines: ['فاتورة ضريبية INV-0192', '11,500 ريال', 'معتمدة'], linkLabel: 'البرمجيات' },
+          { to: 'it', title: 'تقنية المعلومات', text: 'الحوسبة السحابية، وربط الأنظمة، وأمن المعلومات.', ui: 'server-status', uiLines: ['ربط نظام المعلومات الصحية', 'اتصال نفيس', 'النسخ الاحتياطي'], linkLabel: 'تقنية المعلومات' },
+          { to: 'iot', title: 'إنترنت الأشياء', text: 'مراقبة الأجهزة لحظياً.', ui: 'sensor-graph', uiLines: ['ثلاجة اللقاحات', '4.2°م', 'النطاق 2 إلى 8°م'], linkLabel: 'إنترنت الأشياء' },
+        ],
+      },
+      {
+        kind: 'founders-strip',
+        id: 'founders',
+        heading: 'المؤسسون',
+        text: 'أطباء سعوديون وشريك تقني.',
+        people: FOUNDERS,
+        cardLabels: { scfhs: 'رقم التسجيل في الهيئة السعودية للتخصصات الصحية', specialty: 'التخصص', linkedin: 'لينكدإن', profile: 'الملف الشخصي' },
+        cta: { label: 'تعرّف على نيكسدان', to: 'about' },
       },
       {
         kind: 'faq',
@@ -237,7 +201,7 @@ export const page = {
         items: [
           {
             q: 'وش تقدم نيكسدان للمستشفيات والعيادات؟',
-            a: 'نقدم ثلاثة حلول: منصة تفحص مطالبات التأمين الطبي وفق قواعد نفيس قبل رفعها، ووكلاء ذكاء اصطناعي للأعمال الإدارية مثل الرد على المكالمات وحجز المواعيد ومسودات التوثيق والتذكير، وحلول أعمال تشمل الفوترة الإلكترونية وأنظمة ERP. ويمكنكم البدء بالمراجعة المجانية للمطالبات المرفوضة.',
+            a: 'نركز على الذكاء الاصطناعي للرعاية الصحية: منصة تراجع مطالبات التأمين وفق قواعد نفيس قبل رفعها، ووكلاء أذكياء للمهام الإدارية مثل الرد على المكالمات وحجز المواعيد ومسودات التوثيق والتذكير. ونقدّم أيضاً حلول برمجيات وتقنية معلومات وإنترنت أشياء. ويمكنكم البدء بمراجعة مجانية للمطالبات المرفوضة.',
           },
           {
             q: 'هل نيكسدان شركة سعودية؟',
@@ -248,10 +212,6 @@ export const page = {
             a: 'لا. وكلاؤنا للعمل الإداري فقط: يحجزون المواعيد، ويذكّرون المرضى، ويكتبون مسودة ملاحظة يراجعها الطبيب ويعتمدها، ويراجعون جودة المكالمات. لا يشخّصون، ولا يفرزون الحالات، ولا يقدمون نصيحة طبية. وأي سؤال طبي أو ذكر لأعراض يُحوَّل مباشرة إلى موظف من فريق العيادة. وصُمم كل وكيل ليعرّف بنفسه بوصفه مساعداً ذكياً.',
           },
           {
-            q: 'هل نحتاج إلى تغيير نظام العيادة الحالي؟',
-            a: 'لا. نعمل مع نظام المعلومات الصحية الذي تستخدمونه اليوم كما هو. يبدأ فحص المطالبات من ملف تصدير، وصُمم موظف الاستقبال ليرتبط بجدول مواعيدكم. نتولى الإعداد بأنفسنا، ويستمر فريقكم في العمل على الأنظمة التي يعرفها. وإذا تعذّر الربط المباشر في البداية، نبدأ بملفات التصدير.',
-          },
-          {
             q: 'أين تُحفظ بيانات منشأتنا؟',
             a: 'منصتنا مصممة للاستضافة داخل المملكة، وتتبع متطلبات نظام حماية البيانات الشخصية الذي يعامل البيانات الصحية بوصفها بيانات حساسة. ونؤكد موقع الاستضافة لكل عميل كتابياً قبل التشغيل. وتشرح صفحة الأمان والامتثال من يصل إلى البيانات، وكيف تُحذف، وما نعمل عليه من معايير.',
           },
@@ -260,8 +220,8 @@ export const page = {
       {
         kind: 'cta-band',
         id: 'cta',
-        heading: 'ابدؤوا بمشكلة واحدة، في فرع واحد',
-        text: 'أخبرونا بما يشغلكم أكثر: المطالبات المرفوضة، أو المكالمات الفائتة، أو الفوترة، وسنرد عليكم خلال يوم عمل واحد.',
+        heading: 'ابدأ بمشكلة واحدة في فرع واحد',
+        text: 'مراجعة مجانية لمطالباتك المرفوضة، أو عرض لموظف الاستقبال الذكي على خدماتك.',
         primary: { label: 'اطلب عرضاً تجريبياً', to: 'contact' },
         secondary: { label: 'اقرأ دليل أسباب رفض المطالبات', to: 'guideRejections' },
       },
@@ -269,194 +229,166 @@ export const page = {
   },
   en: {
     meta: {
-      title: 'NEXDAN | Saudi AI for Healthcare Providers',
+      title: 'NEXDAN | Saudi AI for Healthcare',
       description:
-        'A Saudi company led by doctors: NPHIES claim checks before submission, an AI receptionist built for Saudi dialect, clinical notes and e-invoicing.',
-      ogTitle: 'NEXDAN: Saudi AI that checks claims and answers patients',
+        'NEXDAN is a Saudi healthcare AI company: NPHIES claims review before submission, an AI receptionist, clinical notes, plus software, IT and IoT solutions.',
+      ogTitle: 'NEXDAN: smarter healthcare across the Kingdom',
     },
     breadcrumb: 'Home',
-    h1: 'Saudi AI that checks your claims before submission and answers your patients',
-    heroVisual: {
-      title: 'A working day at a medical complex',
-      label: 'Illustrative example',
-      events: [
-        {
-          time: '08:12',
-          product: 'AI receptionist',
-          icon: 'phone',
-          text: 'Call: “I need a dental cleaning on Wednesday”',
-          result: 'Booked Wednesday 4:30 pm, confirmation sent on WhatsApp',
-          tone: 'ok',
-        },
-        {
-          time: '10:40',
-          product: 'Documentation assistant',
-          icon: 'doc',
-          text: 'Visit note drafted: complaint, examination and plan',
-          result: 'Waiting for the doctor to review and approve',
-          tone: 'pending',
-        },
-        {
-          time: '13:05',
-          product: 'Claims check',
-          icon: 'rules',
-          text: 'Knee MRI · SAR 1,450',
-          result: 'Held before submission · BE-1-4',
-          tone: 'fail',
-          focus: true,
-        },
-        {
-          time: '16:30',
-          product: 'E-invoicing',
-          icon: 'receipt',
-          text: 'Tax invoice INV-2026-0192 · SAR 11,500',
-          result: 'Sent to Fatoora and returned cleared',
-          tone: 'ok',
-        },
-      ],
-      focus: {
-        title: 'Pre-submission check',
-        claim: 'CLM-2026-04817',
-        checks: [
-          { name: 'Eligibility', result: 'Coverage active', ok: true },
-          { name: 'Prior authorisation', result: 'BE-1-4 · Preauthorization is required and was not obtained', ok: false },
-          { name: 'Coding consistency', result: 'Diagnosis matches the service', ok: true },
-          { name: 'Documentation', result: 'Required fields complete', ok: true },
-        ],
-        fix: 'Attach the prior authorisation number, then check again before submission.',
-      },
-      caption: 'Made-up data. The code BE-1-4 and its wording are from the official NPHIES list.',
-      source: { label: 'NPHIES Implementation Guide: Adjudication Reason code system', url: NPHIES_CODES_URL },
-    },
-    moat: {
-      base: { title: 'General AI models', text: 'Available to everyone' },
-      layers: [
-        { title: 'Arabic first', chips: ['Saudi dialect on calls', 'Modern Standard Arabic in documents'] },
-        { title: 'Saudi rules', chips: ['NPHIES', 'ICD-10-AM', 'SBS', 'ZATCA', 'PDPL'] },
-        { title: 'Clinic work as doctors see it', chips: ['Claims', 'Reception', 'Documentation', 'Invoicing'] },
-      ],
-      boundary: 'Designed for hosting inside the Kingdom',
-      caption: 'A diagram of how the product is built. It does not show data.',
-    },
+    h1: 'Smarter healthcare across the Kingdom: protected revenue, more time for patients',
     sections: [
       {
-        kind: 'hero',
+        kind: 'hero-map',
         id: 'top',
-        lead:
-          'NEXDAN is a Saudi company led by doctors. We build a platform that checks insurance claims against NPHIES rules before submission, and administrative AI agents that answer calls, draft visit notes and remind patients of their appointments.',
+        lead: 'Saudi AI that reviews claims, answers patients and drafts notes, in step with Vision 2030.',
         primary: { label: 'Request a demo', to: 'contact' },
-        secondary: { label: 'See the claims check', to: 'claims' },
-        note: `You can start with a free review of a sample of your rejected claims, up to ${terms.reviewSampleMax}, with no commitment.`,
-      },
-      {
-        kind: 'stat-with-source',
-        id: 'evidence',
-        heading: 'Why we start with the claim',
-        intro: 'Published figures you can check, each with its source beneath it.',
-        stats: [
-          {
-            value: '13M+',
-            label: 'people covered by private health insurance in the Kingdom',
-            source: { label: 'Argaam, citing the Council of Health Insurance, 2025', url: CHI_URL },
-          },
-          {
-            value: '71',
-            label: 'official NPHIES rejection reason codes: every rejection has a published code',
-            source: { label: 'NPHIES Implementation Guide: Adjudication Reason code system', url: NPHIES_CODES_URL },
-          },
-          {
-            value: '47.3%',
-            label: 'of rejected claims were documentation-related, in a study of two hospitals in eastern Saudi Arabia',
-            source: { label: 'Alumran et al., Risk Management and Healthcare Policy, April 2026', url: STUDY_URL },
-          },
+        secondary: { label: 'Start with a free claims review', to: 'contact', interest: 'claims-review' },
+        caption: 'Illustrative: our vision of a connected, intelligent healthcare network across the Kingdom',
+        mapLabel: 'Map of Saudi Arabia with illustrative examples of NEXDAN at work in its cities',
+        chips: [
+          { id: 'claim', city: 'riyadh', kind: 'claim', title: 'Claim before NPHIES submission', detail: 'MRI · SAR 1,450', status: 'BE-1-4 caught', tone: 'warn' },
+          { id: 'booking', city: 'jeddah', kind: 'booking', title: 'Booked by the AI receptionist', detail: 'Wed 4:30 pm · Dental', status: 'Booked', tone: 'ok' },
+          { id: 'note', city: 'dammam', kind: 'note', title: 'Visit note drafted', detail: 'Awaiting the doctor’s signature', status: 'Ready', tone: 'info' },
+          { id: 'iot', city: 'madinah', kind: 'iot', title: 'Cold-chain sensor', detail: 'Vaccine fridge · 4.2°C', status: 'In range', tone: 'ok' },
+          { id: 'invoice', city: 'abha', kind: 'invoice', title: 'Invoice to Fatoora', detail: 'INV-0192 · SAR 11,500', status: 'Cleared', tone: 'ok' },
         ],
       },
       {
-        kind: 'feature-bento',
-        id: 'doors',
-        heading: 'Where your organisation can start',
+        kind: 'outcomes',
+        id: 'outcomes',
+        heading: 'What AI changes for your organisation',
+        label: 'Illustrative example',
         items: [
           {
-            title: 'Claims checked before submission',
-            text: 'Every claim is checked against NPHIES rules before it is sent, and every finding shows the rejection code it would have caused and how to fix it.',
-            to: 'claims',
-            linkLabel: 'See the claims check',
-            tag: 'BE-1-4',
-            preview: {
-              label: 'Illustrative example',
-              lines: ['Knee MRI · SAR 1,450', 'BE-1-4 · Prior authorisation not obtained'],
+            id: 'revenue',
+            title: 'Revenue protected',
+            text: 'Rejections caught before submission.',
+            visual: {
+              type: 'claim-ticker',
+              rows: [
+                { code: 'BE-1-4', text: 'Prior authorisation missing', state: 'caught' },
+                { code: 'SE-1-1', text: 'Vital signs not recorded', state: 'caught' },
+                { code: 'AD-1-4', text: 'Diagnosis consistent with procedure', state: 'clear' },
+              ],
+            },
+            stat: { value: '71', label: 'official NPHIES rejection reason codes', source: codesEn },
+          },
+          {
+            id: 'time',
+            title: 'Time back for your team',
+            text: 'The note is drafted; the doctor approves.',
+            visual: {
+              type: 'mini-note',
+              fields: [
+                { label: 'Chief complaint', value: 'Sore throat for 3 days' },
+                { label: 'Examination', value: 'Inflamed tonsils' },
+                { label: 'Vital signs', value: 'Not stated', missing: true },
+              ],
             },
           },
           {
-            title: 'Administrative agents for clinics',
-            text: 'A receptionist that answers calls and WhatsApp and books appointments, an assistant that drafts the visit note for the doctor to review, and reminders that reach patients before their visit.',
-            to: 'agents',
-            linkLabel: 'See the AI agents',
-            preview: {
-              label: 'Illustrative example',
-              lines: ['Patient: I need a cleaning on Wednesday', 'Booked: Wednesday 4:30 pm, confirmation sent on WhatsApp'],
-            },
-          },
-          {
-            title: 'Business solutions',
-            text: 'Integration with ZATCA’s Fatoora platform, ERP and accounting systems, workflow automation between your systems, apps and IoT.',
-            to: 'solutions',
-            linkLabel: 'See business solutions',
-            tag: 'ZATCA',
-            preview: {
-              label: 'Illustrative example',
-              lines: ['Tax invoice INV-2026-0192 · SAR 11,500', 'Sent to Fatoora and returned cleared'],
+            id: 'experience',
+            title: 'Patients who get an answer',
+            text: 'Instant replies, and a reminder before every visit.',
+            visual: {
+              type: 'calendar-fill',
+              day: 'Sunday',
+              slots: [
+                { time: '9:00', filled: true, label: 'Confirmed' },
+                { time: '10:30', filled: true, label: 'New booking' },
+                { time: '12:00', filled: true, label: 'Rescheduled' },
+                { time: '16:00', filled: false },
+              ],
             },
           },
         ],
       },
       {
-        kind: 'feature-bento',
-        id: 'saudi-ai',
-        heading: 'AI designed in the Kingdom, for the Kingdom',
-        intro: 'General AI models are available to everyone. The difference is what we build on top of them for Saudi providers and Saudi rules.',
-        items: [
-          {
-            title: 'Arabic first',
-            text: 'Built to understand Saudi dialect on calls, and to write documents in clear Modern Standard Arabic.',
-          },
-          {
-            title: 'Saudi rules at the core',
-            text: 'NPHIES rejection codes, the Kingdom’s coding standards, ZATCA requirements and the Personal Data Protection Law.',
-          },
-          {
-            title: 'Designed for hosting in the Kingdom',
-            text: 'The architecture is designed to host your organisation’s data inside Saudi Arabia, in line with the Personal Data Protection Law.',
-          },
-          {
-            title: 'Led by Saudi doctors',
-            text: 'Our co-founders are doctors who saw claim rejections and front-desk pressure from inside the clinic.',
-          },
-        ],
-        cta: { label: 'Why NEXDAN', to: 'saudiAi' },
+        kind: 'flagship-claims',
+        id: 'claims',
+        heading: 'Claims reviewed before submission',
+        text: 'Every claim checked against NPHIES rules, with the expected rejection code and the fix.',
+        link: { label: 'See NEXDAN Claims', to: 'claims' },
+        label: 'Illustrative example',
+        moment: {
+          claimId: 'CLM-2026-04817',
+          payer: 'An insurer (example)',
+          lines: [
+            { item: 'Specialist consultation', amount: 'SAR 300', state: 'ok' },
+            { item: 'X-ray', amount: 'SAR 180', state: 'ok' },
+            { item: 'MRI', amount: 'SAR 1,450', state: 'flag', code: 'BE-1-4', issue: 'Prior authorisation missing', fix: 'Authorisation number added' },
+          ],
+          before: '1 finding before submission',
+          after: 'Ready to submit',
+        },
       },
       {
-        kind: 'mechanism',
-        id: 'how-we-start',
-        heading: 'How we start with you',
+        kind: 'flagship-assistant',
+        id: 'assistant',
+        heading: 'The clinic’s AI assistant',
+        text: 'Built to understand Saudi dialect: it answers, books, and confirms on WhatsApp.',
+        link: { label: 'See NEXDAN Reception', to: 'receptionist' },
+        label: 'Illustrative example',
+        conversation: {
+          callLabel: 'Incoming call',
+          lines: [
+            { speaker: 'patient', text: 'I’d like a teeth cleaning on Wednesday.' },
+            { speaker: 'agent', text: 'Of course: Wednesday at 4:30 pm with Dr Hind. Does that suit you?' },
+            { speaker: 'patient', text: 'Yes, that’s fine.' },
+          ],
+          whatsapp: { title: 'Dental clinic (example)', body: 'Your appointment is booked for Wednesday 4:30 pm with Dr Hind.', actions: ['Confirm', 'Change time'] },
+          notice: 'Every call opens with a notice: in an emergency, call 997.',
+        },
+      },
+      {
+        kind: 'journey',
+        id: 'journey',
+        heading: 'AI across the patient journey',
+        label: 'Illustrative example',
         steps: [
-          {
-            title: 'An introductory call',
-            text: `A ${terms.firstCallMinutes}-minute call to understand your organisation and the problem you want to start with.`,
-          },
-          {
-            title: 'A review or demo on your data',
-            text: 'A free review of a sample of your rejected claims, or an AI receptionist demo on your own service list and schedule.',
-          },
-          {
-            title: 'A pilot on one branch',
-            text: 'We do the setup ourselves and agree a clear measure with you before we start.',
-          },
-          {
-            title: 'Roll out once you see the result',
-            text: 'We move to your other branches when the result shows in your own numbers.',
-          },
+          { title: 'Booking', to: 'receptionist', ui: { title: 'New appointment', lines: ['Wednesday 4:30 pm', 'Dr Hind · Dental'], status: 'Booked' } },
+          { title: 'Visit', to: 'documentation', ui: { title: 'Visit note', lines: ['Complaint · Exam · Plan', 'Vital signs: missing'], status: 'To review' } },
+          { title: 'Claim', to: 'claims', ui: { title: 'CLM-04817', lines: ['2 items clear', 'BE-1-4: fixed'], status: 'Ready' } },
+          { title: 'Follow-up', to: 'followUp', ui: { title: 'Reminder', lines: ['Follow-up in two weeks', 'Confirm · Change'], status: 'Sent' } },
         ],
+      },
+      {
+        kind: 'moat',
+        id: 'saudi-ai',
+        heading: 'Designed in the Kingdom, for the Kingdom',
+        text: 'Arabic first, built around Saudi rules, serving the health sector’s transformation.',
+        layers: [
+          { title: 'Designed for hosting in the Kingdom', text: 'Under the PDPL', tag: 'PDPL' },
+          { title: 'Saudi rules at the core', text: 'NPHIES, coding standards and ZATCA', tag: 'NPHIES' },
+          { title: 'Arabic first', text: 'Built to understand Saudi dialect' },
+          { title: 'Led by Saudi doctors', text: 'Experience from inside the clinic' },
+        ],
+        stat: {
+          value: '100%',
+          label: 'of the population targeted to have a unified digital medical record under Vision 2030',
+          source: { label: 'Vision 2030: Health Sector Transformation Program', url: VISION_URL },
+        },
+      },
+      { kind: 'track-record', id: 'track-record', ...proof.en },
+      {
+        kind: 'solutions-band',
+        id: 'solutions',
+        heading: 'And technology that completes the picture',
+        label: 'Illustrative example',
+        tiles: [
+          { to: 'software', title: 'Software and e-invoicing', text: 'Custom systems, ERP and Fatoora.', ui: 'invoice-qr', uiLines: ['Tax invoice INV-0192', 'SAR 11,500', 'Cleared'], linkLabel: 'Software' },
+          { to: 'it', title: 'IT solutions', text: 'Cloud, integration and security.', ui: 'server-status', uiLines: ['HIS integration', 'NPHIES connection', 'Backups'], linkLabel: 'IT solutions' },
+          { to: 'iot', title: 'IoT', text: 'Live equipment monitoring.', ui: 'sensor-graph', uiLines: ['Vaccine fridge', '4.2°C', 'Range 2 to 8°C'], linkLabel: 'IoT' },
+        ],
+      },
+      {
+        kind: 'founders-strip',
+        id: 'founders',
+        heading: 'Founders',
+        text: 'Saudi doctors and a technical partner.',
+        people: FOUNDERS,
+        cardLabels: { scfhs: 'SCFHS registration no.', specialty: 'Specialty', linkedin: 'LinkedIn', profile: 'Profile' },
+        cta: { label: 'About NEXDAN', to: 'about' },
       },
       {
         kind: 'faq',
@@ -465,7 +397,7 @@ export const page = {
         items: [
           {
             q: 'What does NEXDAN offer hospitals and clinics?',
-            a: 'Three things: a platform that checks medical insurance claims against NPHIES rules before submission, AI agents for administrative work such as answering calls, booking appointments, drafting notes and sending reminders, and business solutions including e-invoicing and ERP. You can start with the free review of your rejected claims.',
+            a: 'Our focus is AI for healthcare: a platform that checks insurance claims against NPHIES rules before submission, and AI agents for administrative work such as answering calls, booking appointments, drafting notes and sending reminders. We also deliver software, IT and IoT solutions. You can start with a free review of your rejected claims.',
           },
           {
             q: 'Is NEXDAN a Saudi company?',
@@ -474,10 +406,6 @@ export const page = {
           {
             q: 'Do the AI agents give medical advice?',
             a: 'No. Our agents are administrative only: they book appointments, remind patients, draft a note that the doctor reviews and approves, and review call quality. They do not diagnose, triage or give medical advice. Any medical question, or any mention of symptoms, goes straight to the clinic team. Every agent is designed to introduce itself as an AI assistant.',
-          },
-          {
-            q: 'Do we have to change our current clinic system?',
-            a: 'No. We work alongside the hospital information system you use today. The claims check starts from an export file, and the receptionist is designed to connect to your appointment schedule. We do the setup ourselves, and your team keeps working in the systems it knows. If a direct connection is not possible at first, we start from export files.',
           },
           {
             q: 'Where is our organisation’s data kept?',
@@ -489,10 +417,10 @@ export const page = {
         kind: 'cta-band',
         id: 'cta',
         heading: 'Start with one problem, on one branch',
-        text: 'Tell us what costs you most today: rejected claims, unanswered calls or invoicing. We reply within one working day.',
+        text: 'A free review of your rejected claims, or an AI receptionist demo on your own services.',
         primary: { label: 'Request a demo', to: 'contact' },
         secondary: { label: 'Read the claim rejections guide', to: 'guideRejections' },
       },
     ],
   },
-} satisfies Bilingual<HomePage>;
+} satisfies Bilingual<HomeV2Page>;
