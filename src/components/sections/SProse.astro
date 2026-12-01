@@ -42,7 +42,6 @@ const rich = (t: string) => esc(t).replace(codeRe, '<code dir="ltr" translate="n
         )
         : (
           <div class="callout-box">
-            <span class="c-ic" set:html={iconSvg('shield', 20)} />
             <p>{b.text}</p>
             {b.cta && <a class="link c-link" href={ctaHref(lang, b.cta)}>{b.cta.label}<Fragment set:html={iconSvg('arrow', 16, 'arrow')} /></a>}
           </div>
@@ -73,9 +72,10 @@ const rich = (t: string) => esc(t).replace(codeRe, '<code dir="ltr" translate="n
   tbody th { font-weight: 500; }
   td { color: var(--fg-muted); }
   tbody tr:last-child > * { border-block-end: 0; }
-  .callout-box { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 14px; align-items: start; padding: 18px 20px; border-radius: var(--r-md); background: var(--oasis-tint); color: var(--ink); }
-  .c-ic { display: grid; place-items: center; inline-size: 36px; block-size: 36px; border-radius: var(--r-sm); background: #f3f9f6; color: var(--oasis); }
+  .callout-box { display: grid; gap: 8px; align-items: start; padding: 18px 20px; border-radius: var(--r-md); background: var(--oasis-tint); color: var(--ink); box-shadow: inset 3px 0 0 var(--oasis); }
+  .callout-box:dir(rtl) { box-shadow: inset -3px 0 0 var(--oasis); }
+
   .callout-box p { font-weight: 500; }
-  .c-link { grid-column: 2; display: inline-flex; align-items: center; gap: 6px; justify-self: start; font-weight: 500; }
+  .c-link { display: inline-flex; align-items: center; gap: 6px; justify-self: start; font-weight: 500; }
   .c-link :global(.arrow:dir(rtl)) { scale: -1 1; }
 </style>

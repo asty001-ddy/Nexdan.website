@@ -5,9 +5,14 @@
 import Shell from './Shell.astro';
 import DemoForm from '../ui/DemoForm.astro';
 import { iconSvg } from '../icons';
+import { site, company } from '../../i18n/site';
 import type { FormSection, MechanismSection, Lang } from '../../i18n/types';
 interface Props { s: FormSection; lang: Lang; next?: MechanismSection; /** style guide: render the form without Netlify wiring */ specimen?: boolean }
 const { s, lang, next, specimen = false } = Astro.props;
+const cl = site[lang].companyLabels;
+const wa = company.whatsapp ? `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(company.whatsappMessage[lang])}` : '';
+const city = company.city[lang];
+const hasLocal = !!(company.phone || wa || city);
 ---
 <Shell id={s.id} tone="mist" texture={['grid']}>
   <div class="form-layout">
@@ -24,6 +29,13 @@ const { s, lang, next, specimen = false } = Astro.props;
             {next.steps.map((st) => <li><h3>{st.title}</h3><p>{st.text}</p></li>)}
           </ol>
         </div>
+      )}
+      {hasLocal && (
+        <dl class="local">
+          {company.phone && <div><dt>{cl.phone}</dt><dd><a class="link" href={`tel:${company.phone}`} dir="ltr">{company.phone}</a></dd></div>}
+          {city && <div><dt>{cl.city}</dt><dd>{city}</dd></div>}
+          {wa && <div class="wa-row"><dd><a class="btn btn-secondary" href={wa} rel="noopener" target="_blank"><Fragment set:html={iconSvg('whatsapp', 18)} />{cl.whatsappButton}</a></dd></div>}
+        </dl>
       )}
       {/* Subtract repeats (QA L5): with the steps shown, step 1 already gives the response time and
           the form ends with the email fallback, so these rows only show without steps. */}
@@ -57,6 +69,11 @@ const { s, lang, next, specimen = false } = Astro.props;
   .steps h3 { font-size: var(--fs-h4); }
   .steps p { font-size: var(--fs-sm); color: var(--slate); }
   .steps p:lang(ar) { font-size: 0.9375rem; }
+  .local { display: grid; gap: 10px; margin: 0; padding: 16px 18px; border-radius: var(--r-md); background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+  .local div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+  .local dt { font-size: var(--fs-xs); color: var(--slate); min-inline-size: 5em; }
+  .local dd { margin: 0; font-weight: 500; }
+  .local .btn { gap: 8px; color: #128c4a; }
   .a-row { display: flex; gap: 12px; align-items: flex-start; padding: 18px; border-radius: var(--r-md); background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); font-size: var(--fs-sm); }
   .a-row :global(svg) { flex: none; color: var(--oasis); margin-block-start: 2px; }
 </style>

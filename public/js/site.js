@@ -70,7 +70,9 @@
       d.className = 'digit';
       d.style.setProperty('--n', n++);
       d.setAttribute('data-d', ch);
-      d.innerHTML = '<span class="ghost">' + ch + '</span><span class="strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span>';
+      // The 0-9 strip is drawn with CSS generated content, so it is never page text (copy,
+      // crawlers, summarisers see only the real value).
+      d.innerHTML = '<span class="ghost">' + ch + '</span><span class="strip"></span>';
       vis.appendChild(d);
     });
     el.textContent = '';
@@ -79,7 +81,13 @@
     return true;
   }
   function countUp(el) {
-    el.querySelectorAll('.digit').forEach(function (d) { d.style.setProperty('--d', d.getAttribute('data-d')); });
+    var ds = el.querySelectorAll('.digit');
+    ds.forEach(function (d) { d.style.setProperty('--d', d.getAttribute('data-d')); });
+    // When the roll ends, leave plain text behind: the value, once, as normal selectable text.
+    setTimeout(function () {
+      var sr = el.querySelector('.visually-hidden');
+      if (sr) el.textContent = sr.textContent;
+    }, 1100 + ds.length * 70 + 200);
   }
 
   /* ---------------- 2. Header disclosures ---------------- */
@@ -440,6 +448,14 @@
     }
   }
 
+
+  /* ---------------- 7b. Language switch keeps the form's ?interest= on the contact pages ---------------- */
+  if (/\/contact\/$/.test(location.pathname) && location.search) {
+    document.querySelectorAll('.lang-link, .site-footer .lang').forEach(function (a) {
+      var h = a.getAttribute('href') || '';
+      if (h.indexOf('?') === -1) a.setAttribute('href', h + location.search);
+    });
+  }
 
   /* ---------------- 8. v2 motion ---------------- */
   // All of it is decoration on top of finished HTML: without JS or with reduced motion the

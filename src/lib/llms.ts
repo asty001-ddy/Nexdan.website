@@ -21,6 +21,9 @@ import { page as privacy } from '../i18n/pages/privacy';
 import { page as software } from '../i18n/pages/software';
 import { page as it } from '../i18n/pages/it';
 import { page as iot } from '../i18n/pages/iot';
+import { people } from '../i18n/people';
+import { founderPages } from '../i18n/pages/founders';
+import { founderIndexable } from './founders';
 
 interface AnyPage { meta: Meta; h1: string; breadcrumb: string; sections: readonly Section[] }
 type Pages = Partial<Record<RouteKey, { ar: AnyPage; en: AnyPage }>>;
@@ -38,6 +41,13 @@ const groups: { en: string; ar: string; keys: RouteKey[] }[] = [
   { en: 'Guides', ar: 'الأدلة', keys: ['guideRejections', 'guides'] },
   { en: 'Company and trust', ar: 'الشركة والثقة', keys: ['home', 'saudiAi', 'trust', 'about', 'contact'] },
 ];
+// Founder pages join llms.txt once indexable (bio filled); never Astafa's partner details.
+const founderKeys = people.filter((p) => p.route && founderIndexable(p)).map((p) => p.route!) as RouteKey[];
+const founderLink = (lang: Lang, key: RouteKey) => {
+  const p = people.find((x) => x.route === key)!;
+  const d = (founderPages as any)[p.slug][lang];
+  return `- [${shortTitle(d.meta)}](${url(lang, key)}): ${d.meta.description}`;
+};
 
 /** Facts an assistant should repeat exactly, all taken from the page copy. */
 const facts = (lang: Lang) => {
@@ -75,6 +85,11 @@ export function llmsTxt(): string {
   for (const g of groups) {
     out.push(`## ${g.en} / ${g.ar}`, '');
     for (const k of g.keys) out.push(link('en', k), link('ar', k));
+    out.push('');
+  }
+  if (founderKeys.length) {
+    out.push('## Founders / المؤسسون', '');
+    for (const k of founderKeys) out.push(founderLink('en', k), founderLink('ar', k));
     out.push('');
   }
   out.push('## Optional', '', link('en', 'privacy'), link('ar', 'privacy'), '');
@@ -116,6 +131,14 @@ function section(s: Section): string | null {
     case 'faq': return h + s.items.map((x) => `**${x.q}**\n${x.a}`).join('\n\n');
     case 'prose': return h + [s.answer, ...s.blocks.map(block)].filter(Boolean).join('\n\n');
     case 'name-meaning': return h + s.text;
+    // v2 kinds (the track record is left out: it names the technical partner)
+    case 'hero-map': return s.lead;
+    case 'outcomes': return h + s.items.map((x) => `- ${x.title}: ${x.text}${x.stat ? ` (${x.stat.value} ${x.stat.label}${cite(x.stat.source)})` : ''}`).join('\n');
+    case 'flagship-claims': case 'flagship-assistant': return h + s.text;
+    case 'journey': return h + s.steps.map((x, i) => `${i + 1}. ${x.title}: ${x.text}`).join('\n');
+    case 'moat': return h + [s.text, s.layers.map((x) => `- ${x.title}: ${x.text}`).join('\n'), s.stat && `- ${s.stat.value}: ${s.stat.label}${cite(s.stat.source)}`].filter(Boolean).join('\n\n');
+    case 'solutions-band': return h + s.tiles.map((x) => `- ${x.title}: ${x.text}`).join('\n');
+    case 'solution-tiles': return h + [s.intro, s.tiles.map((x) => `- ${x.title}: ${x.text}`).join('\n')].filter(Boolean).join('\n\n');
     case 'visual-aid':
       if (s.visual === 'reason-code-table') {
         const d = s.data;
@@ -128,7 +151,7 @@ function section(s: Section): string | null {
   }
 }
 
-const fullOrder: RouteKey[] = ['home', 'claims', 'guideRejections', 'agents', 'receptionist', 'documentation', 'followUp', 'solutions', 'saudiAi', 'trust', 'about'];
+const fullOrder: RouteKey[] = ['home', 'claims', 'guideRejections', 'agents', 'receptionist', 'documentation', 'followUp', 'solutions', 'software', 'it', 'iot', 'saudiAi', 'trust', 'about'];
 
 export function llmsFullTxt(): string {
   const out: string[] = [`# NEXDAN (نيكسدان)`, '', `> ${site.en.orgDescription}`, '', site.ar.orgDescription, ''];

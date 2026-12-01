@@ -18,6 +18,7 @@ import { people, personBySlug } from '../i18n/people';
 import { href, routes, type RouteKey } from '../i18n/routes';
 import { site } from '../i18n/site';
 import { ctaHref } from '../lib/links';
+import { founderIndexable } from '../lib/founders';
 import { abs, orgRef, pageUrl } from '../lib/schema';
 import { iconSvg } from '../components/icons';
 import type { Lang, FoundersStripSection } from '../i18n/types';
@@ -48,7 +49,7 @@ const personNode = {
 const linkLabel = (k: string) => ({ linkedin: 'LinkedIn', researchgate: 'ResearchGate', orcid: 'ORCID', x: 'X', website: lang === 'ar' ? 'الموقع' : 'Website', other: lang === 'ar' ? 'رابط' : 'Link' } as Record<string, string>)[k];
 const src = site[lang].labels.source;
 ---
-<Base lang={lang} title={d.meta.title} description={d.meta.description} ogTitle={d.meta.ogTitle} page={route} breadcrumbs={crumbs} pageType="AboutPage" jsonLd={[personNode]} current={route}>
+<Base lang={lang} title={d.meta.title} description={d.meta.description} ogTitle={d.meta.ogTitle} page={route} noindex={!founderIndexable(p)} breadcrumbs={crumbs} pageType="AboutPage" jsonLd={[personNode]} current={route}>
   <header class="fh">
     <div class="wrap fh-in">
       <Breadcrumb lang={lang} items={crumbs} />
@@ -101,7 +102,7 @@ const src = site[lang].labels.source;
   )}
 
   {d.partner && (
-    <section class="section tone-mist sec" aria-labelledby="partner-title">
+    <section class="section tone-mist sec" id="track-record" aria-labelledby="partner-title">
       <div class="wrap">
         <div class="two">
           <h2 id="partner-title">{d.partner.heading}</h2>
@@ -112,7 +113,7 @@ const src = site[lang].labels.source;
         </div>
         <ul class="figs">
           {d.partner.figures.map((f: any) => (
-            <li><span class="fv" dir="ltr">{f.value}</span><span class="fl">{f.label}</span><span class="fs">{src}: <a href={f.source.url} rel="noopener" target="_blank"><Mixed text={f.source.label} /></a></span></li>
+            <li><span class:list={['fv', { text: !/^[0-9]/.test(f.value) }]}><bdi>{f.value}</bdi></span><span class="fl">{f.label}</span><span class="fs">{src}: <a href={f.source.url} rel="noopener" target="_blank"><Mixed text={f.source.label} /></a></span></li>
           ))}
         </ul>
         <p class="attr">{d.partner.attribution}</p>
@@ -167,6 +168,7 @@ const src = site[lang].labels.source;
   @media (min-width: 760px) { .figs { grid-template-columns: repeat(3, 1fr); } }
   .figs li { display: grid; gap: 4px; padding-block-start: var(--s-4); border-block-start: 1px solid var(--rule); }
   .fv { justify-self: start; font-family: var(--font-display); font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem); font-weight: 500; line-height: 1; }
+  .fv.text { font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem); line-height: 1.1; }
   .fl { font-weight: 500; }
   .fs, .attr { font-size: var(--fs-xs); color: var(--fg-muted); }
   .fs a { color: inherit; }

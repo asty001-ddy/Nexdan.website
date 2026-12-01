@@ -465,7 +465,7 @@ section.tone-white + .cta-anchor > .cta-wrap { padding-block-start: 0; }
   translate: 0 calc(var(--d, 0) * -1lh);
   transition: translate 1100ms var(--ease-out) calc(var(--n, 0) * 70ms);
 }
-.digit .strip > span { display: block; block-size: 1lh; }
+.digit .strip::before { content: '0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9'; white-space: pre; display: block; }
 
 /* ================================ Motion ==================================== */
 /* [data-live] visuals play once in view. Each visual hides its start frame only under

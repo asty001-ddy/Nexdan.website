@@ -151,7 +151,7 @@ const n = d.lines.length + d.claimFlags.length;
   }
   .audit:global(.is-live) .sweep {
     display: block; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(to bottom, transparent 80%, rgb(30 107 92 / 0.10) 97%, var(--oasis) 100%);
+    background: linear-gradient(to bottom, transparent 80%, rgb(30 107 92 / 0.08) 96%, rgb(42 157 143 / 0.22) 100%); mix-blend-mode: multiply; border-radius: inherit;
     animation: sweep 1500ms var(--ease-in-out) 250ms both;
   }
   .audit:global(.is-live) .line { animation: line-in 360ms var(--ease-out) both; animation-delay: calc(400ms + var(--i) * 220ms); }

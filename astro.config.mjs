@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { thinFounderPaths } from './src/lib/founders.ts';
 
 // The public origin used for canonicals, hreflang, og:url, JSON-LD @ids, the sitemap, robots.txt
 // and llms.txt. Defaults to the production domain. Set SITE_URL in the Netlify UI (or the shell)
@@ -38,8 +39,10 @@ export default defineConfig({
     // (ar-SA, en, x-default → Arabic; research section C).
     sitemap({
       i18n: { defaultLocale: 'ar', locales: { ar: 'ar-SA', en: 'en' } },
-      // The style guide and thank-you pages are noindex, so they stay out of the sitemap.
-      filter: (page) => !page.includes('/404') && !page.includes('/styleguide') && !page.includes('/contact/thanks'),
+      // The style guide and thank-you pages are noindex, so they stay out of the sitemap; so do
+      // founder pages whose bio is not filled yet (src/lib/founders.ts; they are noindex too).
+      filter: (page) => !page.includes('/404') && !page.includes('/styleguide') && !page.includes('/contact/thanks')
+        && !thinFounderPaths().some((p) => new URL(page).pathname === p),
       // Add x-default (Arabic) so the sitemap agrees with the <link> tags.
       serialize(item) {
         const ar = item.links?.find((l) => l.lang === 'ar-SA');

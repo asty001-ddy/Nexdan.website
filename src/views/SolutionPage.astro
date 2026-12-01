@@ -60,7 +60,7 @@ for (const s of d.sections) if (s.kind === 'feature-bento' && !opts[s.id]) opts[
   visuals={{ 'einvoicing-flow': EinvoiceFlow, 'integration-map': IntegrationMap, 'sensor-dashboard': SensorDashboard }}
   lang={lang} route={route} data={d} hero="split" heroVisual
   parents={[{ key: 'solutions', label: hub[lang].breadcrumb }]}
-  jsonLd={[serviceLd(lang, route, d.h1, d.meta.description, tile?.title ?? d.breadcrumb)]}
+  jsonLd={[serviceLd(lang, route, tile?.title ?? d.breadcrumb, d.meta.description, tile?.title ?? d.breadcrumb)]}
   opts={opts}>
   <div slot="hero-visual" class="sol-hero"><div class="sh-card"><SolutionUi ui={ui} lines={tile?.uiLines} size="lg" /></div></div>
 </PageView>

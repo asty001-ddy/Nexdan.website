@@ -21,6 +21,8 @@ const num = (v: string) => {
 const f = s.featured;
 const before = f.metric ? parseFloat(f.metric.before) : 0, after = f.metric ? parseFloat(f.metric.after) : 0;
 const max = Math.max(before, after) || 1;
+// Sources: internal links (the home page points to the partner details on Astafa's page) are
+// linked; external ones on the partner's domain are named as text (one Finova mention on home).
 ---
 <Shell id={s.id} tone="white">
   <div class="tr-head">
@@ -33,9 +35,11 @@ const max = Math.max(before, after) || 1;
       const p = num(fg.value);
       return (
         <li class="fig">
-          <span class="fv" dir="ltr">{p ? <><span data-count={p.n} data-group="false">{p.text}</span>{p.rest && <span class="fx">{p.rest}</span>}</> : fg.value}</span>
+          {p
+            ? <span class="fv" dir="ltr"><span data-count={p.n} data-group="false">{p.text}</span>{p.rest && <span class="fx">{p.rest}</span>}</span>
+            : <span class="fv text"><bdi>{fg.value}</bdi></span>}
           <span class="fl">{fg.label}</span>
-          <span class="fs">{L.source}: <Mixed text={fg.source.label} /></span>
+          <span class="fs">{L.source}: {fg.source.url.startsWith('/') ? <a href={fg.source.url}><Mixed text={fg.source.label} /></a> : <Mixed text={fg.source.label} />}</span>
         </li>
       );
     })}
@@ -50,14 +54,13 @@ const max = Math.max(before, after) || 1;
       {f.metric && (
         <div class="metric" role="group" aria-label={f.metric.label} style={`--b:${(before / max) * 100}%;--a:${(after / max) * 100}%`}>
           <p class="m-label">{f.metric.label}</p>
-          <div class="bars">
-            <span class="bar b0"><span class="fill"></span><span class="v" dir="ltr">{f.metric.before}</span></span>
-            <span class="bar b1"><span class="fill"></span><span class="v" dir="ltr">{f.metric.after}</span></span>
-          </div>
-          <p class="m-unit">{f.metric.unit}</p>
+          <ul class="bars">
+            <li class="bar b0"><span class="fill" aria-hidden="true"></span><span class="v">{(f.metric as any).beforeLabel ?? `${f.metric.unit} ${f.metric.before}`}</span></li>
+            <li class="bar b1"><span class="fill" aria-hidden="true"></span><span class="v">{(f.metric as any).afterLabel ?? `${f.metric.unit} ${f.metric.after}`}</span></li>
+          </ul>
         </div>
       )}
-      <p class="c-src">{L.source}: <Mixed text={f.source.label} /></p>
+      <p class="c-src">{L.source}: {f.source.url.startsWith('/') ? <a href={f.source.url}><Mixed text={f.source.label} /></a> : <Mixed text={f.source.label} />}</p>
     </article>
     <div class="voices">
       <h3 class="v-h">{s.testimonialsHeading}</h3>
@@ -65,8 +68,9 @@ const max = Math.max(before, after) || 1;
     </div>
   </div>
 
-  <div class="pilot-slot"><PilotProof pilot={s.pilot} /></div>
   <p class="attr">{s.attribution}</p>
+  {/* NEXDAN's own pilot, set apart from the team's earlier work above */}
+  <div class="pilot-slot"><PilotProof pilot={s.pilot} /></div>
 </Shell>
 <style>
   .tr-head { display: grid; gap: var(--s-4); margin-block-end: var(--s-7); }
@@ -78,6 +82,8 @@ const max = Math.max(before, after) || 1;
   .fv { justify-self: start; font-family: var(--font-display); font-weight: 500; font-size: clamp(3rem, 2rem + 4vw, 5.5rem); line-height: 1; letter-spacing: -0.03em; color: var(--ink); }
   .fig::before { content: ''; inline-size: 40px; block-size: 3px; border-radius: 2px; background: var(--data-grad); margin-block-end: 10px; }
   .fx { font-size: 0.6em; }
+  /* a word value (e.g. LEAP 2026): same family, smaller, aligned to the reading start */
+  .fv.text { font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem); line-height: 1.1; padding-block: 0.25em; }
   .fl { font-weight: 500; max-inline-size: 28ch; }
   .fs { font-size: var(--fs-xs); color: var(--fg-muted); }
   .fs a, .c-src a { color: inherit; }
@@ -92,19 +98,19 @@ const max = Math.max(before, after) || 1;
   .c-line:lang(ar) { font-size: 1rem; }
   .metric { display: grid; gap: 8px; margin-block: var(--s-4) var(--s-2); padding: 16px; border-radius: 12px; background: #fff; box-shadow: var(--sh-1); }
   .m-label { font-size: var(--fs-sm); font-weight: 500; }
-  .bars { display: grid; gap: 8px; }
-  .bar { position: relative; display: flex; align-items: center; block-size: 30px; border-radius: 8px; background: var(--limestone); overflow: hidden; }
+  .bars { list-style: none; display: grid; gap: 8px; }
+  .bar { position: relative; display: flex; align-items: center; min-block-size: 34px; border-radius: 8px; background: var(--limestone); overflow: hidden; }
   .fill { position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: var(--b); border-radius: inherit; background: var(--line-2); transform-origin: left; }
   .fill:dir(rtl) { transform-origin: right; }
   .b1 .fill { inline-size: var(--a); background: var(--data-grad); }
-  .v { position: relative; padding-inline: 10px; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .b1 .v { color: #fff; }
+  .v { position: relative; padding: 6px 10px; font-size: var(--fs-sm); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .b1 .v { color: #fff; text-shadow: 0 1px 2px rgb(21 78 67 / 0.4); }
   .m-unit { font-size: var(--fs-xs); color: var(--slate); }
   .c-src { font-size: var(--fs-xs); color: var(--fg-muted); margin-block-start: auto; }
   .voices { display: grid; gap: var(--s-4); align-content: start; padding: clamp(20px, 3vw, 32px); border-radius: var(--r-lg); background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
   .v-h { font-size: var(--fs-sm); font-weight: 600; color: var(--slate); font-family: var(--font-body); }
-  .pilot-slot:not(:empty) { margin-block-start: var(--s-6); }
-  .attr { margin-block-start: var(--s-6); font-size: var(--fs-xs); color: var(--fg-muted); }
+  .attr { margin-block-start: var(--s-4); font-size: var(--fs-xs); color: var(--fg-muted); }
+  .pilot-slot:not(:empty) { margin-block-start: var(--s-8); }
 
   @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
     .case:not(:global(.is-live)) .fill { scale: 0 1; }

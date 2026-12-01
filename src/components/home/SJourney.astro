@@ -42,7 +42,10 @@ const { s, lang, prevLabel = lang === 'ar' ? 'السابق' : 'Previous', nextLa
 <style>
   .jr { display: grid; gap: var(--s-6); }
   .jr-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-3) var(--s-6); align-items: end; }
-  .jr-head h2 { max-inline-size: 18ch; }
+  .jr-head h2 { max-inline-size: 18ch; text-wrap: balance; }
+  @media (max-width: 600px) { .jr .jr-head { grid-template-columns: minmax(0, 1fr); } .jr .jr-head .jr-nav { grid-column: 1; grid-row: auto; } }
+  /* every card fits: no scroller controls */
+  .jr:global(.at-start.at-end) .jr-nav { display: none !important; }
   .jr-head .lead { grid-column: 1; }
   .jr-nav { grid-column: 2; grid-row: 1 / span 2; display: none; gap: 8px; }
   :global(.has-js) > .jr-head > .jr-nav, .jr:global(.has-js) .jr-nav { display: flex; }

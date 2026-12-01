@@ -78,7 +78,7 @@ const { s, lang } = Astro.props;
   .tk.clear code { background: var(--oasis-tint); color: var(--oasis-deep); }
   .tk .mark svg { display: block; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke: var(--fail); }
   .tk.clear .mark svg { stroke: var(--oasis); }
-  .tk > span:nth-child(2) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tk > span:nth-child(2) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; line-height: 1.4; }
   /* mini note */
   .note { display: grid; gap: 8px; margin: 0; padding: 14px; border-radius: 10px; background: #fff; box-shadow: var(--sh-1); }
   .nf { display: grid; gap: 2px; padding-block-end: 8px; border-block-end: 1px solid var(--line); }

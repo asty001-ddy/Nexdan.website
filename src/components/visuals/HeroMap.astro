@@ -50,10 +50,10 @@ const place: Record<string, [number, number, 'start' | 'end']> = {
 // offset in % of the figure, so a chip never leaves the map at any width: 'l' = left:x%, 'r' =
 // right:x%. Each sits beside its city; the chip width is capped at 46% of the map.
 const NEAR: Record<string, ['l' | 'r', number, number]> = {
-  riyadh: ['r', 0, 31], jeddah: ['l', 0, 60], dammam: ['r', 0, 7], madinah: ['l', 0, 25], abha: ['l', 32, 80],
+  riyadh: ['r', 0, 50], jeddah: ['l', 0, 58], dammam: ['r', 0, 6], madinah: ['l', 0, 24], abha: ['l', 34, 74],
   tabuk: ['l', 0, 4], qassim: ['l', 36, 12],
 };
-const SLOTS: ['l' | 'r', number, number][] = [['r', 0, 31], ['l', 0, 60], ['r', 0, 7], ['l', 0, 25], ['l', 32, 80]];
+const SLOTS: ['l' | 'r', number, number][] = [['r', 0, 50], ['l', 0, 58], ['r', 0, 6], ['l', 0, 24], ['l', 34, 74]];
 const uid = 'hm';
 ---
 <figure class="hmap" data-hero-map data-live>

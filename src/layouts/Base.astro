@@ -8,7 +8,7 @@ import '../styles/fonts.css';
 import '../styles/global.css';
 import type { Lang } from '../i18n/types';
 import { routes, type RouteKey } from '../i18n/routes';
-import { site as siteText } from '../i18n/site';
+import { site as siteText, company } from '../i18n/site';
 import Header from '../components/site/Header.astro';
 import Footer from '../components/site/Footer.astro';
 import WhatsAppFloat from '../components/site/WhatsAppFloat.astro';
@@ -98,6 +98,16 @@ const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 // The page's main entity: the product/service, article or list the page is about.
 const main = extra.find((n) => ['Service', 'Article', 'ItemList'].includes(n['@type'] as string) && n['@id']);
 const faqNode = extra.find((n) => n['@type'] === 'FAQPage' && n['@id']);
+// Local company details join the Organization node only when they are set in `company` (site.ts).
+const legalName = company.legalNameEn || company.legalNameAr;
+const city = company.city[lang] || company.city.en || company.city.ar;
+const street = company.address[lang] || company.address.en || company.address.ar;
+const orgLocal: Record<string, unknown> = {
+  ...(legalName ? { legalName } : {}),
+  ...(company.phone ? { telephone: company.phone } : {}),
+  ...(city || street ? { address: { '@type': 'PostalAddress', ...(street ? { streetAddress: street } : {}), ...(city ? { addressLocality: city } : {}), addressCountry: 'SA' } } : {}),
+  ...(company.cr ? { identifier: { '@type': 'PropertyValue', propertyID: 'CR', name: 'Commercial Registration', value: company.cr } } : {}),
+};
 const graph: Record<string, unknown>[] = [
   {
     '@type': 'Organization',
@@ -110,7 +120,8 @@ const graph: Record<string, unknown>[] = [
     image: { '@id': abs('/#logo') },
     description: siteText[lang].orgDescription,
     areaServed: { '@type': 'Country', name: 'Saudi Arabia', alternateName: 'المملكة العربية السعودية' },
-    contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: 'info@nexdan.sa', availableLanguage: ['ar', 'en'], areaServed: 'SA' },
+    contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: 'info@nexdan.sa', ...(company.phone ? { telephone: company.phone } : {}), availableLanguage: ['ar', 'en'], areaServed: 'SA' },
+    ...orgLocal,
   },
   {
     '@type': 'WebSite', '@id': abs('/#website'), name: 'NEXDAN', alternateName: ['نيكسدان', 'Next Digital Advancement Network'], url: abs('/'),

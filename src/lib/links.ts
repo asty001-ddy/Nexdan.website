@@ -17,4 +17,7 @@ export const pageInterest: Partial<Record<RouteKey, Interest>> = {
   documentation: 'documentation',
   followUp: 'follow-up',
   solutions: 'solutions',
+  software: 'solutions',
+  it: 'solutions',
+  iot: 'solutions',
 };
