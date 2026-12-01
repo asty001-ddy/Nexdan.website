@@ -7,6 +7,22 @@ import type {
   CtaBandSection, Source,
 } from '../types';
 import { proof } from '../proof.ts';
+import { routes } from '../routes.ts';
+
+/**
+ * Home keeps the partner's domain off the page (BRIEF-v2): every track-record source links to the section on
+ * Astafa Ali's founder page that lists the external sources. Anchor id: `track-record` (design agent sets it).
+ */
+const ANCHOR = 'track-record';
+const homeSource = {
+  ar: { label: 'الملف التعريفي المنشور للشريك التقني (التفاصيل والمصادر)', url: `${routes.founderAstafa.ar}#${ANCHOR}` },
+  en: { label: 'The technical partner’s published profile (details and sources)', url: `${routes.founderAstafa.en}#${ANCHOR}` },
+};
+const homeProof = (lang: 'ar' | 'en') => ({
+  ...proof[lang],
+  figures: proof[lang].figures.map((f) => ({ ...f, source: homeSource[lang] })),
+  featured: { ...proof[lang].featured, source: homeSource[lang] },
+});
 
 export interface HomeV2Page extends PageShell {
   sections: [
@@ -39,12 +55,12 @@ export const page = {
       ogTitle: 'نيكسدان: رعاية صحية أذكى في المملكة',
     },
     breadcrumb: 'الرئيسية',
-    h1: 'رعاية صحية أذكى في المملكة: إيرادات محفوظة، ووقت أكثر للمرضى',
+    h1: 'رعاية صحية أذكى في المملكة',
     sections: [
       {
         kind: 'hero-map',
         id: 'top',
-        lead: 'ذكاء اصطناعي سعودي يراجع المطالبات، ويرد على المرضى، ويكتب مسودات التوثيق، انسجاماً مع رؤية 2030.',
+        lead: 'إيرادات محفوظة ووقت أكثر للمرضى: ذكاء اصطناعي سعودي يراجع المطالبات، ويرد على المرضى، ويكتب مسودات التوثيق، انسجاماً مع رؤية 2030.',
         primary: { label: 'اطلب عرضاً تجريبياً', to: 'contact' },
         secondary: { label: 'ابدأ بمراجعة مجانية للمطالبات', to: 'contact', interest: 'claims-review' },
         caption: 'توضيحي: رؤيتنا لشبكة رعاية صحية ذكية في المملكة',
@@ -147,7 +163,7 @@ export const page = {
       {
         kind: 'journey',
         id: 'journey',
-        heading: 'الذكاء الاصطناعي في رحلة المريض',
+        heading: 'رحلة المريض بالذكاء الاصطناعي',
         label: 'مثال توضيحي',
         steps: [
           { title: 'الحجز', to: 'receptionist', ui: { title: 'موعد جديد', lines: ['الأربعاء 4:30 م', 'د. هند · أسنان'], status: 'محجوز' } },
@@ -173,7 +189,7 @@ export const page = {
           source: { label: 'رؤية 2030: برنامج تحول القطاع الصحي', url: VISION_URL },
         },
       },
-      { kind: 'track-record', id: 'track-record', ...proof.ar },
+      { kind: 'track-record', id: 'track-record', ...homeProof('ar') },
       {
         kind: 'solutions-band',
         id: 'solutions',
@@ -235,12 +251,12 @@ export const page = {
       ogTitle: 'NEXDAN: smarter healthcare across the Kingdom',
     },
     breadcrumb: 'Home',
-    h1: 'Smarter healthcare across the Kingdom: protected revenue, more time for patients',
+    h1: 'Smarter healthcare across the Kingdom',
     sections: [
       {
         kind: 'hero-map',
         id: 'top',
-        lead: 'Saudi AI that reviews claims, answers patients and drafts notes, in step with Vision 2030.',
+        lead: 'Protected revenue and more time for patients: Saudi AI that reviews claims, answers patients and drafts notes, in step with Vision 2030.',
         primary: { label: 'Request a demo', to: 'contact' },
         secondary: { label: 'Start with a free claims review', to: 'contact', interest: 'claims-review' },
         caption: 'Illustrative: our vision of a connected, intelligent healthcare network across the Kingdom',
@@ -266,7 +282,7 @@ export const page = {
             visual: {
               type: 'claim-ticker',
               rows: [
-                { code: 'BE-1-4', text: 'Prior authorisation missing', state: 'caught' },
+                { code: 'BE-1-4', text: 'Prior auth missing', state: 'caught' },
                 { code: 'SE-1-1', text: 'Vital signs not recorded', state: 'caught' },
                 { code: 'AD-1-4', text: 'Diagnosis consistent with procedure', state: 'clear' },
               ],
@@ -369,7 +385,7 @@ export const page = {
           source: { label: 'Vision 2030: Health Sector Transformation Program', url: VISION_URL },
         },
       },
-      { kind: 'track-record', id: 'track-record', ...proof.en },
+      { kind: 'track-record', id: 'track-record', ...homeProof('en') },
       {
         kind: 'solutions-band',
         id: 'solutions',

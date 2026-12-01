@@ -46,11 +46,14 @@ const place: Record<string, [number, number, 'start' | 'end']> = {
   dammam: [13, -8, 'start'], tabuk: [12, -9, 'start'], hail: [12, -7, 'start'], qassim: [12, 6, 'start'],
   abha: [-13, 5, 'end'], jazan: [12, 8, 'start'], neom: [10, -9, 'start'], alula: [12, 5, 'start'], ahsa: [12, 14, 'start'],
 };
-// chip boxes, as % of the figure [left, top], placed beside each chip's city; fallback slots by order
-const NEAR: Record<string, [number, number]> = {
-  riyadh: [57, 33], jeddah: [-3, 63], dammam: [64, 10], madinah: [-5, 27], abha: [38, 79], tabuk: [6, 8], qassim: [40, 14],
+// Chip boxes: anchored to the map's left or right edge (physical, the map never mirrors), at an
+// offset in % of the figure, so a chip never leaves the map at any width: 'l' = left:x%, 'r' =
+// right:x%. Each sits beside its city; the chip width is capped at 46% of the map.
+const NEAR: Record<string, ['l' | 'r', number, number]> = {
+  riyadh: ['r', 0, 31], jeddah: ['l', 0, 60], dammam: ['r', 0, 7], madinah: ['l', 0, 25], abha: ['l', 32, 80],
+  tabuk: ['l', 0, 4], qassim: ['l', 36, 12],
 };
-const SLOTS: [number, number][] = [[57, 33], [-3, 63], [64, 10], [-5, 27], [38, 79]];
+const SLOTS: ['l' | 'r', number, number][] = [['r', 0, 31], ['l', 0, 60], ['r', 0, 7], ['l', 0, 25], ['l', 32, 80]];
 const uid = 'hm';
 ---
 <figure class="hmap" data-hero-map data-live>
@@ -89,9 +92,9 @@ const uid = 'hm';
   </div>
   <div class="chips" aria-hidden="true">
     {data.chips.slice(0, 5).map((c, i) => {
-      const [x, y] = NEAR[c.city] ?? SLOTS[i];
+      const [side, x, y] = NEAR[c.city] ?? SLOTS[i];
       return (
-      <div class:list={['chip', `k-${c.kind}`, `t-${c.tone}`]} data-chip={c.city} style={`left:${x}%;top:${y}%;--i:${i}`}>
+      <div class:list={['chip', `k-${c.kind}`, `t-${c.tone}`]} data-chip={c.city} style={`${side === 'l' ? 'left' : 'right'}:${x}%;top:${y}%;--i:${i}`}>
         <span class="c-title"><span class="c-dot"></span>{c.title}</span>
         <span class="c-detail">{c.detail}</span>
         <span class="c-states">
@@ -140,7 +143,7 @@ const uid = 'hm';
   /* Chips: small glass-white panels with layered shadow; physical positions over the map */
   .chips { position: absolute; inset: 0; translate: 0 calc(var(--py) * 1.1); pointer-events: none; }
   .chip {
-    position: absolute; display: grid; gap: 6px; inline-size: max-content; max-inline-size: 15.5rem;
+    position: absolute; display: grid; gap: 6px; inline-size: max-content; max-inline-size: min(15.5rem, 46%);
     padding: 10px 14px 11px; border-radius: 14px;
     background: rgb(255 255 255 / 0.9); color: var(--ink);
     box-shadow: 0 0 0 1px rgb(12 27 51 / 0.06), 0 2px 4px rgb(12 27 51 / 0.05), 0 12px 32px -8px rgb(12 27 51 / 0.22);
@@ -170,7 +173,7 @@ const uid = 'hm';
   /* phones: one chip at a time, in a fixed spot at the foot of the map (no chip leaves the map) */
   @media (max-width: 640px) {
     .hmap { aspect-ratio: 600 / 600; }
-    .chip { left: 0 !important; right: 0; top: auto !important; inset-block-end: 11%; margin-inline: auto; inline-size: max-content; max-inline-size: 86%; }
+    .chip { left: 0 !important; right: 0 !important; top: auto !important; inset-block-end: 11%; margin-inline: auto; inline-size: max-content; max-inline-size: 86%; }
     .hmap:not(:global(.is-live)) .chip:not(:first-child) { display: none; }
     .chip { max-inline-size: 11.5rem; padding: 8px 10px 9px; border-radius: 12px; }
     .c-title { font-size: 0.6875rem; }

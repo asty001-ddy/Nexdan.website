@@ -66,7 +66,7 @@ export const page = {
             },
             {
               title: 'الفريق',
-              text: 'شركاؤنا المؤسسون أطباء سعوديون، ونقدّم أسعارنا بالريال السعودي.',
+              text: 'اثنان من شركائنا المؤسسين طبيبان سعوديان، ونقدّم أسعارنا بالريال السعودي.',
             },
           ],
         },
@@ -107,7 +107,7 @@ export const page = {
           ['أين تُستضاف بيانات منشأتي؟', 'صُممت المنصة للاستضافة داخل المملكة، ونؤكد الموقع كتابياً قبل التشغيل.'],
           ['ماذا يفعل الوكيل حين يُسأل سؤالاً طبياً؟', 'يحوّله إلى موظف. وكلاؤنا للعمل الإداري فقط، ولا يقدمون نصيحة طبية.'],
           ['بأي عملة تُسعَّر الخدمة؟', 'بالريال السعودي.'],
-          ['من يقف خلف المنتج؟', 'شركة سعودية شركاؤها المؤسسون أطباء سعوديون.'],
+          ['من يقف خلف المنتج؟', 'شركة سعودية أسّسها طبيبان سعوديان مع شريك تقني.'],
         ],
       },
       {
@@ -118,7 +118,7 @@ export const page = {
           'رأينا من داخل العيادة كيف تعود المطالبة مرفوضة لسبب كان يمكن اكتشافه قبل رفعها، وكيف يرن الهاتف في الاستقبال دون أن يجد من يرد.',
           'أردنا أدوات تعرف قواعد نفيس، وتفهم لهجة مرضانا، وتلتزم بنظام حماية البيانات الشخصية في المملكة. فقررنا أن نبنيها هنا، مع أطباء يعرفون العمل من الداخل، وأن نبقيها إدارية بنطاق واضح يحترم دور الطبيب.',
         ],
-        signature: 'الشركاء المؤسسون لنيكسدان',
+        signature: 'د. وسام ود. عبدالرحمن، الشريكان المؤسسان',
       },
       {
         kind: 'faq',
@@ -195,7 +195,7 @@ export const page = {
             },
             {
               title: 'People',
-              text: 'Our co-founders are Saudi doctors, and we quote our prices in Saudi riyals.',
+              text: 'Two of our co-founders are Saudi doctors, and we quote our prices in Saudi riyals.',
             },
           ],
         },
@@ -236,7 +236,7 @@ export const page = {
           ['Where is my organisation’s data hosted?', 'The platform is designed for hosting inside the Kingdom, and we confirm the location in writing before go-live.'],
           ['What does the agent do with a medical question?', 'It passes it to a member of staff. Our agents are administrative and give no medical advice.'],
           ['What currency is it priced in?', 'Saudi riyals.'],
-          ['Who stands behind the product?', 'A Saudi company whose co-founders are Saudi doctors.'],
+          ['Who stands behind the product?', 'A Saudi company co-founded by two Saudi doctors and a technical partner.'],
         ],
       },
       {
@@ -247,7 +247,7 @@ export const page = {
           'From inside the clinic, we saw claims come back rejected for reasons that could have been caught before submission, and front-desk phones ring with nobody free to answer.',
           'We wanted tools built for NPHIES rules, for our patients’ dialect and for the Kingdom’s data protection law. So we decided to build them here, with doctors who know the work, and to keep them administrative, with a clear scope that respects the doctor’s role.',
         ],
-        signature: 'NEXDAN’s co-founders',
+        signature: 'Dr Wisam and Dr Abdul Rahman, co-founders',
       },
       {
         kind: 'faq',

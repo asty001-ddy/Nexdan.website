@@ -39,7 +39,7 @@ export const page = {
         blocks: [
           {
             type: 'p',
-            text: 'بدأت نيكسدان من عمل يومي في العيادة. رأى شركاؤنا المؤسسون، وهم أطباء سعوديون، مطالبات تعود مرفوضة لأسباب كان يمكن اكتشافها قبل الرفع، ومكاتب استقبال لا تستطيع مجاراة المكالمات، وأطباء يكملون ملاحظاتهم بعد انتهاء الدوام.',
+            text: 'بدأت نيكسدان من عمل يومي في العيادة. رأى اثنان من شركائنا المؤسسين، وهما طبيبان سعوديان، مطالبات تعود مرفوضة لأسباب كان يمكن اكتشافها قبل الرفع، ومكاتب استقبال لا تستطيع مجاراة المكالمات، وأطباء يكملون ملاحظاتهم بعد انتهاء الدوام.',
           },
           {
             type: 'p',
@@ -126,7 +126,7 @@ export const page = {
         blocks: [
           {
             type: 'p',
-            text: 'NEXDAN started from everyday work in the clinic. Our co-founders, who are Saudi doctors, saw claims come back rejected for reasons that could have been caught before submission, front desks that could not keep up with calls, and doctors finishing their notes after hours.',
+            text: 'NEXDAN started from everyday work in the clinic. Two of our co-founders, who are Saudi doctors, saw claims come back rejected for reasons that could have been caught before submission, front desks that could not keep up with calls, and doctors finishing their notes after hours.',
           },
           {
             type: 'p',

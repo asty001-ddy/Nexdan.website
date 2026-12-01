@@ -8,7 +8,8 @@
 // - Figures: lib/about.ts ("26 projects across four regions and 7+ AI agents in production"; "founded in March 2025").
 // - Sirius: app/customers/sirius-solutions/page.tsx ("around 400 US clinics", "roughly fifty checks a day, up from
 //   twenty by hand", "writes every result straight into the record").
-// - LEAP 2026: not in the repo at 9aa8643; added on the owner's direct statement (1 Dec 2026).
+// - LEAP 2026: lib/about.ts timeline ("LEAP: Partnership with Address of Technology, Jeddah, and an MoU with Al Diwan"),
+//   so the figure says only that partnership MoUs were signed at LEAP 2026 in Riyadh (QA v2 H4).
 // CONSENT: confirmed by the owner on 1 Dec 2026 for all four clients (Telecom Foundation, Sirius Solutions,
 // AdvanzaTech, KobiPal), including the Telecom Foundation quote.
 import type { Bilingual, TrackRecordSection, Source, PilotProof } from './types';
@@ -45,7 +46,6 @@ const ABOUT_URL = 'https://finovasolutions.tech/about/';
 const SIRIUS_URL = 'https://finovasolutions.tech/customers/sirius-solutions/';
 const profileAr: Source = { label: 'الملف التعريفي المنشور للشريك التقني', url: ABOUT_URL };
 const profileEn: Source = { label: 'The technical partner’s published company profile', url: ABOUT_URL };
-// LEAP 2026: stated by the owner (1 Dec 2026) and shown as fact on the earlier site, sourced to finovasolutions.tech.
 const leapAr: Source = { label: 'الموقع الرسمي للشريك التقني', url: 'https://finovasolutions.tech' };
 const leapEn: Source = { label: 'Technical partner’s website', url: 'https://finovasolutions.tech' };
 
@@ -56,7 +56,7 @@ export const proof = {
     figures: [
       { value: '26', label: 'مشروعاً في أربع مناطق', source: profileAr },
       { value: '7+', label: 'وكلاء ذكاء اصطناعي في التشغيل الفعلي', source: profileAr },
-      { value: 'LEAP 2026', label: 'مثّل منظومة الذكاء الاصطناعي الباكستانية في الرياض', source: leapAr },
+      { value: 'LEAP 2026', label: 'مذكرات تفاهم وشراكات وُقّعت في الرياض', source: leapAr },
     ],
     testimonialsHeading: 'ماذا قال عملاء الفريق',
     translatedNote: 'ترجمة عن الإنجليزية',
@@ -98,7 +98,7 @@ export const proof = {
       sector: 'فوترة طبية · الولايات المتحدة',
       title: 'مسار آلي لمعالجة المطالبات، ووكيل صوتي للتحقق من التأمين',
       lines: ['شركة فوترة طبية أمريكية تخدم نحو 400 عيادة: بنى الفريق مسار معالجة مطالباتها، ووكيلاً صوتياً للتحقق من التأمين.'],
-      metric: { label: 'عمليات التحقق من التأمين يومياً', before: '20', after: '50', unit: 'تقريباً' },
+      metric: { label: 'عمليات التحقق من التأمين يومياً', before: '20', after: '50', unit: 'تقريباً', beforeLabel: 'يدوياً: نحو 20 عملية تحقق يومياً', afterLabel: 'مع الوكيل: نحو 50' },
       source: { label: 'قصة العميل المنشورة لدى الشريك التقني', url: SIRIUS_URL },
     },
     pilot: pilot.ar,
@@ -110,7 +110,7 @@ export const proof = {
     figures: [
       { value: '26', label: 'projects in four regions', source: profileEn },
       { value: '7+', label: 'AI agents in production', source: profileEn },
-      { value: 'LEAP 2026', label: 'Represented Pakistan’s AI ecosystem, Riyadh', source: leapEn },
+      { value: 'LEAP 2026', label: 'Partnership MoUs signed in Riyadh', source: leapEn },
     ],
     testimonialsHeading: 'In the words of the team’s clients',
     translatedNote: 'Translated from English',
@@ -152,7 +152,7 @@ export const proof = {
       sector: 'Medical billing · United States',
       title: 'A claims pipeline and an insurance verification voice agent',
       lines: ['A US medical billing company serving around 400 clinics: the team built its claims pipeline and an insurance verification voice agent.'],
-      metric: { label: 'Insurance verifications a day', before: '20', after: '50', unit: 'about' },
+      metric: { label: 'Insurance verifications a day', before: '20', after: '50', unit: 'about', beforeLabel: 'By hand: about 20 checks a day', afterLabel: 'With the agent: about 50' },
       source: { label: 'Customer story published by the technical partner', url: SIRIUS_URL },
     },
     pilot: pilot.en,

@@ -95,7 +95,7 @@ export const page = {
           },
           {
             q: 'هل تعملون مع منشآت غير صحية؟',
-            a: 'نعم. نقدم حلول السحابة وربط الأنظمة والأمن والدعم للمنشآت في مختلف القطاعات داخل المملكة. وخبرتنا في الأنظمة الصحية، مثل ربط السجلات الطبية ومنصة نفيس، تفيد المنشآت الصحية بشكل خاص. ونبدأ دائماً بجلسة تعارف وتقييم للأنظمة الحالية قبل تقديم أي عرض سعر.',
+            a: 'نعم. نقدّم حلول السحابة وربط الأنظمة والأمن والدعم للمنشآت في مختلف القطاعات داخل المملكة. ولأننا نبني للرعاية الصحية أولاً، نصمم من البداية لربط السجلات الطبية، ونعمل مع مزوّد نظامكم للربط مع منصة نفيس. ونبدأ دائماً بجلسة تعارف وتقييم للأنظمة الحالية قبل تقديم أي عرض سعر.',
           },
         ],
       },
@@ -194,7 +194,7 @@ export const page = {
           },
           {
             q: 'Do you work with organisations outside healthcare?',
-            a: 'Yes. We deliver cloud, systems integration, security and support to organisations across sectors in the Kingdom. Our experience with healthcare systems, such as medical record integration and NPHIES, is especially useful to healthcare providers. We always start with an introductory call and an assessment of your current systems before any quote.',
+            a: 'Yes. We offer cloud, systems integration, security and support to organisations in any sector in the Kingdom. Because we build for healthcare first, we design for medical-record integration from the start and work with your system vendor to connect to NPHIES. We always start with an introductory call and an assessment of your current systems before any quote.',
           },
         ],
       },

@@ -618,7 +618,15 @@ export interface CaseSummary {
   /** 2–3 short lines. */
   lines: string[];
   /** Before/after pair for a micro-visual, e.g. ~20 → ~50 checks a day. */
-  metric?: { label: string; before: string; after: string; unit: string };
+  metric?: {
+    label: string;
+    before: string;
+    after: string;
+    unit: string;
+    /** Visible/accessible text for each bar, e.g. "By hand: about 20 checks a day". */
+    beforeLabel: string;
+    afterLabel: string;
+  };
   source: Source;
 }
 

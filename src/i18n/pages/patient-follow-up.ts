@@ -51,7 +51,7 @@ export const page = {
         heading: 'رحلة موعد واحد، من الحجز إلى المراجعة',
         intro: 'لم يرد المريض على الرسالة الأولى، فاتصل به المساعد. وحين غيّر موعده، ذهب الموعد القديم إلى مريض في قائمة الانتظار.',
         label: 'مثال توضيحي',
-        caption: 'أوقات الرسائل وصيغتها أمثلة، وتضبطها كل عيادة حسب سياستها.',
+        caption: 'أوقات الرسائل وصيغتها أمثلة، وتضبطها كل عيادة حسب سياستها. وتحمل كل مكالمة ورسالة التنبيه نفسه: في الحالات الطارئة اتصل على 997.',
         data: {
           appointment: 'كشف عام · الأحد 10:30 صباحاً · د. فيصل',
           events: [
@@ -115,7 +115,7 @@ export const page = {
           },
           {
             q: 'هل رسائل المتابعة بعد الزيارة فيها نصائح طبية؟',
-            a: 'لا. رسائل المتابعة إدارية: تذكير بموعد المراجعة الذي حدده الطبيب، وأسئلة رضا قصيرة، وتنبيه بأن نتيجة الفحص جاهزة للاستلام. لا تفسّر الرسائل نتائج الفحوص ولا تعدّل الأدوية، وأي سؤال طبي يرسله المريض يُحوَّل إلى فريق العيادة. وتعتمدون صيغة الرسائل قبل إرسالها.',
+            a: 'لا. رسائل المتابعة إدارية: تذكير بموعد المراجعة، وأسئلة رضا قصيرة، وتنبيه بأن نتيجة الفحص جاهزة للاستلام. ولا تفسّر الرسائل النتائج ولا تعدّل الأدوية. وتحمل كل مكالمة ورسالة التنبيه نفسه: في الحالات الطارئة اتصل على 997. ويُحوَّل أي سؤال طبي إلى فريق العيادة دون أن يقيّمه المساعد.',
           },
           {
             q: 'كيف تُقيَّم جودة المكالمات؟ وهل تشمل موظفينا؟',
@@ -164,7 +164,7 @@ export const page = {
         heading: 'One appointment, from booking to follow-up visit',
         intro: 'The patient did not reply to the first message, so the assistant called. The patient changed the appointment, and the old slot went to a patient on the waiting list.',
         label: 'Illustrative example',
-        caption: 'Message timing and wording are examples; each clinic sets its own.',
+        caption: 'Message timing and wording are examples; each clinic sets its own. Every call and message carries the same notice: in an emergency, call 997.',
         data: {
           appointment: 'General consultation · Sunday 10:30 am · Dr Faisal',
           events: [
@@ -228,7 +228,7 @@ export const page = {
           },
           {
             q: 'Do follow-up messages after the visit include medical advice?',
-            a: 'No. Follow-up messages are administrative: a reminder of the follow-up visit the doctor set, short satisfaction questions, and a notice that a test result is ready to collect. The messages do not interpret results or change medication, and any medical question the patient sends is passed to the clinic team. You approve the wording before anything is sent.',
+            a: 'No. Follow-up messages are administrative: a reminder of the follow-up visit, short satisfaction questions, and a notice that a result is ready to collect. They never interpret results or change medication. Every call and message carries the same notice: in an emergency, call 997. Any medical question goes to the clinic team without the assistant assessing it.',
           },
           {
             q: 'How is call quality scored, and does it cover our staff?',

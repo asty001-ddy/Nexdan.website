@@ -366,7 +366,7 @@ export const site = {
       links: [
         { key: 'home', label: 'الرئيسية' },
         { key: 'claims', label: 'فحص المطالبات قبل الرفع' },
-        { key: 'agents', label: 'الوكلاء الأذكياء' },
+        { key: 'agents', label: 'الذكاء الاصطناعي' },
         { key: 'contact', label: 'اطلب عرضاً تجريبياً' },
       ],
     },
@@ -584,7 +584,7 @@ export const site = {
       links: [
         { key: 'home', label: 'Home' },
         { key: 'claims', label: 'Pre-submission claims check' },
-        { key: 'agents', label: 'AI agents' },
+        { key: 'agents', label: 'AI for healthcare' },
         { key: 'contact', label: 'Request a demo' },
       ],
     },
