@@ -16,7 +16,7 @@
   # Canonical origin. Until nexdan.sa is connected to this Netlify site, canonicals, OG images,
   # sitemap and robots point at the netlify.app address so link previews work. When nexdan.sa
   # serves HTTPS, delete this line (astro.config.mjs then defaults to https://nexdan.sa).
-  SITE_URL = "https://nexdansa.netlify.app"
+  SITE_URL = "https://nexdan-sa.netlify.app"
 
 # ---------------------------------------------------------------------------------------------
 # Redirects. Netlify already 301s a folder URL without its slash (/en → /en/, /claims → /claims/),
