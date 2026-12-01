@@ -250,11 +250,11 @@ export const page = {
           },
           {
             q: 'What is the difference between phase one and phase two of e-invoicing?',
-            a: 'Phase one, the generation phase, began on 4 December 2021 and requires invoices to be generated electronically, with a QR code, instead of by hand. Phase two, the integration phase, requires your e-invoicing solution to connect to Fatoora and invoices to follow a specified format with additional fields.',
+            a: 'Phase one, the generation phase, began on 4 December 2021 and requires invoices to be generated electronically, with a QR code, instead of by hand. Phase two, the integration phase, requires your e-invoicing solution to connect to Fatoora and invoices to follow a specified format with additional fields. The readiness check shows what your organisation needs.',
           },
           {
             q: 'Do I need to change my accounting system to integrate with Fatoora?',
-            a: 'Not always. If your current system supports integration with Fatoora, we configure and test it. If it does not, we add an integration layer between it and the platform, or suggest a replacement where that costs you less. The readiness check settles which option fits before you commit to anything.',
+            a: 'Not always. If your current system supports integration with Fatoora, we configure and test it. If it does not, we add an integration layer between it and the platform, or suggest a replacement where that costs you less. The readiness check settles which option fits before you commit to anything, and we set out the cost of each.',
           },
           {
             q: 'Do you offer business solutions outside healthcare?',
@@ -262,7 +262,7 @@ export const page = {
           },
           {
             q: 'How long does Fatoora integration take?',
-            a: 'It depends on your current system, the number of branches and the types of invoices you issue. That is why we start with the free readiness check, then give you a written timeline that includes sandbox testing, and plan with you to finish before the regulatory deadline.',
+            a: 'It depends on your current system, the number of branches and the types of invoices you issue. So we start with the free readiness check, then give you a written timeline that includes sandbox testing, and plan with you to finish before the deadline. You know from the start what we need from your team, and when.',
           },
         ],
       },

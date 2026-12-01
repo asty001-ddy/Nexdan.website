@@ -43,8 +43,9 @@ export const page = {
         visual: 'saudi-map',
         id: 'map',
         heading: 'صُممت في المملكة، للمملكة',
-        intro: 'نخدم المنشآت الصحية والأعمال في مناطق المملكة كافة. وما يجعل الحل سعودياً أربعة أمور:',
+        intro: 'نبني حلولنا لمنشآت المملكة في مناطقها كافة. وما يجعل الحل سعودياً أربعة أمور:',
         label: null,
+        caption: 'المدن على الخريطة للتوضيح الجغرافي، وليست مواقع عملاء أو فروعاً لنيكسدان.',
         data: {
           cities: cities({
             riyadh: 'الرياض', jeddah: 'جدة', makkah: 'مكة المكرمة', madinah: 'المدينة المنورة', dammam: 'الدمام',
@@ -65,7 +66,7 @@ export const page = {
             },
             {
               title: 'الفريق',
-              text: 'شركاؤنا المؤسسون أطباء سعوديون، وأسعارنا بالريال، وفريقنا يعمل بتوقيت المملكة وأيام عملها.',
+              text: 'شركاؤنا المؤسسون أطباء سعوديون، ونقدّم أسعارنا بالريال السعودي.',
             },
           ],
         },
@@ -82,8 +83,8 @@ export const page = {
             source: { label: 'رؤية 2030: برنامج تحول القطاع الصحي', url: VISION_URL },
           },
           {
-            value: '+31 مليون',
-            label: 'مستخدم لتطبيق صحتي، وفق تقرير تحول القطاع الصحي 2025',
+            value: '31 مليون',
+            label: 'تجاوز عدد المستفيدين من تطبيق صحتي هذا الرقم، وفق تقرير تحول القطاع الصحي 2025',
             source: { label: 'وزارة الصحة، 20 يونيو 2026', url: MOH_URL },
           },
           {
@@ -129,7 +130,7 @@ export const page = {
           },
           {
             q: 'هل تبقى البيانات التي يعالجها الذكاء الاصطناعي داخل المملكة؟',
-            a: 'منصتنا مصممة للاستضافة داخل المملكة، ونؤكد لكل عميل موقع الاستضافة ومزودها كتابياً قبل التشغيل. وإن احتاجت أي معالجة إلى الخروج من المملكة، نذكرها صراحة في العقد، ولا تتم إلا بموافقتكم وبالضمانات التي يشترطها نظام حماية البيانات الشخصية. ونوضح ذلك في صفحة الأمان والامتثال.',
+            a: 'منصتنا مصممة للاستضافة داخل المملكة، ونؤكد لكل عميل موقع الاستضافة ومزودها كتابياً قبل التشغيل. وإن احتاجت أي معالجة إلى الخروج من المملكة، نذكرها صراحة في العقد، ولا تتم إلا بموافقتكم وبالضمانات التي يشترطها نظام حماية البيانات الشخصية. وتشرح صفحة الأمان والامتثال ذلك بالتفصيل.',
           },
           {
             q: 'كيف ينسجم عمل نيكسدان مع رؤية 2030؟',
@@ -170,8 +171,9 @@ export const page = {
         visual: 'saudi-map',
         id: 'map',
         heading: 'Designed in the Kingdom, for the Kingdom',
-        intro: 'We serve healthcare providers and businesses across every region of Saudi Arabia. Four things make a solution Saudi:',
+        intro: 'Built for providers and businesses in every region of the Kingdom. Four things make a solution Saudi:',
         label: null,
+        caption: 'Cities are shown for orientation only. They are not client sites or NEXDAN offices.',
         data: {
           cities: cities({
             riyadh: 'Riyadh', jeddah: 'Jeddah', makkah: 'Makkah', madinah: 'Madinah', dammam: 'Dammam',
@@ -192,7 +194,7 @@ export const page = {
             },
             {
               title: 'People',
-              text: 'Our co-founders are Saudi doctors, our prices are in SAR, and our team works Saudi hours and working days.',
+              text: 'Our co-founders are Saudi doctors, and we quote our prices in Saudi riyals.',
             },
           ],
         },
@@ -210,7 +212,7 @@ export const page = {
           },
           {
             value: '31M+',
-            label: 'users of the Sehhaty app, according to the Health Sector Transformation Report 2025',
+            label: 'people have benefited from the Sehhaty app, according to the Health Sector Transformation Report 2025',
             source: { label: 'Ministry of Health, 20 June 2026', url: MOH_URL },
           },
           {
@@ -252,15 +254,15 @@ export const page = {
         items: [
           {
             q: 'What does Saudi AI for healthcare mean?',
-            a: 'We mean AI designed for Saudi organisations from the start: Arabic first, built to understand Saudi dialect on calls, built around NPHIES rules, the Kingdom’s coding standards, ZATCA requirements and the Personal Data Protection Law, designed for hosting inside the Kingdom, and backed by a Saudi company led by doctors.',
+            a: 'We mean AI designed for Saudi organisations from the start: Arabic first, built to understand Saudi dialect on calls, built around NPHIES rules, the Kingdom’s coding standards, ZATCA requirements and the Personal Data Protection Law, designed for hosting inside the Kingdom, priced in Saudi riyals, and backed by a Saudi company led by doctors.',
           },
           {
             q: 'Does AI data stay inside the Kingdom?',
-            a: 'Our platform is designed for hosting inside the Kingdom, and we confirm the hosting location and provider to every client in writing before go-live. If any processing needs to leave the Kingdom, we state it explicitly in the contract, and it happens only with your consent and the safeguards the Personal Data Protection Law requires.',
+            a: 'Our platform is designed for hosting inside the Kingdom, and we confirm the hosting location and provider to each client in writing before go-live. Any processing outside the Kingdom is stated in the contract and happens only with your consent and the safeguards the Personal Data Protection Law requires. Our security and compliance page explains this in full.',
           },
           {
             q: 'How does NEXDAN fit Vision 2030?',
-            a: 'Vision 2030’s Health Sector Transformation Program targets a unified digital medical record for the whole population and services that are easier to reach and better value. Our products serve that direction from inside the provider: more accurate claims before submission, more complete documentation, and patients who get an answer and a reminder.',
+            a: 'Vision 2030’s Health Sector Transformation Program targets a unified digital medical record for the whole population and services that are easier to reach and better value. Our products serve that direction from inside the provider, within the Kingdom’s regulations: more accurate claims before submission, more complete documentation, and patients who get an answer and a reminder.',
           },
         ],
       },

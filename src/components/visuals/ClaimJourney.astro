@@ -15,9 +15,9 @@ const n = data.stages.length;
     <ol>
       {data.stages.map((s, i) => (
         <li class:list={['jstep', { key: s.nexdan }]} style={`--i:${i}`}>
-          <span class="node" aria-hidden="true">{s.nexdan ? <Fragment set:html={iconSvg('rules', 20)} /> : <span class="n">{i + 1}</span>}</span>
+          <span class="node" aria-hidden="true"><span class="n">{i + 1}</span></span>
           <div class="who">
-            <p class="name">{s.name}</p>
+            <p class="name">{s.nexdan && <span class="k-ic" aria-hidden="true" set:html={iconSvg('rules', 18)} />}{s.name}</p>
             <p class="actor">{s.actor}</p>
           </div>
           <p class="text">{s.text}</p>
@@ -51,6 +51,10 @@ const n = data.stages.length;
   }
   .key .node { background: var(--ink); color: #fff; box-shadow: 0 0 0 3px var(--bg), 0 0 0 4.5px var(--gold), 0 0 0 10px var(--bg), var(--sh-2); }
   .name { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h4); line-height: 1.35; }
+  /* the key stage keeps its number in the gold-ringed node (the sequence reads 1-7) and carries the
+     check icon beside its name */
+  .key .name { display: flex; align-items: center; gap: 8px; }
+  .k-ic { display: inline-grid; place-items: center; inline-size: 28px; block-size: 28px; border-radius: var(--r-sm); background: var(--gold-tint, var(--sand)); color: var(--ink); flex: none; }
   .actor { font-size: var(--fs-xs); color: var(--fg-muted); }
   .text { color: var(--fg-muted); font-size: var(--fs-sm); max-inline-size: 52ch; }
   .text:lang(ar) { font-size: 1rem; }

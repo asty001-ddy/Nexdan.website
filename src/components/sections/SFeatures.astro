@@ -157,6 +157,6 @@ const doorTone = ['sand', 'mist', 'paper'] as const;
   .pl { font-size: var(--fs-sm); line-height: 1.5; }
   .pl:lang(ar) { font-size: 0.9375rem; }
   .pl + .pl { color: var(--oasis-deep); font-weight: 500; }
-  .pl.flag { color: var(--fail); }
+  .pl + .pl.flag, .pl.flag { color: var(--fail); }
   .door-link { display: inline-flex; margin-block-start: var(--s-4); font-size: var(--fs-sm); font-weight: 500; color: var(--fg); text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--link-line); }
 </style>

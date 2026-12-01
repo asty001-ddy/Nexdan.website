@@ -25,8 +25,10 @@ const { s, lang, next, specimen = false } = Astro.props;
           </ol>
         </div>
       )}
-      <p class="a-row"><Fragment set:html={iconSvg('clock', 20)} /><span>{s.aside.responseTime}</span></p>
-      <p class="a-row"><Fragment set:html={iconSvg('mail', 20)} /><span>{s.aside.emailLead} <a class="link" href={`mailto:${s.aside.email}`} dir="ltr">{s.aside.email}</a></span></p>
+      {/* Subtract repeats (QA L5): with the steps shown, step 1 already gives the response time and
+          the form ends with the email fallback, so these rows only show without steps. */}
+      {!next && <p class="a-row"><Fragment set:html={iconSvg('clock', 20)} /><span>{s.aside.responseTime}</span></p>}
+      {!next && <p class="a-row"><Fragment set:html={iconSvg('mail', 20)} /><span>{s.aside.emailLead} <a class="link" href={`mailto:${s.aside.email}`} dir="ltr">{s.aside.email}</a></span></p>}
     </div>
   </div>
 </Shell>

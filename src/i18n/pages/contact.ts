@@ -21,7 +21,7 @@ export const page = {
       {
         kind: 'hero',
         id: 'top',
-        lead: 'أخبرنا عن منشأتك وبماذا تريد أن تبدأ. نرد خلال يوم عمل واحد.',
+        lead: 'أخبرنا عن منشأتك وبماذا تريد أن تبدأ، ونرتّب معك الخطوة التالية.',
         primary: { label: 'املأ النموذج', to: 'contact', hash: 'form' },
       },
       {
@@ -83,7 +83,7 @@ export const page = {
       {
         kind: 'hero',
         id: 'top',
-        lead: 'Tell us about your organisation and what you would like to start with. We reply within one working day.',
+        lead: 'Tell us about your organisation and what you would like to start with, and we will arrange the next step with you.',
         primary: { label: 'Fill in the form', to: 'contact', hash: 'form' },
       },
       {
@@ -118,15 +118,15 @@ export const page = {
         items: [
           {
             q: 'Is the free claims review really free?',
-            a: `Yes. We review a sample of your recently rejected claims, up to ${terms.reviewSampleMax}, and return them sorted by NPHIES rejection code with the check that would have prevented each rejection. There is no fee for the review, and it does not commit you to subscribe afterwards.`,
+            a: `Yes. We review a sample of your recently rejected claims, up to ${terms.reviewSampleMax}, and return them sorted by NPHIES rejection code with the check that would have prevented each rejection. There is no fee for the review, and it does not commit you to subscribe afterwards. We sign a non-disclosure agreement before receiving the file if you ask.`,
           },
           {
             q: 'Do we send the claims file through this form?',
-            a: 'No. This form is only for requesting a review or a demo, and it does not accept files. After the call we send you an export template without patient data, agree a secure channel, and sign a non-disclosure agreement before receiving any file if you ask.',
+            a: 'No. This form is only for requesting a review or a demo, and it does not accept files. After the call we send you an export template without patient data, agree a secure channel, and sign a non-disclosure agreement before receiving any file if you ask. We delete the file after delivering the findings.',
           },
           {
             q: 'Do I need to be a senior manager to request a demo?',
-            a: 'No. Anyone on the organisation’s team can ask: a doctor, a manager, or someone in claims or IT. We ask for your job title so we can prepare the right call, because a revenue cycle manager needs different detail from a clinic manager or an IT manager.',
+            a: 'No. Anyone on the organisation’s team can ask: a doctor, a manager, or someone in claims or IT. We ask for your job title so we can prepare the right call, because a revenue cycle manager needs different detail from a clinic manager or an IT manager. Colleagues are welcome to join the call.',
           },
         ],
       },

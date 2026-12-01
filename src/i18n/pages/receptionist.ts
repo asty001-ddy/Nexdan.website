@@ -28,14 +28,14 @@ export const page = {
       ogTitle: 'موظف استقبال ذكي يرد على مكالمات عيادتكم ويحجز المواعيد',
     },
     breadcrumb: 'موظف الاستقبال الذكي',
-    h1: 'موظف استقبال ذكي يرد على مكالمات عيادتكم ويحجز المواعيد، ليلاً ونهاراً',
+    h1: 'موظف استقبال ذكي للعيادات يرد على المكالمات ويحجز المواعيد',
     productName: 'نيكسدان للاستقبال',
     sections: [
       {
         kind: 'hero',
         id: 'top',
         lead:
-          '«نيكسدان للاستقبال» يرد على المكالمات ورسائل واتساب، وقد بُني ليفهم اللهجة السعودية. يحجز المواعيد ويعدّلها في نظام العيادة، ويحوّل كل ما هو طبي أو عاجل إلى فريقكم.',
+          'صُمم «نيكسدان للاستقبال» ليرد على المكالمات ورسائل واتساب، وبُني ليفهم اللهجة السعودية. يحجز المواعيد ويعدّلها في نظام العيادة، ويحوّل إلى فريقكم كل سؤال طبي، وكل طلب لم يُجهَّز له.',
         primary: { label: 'اطلب عرضاً تجريبياً', to: 'contact', interest: 'receptionist' },
         secondary: { label: 'اقرأ مثالاً لمكالمة حجز', to: 'receptionist', hash: 'call' },
         note: 'يمكنكم البدء بمكالمات ما بعد الدوام على فرع واحد، وإيقافه في أي وقت.',
@@ -58,7 +58,7 @@ export const page = {
           speakers: { patient: 'المريض', agent: 'موظف الاستقبال الذكي', event: 'النظام' },
           lines: [
             { speaker: 'patient', text: 'السلام عليكم، أبغى أحجز موعد تنظيف أسنان.' },
-            { speaker: 'agent', text: 'وعليكم السلام، حيّاك الله. معك المساعد الذكي للعيادة. عندنا موعد الأربعاء الساعة 4:30 العصر مع د. هند، أو الخميس الساعة 10 الصبح. وش يناسبك؟' },
+            { speaker: 'agent', text: 'وعليكم السلام، حيّاك الله. معك المساعد الذكي للعيادة، وللحالات الطارئة اتصل على 997. عندنا موعد الأربعاء الساعة 4:30 العصر مع د. هند، أو الخميس الساعة 10 الصبح. وش يناسبك؟' },
             { speaker: 'patient', text: 'الأربعاء زين. وتقبلون التأمين حقي؟ هو من الشغل.' },
             { speaker: 'agent', text: 'أبشر، بسجّل اسم شركة التأمين في الحجز، والفريق يتأكد من التغطية قبل موعدك.' },
             { speaker: 'patient', text: 'تمام، برسل لكم صورة البطاقة على الواتساب.' },
@@ -69,7 +69,7 @@ export const page = {
             { speaker: 'event', text: 'تحويل إلى موظف الاستقبال مع ملخص المكالمة' },
           ],
           outcome: 'حُجز الموعد، وأُرسل التأكيد، وحُوّل السؤال الطبي إلى موظف.',
-          scopeNote: 'يعرّف الوكيل بنفسه بوصفه مساعداً ذكياً، ولا يجيب عن الأسئلة الطبية، بل يحوّلها إلى فريق العيادة مع ملخص مكتوب للمكالمة.',
+          scopeNote: 'صُمم الوكيل ليعرّف بنفسه بوصفه مساعداً ذكياً، ويذكر رقم الطوارئ 997 في بداية كل مكالمة دون أن يقيّم حالة المتصل. ولا يجيب عن الأسئلة الطبية، بل يحوّلها إلى فريق العيادة مع ملخص مكتوب للمكالمة.',
         },
       },
       {
@@ -86,11 +86,11 @@ export const page = {
         id: 'capabilities',
         heading: 'ما يتولاه موظف الاستقبال الذكي',
         items: [
-          { title: 'الرد على المكالمات وواتساب', text: 'على مدار الساعة، بالعربية والإنجليزية، على الرقم الذي يعرفه مرضاكم.' },
-          { title: 'حجز المواعيد وتعديلها وإلغاؤها', text: 'مباشرة في جدول المواعيد لديكم، حسب الطبيب والخدمة والفرع.' },
+          { title: 'الرد على المكالمات وواتساب', text: 'صُمم ليرد على مدار الساعة، بالعربية والإنجليزية، على الرقم الذي يعرفه مرضاكم.' },
+          { title: 'حجز المواعيد وتعديلها وإلغاؤها', text: 'صُمم ليحجز مباشرة في جدول المواعيد لديكم، حسب الطبيب والخدمة والفرع.' },
           { title: 'الإجابة عن الأسئلة المتكررة', text: 'الدوام، والموقع، والأسعار المعلنة، وشركات التأمين التي تتعاملون معها، بالصيغة التي تعتمدونها أنتم.' },
           { title: 'التحويل إلى فريقكم', text: 'أي سؤال طبي أو شكوى أو طلب للتحدث مع موظف يصل إلى فريقكم، ومعه ملخص مكتوب للمكالمة.' },
-          { title: 'سجل لكل محادثة', text: 'تسجيل صوتي ونص مكتوب لكل مكالمة ورسالة، يراجعهما المشرف متى شاء.' },
+          { title: 'سجل لكل محادثة', text: 'صُمم ليحفظ تسجيلاً صوتياً ونصاً مكتوباً لكل مكالمة ورسالة، يراجعهما المشرف متى شاء.' },
         ],
       },
       {
@@ -147,27 +147,27 @@ export const page = {
         items: [
           {
             q: 'هل يتكلم موظف الاستقبال الذكي باللهجة السعودية؟',
-            a: 'بُني الوكيل ليفهم اللهجة السعودية ويرد بها في المكالمات، ويكتب بالعربية الفصحى في الرسائل إن رغبتم، ويتحدث الإنجليزية أيضاً. ولأن اللهجات تختلف بين المناطق، يجري العرض التجريبي على أسئلة مرضاكم المتكررة، فتسمعون أداءه بأنفسكم قبل أي اتفاق. ونعدّل النصوص حسب ملاحظاتكم قبل التشغيل.',
+            a: 'بُني الوكيل ليفهم اللهجة السعودية ويرد بها في المكالمات، وليكتب بالعربية الفصحى في الرسائل إن رغبتم، وليتحدث الإنجليزية أيضاً. ولأن اللهجات تختلف بين المناطق، يجري العرض التجريبي على أسئلة مرضاكم المتكررة، فتسمعون أداءه بأنفسكم، ونعدّل النصوص حسب ملاحظاتكم قبل التشغيل.',
           },
           {
             q: 'هل يرتبط بنظام المواعيد عندنا؟',
-            a: 'نعم، يحجز الوكيل المواعيد ويعدّلها مباشرة في جدول المواعيد لديكم، حسب الطبيب والخدمة والفرع. نتولى الربط بأنفسنا بالتنسيق مع فريقكم التقني ومزوّد النظام. وإن تعذّر الربط المباشر في البداية، يسجّل الوكيل طلب الحجز ويؤكده فريقكم. ويبقى كل حجز ظاهراً لفريقكم في النظام نفسه.',
+            a: 'نعم، صُمم الوكيل ليحجز المواعيد ويعدّلها مباشرة في جدول المواعيد لديكم، حسب الطبيب والخدمة والفرع، فيظهر كل حجز لفريقكم في النظام نفسه. نتولى الربط بأنفسنا بالتنسيق مع فريقكم التقني ومزوّد النظام. وإن تعذّر الربط المباشر في البداية، يسجّل الوكيل طلب الحجز ويؤكده فريقكم.',
           },
           {
             q: 'وش يصير إذا سأل المريض سؤالاً طبياً؟',
-            a: 'لا يجيب الوكيل عن أي سؤال طبي، ولا يقيّم الأعراض، ولا يحدد أولوية الحالة. يخبر المريض بأنه سيحوّله، ثم ينقل المكالمة إلى موظف مع ملخص مكتوب. وبعد الدوام يسجّل طلب اتصال، ويوجّه الحالات الطارئة إلى أقرب قسم طوارئ. ويمكنكم تحديد الموظف أو القسم الذي تصل إليه التحويلات.',
+            a: 'لا يجيب الوكيل عن أي سؤال طبي، ولا يقيّم الأعراض، ولا يحكم على درجة الاستعجال. يخبر المريض بأنه سيحوّله، ثم ينقل المكالمة إلى موظف مع ملخص مكتوب. وتبدأ كل مكالمة بالتنبيه نفسه للجميع: في الحالات الطارئة اتصل على 997 أو توجّه إلى أقرب قسم طوارئ. وبعد الدوام يسجّل طلب اتصال.',
           },
           {
             q: 'هل يرد على رسائل واتساب؟',
-            a: 'نعم. يرد الوكيل على رسائل واتساب بالقواعد نفسها التي يتبعها في المكالمات: يحجز ويعدّل ويجيب عن الأسئلة الإدارية، ويحوّل الطبي إلى فريقكم. ويرسل تأكيد الحجز والتذكير على واتساب، فتبقى محادثة المريض مع العيادة في مكان واحد. وتظهر المحادثات كلها للمشرف في سجل واحد.',
+            a: 'نعم. يرد الوكيل على رسائل واتساب بالقواعد نفسها التي يتبعها في المكالمات: يحجز ويعدّل ويجيب عن الأسئلة الإدارية، ويحوّل الطبي إلى فريقكم. ويرسل تأكيد الحجز والتذكير على واتساب، فتبقى محادثة المريض مع العيادة في مكان واحد. وتعتمدون صيغة الرسائل قبل التشغيل.',
           },
           {
             q: 'هل يعرف المريض أنه يكلم ذكاءً اصطناعياً؟',
-            a: 'نعم. يعرّف الوكيل بنفسه في بداية كل مكالمة بأنه المساعد الذكي للعيادة، ويمكن للمريض أن يطلب التحدث مع موظف في أي لحظة فيُحوَّل فوراً. نرى أن الوضوح مع المريض جزء من الثقة بالعيادة. ونعتمد صيغة التعريف مع العيادة قبل التشغيل، ونكتبها بالأسلوب الذي يناسب مرضاكم.',
+            a: 'نعم. صُمم الوكيل ليعرّف بنفسه في بداية كل مكالمة بأنه المساعد الذكي للعيادة، ويمكن للمريض أن يطلب التحدث مع موظف في أي لحظة فيُحوَّل فوراً. ونعتمد صيغة التعريف مع العيادة قبل التشغيل، لأن الوضوح مع المريض جزء من ثقته بالعيادة.',
           },
           {
             q: 'كم تكلفة موظف الاستقبال الذكي؟',
-            a: 'تعتمد التكلفة على عدد الفروع وحجم المكالمات والرسائل. نقدّم عرض سعر مكتوباً بالريال بعد العرض التجريبي، حين نعرف حجم العمل ونطاق التجربة. العرض التجريبي نفسه بلا رسوم، ولا يترتب عليه أي التزام. ونوضح في العرض ما يشمله السعر، مثل الإعداد والربط بجدول المواعيد والتقارير الأسبوعية.',
+            a: 'تعتمد التكلفة على عدد الفروع وحجم المكالمات والرسائل. بعد العرض التجريبي، حين نعرف حجم العمل ونطاق التجربة، نقدّم عرض سعر مكتوباً بالريال يوضح ما يشمله، مثل الإعداد والربط بجدول المواعيد والتقارير الأسبوعية. والعرض التجريبي نفسه بلا رسوم، ولا يترتب عليه أي التزام.',
           },
         ],
       },
@@ -189,14 +189,14 @@ export const page = {
       ogTitle: 'An AI receptionist that answers your clinic’s calls and books appointments',
     },
     breadcrumb: 'AI receptionist',
-    h1: 'An AI receptionist that answers your clinic’s calls and books appointments, day and night',
+    h1: 'An AI receptionist for clinics that answers calls and books appointments',
     productName: 'NEXDAN Reception',
     sections: [
       {
         kind: 'hero',
         id: 'top',
         lead:
-          'NEXDAN Reception answers calls and WhatsApp messages and is built to understand Saudi dialect. It books and changes appointments in the clinic system, and passes anything medical or urgent to your team.',
+          'NEXDAN Reception is designed to answer calls and WhatsApp messages, and built to understand Saudi dialect. It books and changes appointments in the clinic system, and passes every medical question, and anything it is not set up for, to your team.',
         primary: { label: 'Request a demo', to: 'contact', interest: 'receptionist' },
         secondary: { label: 'Read a sample booking call', to: 'receptionist', hash: 'call' },
         note: 'You can start with after-hours calls on one branch, and switch it off at any time.',
@@ -219,7 +219,7 @@ export const page = {
           speakers: { patient: 'Patient', agent: 'AI receptionist', event: 'System' },
           lines: [
             { speaker: 'patient', text: 'Hello, I’d like to book a teeth cleaning.' },
-            { speaker: 'agent', text: 'Hello and welcome. This is the clinic’s AI assistant. We have Wednesday at 4:30 pm with Dr Hind, or Thursday at 10 am. Which suits you?' },
+            { speaker: 'agent', text: 'Hello and welcome. This is the clinic’s AI assistant; for an emergency, please call 997. We have Wednesday at 4:30 pm with Dr Hind, or Thursday at 10 am. Which suits you?' },
             { speaker: 'patient', text: 'Wednesday is good. Do you take my insurance? It’s through work.' },
             { speaker: 'agent', text: 'Of course. I’ll add your insurer to the booking and the team will check your coverage before the appointment.' },
             { speaker: 'patient', text: 'Fine, I’ll send you a photo of the card on WhatsApp.' },
@@ -230,7 +230,7 @@ export const page = {
             { speaker: 'event', text: 'Transferred to the front desk with a call summary' },
           ],
           outcome: 'Appointment booked, confirmation sent, and the medical question passed to staff.',
-          scopeNote: 'The agent introduces itself as an AI assistant and does not answer medical questions. It passes them to the clinic team with a written call summary.',
+          scopeNote: 'The agent is designed to introduce itself as an AI assistant and to state the emergency number, 997, at the start of every call without assessing the caller. It does not answer medical questions; it passes them to the clinic team with a written call summary.',
         },
       },
       {
@@ -247,11 +247,11 @@ export const page = {
         id: 'capabilities',
         heading: 'What the AI receptionist handles',
         items: [
-          { title: 'Calls and WhatsApp', text: 'Around the clock, in Arabic and English, on the number your patients already know.' },
-          { title: 'Booking, changing and cancelling', text: 'Directly in your appointment schedule, by doctor, service and branch.' },
+          { title: 'Calls and WhatsApp', text: 'Designed to answer around the clock, in Arabic and English, on the number your patients already know.' },
+          { title: 'Booking, changing and cancelling', text: 'Designed to book directly in your appointment schedule, by doctor, service and branch.' },
           { title: 'Common questions', text: 'Opening hours, location, published prices and the insurers you work with, in the wording you approve.' },
           { title: 'Handover to your team', text: 'Any medical question, complaint or request to speak to a person reaches your team with a written call summary.' },
-          { title: 'A record of every conversation', text: 'A recording and a transcript of every call and message, for the supervisor to review at any time.' },
+          { title: 'A record of every conversation', text: 'Designed to keep a recording and a transcript of every call and message, for the supervisor to review at any time.' },
         ],
       },
       {
@@ -308,27 +308,27 @@ export const page = {
         items: [
           {
             q: 'Does the AI receptionist speak Saudi dialect?',
-            a: 'The agent is built to understand Saudi dialect and reply in it on calls, to write in Modern Standard Arabic in messages if you prefer, and to speak English. Because dialects vary across regions, the demo runs on your patients’ common questions, so you hear how it performs before agreeing to anything.',
+            a: 'The agent is built to understand Saudi dialect and reply in it on calls, to write Modern Standard Arabic in messages if you prefer, and to speak English. Because dialects vary between regions, the demo runs on your patients’ common questions, so you hear how it performs, and we adjust the scripts to your feedback before go-live.',
           },
           {
             q: 'Does it connect to our appointment system?',
-            a: 'Yes. The agent books and changes appointments directly in your schedule, by doctor, service and branch. We build the connection ourselves with your technical team and your system vendor. If a direct connection is not possible at first, the agent records the booking request and your team confirms it.',
+            a: 'Yes. The agent is designed to book and change appointments directly in your schedule, by doctor, service and branch, so every booking shows in your team’s system. We build the connection with your technical team and your system vendor. If a direct connection is not possible at first, the agent records the request and your team confirms it.',
           },
           {
             q: 'What happens if a patient asks a medical question?',
-            a: 'The agent does not answer medical questions, assess symptoms or decide how urgent a case is. It tells the patient it will transfer them, then passes the call to staff with a written summary. After hours, it records a callback request and directs emergencies to the nearest emergency department.',
+            a: 'The agent does not answer medical questions, assess symptoms or judge urgency. It tells the patient it will transfer them, then passes the call to staff with a written summary. Every call opens with the same notice for everyone: in an emergency, call 997 or go to the nearest emergency department. After hours, it records a callback request.',
           },
           {
             q: 'Does it answer WhatsApp messages?',
-            a: 'Yes. The agent answers WhatsApp messages with the same rules it follows on calls: it books, changes and answers administrative questions, and passes medical ones to your team. It also sends booking confirmations and reminders on WhatsApp, so the patient’s conversation with the clinic stays in one place.',
+            a: 'Yes. The agent answers WhatsApp messages with the same rules it follows on calls: it books, changes and answers administrative questions, and passes medical ones to your team. It also sends booking confirmations and reminders on WhatsApp, so the patient’s conversation with the clinic stays in one place. You approve the message wording before go-live.',
           },
           {
             q: 'Do patients know they are talking to AI?',
-            a: 'Yes. The agent introduces itself at the start of every call as the clinic’s AI assistant, and the patient can ask to speak to a person at any moment and is transferred straight away. We think being clear with patients is part of their trust in the clinic.',
+            a: 'Yes. The agent is designed to introduce itself at the start of every call as the clinic’s AI assistant, and the patient can ask to speak to a person at any moment and is transferred straight away. We agree the wording with the clinic before go-live, because being clear with patients is part of their trust in the clinic.',
           },
           {
             q: 'How much does the AI receptionist cost?',
-            a: 'Cost depends on the number of branches and the volume of calls and messages. We send a written quote in SAR after the demo, once we know the size of the work and the pilot scope. The demo itself has no fee and does not commit you to anything.',
+            a: 'Cost depends on the number of branches and the volume of calls and messages. After the demo, once we know the size of the work and the pilot scope, we send a written quote in SAR that sets out what it includes, such as setup, the schedule connection and weekly reports. The demo has no fee and no commitment.',
           },
         ],
       },

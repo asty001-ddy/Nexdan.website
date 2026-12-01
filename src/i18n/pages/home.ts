@@ -126,8 +126,8 @@ export const page = {
         intro: 'أرقام منشورة يمكن التحقق منها، ومصدر كل رقم مذكور تحته.',
         stats: [
           {
-            value: '+13 مليون',
-            label: 'مستفيد من التأمين الصحي الخاص في المملكة',
+            value: '13 مليون',
+            label: 'تجاوز عدد المستفيدين من التأمين الصحي الخاص في المملكة هذا الرقم',
             source: { label: 'موقع أرقام، نقلاً عن مجلس الضمان الصحي، 2025', url: CHI_URL },
           },
           {
@@ -137,7 +137,7 @@ export const page = {
           },
           {
             value: '47.3%',
-            label: 'من المطالبات المرفوضة كان سببها التوثيق، في دراسة شملت مستشفيين في المنطقة الشرقية',
+            label: 'من المطالبات المرفوضة كان سببها التوثيق، في دراسة شملت مستشفيين في شرق المملكة',
             source: { label: 'العمران وآخرون، Risk Management and Healthcare Policy، أبريل 2026', url: STUDY_URL },
           },
         ],
@@ -240,19 +240,19 @@ export const page = {
           },
           {
             q: 'هل نيكسدان شركة سعودية؟',
-            a: 'نعم. نيكسدان شركة سعودية أسسها طبيبان سعوديان مع شريك تقني، وتخدم المنشآت داخل المملكة. منتجاتنا عربية أولاً، ومبنية حول أنظمة المملكة: قواعد نفيس، ومعايير الترميز المعتمدة، ومتطلبات زاتكا، ونظام حماية البيانات الشخصية، ومصممة للاستضافة داخل المملكة. والطبيبان الشريكان يحددان ما تحتاجه المنشآت الصحية في كل منتج.',
+            a: 'نعم. نيكسدان شركة سعودية أسسها طبيبان سعوديان مع شريك تقني، وتخدم المنشآت داخل المملكة. منتجاتنا عربية أولاً، ومبنية حول أنظمة المملكة: قواعد نفيس، ومعايير الترميز المعتمدة، ومتطلبات زاتكا، ونظام حماية البيانات الشخصية، ومصممة للاستضافة داخل المملكة. والطبيبان الشريكان يحددان ما يجب أن يقدمه كل منتج للمنشآت الصحية.',
           },
           {
             q: 'هل يقدّم الوكلاء الأذكياء استشارات طبية؟',
-            a: 'لا. وكلاؤنا للعمل الإداري فقط: يحجزون المواعيد، ويذكّرون المرضى، ويكتبون مسودة ملاحظة يراجعها الطبيب ويعتمدها، ويراجعون جودة المكالمات. لا يشخّصون، ولا يفرزون الحالات، ولا يقدمون نصيحة طبية. أي سؤال طبي أو حالة عاجلة يُحوَّل فوراً إلى موظف من فريق العيادة. ويعرّف كل وكيل بنفسه بوصفه مساعداً ذكياً.',
+            a: 'لا. وكلاؤنا للعمل الإداري فقط: يحجزون المواعيد، ويذكّرون المرضى، ويكتبون مسودة ملاحظة يراجعها الطبيب ويعتمدها، ويراجعون جودة المكالمات. لا يشخّصون، ولا يفرزون الحالات، ولا يقدمون نصيحة طبية. وأي سؤال طبي أو ذكر لأعراض يُحوَّل مباشرة إلى موظف من فريق العيادة. وصُمم كل وكيل ليعرّف بنفسه بوصفه مساعداً ذكياً.',
           },
           {
             q: 'هل نحتاج إلى تغيير نظام العيادة الحالي؟',
-            a: 'لا. نعمل مع نظام المعلومات الصحية الذي تستخدمونه اليوم كما هو. يبدأ فحص المطالبات من ملف تصدير، ونربط موظف الاستقبال بجدول مواعيدكم. نتولى الإعداد بأنفسنا، ويستمر فريقكم في العمل على الأنظمة التي يعرفها. وإذا تعذّر الربط المباشر في البداية، نبدأ بملفات التصدير.',
+            a: 'لا. نعمل مع نظام المعلومات الصحية الذي تستخدمونه اليوم كما هو. يبدأ فحص المطالبات من ملف تصدير، وصُمم موظف الاستقبال ليرتبط بجدول مواعيدكم. نتولى الإعداد بأنفسنا، ويستمر فريقكم في العمل على الأنظمة التي يعرفها. وإذا تعذّر الربط المباشر في البداية، نبدأ بملفات التصدير.',
           },
           {
             q: 'أين تُحفظ بيانات منشأتنا؟',
-            a: 'منصتنا مصممة للاستضافة داخل المملكة، وتتبع متطلبات نظام حماية البيانات الشخصية الذي يعامل البيانات الصحية بوصفها بيانات حساسة. نشرح في صفحة الأمان والامتثال أين تُحفظ البيانات، ومن يصل إليها، وكيف تُحذف، وما نعمل عليه من معايير. ونؤكد موقع الاستضافة لكل عميل كتابياً قبل التشغيل.',
+            a: 'منصتنا مصممة للاستضافة داخل المملكة، وتتبع متطلبات نظام حماية البيانات الشخصية الذي يعامل البيانات الصحية بوصفها بيانات حساسة. ونؤكد موقع الاستضافة لكل عميل كتابياً قبل التشغيل. وتشرح صفحة الأمان والامتثال من يصل إلى البيانات، وكيف تُحذف، وما نعمل عليه من معايير.',
           },
         ],
       },
@@ -365,7 +365,7 @@ export const page = {
           },
           {
             value: '47.3%',
-            label: 'of rejected claims were documentation-related, in a study of two hospitals in the Eastern Province',
+            label: 'of rejected claims were documentation-related, in a study of two hospitals in eastern Saudi Arabia',
             source: { label: 'Alumran et al., Risk Management and Healthcare Policy, April 2026', url: STUDY_URL },
           },
         ],
@@ -468,19 +468,19 @@ export const page = {
           },
           {
             q: 'Is NEXDAN a Saudi company?',
-            a: 'Yes. NEXDAN is a Saudi company founded by two Saudi doctors with a technical partner, serving organisations in the Kingdom. Our products are Arabic first and built around Saudi rules: NPHIES, the Kingdom’s coding standards, ZATCA requirements and the Personal Data Protection Law, and they are designed for hosting inside the Kingdom.',
+            a: 'Yes. NEXDAN is a Saudi company founded by two Saudi doctors with a technical partner, serving organisations in the Kingdom. Our products are Arabic first, built around Saudi rules (NPHIES, the Kingdom’s coding standards, ZATCA and the Personal Data Protection Law) and designed for hosting inside the Kingdom. The two doctors decide what each product must do for healthcare providers.',
           },
           {
             q: 'Do the AI agents give medical advice?',
-            a: 'No. Our agents are administrative only: they book appointments, remind patients, draft a note that the doctor reviews and approves, and review call quality. They do not diagnose, triage or give medical advice. Any medical question or urgent situation is passed straight to a member of the clinic team.',
+            a: 'No. Our agents are administrative only: they book appointments, remind patients, draft a note that the doctor reviews and approves, and review call quality. They do not diagnose, triage or give medical advice. Any medical question, or any mention of symptoms, goes straight to the clinic team. Every agent is designed to introduce itself as an AI assistant.',
           },
           {
             q: 'Do we have to change our current clinic system?',
-            a: 'No. We work alongside the hospital information system you use today. The claims check starts from an export file, and the receptionist connects to your appointment schedule. We do the setup ourselves, and your team keeps working in the systems it knows.',
+            a: 'No. We work alongside the hospital information system you use today. The claims check starts from an export file, and the receptionist is designed to connect to your appointment schedule. We do the setup ourselves, and your team keeps working in the systems it knows. If a direct connection is not possible at first, we start from export files.',
           },
           {
             q: 'Where is our organisation’s data kept?',
-            a: 'Our platform is designed for hosting inside the Kingdom and follows the requirements of the Personal Data Protection Law, which treats health data as sensitive data. Our security and compliance page explains where data is kept, who can access it, how it is deleted, and which standards we are working towards.',
+            a: 'Our platform is designed for hosting inside the Kingdom and follows the Personal Data Protection Law, which treats health data as sensitive data. We confirm the hosting location to each client in writing before go-live. Our security and compliance page explains who can access data, how it is deleted, and which standards we are working towards.',
           },
         ],
       },

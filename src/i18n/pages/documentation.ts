@@ -57,7 +57,7 @@ export const page = {
         visual: 'documentation-draft',
         id: 'draft',
         heading: 'من حوار الزيارة إلى مسودة منظمة',
-        intro: 'يكتب المساعد ما قيل فقط. وما لم يُذكر يظهر حقلاً ناقصاً، ومعه رمز الرفض الذي يقابله.',
+        intro: 'يكتب المساعد ما قيل في الزيارة بصياغة طبية. وما لم يُذكر يظهر حقلاً ناقصاً، ومعه رمز الرفض الذي يقابله.',
         label: 'مثال توضيحي',
         caption: 'زيارة افتراضية للتوضيح. التشخيص والخطة كما قالهما الطبيب في المثال.',
         data: {
@@ -138,7 +138,7 @@ export const page = {
           {
             value: '86.2%',
             label: 'من المطالبات المرفوضة كان سببها التوثيق، في مستشفى حكومي لا يملك وحدة لتحسين التوثيق السريري',
-            context: 'من دراسة شملت 203 مطالبات مرفوضة في مستشفيين حكوميين في المنطقة الشرقية.',
+            context: 'من دراسة شملت 203 مطالبات مرفوضة في مستشفيين حكوميين في شرق المملكة.',
             source: { label: 'العمران وآخرون، مجلة Risk Management and Healthcare Policy، أبريل 2026', url: STUDY_URL },
           },
         ],
@@ -150,11 +150,11 @@ export const page = {
         items: [
           {
             q: 'هل يشخّص مساعد التوثيق الطبي المريض أو يقترح علاجاً؟',
-            a: 'لا. يكتب المساعد ما قاله الطبيب والمريض في الزيارة، ويرتبه في حقول الملاحظة، وينبّه إلى الحقول الناقصة. التشخيص والعلاج والجرعات يحددها الطبيب وحده، ولا تُحفظ الملاحظة في الملف الطبي قبل أن يراجعها الطبيب ويعدّلها ويوقّعها باسمه. ويظهر كل حقل ناقص بوضوح حتى يكمله الطبيب.',
+            a: 'لا. يكتب المساعد ما قاله الطبيب والمريض في الزيارة، ويرتبه في حقول الملاحظة، وينبّه إلى الحقول الناقصة، وتبقى مُعلَّمة حتى يكملها الطبيب. التشخيص والعلاج والجرعات يحددها الطبيب وحده، ولا تُحفظ الملاحظة في الملف الطبي قبل أن يراجعها الطبيب ويعدّلها ويوقّعها باسمه.',
           },
           {
             q: 'هل يفهم المساعد حوار الطبيب والمريض باللهجة؟',
-            a: 'بُني المساعد ليفهم الحوار بالعربية، بما فيه اللهجة السعودية، ويكتب الملاحظة بالفصحى أو بالإنجليزية حسب ما تعتمده عيادتكم. ولأن المصطلحات تختلف بين التخصصات، نجرّبه في العرض التجريبي على زيارات نموذجية من تخصصكم قبل أي اتفاق. ويقيّم أطباؤكم المسودات بأنفسهم، ونعدّل حقول الملاحظة حسب آرائهم.',
+            a: 'بُني المساعد ليفهم الحوار بالعربية، بما فيه اللهجة السعودية، ويكتب الملاحظة بالفصحى أو بالإنجليزية حسب ما تعتمده عيادتكم. ولأن المصطلحات تختلف بين التخصصات، نجرّبه في العرض التجريبي على زيارات نموذجية من تخصصكم قبل أي اتفاق، ويقيّم أطباؤكم المسودات بأنفسهم، ونعدّل حقول الملاحظة حسب آرائهم.',
           },
           {
             q: 'هل يُسجَّل صوت المريض؟ وأين يُحفظ التسجيل؟',
@@ -162,11 +162,11 @@ export const page = {
           },
           {
             q: 'هل يعمل مع نظام السجل الطبي عندنا؟',
-            a: 'نعم، الهدف أن تنتقل الملاحظة المعتمدة إلى السجل الطبي في نظامكم الحالي. نرتّب الربط بالتنسيق مع فريقكم التقني ومزوّد النظام. وإلى أن يكتمل الربط، يمكن للطبيب نسخ الملاحظة المعتمدة إلى النظام بخطوة واحدة. ونحدد مع فريقكم طريقة الربط الأنسب لنظامكم ومزوّده، ومتى يبدأ.',
+            a: 'نعم، الهدف أن تنتقل الملاحظة المعتمدة تلقائياً إلى السجل الطبي في نظامكم الحالي، دون إعادة كتابتها. نرتّب الربط، ونحدد موعد بدئه، بالتنسيق مع فريقكم التقني ومزوّد النظام. وإلى أن يكتمل الربط، يمكن للطبيب نسخ الملاحظة المعتمدة إلى النظام بخطوة واحدة.',
           },
           {
             q: 'هل يناسب كل التخصصات؟',
-            a: 'نبدأ عادةً بالعيادات الخارجية، ونضبط حقول الملاحظة لكل تخصص مع أطبائكم، لأن ملاحظة طب الأسنان تختلف عن ملاحظة الطب العام. في التجربة نختار تخصصاً واحداً وعدداً محدوداً من الأطباء، ثم نوسّع بعد أن يعتمد الأطباء جودة المسودات. ونحدد معكم مسبقاً كيف تُقاس جودة المسودة.',
+            a: 'نبدأ عادةً بالعيادات الخارجية، ونضبط حقول الملاحظة لكل تخصص مع أطبائكم، لأن ملاحظة طب الأسنان تختلف عن ملاحظة الطب العام. وتشمل التجربة تخصصاً واحداً وعدداً محدوداً من الأطباء، مع مقياس لجودة المسودة نتفق عليه مسبقاً، ثم نوسّع بعد أن يعتمد الأطباء جودة المسودات.',
           },
         ],
       },
@@ -213,7 +213,7 @@ export const page = {
         visual: 'documentation-draft',
         id: 'draft',
         heading: 'From the visit conversation to a structured draft',
-        intro: 'The assistant writes only what was said. Anything not said shows as a missing field, with the rejection code it corresponds to.',
+        intro: 'The assistant writes what was said, in clinical wording. Anything not said shows as a missing field, with the rejection code it corresponds to.',
         label: 'Illustrative example',
         caption: 'A made-up visit, translated from Saudi Arabic. The diagnosis and plan are as the doctor stated them in the example.',
         data: {
@@ -294,7 +294,7 @@ export const page = {
           {
             value: '86.2%',
             label: 'of rejected claims were documentation-related at a public hospital without a clinical documentation improvement unit',
-            context: 'From a study of 203 rejected claims at two public hospitals in the Eastern Province.',
+            context: 'From a study of 203 rejected claims at two public hospitals in eastern Saudi Arabia.',
             source: { label: 'Alumran et al., Risk Management and Healthcare Policy, April 2026', url: STUDY_URL },
           },
         ],
@@ -306,11 +306,11 @@ export const page = {
         items: [
           {
             q: 'Does the documentation assistant diagnose patients or suggest treatment?',
-            a: 'No. The assistant writes down what the doctor and patient said in the visit, arranges it in note fields and flags missing ones. Diagnosis, treatment and doses are decided by the doctor alone, and the note is not saved to the medical record until the doctor reviews, edits and signs it.',
+            a: 'No. The assistant writes down what the doctor and patient said in the visit, arranges it in note fields and flags missing ones, which stay marked until the doctor completes them. Diagnosis, treatment and doses are decided by the doctor alone, and the note is not saved to the medical record until the doctor reviews, edits and signs it.',
           },
           {
             q: 'Does it understand doctor–patient conversations in dialect?',
-            a: 'The assistant is built to understand conversations in Arabic, including Saudi dialect, and to write the note in Modern Standard Arabic or English as your clinic prefers. Because terminology differs between specialties, the demo runs on sample visits from your specialty before you agree to anything.',
+            a: 'The assistant is built to understand conversations in Arabic, including Saudi dialect, and to write the note in Modern Standard Arabic or English as your clinic prefers. Because terminology differs between specialties, the demo runs on sample visits from your specialty before you agree to anything; your doctors judge the drafts, and we adjust the note fields to their feedback.',
           },
           {
             q: 'Is the patient’s voice recorded, and where is the recording kept?',
@@ -318,11 +318,11 @@ export const page = {
           },
           {
             q: 'Does it work with our medical record system?',
-            a: 'Yes; the aim is for the approved note to move into the medical record in your current system. We arrange the connection with your technical team and your system vendor. Until the connection is in place, the doctor can copy the approved note into the system in one step.',
+            a: 'Yes. The aim is for the approved note to move into the medical record in your current system automatically, without retyping. We arrange the connection, and when it starts, with your technical team and your system vendor. Until it is in place, the doctor can copy the approved note into the system in one step.',
           },
           {
             q: 'Does it suit every specialty?',
-            a: 'We usually start with outpatient clinics and set up the note fields for each specialty with your doctors, because a dental note differs from a general practice note. In the pilot we choose one specialty and a small group of doctors, then expand once the doctors are satisfied with the quality of the drafts.',
+            a: 'We usually start with outpatient clinics and set up the note fields for each specialty with your doctors, because a dental note differs from a general practice note. The pilot covers one specialty and a few doctors, with a draft-quality measure agreed in advance, and expands once the doctors are satisfied with the drafts.',
           },
         ],
       },

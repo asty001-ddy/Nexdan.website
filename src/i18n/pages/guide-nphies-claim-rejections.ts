@@ -196,7 +196,7 @@ export const page = {
         { text: 'تتحقق نفيس من صحة الرسائل وترفض غير الصالح منها، لكنها لا تبتّ في المطالبات، فالقرار لشركة التأمين.' },
         { text: 'خطأ نفيس وخطأ شركة التأمين يعنيان أن المطالبة لم تُدرس. أما الرفض فقرار بعد الدراسة، ومعه رمز سبب.' },
         { text: 'تضم قائمة أسباب القرار الرسمية 71 رمزاً في خمس مجموعات: BE وCV وAD وSE وMN.', cite: S.ar.codes },
-        { text: 'في دراسة شملت مستشفيين حكوميين في المنطقة الشرقية، كان التوثيق سبب 47.3% من المطالبات المرفوضة.', cite: S.ar.cdiStudy },
+        { text: 'في دراسة شملت مستشفيين حكوميين في شرق المملكة، كان التوثيق سبب 47.3% من المطالبات المرفوضة.', cite: S.ar.cdiStudy },
         { text: 'أغلب الرموز يمكن فحصها قبل الرفع: الأهلية، والموافقة المسبقة، واتساق الترميز، واكتمال التوثيق، والمهل.' },
       ],
       tocLabel: 'محتويات الدليل',
@@ -376,7 +376,7 @@ export const page = {
         id: 'evidence',
         heading: 'ماذا تقول الأبحاث عن أسباب الرفض في المملكة؟',
         intro:
-          'لا توجد نسبة رسمية منشورة لرفض المطالبات على مستوى المملكة. وأوضح ما هو منشور دراسة محكّمة على 203 مطالبات مرفوضة في مستشفيين حكوميين في المنطقة الشرقية، وهي عينة محدودة لا تمثل المملكة كلها.',
+          'لا توجد نسبة رسمية منشورة لرفض المطالبات على مستوى المملكة. وأوضح ما هو منشور دراسة محكّمة على 203 مطالبات مرفوضة في مستشفيين حكوميين في شرق المملكة، وهي عينة محدودة لا تمثل المملكة كلها.',
         stats: [
           {
             value: '47.3%',
@@ -519,7 +519,7 @@ export const page = {
         { text: 'NPHIES validates messages and rejects invalid ones, but it does not adjudicate claims. The insurer decides.' },
         { text: 'An NPHIES error or an insurer error means the claim was not assessed. A rejection is a decision after assessment, with a reason code.' },
         { text: 'There are 71 official adjudication reason codes in five groups: BE, CV, AD, SE and MN.', cite: S.en.codes },
-        { text: 'In a study of two public hospitals in the Eastern Province, documentation caused 47.3% of rejected claims.', cite: S.en.cdiStudy },
+        { text: 'In a study of two public hospitals in eastern Saudi Arabia, documentation caused 47.3% of rejected claims.', cite: S.en.cdiStudy },
         { text: 'Most codes can be checked before submission: eligibility, prior authorisation, coding consistency, documentation and deadlines.' },
       ],
       tocLabel: 'In this guide',
@@ -699,7 +699,7 @@ export const page = {
         id: 'evidence',
         heading: 'What does research say about why claims are rejected in Saudi Arabia?',
         intro:
-          'There is no official, published claim rejection rate for the Kingdom. The clearest published evidence is a peer-reviewed study of 203 rejected claims at two public hospitals in the Eastern Province, a limited sample that does not represent the whole Kingdom.',
+          'There is no official, published claim rejection rate for the Kingdom. The clearest published evidence is a peer-reviewed study of 203 rejected claims at two public hospitals in eastern Saudi Arabia, a limited sample that does not represent the whole Kingdom.',
         stats: [
           {
             value: '47.3%',
@@ -773,7 +773,7 @@ export const page = {
           },
           {
             q: 'How many claim rejection codes does NPHIES have?',
-            a: 'The NPHIES implementation guide publishes 71 official adjudication reason codes in five groups: 10 for billing and contracts (BE), 26 for coverage and benefits (CV), 23 for data consistency and dates (AD), 10 for documentation adequacy (SE) and 2 for medical necessity (MN). Insurer errors use a separate code system.',
+            a: 'The NPHIES implementation guide publishes 71 official adjudication reason codes in five groups: 10 for billing and contracts (BE), 26 for coverage and benefits (CV), 23 for data consistency and dates (AD), 10 for documentation adequacy (SE) and 2 for medical necessity (MN). Insurer errors use a separate code system. This guide lists them all in a searchable table.',
           },
           {
             q: 'Does NPHIES itself reject claims?',
@@ -781,7 +781,7 @@ export const page = {
           },
           {
             q: 'Can a rejected claim be resubmitted?',
-            a: 'After a rejection or partial approval, the provider can send supporting information in a communication message that references the claim, and the insurer may issue a new response. Contracts and Council of Health Insurance circulars set the appeal window and procedure, so check them before sending to avoid code BE-1-8.',
+            a: 'After a rejection or partial approval, the provider can send supporting information in a communication message that references the claim, and the insurer may issue a new response. Contracts and Council of Health Insurance circulars set the appeal window and procedure, so check them before sending to avoid code BE-1-8. Log the reason so it does not repeat.',
           },
           {
             q: 'What is SBS in medical claims?',

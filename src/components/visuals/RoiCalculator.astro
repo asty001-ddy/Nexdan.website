@@ -21,6 +21,13 @@ const outs = d.outputs.map((o) => ({ ...o, value: evaluate(o.formula, vars) }));
 const main = outs[outs.length - 1];
 const rest = outs.slice(0, -1);
 const nextValue = evaluate(nextFormula, vars);
+// Number fields are text + inputmode=numeric (type=number rejects Arabic-Indic digits and accepts
+// "1e4" or "-5" while computing something else); site.js normalises digits, strips anything else,
+// and clamps to [min, max] on blur, so the field always shows the value being computed.
+const hint = (x: { min: number; max: number; unit: string }) => {
+  const min = fmt(x.min), max = fmt(x.max);
+  return d.rangeHint ? d.rangeHint.replace('{min}', min).replace('{max}', max) : `${min} – ${max} ${x.unit}`;
+};
 const pct = (x: { min: number; max: number; default: number }) => (((x.default - x.min) / (x.max - x.min)) * 100).toFixed(1) + '%';
 ---
 <div class="roi" data-roi id={id}>
@@ -39,9 +46,10 @@ const pct = (x: { min: number; max: number; default: number }) => (((x.default -
         <div class="field">
           <label for={`${id}-${x.id}`}>{x.label}</label>
           <div class="num-wrap">
-            <input class="input num" id={`${id}-${x.id}`} name={x.id} type="number" min={x.min} max={x.max} step={x.step} inputmode="decimal" dir="ltr" value={x.default} />
+            <input class="input num" id={`${id}-${x.id}`} name={x.id} type="text" inputmode="numeric" autocomplete="off" maxlength={String(x.max).length + 2} dir="ltr" value={x.default} data-min={x.min} data-max={x.max} aria-describedby={`${id}-${x.id}-hint`} />
             <span class="unit">{x.unit}</span>
           </div>
+          <p class="hint" id={`${id}-${x.id}-hint`} data-hint hidden>{hint(x)}</p>
         </div>
       )
     ))}
@@ -97,6 +105,9 @@ const pct = (x: { min: number; max: number; default: number }) => (((x.default -
   .range:focus-visible { outline: none; }
   .range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--oasis), 0 0 0 6px var(--oasis-tint); }
   .range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 2px var(--oasis), 0 0 0 6px var(--oasis-tint); }
+  .hint { margin-block-start: 6px; font-size: var(--fs-xs); color: var(--warn); unicode-bidi: plaintext; }
+  .input.num[aria-invalid] { box-shadow: inset 0 0 0 1.5px var(--warn); }
+  .hint[hidden] { display: none; }
   .note { font-size: var(--fs-xs); color: var(--slate); }
   .results { display: grid; gap: 20px; align-content: start; padding: clamp(24px, 3.4vw, 40px); background: var(--sand); }
   .rows { margin: 0; display: grid; gap: 0; }

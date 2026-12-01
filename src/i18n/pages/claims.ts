@@ -85,7 +85,7 @@ export const page = {
           },
           {
             value: '47.3%',
-            label: 'من المطالبات المرفوضة كان سببها التوثيق، في دراسة شملت مستشفيين حكوميين في المنطقة الشرقية',
+            label: 'من المطالبات المرفوضة كان سببها التوثيق، في دراسة شملت مستشفيين حكوميين في شرق المملكة',
             context: 'وبلغت النسبة 86.2% في المستشفى الذي لا يملك وحدة لتحسين التوثيق السريري.',
             source: src.studyAr,
           },
@@ -179,7 +179,7 @@ export const page = {
           },
           {
             title: 'يصحح فريقكم ويرفع',
-            text: 'القرار لموظفيكم في ما يُرفع ومتى. وتحفظ المنصة سجلاً لكل فحص وكل تصحيح، فتعرفون لاحقاً أين تتكرر الأخطاء.',
+            text: 'القرار لموظفيكم في ما يُرفع ومتى. وصُممت المنصة لتحفظ سجلاً لكل فحص وكل تصحيح، فتعرفون لاحقاً أين تتكرر الأخطاء.',
           },
         ],
       },
@@ -306,7 +306,7 @@ export const page = {
         kind: 'risk-reversal',
         id: 'free-review',
         heading: 'ابدؤوا بمراجعة مجانية لمطالباتكم أنتم',
-        body: `أرسلوا لنا عينة من مطالباتكم المرفوضة مؤخراً، حتى ${terms.reviewSampleMax} مطالبة. خلال ${terms.reviewTurnaroundDays} أيام عمل من استلام ملف مكتمل نعيدها إليكم مصنّفة حسب رمز الرفض في نفيس، مع الفحص الذي كان سيمنع كل رفض. وإن لم تجدوا فيها ما يفيدكم، فلا يترتب عليكم أي التزام.`,
+        body: `أرسلوا لنا عينة من مطالباتكم المرفوضة مؤخراً، حتى ${terms.reviewSampleMax} مطالبة. خلال ${terms.reviewTurnaroundDays} أيام عمل من استلام ملف مكتمل نعيدها إليكم مصنّفة حسب رمز الرفض في نفيس، مع الفحص الذي كان سيمنع كل رفض. وتبقى خريطة الرفض لكم مهما قررتم، دون أي التزام.`,
         terms: [
           'ملف تصدير دون أسماء المرضى أو أرقام هوياتهم. نرسل لكم قالباً يوضح الأعمدة المطلوبة.',
           'نوقّع اتفاقية عدم إفصاح قبل استلام أي ملف، إن طلبتم ذلك.',
@@ -342,11 +342,11 @@ export const page = {
           },
           {
             q: 'هل المنصة معتمدة من نفيس أو مجلس الضمان الصحي؟',
-            a: 'لا ندّعي اعتماداً لا نملكه. المنصة مبنية حول القواعد المنشورة في دليل تنفيذ نفيس، وحول معايير الترميز المعتمدة في المملكة: ICD-10-AM وACHI والنظام السعودي للفوترة SBS. وفي صفحة الأمان والامتثال نوضح ما نلتزم به اليوم، وما نعمل عليه. وسنعلن أي اعتماد حين نحصل عليه.',
+            a: 'لا ندّعي اعتماداً لا نملكه. المنصة مبنية حول القواعد المنشورة في دليل تنفيذ نفيس، وحول معايير الترميز المعتمدة في المملكة: ICD-10-AM وACHI والنظام السعودي للفوترة SBS. وفي صفحة الأمان والامتثال نوضح ما نلتزم به اليوم، وما نعمل عليه، وإن تغيّر ذلك فسنذكره فيها.',
           },
           {
             q: 'كم تكلفة منصة فحص المطالبات؟',
-            a: 'تعتمد التكلفة على عدد المطالبات الشهرية أو عدد الفروع. لذلك نبدأ بالمراجعة المجانية: نتعرف على حجم العمل وأنواع الرفض لديكم، ثم نقدّم عرض سعر مكتوباً بالريال. المراجعة نفسها بلا رسوم، ولا يترتب عليها أي التزام بالاشتراك بعدها. ونوضح في العرض ما يشمله السعر وما لا يشمله.',
+            a: 'تعتمد التكلفة على عدد المطالبات الشهرية أو عدد الفروع. لذلك نبدأ بالمراجعة المجانية: نتعرف على حجم العمل وأنواع الرفض لديكم، ثم نقدّم عرض سعر مكتوباً بالريال يوضح ما يشمله السعر وما لا يشمله. والمراجعة نفسها بلا رسوم، ولا يترتب عليها أي التزام.',
           },
         ],
       },
@@ -404,7 +404,7 @@ export const page = {
           },
           {
             value: '47.3%',
-            label: 'of rejected claims were documentation-related, in a study of two public hospitals in the Eastern Province',
+            label: 'of rejected claims were documentation-related, in a study of two public hospitals in eastern Saudi Arabia',
             context: 'At the hospital without a clinical documentation improvement unit, the share was 86.2%.',
             source: src.studyEn,
           },
@@ -498,7 +498,7 @@ export const page = {
           },
           {
             title: 'Your team corrects and submits',
-            text: 'Your staff decide what is submitted and when. The platform keeps a record of every check and every correction, so you can see later where errors repeat.',
+            text: 'Your staff decide what is submitted and when. The platform is designed to keep a record of every check and every correction, so you can see later where errors repeat.',
           },
         ],
       },
@@ -625,7 +625,7 @@ export const page = {
         kind: 'risk-reversal',
         id: 'free-review',
         heading: 'Start with a free review built on your own claims',
-        body: `Send us a sample of your recently rejected claims, up to ${terms.reviewSampleMax}. Within ${terms.reviewTurnaroundDays} working days of receiving a complete file, we return them sorted by NPHIES rejection code, with the check that would have prevented each rejection. If you find nothing useful in it, you owe us nothing.`,
+        body: `Send us a sample of your recently rejected claims, up to ${terms.reviewSampleMax}. Within ${terms.reviewTurnaroundDays} working days of receiving a complete file, we return them sorted by NPHIES rejection code, with the check that would have prevented each rejection. You keep the rejection map whatever you decide, with no commitment.`,
         terms: [
           'An export file without patient names or ID numbers. We send you a template that lists the columns we need.',
           'We sign a non-disclosure agreement before receiving any file, if you ask.',
@@ -661,11 +661,11 @@ export const page = {
           },
           {
             q: 'Is the platform certified by NPHIES or the Council of Health Insurance?',
-            a: 'We do not claim certification we do not hold. The platform is built around the rules published in the NPHIES implementation guide and the coding standards used in the Kingdom: ICD-10-AM, ACHI and the Saudi Billing System (SBS). Our security and compliance page sets out what we follow today and what we are working towards.',
+            a: 'We do not claim certification we do not hold. The platform is built around the rules published in the NPHIES implementation guide and the coding standards used in the Kingdom: ICD-10-AM, ACHI and the Saudi Billing System (SBS). Our security and compliance page sets out what we commit to and what we are working towards, and notes any change.',
           },
           {
             q: 'How much does the claims platform cost?',
-            a: 'Cost depends on monthly claim volume or number of branches. That is why we start with the free review: we learn the size of the work and your rejection patterns, then send a written quote in SAR. The review itself has no fee, and it does not commit you to subscribe afterwards.',
+            a: 'Cost depends on monthly claim volume or the number of branches. So we start with the free review: we learn the size of the work and your rejection patterns, then send a written quote in SAR that sets out what the price includes and what it does not. The review itself has no fee and no commitment.',
           },
         ],
       },

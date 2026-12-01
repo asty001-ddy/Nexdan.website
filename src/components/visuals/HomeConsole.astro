@@ -5,6 +5,7 @@
 // hero. Different from the claims hero (a stack of flags): this one shows the whole offer.
 // Plays once in view ([data-live]): events arrive in order, the checks resolve, the fix lands.
 // Without JS or with reduced motion it shows the finished day. Labelled illustrative.
+import Mixed from '../ui/Mixed.astro';
 import { iconSvg } from '../icons';
 import type { HomeConsoleData } from '../../i18n/pages/home';
 import type { Lang } from '../../i18n/types';
@@ -66,7 +67,7 @@ const codeSplit = (t: string) => {
       </div>
     </div>
   </div>
-  <figcaption class="hc-cap">{d.caption} <span class="source">{sourceLabel}: <a href={d.source.url} rel="noopener" target="_blank">{d.source.label}</a></span></figcaption>
+  <figcaption class="hc-cap">{d.caption} <span class="source">{sourceLabel}: <a href={d.source.url} rel="noopener" target="_blank"><Mixed text={d.source.label} /></a></span></figcaption>
 </figure>
 
 <style>

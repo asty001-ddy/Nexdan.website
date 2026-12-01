@@ -177,14 +177,44 @@
     }
     return sum();
   }
+  // Number fields: Arabic-Indic and Persian digits become Latin, anything else (minus, "e",
+  // separators, letters) is dropped as it is typed, and values above the maximum are clamped at
+  // once, so the field always shows the number used. Empty, low or clamped values show the hint.
+  function digitsOnlyKeep(s) {
+    return String(s).replace(/[\u0660-\u0669]/g, function (d) { return d.charCodeAt(0) - 0x0660; })
+      .replace(/[\u06F0-\u06F9]/g, function (d) { return d.charCodeAt(0) - 0x06F0; });
+  }
+  function digitsOnly(s) {
+    return String(s).replace(/[\u0660-\u0669]/g, function (d) { return d.charCodeAt(0) - 0x0660; })
+      .replace(/[\u06F0-\u06F9]/g, function (d) { return d.charCodeAt(0) - 0x06F0; })
+      .replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, '');
+  }
   document.querySelectorAll('[data-roi]').forEach(function (box) {
     var inputs = Array.prototype.slice.call(box.querySelectorAll('input[name]'));
+    function hintFor(el) { var h = el.getAttribute('aria-describedby'); return h ? document.getElementById(h) : null; }
     function update() {
       var vars = {};
       inputs.forEach(function (el) {
-        var v = parseFloat(String(el.value).replace(/[^0-9.]/g, ''));
-        var min = el.min !== '' ? +el.min : 0, max = el.max !== '' ? +el.max : Infinity;
-        if (isNaN(v)) v = 0;
+        var min, max, v;
+        if (el.type === 'range') {
+          min = +el.min; max = +el.max; v = parseFloat(el.value);
+          if (isNaN(v)) v = min;
+        } else {
+          var clean = digitsOnly(el.value);
+          if (clean !== el.value) el.value = clean;
+          min = +el.getAttribute('data-min') || 0; max = +el.getAttribute('data-max') || Infinity;
+          v = clean === '' ? NaN : parseInt(clean, 10);
+          // Above the maximum: the field is set to the maximum at once, so it shows the value
+          // used, and the hint says why. Empty or below the minimum: the hint shows and the
+          // field is marked invalid; the results use what is typed (0 when empty).
+          var clamped = v > max;
+          if (clamped) { v = max; el.value = String(max); }
+          var low = isNaN(v) || v < min;
+          var hint = hintFor(el);
+          if (hint) hint.hidden = !(low || clamped);
+          el.toggleAttribute('aria-invalid', low);
+          if (isNaN(v)) v = 0;
+        }
         v = Math.max(0, Math.min(max, v));
         vars[el.name] = v;
         if (el.type === 'range') {
@@ -211,14 +241,22 @@
     var count = box.querySelector('[data-codes-count]');
     var empty = box.querySelector('[data-codes-empty]');
     var group = '';
+    // Forgiving match: Arabic-Indic digits, ة/ه, أ/إ/آ/ا, ى/ي, diacritics and tatweel, and spaces
+    // and hyphens are all ignored on both sides ("BE 1 4" finds BE-1-4, «الموافقه» finds «الموافقة»).
+    function norm(t) {
+      return digitsOnlyKeep(String(t || '').toLowerCase())
+        .replace(/[\u064B-\u0652\u0640]/g, '').replace(/[\u0623\u0625\u0622]/g, '\u0627')
+        .replace(/\u0629/g, '\u0647').replace(/\u0649/g, '\u064A').replace(/[\s\-\u2010-\u2014_.]/g, '');
+    }
+    box.querySelectorAll('[data-row]').forEach(function (r) { r.setAttribute('data-norm', norm(r.getAttribute('data-search'))); });
     function apply() {
-      var term = (q && q.value || '').trim().toLowerCase();
+      var term = norm(q && q.value);
       var total = 0;
       blocks.forEach(function (b) {
         var inGroup = !group || b.getAttribute('data-group-block') === group;
         var shown = 0;
         b.querySelectorAll('[data-row]').forEach(function (r) {
-          var hit = inGroup && (!term || r.getAttribute('data-search').indexOf(term) !== -1);
+          var hit = inGroup && (!term || r.getAttribute('data-norm').indexOf(term) !== -1);
           r.hidden = !hit;
           if (hit) shown++;
         });

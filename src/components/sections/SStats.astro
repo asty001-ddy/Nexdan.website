@@ -12,7 +12,7 @@ const { s, lang, layout = 'row', tone = 'sand', texture = ['dunes'] } = Astro.pr
   <div class:list={[{ band: layout === 'band' }]}>
     <SectionHead id={s.id} heading={s.heading} intro={s.intro} />
     <div class:list={['stats', `l-${layout}`]}>
-      {s.stats.map((st, i) => <Stat lang={lang} value={st.value} label={st.label} context={st.context} source={st.source} size={layout === 'lead' && i === 0 ? 'lg' : 'md'} />)}
+      {s.stats.map((st, i) => <Stat lang={lang} value={st.value} prefix={st.prefix} label={st.label} context={st.context} source={st.source} size={layout === 'lead' && i === 0 ? 'lg' : 'md'} />)}
     </div>
   </div>
 </Shell>

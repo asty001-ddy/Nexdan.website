@@ -21,7 +21,7 @@ const team = d.sections.find((s) => s.kind === 'team') as TeamSection;
   lang={lang} route="about" data={d} hero="statement" pageType="AboutPage" jsonLd={personLd(lang, 'about', team.people)} opts={{
   story: { layout: 'side', tone: 'white', pad: 'default' },
   name: { tone: 'sand' },
-  values: { layout: 'list', cols: 4, icons: ['shield', 'people', 'lock', 'growth'], tone: 'white' },
+  values: { layout: 'list', cols: 2, tone: 'white', headLayout: 'side' },
   team: { tone: 'mist' },
   partner: { tone: 'white' },
   cta: { tone: 'sand' },

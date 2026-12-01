@@ -1,0 +1,9 @@
+---
+// Prints text with every Latin run isolated in <bdi dir="ltr"> when the text is Arabic
+// (source titles, journal names). Plain text otherwise. No styles.
+// usage: <Mixed text={source.label} />
+import { runs } from '../../lib/bidi';
+interface Props { text: string }
+const parts = runs(Astro.props.text);
+---
+{parts.map((p) => (p.ltr ? <bdi dir="ltr">{p.text}</bdi> : p.text))}

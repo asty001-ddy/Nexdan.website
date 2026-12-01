@@ -84,7 +84,7 @@ export const page = {
             ordered: false,
             items: [
               'نطلب من البيانات ما تحتاجه الخدمة فقط، وتبدأ المراجعة المجانية للمطالبات من ملف دون أسماء المرضى أو أرقام هوياتهم.',
-              'يُمنح الوصول إلى البيانات حسب الدور الوظيفي، ويُسجَّل كل وصول.',
+              'صُممت المنصة لتمنح الوصول إلى البيانات حسب الدور الوظيفي، وتسجّل كل وصول.',
               'تُحفظ تسجيلات المكالمات والزيارات للمدة التي تتفقون عليها معنا، ثم تُحذف.',
               'نوقّع مع كل عميل اتفاقية معالجة بيانات تحدد الأدوار والمسؤوليات.',
             ],
@@ -125,7 +125,7 @@ export const page = {
               'فحص المطالبات يعرض الملاحظة ورمزها وسببها، والقرار للموظف.',
               'مسودة التوثيق لا تُحفظ في الملف الطبي قبل توقيع الطبيب.',
               'موظف الاستقبال الذكي يحجز ويؤكد فقط، ويحوّل ما سوى ذلك.',
-              'لكل محادثة وكل فحص سجل يمكن الرجوع إليه.',
+              'صُممت المنصة لتحفظ سجلاً لكل محادثة وكل فحص، يمكن الرجوع إليه.',
             ],
           },
         ],
@@ -151,14 +151,14 @@ export const page = {
       {
         kind: 'comparison',
         id: 'commitments',
-        heading: 'ما نلتزم به اليوم، وما نعمل عليه',
-        intro: 'نفصل بوضوح بين ما هو قائم وما هو في الطريق، حتى تبني فرقكم قرارها على معلومة دقيقة.',
-        columns: ['المجال', 'اليوم', 'ما نعمل عليه'],
+        heading: 'كيف نبني المنصة ونشغّلها، وما نعمل عليه',
+        intro: 'هذه التزاماتنا في تصميم المنصة وتشغيلها، ونثبتها لكل عميل في العقد قبل التشغيل. ونفصلها بوضوح عما لم نصل إليه بعد.',
+        columns: ['المجال', 'كيف نبنيها ونشغّلها', 'ما نعمل عليه'],
         rows: [
-          ['حماية البيانات', 'نتبع متطلبات نظام حماية البيانات الشخصية، ونوقّع اتفاقية معالجة بيانات مع كل عميل', 'تعيين مسؤول حماية بيانات وتوثيق سجل المعالجة'],
+          ['حماية البيانات', 'نلتزم بمتطلبات نظام حماية البيانات الشخصية، ونوقّع اتفاقية معالجة بيانات مع كل عميل قبل التشغيل', 'تعيين مسؤول حماية بيانات وتوثيق سجل المعالجة'],
           ['الاستضافة', 'المنصة مصممة للاستضافة داخل المملكة، ويُؤكَّد الموقع كتابياً لكل عميل', 'نشر قائمة مزودي الاستضافة والمعالجة الفرعيين'],
-          ['أمن المعلومات', 'تشفير الاتصال، وصلاحيات حسب الدور، وسجل لكل وصول', 'السعي للحصول على شهادة ISO 27001'],
-          ['الذكاء الاصطناعي', 'نطاق إداري مكتوب لكل وكيل، ومراجعة بشرية لكل ناتج', 'نشر سياسة استخدام الذكاء الاصطناعي في منتجاتنا'],
+          ['أمن المعلومات', 'صُممت المنصة لتشفير الاتصال، ومنح الصلاحيات حسب الدور، وتسجيل كل وصول', 'السعي للحصول على شهادة ISO 27001'],
+          ['الذكاء الاصطناعي', 'نطاق إداري مكتوب لكل وكيل، ومراجعة بشرية لكل ناتج قبل أن يصل إلى ملف المريض أو شركة التأمين', 'نشر سياسة استخدام الذكاء الاصطناعي في منتجاتنا'],
           ['قواعد التأمين الصحي', 'مبنية حول دليل تنفيذ نفيس ومعايير الترميز المعتمدة', 'تحديث القواعد مع كل إصدار رسمي جديد'],
         ],
         caption: 'لا نحمل حالياً أي شهادة أو اعتماد من جهة تنظيمية. سنحدّث هذا الجدول عند حصولنا على أي منها.',
@@ -174,7 +174,7 @@ export const page = {
           },
           {
             q: 'وين تُستضاف بيانات المرضى؟',
-            a: 'المنصة مصممة للاستضافة داخل المملكة، ونؤكد لكل عميل موقع الاستضافة ومزودها كتابياً قبل التشغيل. وإن احتاجت أي معالجة إلى الخروج من المملكة، نذكرها صراحة في العقد، ولا تتم إلا بموافقتكم وبالضمانات التي يشترطها نظام حماية البيانات الشخصية. ونوضح ذلك أيضاً في اتفاقية معالجة البيانات.',
+            a: 'المنصة مصممة للاستضافة داخل المملكة، ونؤكد لكل عميل موقع الاستضافة ومزودها كتابياً قبل التشغيل. وأي معالجة خارج المملكة، إن وُجدت، نذكرها صراحة في العقد وفي اتفاقية معالجة البيانات، ولا تتم إلا بموافقتكم وبالضمانات التي يشترطها نظام حماية البيانات الشخصية في المملكة.',
           },
           {
             q: 'هل تستخدمون بياناتنا لتدريب نماذج الذكاء الاصطناعي؟',
@@ -186,7 +186,7 @@ export const page = {
           },
           {
             q: 'هل لديكم شهادة ISO 27001؟',
-            a: 'ليس بعد، ونعمل للحصول عليها. لا نحمل اليوم أي شهادة أو اعتماد من جهة تنظيمية، ولا نذكر ما لا نملكه. والضوابط القائمة اليوم: تشفير الاتصال، وصلاحيات حسب الدور، وسجل لكل وصول. ونجيب عن استبيانات الأمان لدى فرقكم بالتفصيل. ونحدّث الصفحة عند أي تغيير.',
+            a: 'ليس بعد، ونعمل للحصول عليها. لا نحمل اليوم أي شهادة أو اعتماد من جهة تنظيمية، ولا ندّعي ما لا نملكه. صُممت المنصة لتشفير الاتصال، ومنح الصلاحيات حسب الدور، وتسجيل كل وصول إلى البيانات. ونجيب عن استبيانات الأمان لدى فرقكم بالتفصيل، ونحدّث هذه الصفحة عند أي تغيير.',
           },
         ],
       },
@@ -256,7 +256,7 @@ export const page = {
             ordered: false,
             items: [
               'We ask only for the data the service needs. The free claims review starts from a file without patient names or ID numbers.',
-              'Access to data is role-based, and every access is logged.',
+              'The platform is designed to grant access by role and to log every access.',
               'Call and visit recordings are kept for the period you agree with us, then deleted.',
               'We sign a data processing agreement with every client that sets out roles and responsibilities.',
             ],
@@ -278,7 +278,7 @@ export const page = {
           },
           {
             type: 'callout',
-            text: 'Every agent introduces itself as an AI assistant, and every medical question is passed to a member of the clinic team.',
+            text: 'Every agent is designed to introduce itself as an AI assistant, and every medical question is passed to a member of the clinic team.',
             cta: { label: 'See each agent’s scope', to: 'agents', hash: 'scope' },
           },
         ],
@@ -297,7 +297,7 @@ export const page = {
               'The claims check shows the finding, its code and its cause; the decision is the staff member’s.',
               'A draft note is not saved to the medical record before the doctor signs it.',
               'The AI receptionist only books and confirms, and passes everything else on.',
-              'Every conversation and every check has a record you can go back to.',
+              'The platform is designed to keep a record of every conversation and every check, which you can go back to.',
             ],
           },
         ],
@@ -323,14 +323,14 @@ export const page = {
       {
         kind: 'comparison',
         id: 'commitments',
-        heading: 'What we commit to today, and what we are working towards',
-        intro: 'We separate what is in place from what is on the way, so your teams can decide on accurate information.',
-        columns: ['Area', 'Today', 'Working towards'],
+        heading: 'How we build and run the platform, and what we are working towards',
+        intro: 'These are our commitments in how the platform is designed and run, set out for each client in the contract before go-live. We keep them separate from what we have not reached yet.',
+        columns: ['Area', 'How we build and run it', 'Working towards'],
         rows: [
-          ['Data protection', 'We follow the Personal Data Protection Law and sign a data processing agreement with every client', 'Appointing a data protection officer and documenting the record of processing'],
+          ['Data protection', 'We follow the Personal Data Protection Law and sign a data processing agreement with every client before go-live', 'Appointing a data protection officer and documenting the record of processing'],
           ['Hosting', 'The platform is designed for hosting inside the Kingdom, and the location is confirmed to each client in writing', 'Publishing our list of hosting providers and sub-processors'],
-          ['Information security', 'Encrypted connections, role-based access, and a log of every access', 'Working towards ISO 27001 certification'],
-          ['AI', 'A written administrative scope for every agent, and human review of every output', 'Publishing our AI use policy'],
+          ['Information security', 'Designed for encrypted connections, role-based access and a log of every access', 'Working towards ISO 27001 certification'],
+          ['AI', 'A written administrative scope for every agent, and human review of every output before it reaches a patient record or an insurer', 'Publishing our AI use policy'],
           ['Health insurance rules', 'Built around the NPHIES implementation guide and the Kingdom’s coding standards', 'Updating the rules with every new official release'],
         ],
         caption: 'We currently hold no certification or accreditation from any regulator. We will update this table when that changes.',
@@ -342,23 +342,23 @@ export const page = {
         items: [
           {
             q: 'Do you sign NDAs and data processing agreements?',
-            a: 'Yes. We sign a non-disclosure agreement before receiving any file if you ask, including for the free review. When we contract, we sign a data processing agreement that sets out the data, the purpose, the retention period, how it is deleted, and each party’s responsibilities under the Personal Data Protection Law.',
+            a: 'Yes. We sign a non-disclosure agreement before receiving any file if you ask, including for the free review. When we contract, we sign a data processing agreement that sets out the data, the purpose, the retention period, how it is deleted, and each party’s responsibilities under the Personal Data Protection Law. We send you the draft to review.',
           },
           {
             q: 'Where is patient data hosted?',
-            a: 'The platform is designed for hosting inside the Kingdom, and we confirm the hosting location and provider to every client in writing before go-live. If any processing needs to leave the Kingdom, we state it explicitly in the contract, and it happens only with your consent and the safeguards the Personal Data Protection Law requires.',
+            a: 'The platform is designed for hosting inside the Kingdom, and we confirm the hosting location and provider to each client in writing before go-live. Any processing outside the Kingdom, if there is any, is stated in the contract and the data processing agreement, and happens only with your consent and the safeguards the Saudi Personal Data Protection Law requires.',
           },
           {
             q: 'Do you use our data to train AI models?',
-            a: 'We do not use your organisation’s or patients’ data to train models that serve other clients. Data is used only to provide the service to you, under the data processing agreement. If you want the agent tuned to your own cases, we agree that in writing and define exactly which data is used.',
+            a: 'We do not use your organisation’s or patients’ data to train models that serve other clients. Data is used only to provide the service to you, under the data processing agreement. If you want the agent tuned to your own cases, we agree that in writing and define which data is used. You can withdraw that agreement at any time.',
           },
           {
             q: 'What happens to our data when the contract ends?',
-            a: 'We hand your data back in a readable format if you ask, then delete it from the platform within the period agreed in the contract and confirm the deletion in writing. Each patient keeps the right to access, correct or request deletion of their data under the Personal Data Protection Law.',
+            a: 'We hand your data back in a readable format if you ask, then delete it from the platform within the period agreed in the contract and confirm the deletion in writing. Each patient keeps the right to access, correct or request deletion of their data under the Personal Data Protection Law, and we help you respond to those requests.',
           },
           {
             q: 'Are you ISO 27001 certified?',
-            a: 'Not yet; we are working towards it. Today we hold no certification or accreditation from any regulator, and we do not mention what we do not have. In place today: encrypted connections, role-based access, and a log of every access. We answer your teams’ security questionnaires in detail.',
+            a: 'Not yet; we are working towards it. Today we hold no certification or accreditation from any regulator, and we do not claim what we do not have. The platform is designed for encrypted connections, role-based access and a log of every access to data. We answer your security questionnaires in detail and update this page when anything changes.',
           },
         ],
       },

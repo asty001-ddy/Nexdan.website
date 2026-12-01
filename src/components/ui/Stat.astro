@@ -4,6 +4,7 @@
 // view (site.js, [data-count]); without JS or with reduced motion it shows the value as is.
 // usage: <Stat lang="ar" value="47.3%" label="..." context="..." source={{label, url}} />
 import { site } from '../../i18n/site';
+import Mixed from './Mixed.astro';
 import type { Lang } from '../../i18n/types';
 interface Props {
   lang: Lang;
@@ -12,8 +13,10 @@ interface Props {
   context?: string;
   source: { label: string; url?: string; href?: string };
   size?: 'md' | 'lg';
+  /** Optional words before the figure (e.g. «أكثر من», "Over"), set small like a unit. */
+  prefix?: string;
 }
-const { lang, value, label, context, source, size = 'md' } = Astro.props;
+const { lang, value, label, context, source, size = 'md', prefix: textPrefix } = Astro.props;
 const raw = String(value);
 // Values like "1 February 2027" (digits after the number) print as plain text.
 const m0 = raw.match(/^([^0-9]*)([0-9][0-9,]*(?:\.[0-9]+)?)(.*)$/);
@@ -25,20 +28,30 @@ const num = m ? parseFloat(numText.replace(/,/g, '')) : NaN;
 const decimals = m && numText.includes('.') ? numText.split('.')[1].length : 0;
 const group = numText.includes(',');
 const url = source.url ?? source.href;
-// A word suffix in Arabic ("مليون") sits outside the LTR run so it reads after the number in RTL;
-// symbol suffixes (%, M+) stay inside the run with the digits.
-const wordSuffix = /[\u0600-\u06FF]/.test(suffix) ? suffix : '';
-const symSuffix = wordSuffix ? '' : suffix;
+// Affixes around the digits (which always sit in an LTR isolate):
+// - words (Arabic, or Latin words before the number such as "Over") sit outside the isolate and
+//   read in the page's direction; a word prefix can also come from the `prefix` prop;
+// - symbols after the number (%, M+) stay inside the isolate with the digits;
+// - a symbol before the number ("+13 مليون") sits outside the isolate on Arabic pages, so it is
+//   drawn on the reading-start side (to the right of the digits) and stays attached to them.
+const ARABIC = /[\u0600-\u06FF]/;
+const isWordPrefix = /[A-Za-z\u0600-\u06FF]/.test(prefix);
+const wordPrefix = [textPrefix, isWordPrefix ? prefix.trim() : ''].filter(Boolean).join(' ');
+const symPrefix = isWordPrefix ? '' : prefix.trim();
+const sx = ARABIC.test(suffix) ? suffix.match(/^([^\u0600-\u06FF]*?)\s*([\u0600-\u06FF].*)$/) : null;
+const symSuffix = sx ? sx[1].trim() : suffix;
+const wordSuffix = sx ? sx[2] : '';
+const rtl = lang === 'ar';
 ---
 <figure class:list={['stat', `stat-${size}`]}>
   <p class="value">
     {!m ? <span class="plain" dir="auto">{raw}</span> : (
-      <><bdi dir="ltr">{prefix && <span class="affix">{prefix}</span>}<span class="num" data-count={num} data-decimals={decimals} data-group={group ? undefined : 'false'}>{numText}</span>{symSuffix && <span class="affix">{symSuffix}</span>}</bdi>{wordSuffix && <span class="affix word">{wordSuffix}</span>}</>
+      <>{wordPrefix && <span class="affix word pre">{wordPrefix}</span>}<span class="fig">{symPrefix && rtl && <span class="affix">{symPrefix}</span>}<bdi dir="ltr">{symPrefix && !rtl && <span class="affix">{symPrefix}</span>}<span class="num" data-count={num} data-decimals={decimals} data-group={group ? undefined : 'false'}>{numText}</span>{symSuffix && <span class="affix">{symSuffix}</span>}</bdi></span>{wordSuffix && <span class="affix word">{wordSuffix}</span>}</>
     )}
   </p>
   <figcaption class="label">{label}</figcaption>
   {context && <p class="context">{context}</p>}
-  <p class="source">{site[lang].labels.source}: <a href={url} rel="noopener" target="_blank">{source.label}</a></p>
+  <p class="source">{site[lang].labels.source}: <a href={url} rel="noopener" target="_blank"><Mixed text={source.label} /></a></p>
 </figure>
 <style>
   .stat { margin: 0; display: grid; gap: var(--s-2); align-content: start; min-inline-size: 0; }
@@ -57,4 +70,6 @@ const symSuffix = wordSuffix ? '' : suffix;
   .plain { font-size: 0.62em; letter-spacing: -0.01em; line-height: 1.2; }
   .plain:lang(ar) { letter-spacing: 0; }
   .word { font-family: var(--font-display); font-size: 0.42em; letter-spacing: 0; margin-inline-start: 0.2em; }
+  .word.pre { margin-inline: 0 0.25em; }
+  .fig { white-space: nowrap; }
 </style>

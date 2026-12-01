@@ -35,7 +35,7 @@ export const page = {
         kind: 'hero',
         id: 'top',
         lead:
-          'رسائل واتساب ومكالمات تذكّر المريض بموعده وتتيح له التأكيد أو التغيير برد واحد. وحين يُلغى موعد، يُعرض على قائمة الانتظار. وبعد الزيارة متابعة إدارية، ومراجعة لجودة مكالمات الاستقبال وفق معاييركم.',
+          '«نيكسدان للمتابعة» يرسل رسائل واتساب ويجري مكالمات تذكّر المريض بموعده، وتتيح له التأكيد أو التغيير برد واحد. وحين يُلغى موعد، يُعرض على قائمة الانتظار. وبعد الزيارة متابعة إدارية، ويراجع «نيكسدان لجودة المكالمات» مكالمات الاستقبال وفق معاييركم.',
         primary: { label: 'اطلب عرضاً تجريبياً', to: 'contact', interest: 'follow-up' },
         secondary: { label: 'تعرّف على موظف الاستقبال الذكي', to: 'receptionist' },
       },
@@ -83,7 +83,7 @@ export const page = {
         kind: 'comparison',
         id: 'call-review',
         heading: 'ما تقيسه مراجعة جودة المكالمات',
-        intro: 'يحدد المشرف المعايير، وتُطبَّق على كل مكالمة، فلا يقتصر التقييم على عينة صغيرة يستمع إليها المشرف بنفسه.',
+        intro: 'في «نيكسدان لجودة المكالمات» يحدد المشرف المعايير، وتُطبَّق على كل مكالمة، فلا يقتصر التقييم على عينة صغيرة يستمع إليها المشرف بنفسه.',
         columns: ['المعيار', 'مثال على ما يُرصد'],
         rows: [
           ['الترحيب والتعريف', 'هل عرّف المتحدث بالعيادة وبنفسه في بداية المكالمة؟'],
@@ -118,7 +118,7 @@ export const page = {
           },
           {
             q: 'هل نحتاج إلى رقم واتساب خاص بالعيادة؟',
-            a: 'تُرسل الرسائل من رقم واتساب للأعمال باسم عيادتكم، حتى يعرف المريض مصدرها. إن كان لديكم رقم مفعّل نستخدمه، وإن لم يكن نساعدكم في تفعيله ضمن الإعداد. وتبقى محادثات المريض مع العيادة في المكان نفسه الذي يصله منه تأكيد الحجز. ونتولى إعداد قوالب الرسائل المطلوبة.',
+            a: 'تُرسل الرسائل من رقم واتساب للأعمال باسم عيادتكم، حتى يعرف المريض مصدرها. إن كان لديكم رقم مفعّل نستخدمه، وإن لم يكن نساعدكم في تفعيله ضمن الإعداد، ونجهّز معه قوالب الرسائل المطلوبة. وتبقى محادثات المريض مع العيادة في المكان نفسه الذي يصله منه تأكيد الحجز.',
           },
         ],
       },
@@ -195,7 +195,7 @@ export const page = {
         kind: 'comparison',
         id: 'call-review',
         heading: 'What call quality review measures',
-        intro: 'The supervisor sets the standards and they are applied to every call, so the review is not limited to a small sample listened to by hand.',
+        intro: 'In NEXDAN Call Review, the supervisor sets the standards and they are applied to every call, so the review is not limited to a small sample listened to by hand.',
         columns: ['Standard', 'Example of what is checked'],
         rows: [
           ['Greeting and introduction', 'Did the speaker name the clinic and themselves at the start of the call?'],
@@ -218,19 +218,19 @@ export const page = {
           },
           {
             q: 'Are reminders sent by WhatsApp or by phone?',
-            a: 'Both. The reminder starts with a WhatsApp message, and if the patient does not reply, the AI assistant calls at the time you choose. You can set the order and timing for each appointment type, for example one message for follow-up visits and an extra call for long procedures.',
+            a: 'Both. The reminder starts with a WhatsApp message, and if the patient does not reply, the AI assistant calls at the time you choose. You can set the order and timing for each appointment type, for example one message for follow-up visits and an extra call for long procedures. You approve every message before it reaches patients.',
           },
           {
             q: 'Do follow-up messages after the visit include medical advice?',
-            a: 'No. Follow-up messages are administrative: a reminder of the follow-up visit the doctor set, short satisfaction questions, and a notice that a test result is ready to collect. The messages do not interpret results or change medication, and any medical question the patient sends is passed to the clinic team.',
+            a: 'No. Follow-up messages are administrative: a reminder of the follow-up visit the doctor set, short satisfaction questions, and a notice that a test result is ready to collect. The messages do not interpret results or change medication, and any medical question the patient sends is passed to the clinic team. You approve the wording before anything is sent.',
           },
           {
             q: 'How is call quality scored, and does it cover our staff?',
-            a: 'Yes, it covers both staff calls and the AI receptionist’s calls. The supervisor sets the standards, such as greeting, accurate information and completing the request; every call is scored against them, and a weekly report arrives with example calls. The aim is training and better service, and the supervisor has the final say.',
+            a: 'Yes, it covers staff calls and the AI receptionist’s calls. The supervisor sets the standards, such as greeting, accurate information and completing the request; every call is scored against them, and a weekly report brings example calls. The aim is training and better service. The supervisor can listen to any call, review its score and has the final say.',
           },
           {
             q: 'Do we need a separate WhatsApp number for the clinic?',
-            a: 'Messages are sent from a WhatsApp Business number in your clinic’s name, so patients know who they are from. If you already have one active, we use it; if not, we help you set it up during onboarding. The patient’s conversation with the clinic stays in the same place their booking confirmation arrives.',
+            a: 'Messages are sent from a WhatsApp Business number in your clinic’s name, so patients know who they are from. If you already have one active, we use it; if not, we help you set it up during onboarding, along with the message templates you need. Patients’ conversations with the clinic stay where their booking confirmation arrives.',
           },
         ],
       },

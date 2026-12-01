@@ -84,6 +84,8 @@ export interface FeatureItem {
   text: string;
   /** If set, the whole item is a link (only then may it have hover styles). */
   to?: RouteKey;
+  /** Optional anchor on the target page, appended as #hash (e.g. 'call-review'). */
+  hash?: string;
   linkLabel?: string;
   /** Small code-style tag, e.g. "BE-1-4" or "ZATCA". */
   tag?: string;
@@ -102,6 +104,9 @@ export interface FeatureBentoSection extends SectionBase {
 export interface Stat {
   /** Display value exactly as printed, Western digits. */
   value: string;
+  /** Optional words printed small before the figure, e.g. «أكثر من» / "Over" (Stat renders them
+   *  outside the number's LTR isolate). A word prefix inside `value` works the same way. */
+  prefix?: string;
   label: string;
   context?: string;
   source: Source;
@@ -362,6 +367,12 @@ export interface RoiCalculatorData {
    * The link goes to `cta.to` with ?interest and ?n so the form can carry the figure.
    */
   next?: { lead: string; countFrom: string; cta: Cta; note?: string };
+  /**
+   * Optional one-line hint shown under a number field when it is empty or outside its range
+   * (the value is clamped on blur). `{min}` and `{max}` are replaced with the field's limits.
+   * Without it the hint shows the range alone, e.g. "50 – 200,000 claims".
+   */
+  rangeHint?: string;
 }
 
 export interface SaudiMapData {
