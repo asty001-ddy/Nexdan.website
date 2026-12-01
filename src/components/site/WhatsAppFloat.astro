@@ -1,0 +1,32 @@
+---
+// Floating WhatsApp button. Renders only when company.whatsapp is set (one place to fill in:
+// `company` in src/i18n/site.ts). Sits in the bottom inline-end corner (mirrors in RTL), clears
+// the iOS home indicator, and tucks away while a form, the closing CTA or the footer is on
+// screen so it never covers them (site.js [data-wa-float]). wa.me link with a prefilled message.
+import { site, company } from '../../i18n/site';
+import { iconSvg } from '../icons';
+import type { Lang } from '../../i18n/types';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const wa = company.whatsapp ? `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(company.whatsappMessage[lang])}` : '';
+const label = site[lang].companyLabels.whatsappButton;
+---
+{wa && (
+  <a class="wa-float" href={wa} target="_blank" rel="noopener" aria-label={label} data-wa-float>
+    <Fragment set:html={iconSvg('whatsapp', 26)} /><span class="wa-l">{label}</span>
+  </a>
+)}
+<style>
+  .wa-float {
+    position: fixed; z-index: 40; inset-inline-end: max(16px, env(safe-area-inset-right)); inset-block-end: max(16px, env(safe-area-inset-bottom));
+    display: inline-flex; align-items: center; gap: 10px; block-size: 56px; padding-inline: 16px; border-radius: 999px;
+    background: #128c4a; color: #fff; text-decoration: none; font-weight: 600; font-size: var(--fs-sm);
+    box-shadow: 0 8px 24px -6px rgb(18 140 74 / 0.5), 0 2px 6px rgb(12 27 51 / 0.15);
+    transition: opacity 200ms ease, translate 260ms var(--ease-out), transform var(--t-press) var(--ease-out);
+  }
+  .wa-float:active { transform: scale(0.96); }
+  .wa-float:global(.is-tucked) { opacity: 0; translate: 0 90px; pointer-events: none; }
+  @media (max-width: 760px) { .wa-l { display: none; } .wa-float { inline-size: 56px; justify-content: center; padding: 0; } }
+  :global(html.menu-open) .wa-float { display: none; }
+  @media (prefers-reduced-motion: reduce) { .wa-float { transition: opacity 200ms ease; } .wa-float:global(.is-tucked) { translate: none; } }
+</style>

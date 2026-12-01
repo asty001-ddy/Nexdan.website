@@ -150,7 +150,7 @@ export const page = {
     meta: {
       title: 'Custom Software, ERP and ZATCA E-invoicing | NEXDAN',
       description:
-        'Custom software, ERP and accounting systems, and Fatoora e-invoicing integration before the ZATCA Wave 25 deadline of 1 February 2027. Free readiness check.',
+        'Custom software, ERP and accounting, and Fatoora e-invoicing integration before the ZATCA Wave 25 deadline of 1 February 2027. Free readiness check.',
       ogTitle: 'ZATCA e-invoicing Wave 25: integrate before 1 February 2027',
     },
     breadcrumb: 'Software and e-invoicing',

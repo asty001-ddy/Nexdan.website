@@ -23,7 +23,7 @@ const { s, lang, prevLabel = lang === 'ar' ? 'السابق' : 'Previous', nextLa
     <ol class="track" data-track>
       {s.steps.map((st, i) => (
         <li class="step" style={`--i:${i}`}>
-          <a href={href(lang, st.to)} class="card" data-spot>
+          <a href={href(lang, st.to)} class="jcard" data-spot>
             <span class="num" aria-hidden="true">{i + 1}</span>
             <span class="ui" aria-hidden="true">
               <span class="ui-top"><span class="ui-title" dir="auto">{st.ui.title}</span><span class="ui-st">{st.ui.status}</span></span>
@@ -64,13 +64,13 @@ const { s, lang, prevLabel = lang === 'ar' ? 'السابق' : 'Previous', nextLa
   .step { scroll-snap-align: start; position: relative; }
   /* the rail joining the steps */
   .step:not(:last-child)::after { content: ''; position: absolute; inset-block-start: 34px; inset-inline-start: 56px; inset-inline-end: -16px; block-size: 1px; background: linear-gradient(90deg, var(--oasis), var(--teal)); opacity: 0.4; z-index: 0; }
-  .card {
+  .jcard {
     position: relative; z-index: 1; display: grid; gap: 10px; block-size: 100%; padding: 18px; border-radius: var(--r-lg);
     background: #fff; box-shadow: inset 0 0 0 1px var(--line); color: var(--fg); text-decoration: none;
     transition: box-shadow var(--t-ui) ease, transform var(--t-press) var(--ease-out);
     background-image: radial-gradient(280px circle at var(--mx, 50%) var(--my, 0%), rgb(42 157 143 / 0.07), transparent 60%);
   }
-  .card:active { transform: scale(0.99); }
+  .jcard:active { transform: scale(0.99); }
   .num { display: grid; place-items: center; inline-size: 32px; block-size: 32px; border-radius: 50%; background: var(--ink); color: #fff; font: 500 var(--fs-sm)/1 var(--font-display); }
   .ui { display: grid; gap: 6px; padding: 12px; border-radius: 12px; background: var(--limestone); box-shadow: inset 0 0 0 1px var(--line); }
   .ui-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -83,10 +83,10 @@ const { s, lang, prevLabel = lang === 'ar' ? 'السابق' : 'Previous', nextLa
   .c-go { color: var(--fg-muted); margin-block-start: auto; transition: translate var(--t-ui) var(--ease-out), color var(--t-ui) ease; }
   .c-go :global(.arrow:dir(rtl)) { scale: -1 1; }
   @media (hover: hover) and (pointer: fine) {
-    .card:hover { box-shadow: inset 0 0 0 1px var(--line-2), var(--sh-2); }
-    .card:hover .c-go { color: var(--fg); translate: 4px 0; }
-    .card:dir(rtl):hover .c-go { translate: -4px 0; }
+    .jcard:hover { box-shadow: inset 0 0 0 1px var(--line-2), var(--sh-2); }
+    .jcard:hover .c-go { color: var(--fg); translate: 4px 0; }
+    .jcard:dir(rtl):hover .c-go { translate: -4px 0; }
   }
   .jr-tag { justify-self: start; }
-  @media (prefers-reduced-motion: reduce) { .card:active { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .jcard:active { transform: none; } }
 </style>

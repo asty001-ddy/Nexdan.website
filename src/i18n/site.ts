@@ -2,7 +2,7 @@
 // Arabic is written first; English is adapted from it. Both have identical keys
 // (enforced by `satisfies Bilingual<SiteCopy>`).
 //
-// Finova Solutions is deliberately absent here, footer included. It appears only in pages/about.ts.
+// The technical partner is deliberately not named here, footer included (see CLAUDE.md for where it may appear).
 import type { Bilingual, Interest, Company, CompanyLabels, MenuGroup } from './types';
 import type { RouteKey } from './routes';
 
@@ -237,13 +237,22 @@ export const site = {
     footer: {
       columns: [
         {
-          title: 'المنتجات',
+          title: 'الذكاء الاصطناعي',
           links: [
-            { key: 'claims', label: 'فحص المطالبات قبل الرفع' },
+            { key: 'claims', label: 'مراجعة المطالبات' },
             { key: 'receptionist', label: 'موظف الاستقبال الذكي' },
-            { key: 'documentation', label: 'مساعد التوثيق الطبي' },
-            { key: 'followUp', label: 'المتابعة والتذكير' },
-            { key: 'solutions', label: 'حلول الأعمال' },
+            { key: 'documentation', label: 'التوثيق الطبي' },
+            { key: 'followUp', label: 'متابعة المرضى' },
+            { key: 'agents', label: 'كل حلول الذكاء الاصطناعي' },
+          ],
+        },
+        {
+          title: 'الحلول',
+          links: [
+            { key: 'software', label: 'البرمجيات والفوترة الإلكترونية' },
+            { key: 'it', label: 'حلول تقنية المعلومات' },
+            { key: 'iot', label: 'إنترنت الأشياء' },
+            { key: 'solutions', label: 'كل الحلول' },
           ],
         },
         {
@@ -446,13 +455,22 @@ export const site = {
     footer: {
       columns: [
         {
-          title: 'Products',
+          title: 'AI',
           links: [
-            { key: 'claims', label: 'Pre-submission claims check' },
+            { key: 'claims', label: 'Claims review' },
             { key: 'receptionist', label: 'AI receptionist' },
-            { key: 'documentation', label: 'Documentation assistant' },
-            { key: 'followUp', label: 'Follow-up and reminders' },
-            { key: 'solutions', label: 'Business solutions' },
+            { key: 'documentation', label: 'Clinical documentation' },
+            { key: 'followUp', label: 'Patient follow-up' },
+            { key: 'agents', label: 'All AI solutions' },
+          ],
+        },
+        {
+          title: 'Solutions',
+          links: [
+            { key: 'software', label: 'Software and e-invoicing' },
+            { key: 'it', label: 'IT solutions' },
+            { key: 'iot', label: 'IoT' },
+            { key: 'solutions', label: 'All solutions' },
           ],
         },
         {

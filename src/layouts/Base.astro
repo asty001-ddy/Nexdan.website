@@ -11,6 +11,7 @@ import { routes, type RouteKey } from '../i18n/routes';
 import { site as siteText } from '../i18n/site';
 import Header from '../components/site/Header.astro';
 import Footer from '../components/site/Footer.astro';
+import WhatsAppFloat from '../components/site/WhatsAppFloat.astro';
 // Preload what the first screen needs, per language. Arabic text takes its spaces, digits and
 // «» from the Latin faces (unicode-range), so an Arabic page needs the Latin files of the same
 // weights up front too, or the hero re-wraps when they arrive (CLS). 400 = body, 500 = buttons
@@ -186,6 +187,7 @@ const ld = { '@context': 'https://schema.org', '@graph': graph };
           <slot />
         </main>
         <Footer lang={lang} otherHref={hasTwin ? otherPath : undefined} />
+        <WhatsAppFloat lang={lang} />
       </>
     ) : (
       <slot />

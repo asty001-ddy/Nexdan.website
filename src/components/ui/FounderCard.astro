@@ -1,0 +1,66 @@
+---
+// Founder card: photo (or an initials avatar until a photo exists), name, role, specialty, the
+// SCFHS registration badge (only with a number), LinkedIn (only with a URL) and a link to the
+// founder's page. Every field is optional except the name; nothing is invented.
+import { href } from '../../i18n/routes';
+import { iconSvg } from '../icons';
+import type { PersonProfile, Lang } from '../../i18n/types';
+interface Props {
+  lang: Lang; person: PersonProfile;
+  labels: { scfhs: string; specialty: string; linkedin: string; profile: string };
+  size?: 'md' | 'lg';
+}
+const { lang, person: p, labels, size = 'md' } = Astro.props;
+const name = p.name[lang];
+const initials = p.initials?.[lang] ?? name.split(/\s+/).map((w) => w[0]).slice(0, 2).join('');
+const to = p.route ? href(lang, p.route) : undefined;
+---
+<article class:list={['fc', `sz-${size}`]}>
+  <div class="ph">
+    {p.photo
+      ? <img src={p.photo.src} width={p.photo.width} height={p.photo.height} alt={p.photo.alt[lang]} loading="lazy" decoding="async" />
+      : <span class="ini" aria-hidden="true" dir="auto">{initials}</span>}
+  </div>
+  <div class="body">
+    <h3 class="nm" dir="auto">{to ? <a href={to} class="nm-link">{name}</a> : name}</h3>
+    {p.title && <p class="role">{p.title[lang]}</p>}
+    {p.specialty && <p class="spec"><span class="visually-hidden">{labels.specialty}: </span>{p.specialty[lang]}</p>}
+    {p.scfhsNumber && (
+      <p class="scfhs"><span class="b-k">{labels.scfhs}</span><span class="b-v" dir="ltr">{p.scfhsNumber}</span>{p.scfhsClassification && <span class="b-c">{p.scfhsClassification[lang]}</span>}</p>
+    )}
+    <p class="acts">
+      {p.linkedin && <a class="li" href={p.linkedin} rel="noopener" target="_blank">{labels.linkedin}<Fragment set:html={iconSvg('arrow', 14, 'arrow ext')} /></a>}
+      {to && <span class="pf" aria-hidden="true">{labels.profile}<Fragment set:html={iconSvg('arrow', 14, 'arrow')} /></span>}
+    </p>
+  </div>
+</article>
+<style>
+  .fc { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: start; padding: 18px; border-radius: var(--r-lg); background: #fff; box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow var(--t-ui) ease, transform var(--t-press) var(--ease-out); }
+  .fc:has(.nm-link):active { transform: scale(0.99); }
+  .ph { inline-size: 72px; block-size: 72px; border-radius: 50%; overflow: hidden; flex: none; }
+  .sz-lg .ph { inline-size: 120px; block-size: 120px; }
+  .ph img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+  .ini { display: grid; place-items: center; inline-size: 100%; block-size: 100%; background: radial-gradient(circle at 30% 25%, #fff, var(--sand) 70%); box-shadow: inset 0 0 0 1.5px var(--gold); color: var(--ink); font: 500 1.375rem/1 var(--font-display); }
+  .sz-lg .ini { font-size: 2.25rem; }
+  .body { display: grid; gap: 4px; align-content: start; }
+  .nm { font-size: var(--fs-h4); }
+  .nm-link { color: inherit; text-decoration: none; }
+  /* the whole card is the link to the founder page (LinkedIn stays its own link above it) */
+  .nm-link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  .role { color: var(--fg-muted); font-size: var(--fs-sm); }
+  .spec { font-weight: 500; font-size: var(--fs-sm); }
+  .scfhs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-block-start: 6px; padding: 6px 10px; border-radius: 10px; background: var(--oasis-tint); color: var(--oasis-deep); font-size: var(--fs-xs); justify-self: start; }
+  .b-v { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .acts { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-block-start: 8px; font-size: var(--fs-sm); font-weight: 500; }
+  .li { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 6px; min-block-size: 32px; color: var(--ink); }
+  .li :global(.ext) { rotate: -45deg; }
+  .li :global(.ext:dir(rtl)) { rotate: 45deg; scale: -1 1; }
+  .pf { display: inline-flex; align-items: center; gap: 6px; min-block-size: 32px; color: var(--fg-muted); }
+  .pf :global(.arrow:dir(rtl)) { scale: -1 1; }
+  @media (hover: hover) and (pointer: fine) {
+    .fc:has(.nm-link):hover { box-shadow: inset 0 0 0 1px var(--line-2), var(--sh-2); }
+    .fc:has(.nm-link):hover .pf { color: var(--ink); }
+  }
+  .nm-link:focus-visible { outline: none; }
+  .fc:has(.nm-link:focus-visible) { box-shadow: inset 0 0 0 1.5px var(--oasis), 0 0 0 4px var(--oasis-tint); }
+</style>

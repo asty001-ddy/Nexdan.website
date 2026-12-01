@@ -1,0 +1,30 @@
+---
+// Founders strip: the founder cards (people.ts, in the order the copy gives) and a link to About.
+import Shell from '../sections/Shell.astro';
+import FounderCard from '../ui/FounderCard.astro';
+import { personBySlug } from '../../i18n/people';
+import { ctaHref } from '../../lib/links';
+import { iconSvg } from '../icons';
+import type { FoundersStripSection, Lang, PersonProfile } from '../../i18n/types';
+interface Props { s: FoundersStripSection; lang: Lang; tone?: 'white' | 'mist' | 'sand' }
+const { s, lang, tone = 'white' } = Astro.props;
+const list = s.people.map(personBySlug).filter(Boolean) as PersonProfile[];
+---
+<Shell id={s.id} tone={tone}>
+  <div class="fs-head">
+    <h2 id={`${s.id}-title`}>{s.heading}</h2>
+    {s.text && <p class="lead">{s.text}</p>}
+    {s.cta && <a class="more link" href={ctaHref(lang, s.cta)}>{s.cta.label}<Fragment set:html={iconSvg('arrow', 16, 'arrow')} /></a>}
+  </div>
+  <ul class="cards">
+    {list.map((p) => <li><FounderCard lang={lang} person={p} labels={s.cardLabels} /></li>)}
+  </ul>
+</Shell>
+<style>
+  .fs-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-3) var(--s-6); align-items: end; margin-block-end: var(--s-6); }
+  .fs-head h2, .fs-head .lead { grid-column: 1; }
+  .more { grid-column: 2; grid-row: 1 / span 2; display: inline-flex; align-items: center; gap: 8px; font-weight: 500; min-block-size: 44px; }
+  .more :global(.arrow:dir(rtl)) { scale: -1 1; }
+  @media (max-width: 700px) { .fs-head { grid-template-columns: 1fr; } .more { grid-column: 1; grid-row: auto; justify-self: start; } }
+  .cards { list-style: none; display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+</style>

@@ -5,8 +5,12 @@ import type {
   Bilingual, PageShell, HeroSection, ReminderTimelineVisual, ProblemSection, FeatureBentoSection,
   ComparisonSection, FaqSection, CtaBandSection,
 } from '../types';
+import type { PilotProof } from '../types';
+import { pilot } from '../proof.ts';
 
 export interface FollowUpPage extends PageShell {
+  /** Dr Wisam's pilot (reported summary, with disclosure). Render near the top of the proof area; see proof.ts. */
+  pilot: PilotProof;
   productNames: { followUp: string; callReview: string };
   sections: [
     HeroSection,
@@ -29,6 +33,7 @@ export const page = {
     },
     breadcrumb: 'المتابعة والتذكير',
     h1: 'تذكير المرضى بمواعيدهم ومتابعتهم بعد الزيارة، ومراجعة جودة كل مكالمة',
+    pilot: pilot.ar,
     productNames: { followUp: 'نيكسدان للمتابعة', callReview: 'نيكسدان لجودة المكالمات' },
     sections: [
       {
@@ -141,6 +146,7 @@ export const page = {
     },
     breadcrumb: 'Follow-up and reminders',
     h1: 'Remind patients of appointments, follow up after the visit, and review the quality of every call',
+    pilot: pilot.en,
     productNames: { followUp: 'NEXDAN Follow-up', callReview: 'NEXDAN Call Review' },
     sections: [
       {

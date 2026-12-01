@@ -1,0 +1,59 @@
+---
+// Solutions band: software, IT and IoT as three compact visual tiles. Each tile is a link with
+// its mini UI mock (invoice with QR, status panel, live sensor graph), one line and a link label.
+// Spotlight and a slight tilt follow the pointer on fine pointers (site.js [data-spot]).
+import Shell from '../sections/Shell.astro';
+import SolutionUi from '../ui/SolutionUi.astro';
+import { href } from '../../i18n/routes';
+import { iconSvg } from '../icons';
+import type { SolutionsBandSection, Lang } from '../../i18n/types';
+interface Props { s: SolutionsBandSection; lang: Lang }
+const { s, lang } = Astro.props;
+---
+<Shell id={s.id} tone="mist" texture={['grid']}>
+  <div class="sb-head">
+    <h2 id={`${s.id}-title`}>{s.heading}</h2>
+    {s.text && <p class="lead">{s.text}</p>}
+  </div>
+  <ul class="tiles">
+    {s.tiles.map((t) => (
+      <li>
+        <a class="tile" href={href(lang, t.to)} data-spot data-tilt>
+          <span class="t-stage"><SolutionUi ui={t.ui} lines={t.uiLines} /></span>
+          <span class="t-title">{t.title}</span>
+          <span class="t-text">{t.text}</span>
+          <span class="t-link">{t.linkLabel}<Fragment set:html={iconSvg('arrow', 16, 'arrow')} /></span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="illus-tag sb-tag">{s.label}</p>
+</Shell>
+<style>
+  .sb-head { display: grid; gap: var(--s-3); margin-block-end: var(--s-7); }
+  .sb-head h2 { max-inline-size: 20ch; }
+  .tiles { list-style: none; display: grid; gap: var(--s-4); }
+  @media (min-width: 900px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .tile {
+    display: grid; gap: 10px; block-size: 100%; padding: 14px 14px 20px; border-radius: var(--r-lg);
+    background: #fff; color: var(--fg); text-decoration: none; box-shadow: inset 0 0 0 1px var(--line), var(--sh-1);
+    transform: perspective(900px) rotateX(var(--rx, 0)) rotateY(var(--ry, 0));
+    transition: transform 400ms var(--ease-out), box-shadow var(--t-ui) ease;
+    background-image: radial-gradient(320px circle at var(--mx, 50%) var(--my, -20%), rgb(42 157 143 / 0.08), transparent 60%);
+  }
+  .tile:active { transform: perspective(900px) scale(0.99); }
+  .t-stage { display: block; padding: 18px; border-radius: 14px; background: linear-gradient(160deg, var(--limestone), var(--sand)); margin-block-end: 6px; }
+  .t-title { padding-inline: 6px; font-family: var(--font-display); font-size: var(--fs-h4); font-weight: 500; }
+  .t-text { padding-inline: 6px; color: var(--fg-muted); font-size: var(--fs-sm); }
+  .t-text:lang(ar) { font-size: 1rem; }
+  .t-link { padding-inline: 6px; display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-sm); font-weight: 500; margin-block-start: auto; }
+  .t-link :global(.arrow) { transition: translate var(--t-ui) var(--ease-out); }
+  .t-link :global(.arrow:dir(rtl)) { scale: -1 1; }
+  @media (hover: hover) and (pointer: fine) {
+    .tile:hover { box-shadow: inset 0 0 0 1px var(--line-2), var(--sh-3); }
+    .tile:hover .t-link :global(.arrow) { translate: 4px 0; }
+    .tile:dir(rtl):hover .t-link :global(.arrow) { translate: -4px 0; }
+  }
+  .sb-tag { margin-block-start: var(--s-5); }
+  @media (prefers-reduced-motion: reduce) { .tile, .tile:active { transform: none; } }
+</style>

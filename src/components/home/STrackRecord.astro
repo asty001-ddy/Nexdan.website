@@ -1,0 +1,113 @@
+---
+// "The team behind NEXDAN": proof. Figures that roll once in view, the featured case (Sirius) as
+// a card with a before/after bar, the testimonial carousel, the optional pilot slot, and the one
+// attribution line naming the technical partner (the only Finova mention on the home page).
+// Everything here is the team's work before NEXDAN existed; the heading and attribution say so.
+import Shell from '../sections/Shell.astro';
+import Mixed from '../ui/Mixed.astro';
+import PilotProof from '../ui/PilotProof.astro';
+import Testimonials from '../ui/Testimonials.astro';
+import { site } from '../../i18n/site';
+import type { TrackRecordSection, Lang } from '../../i18n/types';
+interface Props { s: TrackRecordSection; lang: Lang }
+const { s, lang } = Astro.props;
+const L = site[lang].labels;
+const num = (v: string) => {
+  const m = v.match(/^([0-9][0-9,]*(?:\.[0-9]+)?)(.*)$/);
+  return m ? { n: parseFloat(m[1].replace(/,/g, '')), text: m[1], rest: m[2] } : null;
+};
+const f = s.featured;
+const before = f.metric ? parseFloat(f.metric.before) : 0, after = f.metric ? parseFloat(f.metric.after) : 0;
+const max = Math.max(before, after) || 1;
+---
+<Shell id={s.id} tone="white">
+  <div class="tr-head">
+    <h2 id={`${s.id}-title`}>{s.heading}</h2>
+    <p class="lead">{s.intro}</p>
+  </div>
+
+  <ul class="figs">
+    {s.figures.map((fg) => {
+      const p = num(fg.value);
+      return (
+        <li class="fig">
+          <span class="fv" dir="ltr">{p ? <><span data-count={p.n} data-group="false">{p.text}</span>{p.rest && <span class="fx">{p.rest}</span>}</> : fg.value}</span>
+          <span class="fl">{fg.label}</span>
+          <span class="fs">{L.source}: <a href={fg.source.url} rel="noopener" target="_blank"><Mixed text={fg.source.label} /></a></span>
+        </li>
+      );
+    })}
+  </ul>
+
+  <div class="tr-grid">
+    <article class="case" data-live>
+      <p class="c-sector">{f.sector}</p>
+      <h3 class="c-client" dir="auto">{f.client}</h3>
+      <p class="c-title">{f.title}</p>
+      {f.lines.map((l) => <p class="c-line">{l}</p>)}
+      {f.metric && (
+        <div class="metric" role="group" aria-label={f.metric.label} style={`--b:${(before / max) * 100}%;--a:${(after / max) * 100}%`}>
+          <p class="m-label">{f.metric.label}</p>
+          <div class="bars">
+            <span class="bar b0"><span class="fill"></span><span class="v" dir="ltr">{f.metric.before}</span></span>
+            <span class="bar b1"><span class="fill"></span><span class="v" dir="ltr">{f.metric.after}</span></span>
+          </div>
+          <p class="m-unit">{f.metric.unit}</p>
+        </div>
+      )}
+      <p class="c-src">{L.source}: <a href={f.source.url} rel="noopener" target="_blank"><Mixed text={f.source.label} /></a></p>
+    </article>
+    <div class="voices">
+      <h3 class="v-h">{s.testimonialsHeading}</h3>
+      <Testimonials lang={lang} items={s.testimonials} translatedNote={s.translatedNote} />
+    </div>
+  </div>
+
+  <div class="pilot-slot"><PilotProof pilot={s.pilot} /></div>
+  <p class="attr">{s.attribution}</p>
+</Shell>
+<style>
+  .tr-head { display: grid; gap: var(--s-4); margin-block-end: var(--s-7); }
+  .tr-head h2 { max-inline-size: 18ch; }
+  .tr-head .lead { max-inline-size: 52ch; }
+  .figs { list-style: none; display: grid; gap: var(--s-6); margin-block-end: var(--s-8); }
+  @media (min-width: 760px) { .figs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; } .fig { padding-inline: var(--s-6); border-inline-start: 1px solid var(--rule); } .fig:first-child { padding-inline-start: 0; border: 0; } }
+  .fig { display: grid; gap: 6px; align-content: start; }
+  .fv { justify-self: start; font-family: var(--font-display); font-weight: 500; font-size: clamp(3rem, 2rem + 4vw, 5.5rem); line-height: 1; letter-spacing: -0.03em; color: var(--ink); }
+  .fig::before { content: ''; inline-size: 40px; block-size: 3px; border-radius: 2px; background: var(--data-grad); margin-block-end: 10px; }
+  .fx { font-size: 0.6em; }
+  .fl { font-weight: 500; max-inline-size: 28ch; }
+  .fs { font-size: var(--fs-xs); color: var(--fg-muted); }
+  .fs a, .c-src a { color: inherit; }
+
+  .tr-grid { display: grid; gap: var(--s-6); align-items: stretch; }
+  @media (min-width: 1000px) { .tr-grid { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); } }
+  .case { display: grid; gap: 8px; align-content: start; padding: clamp(20px, 3vw, 32px); border-radius: var(--r-lg); background: var(--limestone); box-shadow: inset 0 0 0 1px var(--line); }
+  .c-sector { font-size: var(--fs-xs); color: var(--slate); font-weight: 500; }
+  .c-client { font-size: var(--fs-h3); }
+  .c-title { font-weight: 500; }
+  .c-line { color: var(--fg-muted); font-size: var(--fs-sm); }
+  .c-line:lang(ar) { font-size: 1rem; }
+  .metric { display: grid; gap: 8px; margin-block: var(--s-4) var(--s-2); padding: 16px; border-radius: 12px; background: #fff; box-shadow: var(--sh-1); }
+  .m-label { font-size: var(--fs-sm); font-weight: 500; }
+  .bars { display: grid; gap: 8px; }
+  .bar { position: relative; display: flex; align-items: center; block-size: 30px; border-radius: 8px; background: var(--limestone); overflow: hidden; }
+  .fill { position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: var(--b); border-radius: inherit; background: var(--line-2); transform-origin: left; }
+  .fill:dir(rtl) { transform-origin: right; }
+  .b1 .fill { inline-size: var(--a); background: var(--data-grad); }
+  .v { position: relative; padding-inline: 10px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .b1 .v { color: #fff; }
+  .m-unit { font-size: var(--fs-xs); color: var(--slate); }
+  .c-src { font-size: var(--fs-xs); color: var(--fg-muted); margin-block-start: auto; }
+  .voices { display: grid; gap: var(--s-4); align-content: start; padding: clamp(20px, 3vw, 32px); border-radius: var(--r-lg); background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+  .v-h { font-size: var(--fs-sm); font-weight: 600; color: var(--slate); font-family: var(--font-body); }
+  .pilot-slot:not(:empty) { margin-block-start: var(--s-6); }
+  .attr { margin-block-start: var(--s-6); font-size: var(--fs-xs); color: var(--fg-muted); }
+
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .case:not(:global(.is-live)) .fill { scale: 0 1; }
+    .case:global(.is-live) .fill { animation: tr-grow 900ms var(--ease-out) both; }
+    .case:global(.is-live) .b1 .fill { animation-delay: 250ms; }
+  }
+  @keyframes tr-grow { from { scale: 0 1; } to { scale: 1 1; } }
+</style>

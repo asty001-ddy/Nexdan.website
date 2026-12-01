@@ -5,8 +5,12 @@ import type {
   Bilingual, PageShell, HeroSection, SolutionTilesSection, EscalationFlowVisual, ComparisonSection, FaqSection,
   CtaBandSection,
 } from '../types';
+import type { PilotProof } from '../types';
+import { pilot } from '../proof.ts';
 
 export interface AiHubPage extends PageShell {
+  /** Dr Wisam's pilot (reported summary, with disclosure). Render near the top of the proof area; see proof.ts. */
+  pilot: PilotProof;
   sections: [HeroSection, SolutionTilesSection, EscalationFlowVisual, ComparisonSection, FaqSection, CtaBandSection];
 }
 
@@ -17,11 +21,12 @@ export const page = {
     meta: {
       title: 'الذكاء الاصطناعي في الرعاية الصحية بالسعودية | نيكسدان',
       description:
-        'حلول ذكاء اصطناعي للمنشآت الصحية في السعودية: مراجعة المطالبات وفق قواعد نفيس، وموظف استقبال ذكي، وتوثيق طبي، ومتابعة للمرضى. للعمل الإداري فقط، والطب للأطباء.',
+        'حلول ذكاء اصطناعي للمنشآت الصحية في السعودية: مراجعة المطالبات وفق قواعد نفيس، وموظف استقبال ذكي، وتوثيق طبي، ومتابعة للمرضى، للعمل الإداري فقط.',
       ogTitle: 'الذكاء الاصطناعي للرعاية الصحية في المملكة',
     },
     breadcrumb: 'الذكاء الاصطناعي',
     h1: 'الذكاء الاصطناعي للرعاية الصحية: يتولى العمل الإداري، ويترك الطب للأطباء',
+    pilot: pilot.ar,
     sections: [
       {
         kind: 'hero',
@@ -124,6 +129,7 @@ export const page = {
     },
     breadcrumb: 'AI',
     h1: 'AI for healthcare that handles the admin and leaves medicine to doctors',
+    pilot: pilot.en,
     sections: [
       {
         kind: 'hero',

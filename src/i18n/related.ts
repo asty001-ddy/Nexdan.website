@@ -6,7 +6,7 @@
 import type { Bilingual } from './types';
 import type { RouteKey } from './routes';
 
-export type RelatedTarget = 'claims' | 'guideRejections' | 'agents' | 'receptionist' | 'documentation' | 'followUp' | 'solutions' | 'saudiAi' | 'trust' | 'about' | 'contact';
+export type RelatedTarget = 'claims' | 'guideRejections' | 'agents' | 'receptionist' | 'documentation' | 'followUp' | 'solutions' | 'saudiAi' | 'trust' | 'about' | 'contact' | 'software' | 'it' | 'iot';
 
 /** Which pages each page links to, in display order (three at most). */
 export const relatedMap: Partial<Record<RouteKey, RelatedTarget[]>> = {
@@ -15,7 +15,10 @@ export const relatedMap: Partial<Record<RouteKey, RelatedTarget[]>> = {
   receptionist: ['followUp', 'documentation', 'trust'],
   documentation: ['guideRejections', 'receptionist', 'trust'],
   followUp: ['receptionist', 'documentation', 'trust'],
-  solutions: ['claims', 'saudiAi', 'trust'],
+  solutions: ['software', 'it', 'iot'],
+  software: ['it', 'iot', 'trust'],
+  it: ['software', 'iot', 'trust'],
+  iot: ['it', 'software', 'saudiAi'],
   saudiAi: ['claims', 'agents', 'about'],
   trust: ['claims', 'receptionist', 'documentation'],
   about: ['claims', 'agents', 'guideRejections'],
@@ -36,11 +39,14 @@ export const related = {
     pages: {
       claims: { title: 'فحص المطالبات قبل الرفع', text: 'نفحص كل مطالبة وفق قواعد نفيس (NPHIES) قبل رفعها، وتظهر كل ملاحظة مع رمز الرفض المتوقع وطريقة تصحيحها.' },
       guideRejections: { title: 'لماذا تُرفض مطالبات نفيس', text: 'دليل بالرموز الرسمية الـ71 لأسباب الرفض، والفرق بين خطأ نفيس ورفض شركة التأمين، وقائمة فحص قبل الرفع.' },
-      agents: { title: 'الوكلاء الأذكياء للعيادات', text: 'وكلاء ذكاء اصطناعي للمهام الإدارية: الاستقبال وحجز المواعيد، والتوثيق، والتذكير، ومراجعة جودة المكالمات.' },
+      agents: { title: 'الذكاء الاصطناعي للرعاية الصحية', text: 'مراجعة المطالبات، وموظف الاستقبال الذكي، والتوثيق الطبي، ومتابعة المرضى، بنطاق إداري مكتوب لكل حل.' },
       receptionist: { title: 'موظف الاستقبال الذكي', text: 'يرد على مكالمات العيادة ورسائل واتساب، ويحجز المواعيد، ويحوّل كل سؤال طبي إلى فريقكم.' },
       documentation: { title: 'مساعد التوثيق الطبي', text: 'يكتب مسودة ملاحظة الزيارة من حوار الطبيب والمريض، وينبّه إلى الحقول الناقصة قبل أن تصبح سبب رفض.' },
       followUp: { title: 'المتابعة والتذكير', text: 'يذكّر المرضى بمواعيدهم عبر واتساب والمكالمات، ويعرض المواعيد الملغاة على قائمة الانتظار.' },
-      solutions: { title: 'حلول الأعمال', text: 'الربط مع منصة فاتورة قبل موعد الموجة 25، وأنظمة ERP والمحاسبة، وأتمتة الأعمال.' },
+      solutions: { title: 'الحلول', text: 'البرمجيات والفوترة الإلكترونية، وتقنية المعلومات، وإنترنت الأشياء للمنشآت في المملكة.' },
+      software: { title: 'البرمجيات والفوترة الإلكترونية', text: 'برمجيات مخصصة وأنظمة ERP ومحاسبة، وربط مع منصة فاتورة قبل موعد الموجة 25.' },
+      it: { title: 'حلول تقنية المعلومات', text: 'السحابة، وربط نظام المعلومات الصحية والسجل الطبي مع نفيس وERP، والأمن والدعم.' },
+      iot: { title: 'إنترنت الأشياء', text: 'مراقبة سلسلة التبريد والأجهزة والمرافق، ومراقبة الآلات مع تعلم الآلة.' },
       saudiAi: { title: 'لماذا نيكسدان', text: 'ذكاء اصطناعي سعودي، عربي أولاً، مبني حول قواعد نفيس وزاتكا، ومصمم للاستضافة داخل المملكة.' },
       trust: { title: 'الأمان والامتثال', text: 'كيف نحمي بيانات المرضى وفق نظام حماية البيانات الشخصية، ولماذا يبقى وكلاؤنا ضمن العمل الإداري.' },
       about: { title: 'من نحن', text: 'شركة سعودية يقودها أطباء عايشوا رفض المطالبات وضغط العمل الإداري داخل العيادة.' },
@@ -52,11 +58,14 @@ export const related = {
     pages: {
       claims: { title: 'Pre-submission claims check', text: 'Every claim checked against NPHIES rules before submission, with the likely rejection code and the fix for each finding.' },
       guideRejections: { title: 'Why NPHIES claims are rejected', text: 'A guide to the 71 official rejection codes, NPHIES errors versus insurer rejections, and a pre-submission checklist.' },
-      agents: { title: 'AI agents for clinics', text: 'Administrative AI agents: reception and booking, documentation, reminders and call quality review.' },
+      agents: { title: 'AI for healthcare', text: 'Claims review, the AI receptionist, clinical documentation and patient follow-up, each with a written administrative scope.' },
       receptionist: { title: 'AI receptionist', text: 'Answers clinic calls and WhatsApp, books appointments, and passes every medical question to your staff.' },
       documentation: { title: 'Documentation assistant', text: 'Drafts the visit note from the doctor–patient conversation and flags missing fields before they cause a rejection.' },
       followUp: { title: 'Follow-up and reminders', text: 'Reminds patients by WhatsApp and phone, and offers cancelled slots to your waiting list.' },
-      solutions: { title: 'Business solutions', text: 'Fatoora integration before the Wave 25 deadline, ERP and accounting, and business automation.' },
+      solutions: { title: 'Solutions', text: 'Software and e-invoicing, IT and IoT for organisations in the Kingdom.' },
+      software: { title: 'Software and e-invoicing', text: 'Custom software, ERP and accounting, and Fatoora integration before the Wave 25 deadline.' },
+      it: { title: 'IT solutions', text: 'Cloud, HIS and medical record integration with NPHIES and ERP, security and support.' },
+      iot: { title: 'IoT', text: 'Cold-chain, equipment and facility monitoring, and machinery monitoring with ML.' },
       saudiAi: { title: 'Why NEXDAN', text: 'Saudi AI, Arabic first, built around NPHIES and ZATCA rules and designed for hosting in the Kingdom.' },
       trust: { title: 'Security and compliance', text: 'How we protect patient data under the PDPL, and why our agents stay within administrative work.' },
       about: { title: 'About NEXDAN', text: 'A Saudi company led by doctors who saw claim rejections and administrative load inside the clinic.' },

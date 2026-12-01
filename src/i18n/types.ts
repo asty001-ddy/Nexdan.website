@@ -622,13 +622,23 @@ export interface CaseSummary {
   source: Source;
 }
 
-/** Optional pilot proof (e.g. Dr Wisam's pilot). Renders only when `permission` is true and `quote` or `result` is set. */
+/**
+ * Pilot proof (Dr Wisam's pilot). Renders only when `permission` is true and `quote`, `summary` or `result` is set.
+ * `summary` and `result` are REPORTED (paraphrase): never render them inside quotation marks.
+ * `quote` is for a verbatim, approved quote only (empty until supplied). Always render `disclosure` when set.
+ */
 export interface PilotProof {
   permission: boolean;
+  heading?: string;
+  /** Verbatim quote approved by the person. */
   quote?: string;
+  /** Reported summary, e.g. "Dr Wisam reports that…". */
+  summary?: string;
+  result?: string;
   person?: string;
   role?: string;
-  result?: string;
+  /** Plain conflict-of-interest disclosure (co-founder, own clinic). */
+  disclosure?: string;
 }
 
 /* ---------- v2 section kinds ---------- */

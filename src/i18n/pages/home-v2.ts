@@ -35,7 +35,7 @@ export const page = {
     meta: {
       title: 'نيكسدان | ذكاء اصطناعي سعودي للرعاية الصحية',
       description:
-        'نيكسدان شركة سعودية للذكاء الاصطناعي في الرعاية الصحية: مراجعة المطالبات وفق قواعد نفيس قبل رفعها، وموظف استقبال ذكي، وتوثيق طبي، وحلول برمجيات وإنترنت أشياء.',
+        'نيكسدان شركة سعودية للذكاء الاصطناعي في الرعاية الصحية: مراجعة المطالبات وفق قواعد نفيس قبل رفعها، وموظف استقبال ذكي، وتوثيق طبي، وحلول تقنية.',
       ogTitle: 'نيكسدان: رعاية صحية أذكى في المملكة',
     },
     breadcrumb: 'الرئيسية',
@@ -44,7 +44,7 @@ export const page = {
       {
         kind: 'hero-map',
         id: 'top',
-        lead: 'ذكاء اصطناعي سعودي يراجع المطالبات قبل رفعها، ويرد على المرضى، ويكتب مسودات التوثيق، انسجاماً مع رؤية 2030.',
+        lead: 'ذكاء اصطناعي سعودي يراجع المطالبات، ويرد على المرضى، ويكتب التوثيق، انسجاماً مع رؤية 2030.',
         primary: { label: 'اطلب عرضاً تجريبياً', to: 'contact' },
         secondary: { label: 'ابدأ بمراجعة مجانية للمطالبات', to: 'contact', interest: 'claims-review' },
         caption: 'توضيحي: رؤيتنا لشبكة رعاية صحية ذكية في المملكة',
@@ -66,7 +66,7 @@ export const page = {
           {
             id: 'revenue',
             title: 'إيرادات محفوظة',
-            text: 'يُكتشف سبب الرفض قبل أن تصل المطالبة إلى شركة التأمين.',
+            text: 'سبب الرفض يُكتشف قبل الرفع.',
             visual: {
               type: 'claim-ticker',
               rows: [
@@ -80,7 +80,7 @@ export const page = {
           {
             id: 'time',
             title: 'وقت يعود لفريقك',
-            text: 'مسودة الملاحظة جاهزة بعد الزيارة، والطبيب يراجع ويعتمد.',
+            text: 'الملاحظة جاهزة، والطبيب يعتمد.',
             visual: {
               type: 'mini-note',
               fields: [
@@ -93,7 +93,7 @@ export const page = {
           {
             id: 'experience',
             title: 'مرضى يجدون من يرد',
-            text: 'مكالمات ورسائل يُرد عليها، وتذكير يصل قبل الموعد.',
+            text: 'رد فوري، وتذكير قبل الموعد.',
             visual: {
               type: 'calendar-fill',
               day: 'الأحد',
@@ -111,7 +111,7 @@ export const page = {
         kind: 'flagship-claims',
         id: 'claims',
         heading: 'مراجعة المطالبات قبل الرفع',
-        text: 'نفحص كل مطالبة وفق قواعد نفيس، ونُظهر رمز الرفض المتوقع وطريقة تصحيحه قبل الإرسال.',
+        text: 'كل مطالبة تُفحص وفق قواعد نفيس، مع رمز الرفض المتوقع وطريقة تصحيحه.',
         link: { label: 'تعرّف على نيكسدان للمطالبات', to: 'claims' },
         label: 'مثال توضيحي',
         moment: {
@@ -130,7 +130,7 @@ export const page = {
         kind: 'flagship-assistant',
         id: 'assistant',
         heading: 'مساعد العيادة الذكي',
-        text: 'بُني ليفهم اللهجة السعودية: يرد على المكالمات وواتساب، ويحجز الموعد، ويرسل التأكيد والتذكير.',
+        text: 'بُني ليفهم اللهجة السعودية: يرد ويحجز ويرسل التأكيد على واتساب.',
         link: { label: 'تعرّف على نيكسدان للاستقبال', to: 'receptionist' },
         label: 'مثال توضيحي',
         conversation: {
@@ -150,19 +150,19 @@ export const page = {
         heading: 'الذكاء الاصطناعي في رحلة المريض',
         label: 'مثال توضيحي',
         steps: [
-          { title: 'الحجز', text: 'يُحجز الموعد من مكالمة أو رسالة.', to: 'receptionist', ui: { title: 'موعد جديد', lines: ['الأربعاء 4:30 م', 'د. هند · أسنان'], status: 'محجوز' } },
-          { title: 'الزيارة', text: 'مسودة الملاحظة جاهزة ليعتمدها الطبيب.', to: 'documentation', ui: { title: 'ملاحظة الزيارة', lines: ['الشكوى · الفحص · الخطة', 'العلامات الحيوية: ناقصة'], status: 'للمراجعة' } },
-          { title: 'المطالبة', text: 'تُفحص المطالبة قبل رفعها على نفيس.', to: 'claims', ui: { title: 'CLM-04817', lines: ['بندان سليمان', 'BE-1-4: صُحّحت'], status: 'جاهزة' } },
-          { title: 'المتابعة', text: 'تذكير بموعد المراجعة بعد الزيارة.', to: 'followUp', ui: { title: 'تذكير', lines: ['المراجعة بعد أسبوعين', 'تأكيد · تغيير'], status: 'أُرسل' } },
+          { title: 'الحجز', text: 'من مكالمة أو رسالة.', to: 'receptionist', ui: { title: 'موعد جديد', lines: ['الأربعاء 4:30 م', 'د. هند · أسنان'], status: 'محجوز' } },
+          { title: 'الزيارة', text: 'مسودة يعتمدها الطبيب.', to: 'documentation', ui: { title: 'ملاحظة الزيارة', lines: ['الشكوى · الفحص · الخطة', 'العلامات الحيوية: ناقصة'], status: 'للمراجعة' } },
+          { title: 'المطالبة', text: 'فحص قبل نفيس.', to: 'claims', ui: { title: 'CLM-04817', lines: ['بندان سليمان', 'BE-1-4: صُحّحت'], status: 'جاهزة' } },
+          { title: 'المتابعة', text: 'تذكير بالمراجعة.', to: 'followUp', ui: { title: 'تذكير', lines: ['المراجعة بعد أسبوعين', 'تأكيد · تغيير'], status: 'أُرسل' } },
         ],
       },
       {
         kind: 'moat',
         id: 'saudi-ai',
         heading: 'صُمم في المملكة، للمملكة',
-        text: 'ذكاء اصطناعي عربي أولاً، مبني حول أنظمة المملكة، ومصمم للاستضافة داخلها، في خدمة تحول القطاع الصحي.',
+        text: 'عربي أولاً، مبني حول أنظمة المملكة، في خدمة تحول القطاع الصحي.',
         layers: [
-          { title: 'استضافة مصممة داخل المملكة', text: 'وفق نظام حماية البيانات الشخصية', tag: 'PDPL' },
+          { title: 'استضافة مصممة داخل المملكة', text: 'وفق نظام حماية البيانات', tag: 'PDPL' },
           { title: 'أنظمة المملكة في صلب المنتج', text: 'نفيس ومعايير الترميز وزاتكا', tag: 'NPHIES' },
           { title: 'عربي أولاً', text: 'بُني ليفهم اللهجة السعودية' },
           { title: 'بقيادة أطباء سعوديين', text: 'خبرة من داخل العيادة' },
@@ -180,9 +180,9 @@ export const page = {
         heading: 'وحلول تقنية تكمل الصورة',
         label: 'مثال توضيحي',
         tiles: [
-          { to: 'software', title: 'البرمجيات والفوترة الإلكترونية', text: 'أنظمة مخصصة وERP، وربط مع منصة فاتورة.', ui: 'invoice-qr', uiLines: ['فاتورة ضريبية INV-0192', '11,500 ريال', 'معتمدة'], linkLabel: 'البرمجيات' },
-          { to: 'it', title: 'تقنية المعلومات', text: 'السحابة وربط الأنظمة والأمن والدعم.', ui: 'server-status', uiLines: ['ربط نظام المعلومات الصحية', 'اتصال نفيس', 'النسخ الاحتياطي'], linkLabel: 'تقنية المعلومات' },
-          { to: 'iot', title: 'إنترنت الأشياء', text: 'مراقبة الأجهزة وسلسلة التبريد لحظياً.', ui: 'sensor-graph', uiLines: ['ثلاجة اللقاحات', '4.2°م', 'النطاق 2 إلى 8°م'], linkLabel: 'إنترنت الأشياء' },
+          { to: 'software', title: 'البرمجيات والفوترة الإلكترونية', text: 'أنظمة مخصصة وERP وفاتورة.', ui: 'invoice-qr', uiLines: ['فاتورة ضريبية INV-0192', '11,500 ريال', 'معتمدة'], linkLabel: 'البرمجيات' },
+          { to: 'it', title: 'تقنية المعلومات', text: 'سحابة وربط أنظمة وأمن.', ui: 'server-status', uiLines: ['ربط نظام المعلومات الصحية', 'اتصال نفيس', 'النسخ الاحتياطي'], linkLabel: 'تقنية المعلومات' },
+          { to: 'iot', title: 'إنترنت الأشياء', text: 'مراقبة الأجهزة لحظياً.', ui: 'sensor-graph', uiLines: ['ثلاجة اللقاحات', '4.2°م', 'النطاق 2 إلى 8°م'], linkLabel: 'إنترنت الأشياء' },
         ],
       },
       {
@@ -231,7 +231,7 @@ export const page = {
     meta: {
       title: 'NEXDAN | Saudi AI for Healthcare',
       description:
-        'NEXDAN is a Saudi healthcare AI company: claims checked against NPHIES rules before submission, an AI receptionist, clinical notes, and software, IT and IoT solutions.',
+        'NEXDAN is a Saudi healthcare AI company: NPHIES claims review before submission, an AI receptionist, clinical notes, plus software, IT and IoT solutions.',
       ogTitle: 'NEXDAN: smarter healthcare across the Kingdom',
     },
     breadcrumb: 'Home',
@@ -240,7 +240,7 @@ export const page = {
       {
         kind: 'hero-map',
         id: 'top',
-        lead: 'Saudi AI that checks claims before submission, answers patients and drafts clinical notes, in step with Vision 2030.',
+        lead: 'Saudi AI that reviews claims, answers patients and drafts notes, in step with Vision 2030.',
         primary: { label: 'Request a demo', to: 'contact' },
         secondary: { label: 'Start with a free claims review', to: 'contact', interest: 'claims-review' },
         caption: 'Illustrative: our vision of a connected, intelligent healthcare network across the Kingdom',
@@ -262,7 +262,7 @@ export const page = {
           {
             id: 'revenue',
             title: 'Revenue protected',
-            text: 'The reason for a rejection is found before the claim reaches the insurer.',
+            text: 'Rejections caught before submission.',
             visual: {
               type: 'claim-ticker',
               rows: [
@@ -276,7 +276,7 @@ export const page = {
           {
             id: 'time',
             title: 'Time back for your team',
-            text: 'The visit note is drafted after the visit; the doctor reviews and approves it.',
+            text: 'The note is drafted; the doctor approves.',
             visual: {
               type: 'mini-note',
               fields: [
@@ -289,7 +289,7 @@ export const page = {
           {
             id: 'experience',
             title: 'Patients who get an answer',
-            text: 'Calls and messages answered, and a reminder before every visit.',
+            text: 'Instant replies, and a reminder before every visit.',
             visual: {
               type: 'calendar-fill',
               day: 'Sunday',
@@ -307,7 +307,7 @@ export const page = {
         kind: 'flagship-claims',
         id: 'claims',
         heading: 'Claims reviewed before submission',
-        text: 'We check every claim against NPHIES rules and show the rejection code it would trigger, and the fix, before it is sent.',
+        text: 'Every claim checked against NPHIES rules, with the expected rejection code and the fix.',
         link: { label: 'See NEXDAN Claims', to: 'claims' },
         label: 'Illustrative example',
         moment: {
@@ -326,7 +326,7 @@ export const page = {
         kind: 'flagship-assistant',
         id: 'assistant',
         heading: 'The clinic’s AI assistant',
-        text: 'Built to understand Saudi dialect: it answers calls and WhatsApp, books the appointment, and sends the confirmation and reminder.',
+        text: 'Built to understand Saudi dialect: it answers, books, and confirms on WhatsApp.',
         link: { label: 'See NEXDAN Reception', to: 'receptionist' },
         label: 'Illustrative example',
         conversation: {
@@ -346,19 +346,19 @@ export const page = {
         heading: 'AI across the patient journey',
         label: 'Illustrative example',
         steps: [
-          { title: 'Booking', text: 'The appointment is booked from a call or a message.', to: 'receptionist', ui: { title: 'New appointment', lines: ['Wednesday 4:30 pm', 'Dr Hind · Dental'], status: 'Booked' } },
-          { title: 'Visit', text: 'The note is drafted for the doctor to approve.', to: 'documentation', ui: { title: 'Visit note', lines: ['Complaint · Exam · Plan', 'Vital signs: missing'], status: 'To review' } },
-          { title: 'Claim', text: 'The claim is checked before it goes to NPHIES.', to: 'claims', ui: { title: 'CLM-04817', lines: ['2 items clear', 'BE-1-4: fixed'], status: 'Ready' } },
-          { title: 'Follow-up', text: 'A reminder of the follow-up visit.', to: 'followUp', ui: { title: 'Reminder', lines: ['Follow-up in two weeks', 'Confirm · Change'], status: 'Sent' } },
+          { title: 'Booking', text: 'From a call or a message.', to: 'receptionist', ui: { title: 'New appointment', lines: ['Wednesday 4:30 pm', 'Dr Hind · Dental'], status: 'Booked' } },
+          { title: 'Visit', text: 'A draft the doctor approves.', to: 'documentation', ui: { title: 'Visit note', lines: ['Complaint · Exam · Plan', 'Vital signs: missing'], status: 'To review' } },
+          { title: 'Claim', text: 'Checked before NPHIES.', to: 'claims', ui: { title: 'CLM-04817', lines: ['2 items clear', 'BE-1-4: fixed'], status: 'Ready' } },
+          { title: 'Follow-up', text: 'A follow-up reminder.', to: 'followUp', ui: { title: 'Reminder', lines: ['Follow-up in two weeks', 'Confirm · Change'], status: 'Sent' } },
         ],
       },
       {
         kind: 'moat',
         id: 'saudi-ai',
         heading: 'Designed in the Kingdom, for the Kingdom',
-        text: 'Arabic-first AI, built around Saudi rules and designed for hosting in the Kingdom, serving the health sector’s transformation.',
+        text: 'Arabic first, built around Saudi rules, serving the health sector’s transformation.',
         layers: [
-          { title: 'Designed for hosting in the Kingdom', text: 'Under the Personal Data Protection Law', tag: 'PDPL' },
+          { title: 'Designed for hosting in the Kingdom', text: 'Under the PDPL', tag: 'PDPL' },
           { title: 'Saudi rules at the core', text: 'NPHIES, coding standards and ZATCA', tag: 'NPHIES' },
           { title: 'Arabic first', text: 'Built to understand Saudi dialect' },
           { title: 'Led by Saudi doctors', text: 'Experience from inside the clinic' },
@@ -376,9 +376,9 @@ export const page = {
         heading: 'And technology that completes the picture',
         label: 'Illustrative example',
         tiles: [
-          { to: 'software', title: 'Software and e-invoicing', text: 'Custom systems, ERP and Fatoora integration.', ui: 'invoice-qr', uiLines: ['Tax invoice INV-0192', 'SAR 11,500', 'Cleared'], linkLabel: 'Software' },
-          { to: 'it', title: 'IT solutions', text: 'Cloud, systems integration, security and support.', ui: 'server-status', uiLines: ['HIS integration', 'NPHIES connection', 'Backups'], linkLabel: 'IT solutions' },
-          { to: 'iot', title: 'IoT', text: 'Live equipment and cold-chain monitoring.', ui: 'sensor-graph', uiLines: ['Vaccine fridge', '4.2°C', 'Range 2 to 8°C'], linkLabel: 'IoT' },
+          { to: 'software', title: 'Software and e-invoicing', text: 'Custom systems, ERP and Fatoora.', ui: 'invoice-qr', uiLines: ['Tax invoice INV-0192', 'SAR 11,500', 'Cleared'], linkLabel: 'Software' },
+          { to: 'it', title: 'IT solutions', text: 'Cloud, integration and security.', ui: 'server-status', uiLines: ['HIS integration', 'NPHIES connection', 'Backups'], linkLabel: 'IT solutions' },
+          { to: 'iot', title: 'IoT', text: 'Live equipment monitoring.', ui: 'sensor-graph', uiLines: ['Vaccine fridge', '4.2°C', 'Range 2 to 8°C'], linkLabel: 'IoT' },
         ],
       },
       {

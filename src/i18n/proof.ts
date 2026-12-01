@@ -4,14 +4,40 @@
 //
 // Sources checked in /home/claude/finova-website at 9aa8643:
 // - Quotes: components/premium/voices.tsx ("Verbatim from the 2026 company profile"). English is verbatim except
-//   square brackets replacing "Finova" / "AwaazLabs". Arabic is a faithful translation, marked `translated`.
+//   square brackets replacing the partner and product brand names. Arabic is a faithful translation, marked `translated`.
 // - Figures: lib/about.ts ("26 projects across four regions and 7+ AI agents in production"; "founded in March 2025").
 // - Sirius: app/customers/sirius-solutions/page.tsx ("around 400 US clinics", "roughly fifty checks a day, up from
 //   twenty by hand", "writes every result straight into the record").
 // - NOT used: "represented Pakistan's AI ecosystem at LEAP 2026" — not found in the repo at 9aa8643.
-// OWNER/CLIENT CONSENT: confirm each client agrees to its quote and name appearing on NEXDAN's site.
-// The Telecom Foundation quote is from Atifa Ahsan; the owner decides whether to use it.
-import type { Bilingual, TrackRecordSection, Source } from './types';
+// CONSENT: confirmed by the owner on 1 Dec 2026 for all four clients (Telecom Foundation, Sirius Solutions,
+// AdvanzaTech, KobiPal), including the Telecom Foundation quote.
+import type { Bilingual, TrackRecordSection, Source, PilotProof } from './types';
+
+/**
+ * Dr Wisam's pilot. Permission granted by the owner (1 Dec 2026). The wording is the OWNER'S PARAPHRASE, so it is
+ * presented as a reported summary, never in quotation marks. Replace with a verbatim quote once Dr Wisam approves one.
+ * Shown on home (track record), the patient follow-up page and the AI hub.
+ */
+export const pilot = {
+  ar: {
+    permission: true,
+    heading: 'تجربة في عيادة أحد مؤسسينا',
+    summary: 'جرّبت عيادة د. وسام «سارة»، منسّقة المرضى الذكية. ويقول د. وسام إنها سهّلت عمله، وإن المرضى أحبّوها.',
+    result: 'تولّت سارة عنه المتابعات والرسائل المتكررة، فوفّرت عليه ساعات كل يوم، بحسب ما يذكره.',
+    person: 'د. وسام',
+    role: 'شريك مؤسس في نيكسدان',
+    disclosure: 'د. وسام شريك مؤسس في نيكسدان، وجرت هذه التجربة في عيادته.',
+  },
+  en: {
+    permission: true,
+    heading: 'A pilot at one of our founders’ clinics',
+    summary: 'Dr Wisam’s clinic piloted Sara, an AI patient coordinator. Dr Wisam reports that she has made his work easier and that patients love her.',
+    result: 'Sara took the repetitive follow-ups and messages off him, saving him hours each day, he says.',
+    person: 'Dr Wisam',
+    role: 'NEXDAN co-founder',
+    disclosure: 'Dr Wisam is a NEXDAN co-founder, and this pilot ran at his own clinic.',
+  },
+} satisfies Bilingual<PilotProof>;
 
 type ProofCopy = Omit<TrackRecordSection, 'kind' | 'id'>;
 
@@ -23,11 +49,10 @@ const profileEn: Source = { label: 'The technical partner’s published company 
 export const proof = {
   ar: {
     heading: 'الفريق الذي يقف خلف نيكسدان',
-    intro: 'قبل تأسيس نيكسدان، نفّذ فريقنا التقني مشاريع ذكاء اصطناعي في أربع مناطق، منها الرعاية الصحية في الولايات المتحدة.',
+    intro: 'قبل تأسيس نيكسدان، نفّذ فريقنا التقني مشاريع ذكاء اصطناعي، منها الرعاية الصحية في الولايات المتحدة.',
     figures: [
-      { value: '26', label: 'مشروعاً منفّذاً في الخليج والولايات المتحدة وأفريقيا وباكستان', source: profileAr },
-      { value: '7+', label: 'وكلاء ذكاء اصطناعي في بيئات تشغيل فعلية', source: profileAr },
-      { value: '4', label: 'مناطق عمل فيها الفريق', source: profileAr },
+      { value: '26', label: 'مشروعاً في أربع مناطق', source: profileAr },
+      { value: '7+', label: 'وكلاء ذكاء اصطناعي قيد التشغيل', source: profileAr },
     ],
     testimonialsHeading: 'بكلمات عملاء الفريق',
     translatedNote: 'مترجم من الإنجليزية',
@@ -68,23 +93,19 @@ export const proof = {
       client: 'Sirius Solutions Global',
       sector: 'فوترة طبية · الولايات المتحدة',
       title: 'خط مطالبات ووكيل صوتي للتحقق من التأمين',
-      lines: [
-        'شركة فوترة طبية أمريكية تخدم نحو 400 عيادة.',
-        'بنى الفريق نظام دورة الإيرادات الذي يُبقي كل مطالبة في مسارها، ووكيلاً صوتياً للتحقق من التأمين يسجّل كل نتيجة في السجل الطبي مباشرة.',
-      ],
+      lines: ['شركة فوترة طبية أمريكية تخدم نحو 400 عيادة: بنى الفريق خط مطالباتها ووكيلاً صوتياً للتحقق من التأمين.'],
       metric: { label: 'عمليات التحقق من التأمين يومياً', before: '20', after: '50', unit: 'تقريباً' },
       source: { label: 'قصة العميل المنشورة لدى الشريك التقني', url: SIRIUS_URL },
     },
-    pilot: { permission: false },
+    pilot: pilot.ar,
     attribution: 'مشاريع نفّذها فريق Finova Solutions، الشريك التقني لنيكسدان، قبل تأسيس نيكسدان.',
   },
   en: {
     heading: 'The team behind NEXDAN',
-    intro: 'Before NEXDAN was founded, our technical team delivered AI projects in four regions, including US healthcare.',
+    intro: 'Before NEXDAN was founded, our technical team delivered AI projects, including in US healthcare.',
     figures: [
-      { value: '26', label: 'projects delivered across the Gulf, the US, Africa and Pakistan', source: profileEn },
+      { value: '26', label: 'projects in four regions', source: profileEn },
       { value: '7+', label: 'AI agents in production', source: profileEn },
-      { value: '4', label: 'regions the team has worked in', source: profileEn },
     ],
     testimonialsHeading: 'In the words of the team’s clients',
     translatedNote: 'Translated from English',
@@ -95,6 +116,7 @@ export const proof = {
         name: 'Taimoor Malik',
         company: 'Sirius Solutions Global',
         location: 'United States',
+        translated: false,
       },
       {
         id: 'telecom-foundation',
@@ -102,6 +124,7 @@ export const proof = {
         name: 'Atifa Ahsan',
         role: 'EVP HR and Admin',
         company: 'Telecom Foundation',
+        translated: false,
       },
       {
         id: 'advanzatech',
@@ -109,26 +132,25 @@ export const proof = {
         name: 'Hashir Farhan',
         company: 'AdvanzaTech',
         location: 'UAE',
+        translated: false,
       },
       {
         id: 'kobipal',
         quote: '[The team] built our social platform and remain our technical partners. Sharp, reliable and a genuine pleasure to build with.',
         name: 'Ayo Owolo',
         company: 'KobiPal',
+        translated: false,
       },
     ],
     featured: {
       client: 'Sirius Solutions Global',
       sector: 'Medical billing · United States',
       title: 'A claims pipeline and an insurance verification voice agent',
-      lines: [
-        'A US medical billing company serving around 400 clinics.',
-        'The team built the revenue cycle system that keeps each claim moving, and an insurance verification voice agent that writes every result straight into the record.',
-      ],
+      lines: ['A US medical billing company serving around 400 clinics: the team built its claims pipeline and an insurance verification voice agent.'],
       metric: { label: 'Insurance verifications a day', before: '20', after: '50', unit: 'about' },
       source: { label: 'Customer story published by the technical partner', url: SIRIUS_URL },
     },
-    pilot: { permission: false },
+    pilot: pilot.en,
     attribution: 'Projects delivered by the team at Finova Solutions, NEXDAN’s technical partner, before NEXDAN was founded.',
   },
 } satisfies Bilingual<ProofCopy>;

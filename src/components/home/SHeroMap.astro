@@ -4,11 +4,12 @@
 // the view as `title`). Only the hero elements get a staggered entrance (the one page-load moment).
 import HeroMap from '../visuals/HeroMap.astro';
 import Button from '../ui/Button.astro';
+import Marquee from '../ui/Marquee.astro';
 import { ctaHref } from '../../lib/links';
 import { page as saudiAi } from '../../i18n/pages/saudi-ai';
 import type { HeroMapSection, Lang } from '../../i18n/types';
-interface Props { s: HeroMapSection; lang: Lang; title: string }
-const { s, lang, title } = Astro.props;
+interface Props { s: HeroMapSection; lang: Lang; title: string; marquee?: { items: { label: string; href: string }[]; label: string } }
+const { s, lang, title, marquee } = Astro.props;
 // City names come from the Saudi AI page's map copy (one source for both maps).
 const mapAid = (saudiAi[lang].sections as any[]).find((x) => x.kind === 'visual-aid' && x.visual === 'saudi-map');
 const cities = (mapAid?.data?.cities ?? []) as { id: string; name: string }[];
@@ -24,11 +25,12 @@ const keep = new Set(['riyadh', 'jeddah', 'dammam', 'madinah', 'abha', 'tabuk', 
         {s.secondary && <Button href={ctaHref(lang, s.secondary)} variant="secondary" size="lg">{s.secondary.label}</Button>}
       </div>
     </div>
-    <div class="stage" data-parallax="0.12">
+    <div class="hm-stage" data-parallax="0.12">
       <HeroMap lang={lang} data={{ label: s.mapLabel, caption: s.caption, cities: cities.filter((c) => keep.has(c.id)), chips: s.chips }} />
     </div>
   </div>
 </section>
+{marquee && <Marquee items={marquee.items} label={marquee.label} />}
 <style>
   .hero-map { position: relative; overflow: clip; padding-block: clamp(28px, 4vw, 56px) clamp(40px, 5vw, 72px); isolation: isolate; }
   /* a quiet aurora on white: two soft washes, oasis and sand, far behind the map (no glow orbs) */
@@ -40,14 +42,14 @@ const keep = new Set(['riyadh', 'jeddah', 'dammam', 'madinah', 'abha', 'tabuk', 
   .inner { display: grid; gap: clamp(24px, 4vw, 40px); align-items: center; }
   .copy { display: grid; gap: var(--s-5); align-content: center; }
   h1 { font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4.1rem); line-height: 1.06; max-inline-size: 15ch; text-wrap: balance; }
-  h1:lang(ar) { font-size: clamp(2.1rem, 1.3rem + 3vw, 3.75rem); line-height: 1.22; max-inline-size: 17ch; }
+  h1:lang(ar) { font-size: clamp(2rem, 1.2rem + 2.4vw, 3.15rem); line-height: 1.25; max-inline-size: 20ch; }
   .lead { max-inline-size: 44ch; }
   .actions { inline-size: fit-content; max-inline-size: 100%; margin-block-start: var(--s-2); }
   .actions > :global(.btn) { flex: 1 1 auto; }
-  .stage { position: relative; }
+  .hm-stage { position: relative; }
   @media (min-width: 1000px) {
-    .inner { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr); column-gap: var(--s-7); }
-    .stage { margin-inline-end: calc(-1 * min(6vw, 80px)); }
+    .inner { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.3fr); column-gap: var(--s-6); }
+    .hm-stage { margin-inline-end: calc(-1 * min(6vw, 80px)); }
   }
   /* the one page-load moment: copy rises in, staggered (hero only) */
   @media (prefers-reduced-motion: no-preference) {

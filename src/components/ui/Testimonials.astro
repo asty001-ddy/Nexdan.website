@@ -1,0 +1,59 @@
+---
+// Testimonial carousel. All quotes stay in the DOM in one grid cell (the height never jumps, no
+// layout shift); site.js ([data-carousel]) turns the people row into ARIA tabs and crossfades the
+// active quote. Without JS every quote shows, stacked. Arabic quotes carry the "translated" note.
+// Quotes are verbatim (Arabic: translated); brand names are square-bracketed in the data.
+import type { Testimonial, Lang } from '../../i18n/types';
+interface Props { lang: Lang; items: (Testimonial & { location?: string })[]; translatedNote?: string; uid?: string }
+const { lang, items, translatedNote, uid = 'tm' } = Astro.props;
+const initials = (n: string) => n.split(/\s+/).map((w) => w[0]).slice(0, 2).join('');
+---
+<div class="tm" data-carousel>
+  <div class="panels">
+    {items.map((t, i) => (
+      <figure class="q" role="tabpanel" id={`${uid}-p-${i}`} aria-labelledby={`${uid}-t-${i}`}>
+        <blockquote><p>{t.quote}</p></blockquote>
+        <figcaption>
+          <span class="who" dir="auto">{t.name}</span>
+          <span class="org">{[t.role, t.company, t.location].filter(Boolean).map((x) => <span dir="auto">{x}</span>)}</span>
+          {t.translated && translatedNote && <span class="tn">{translatedNote}</span>}
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+  <div class="people" role="tablist" aria-label={lang === 'ar' ? 'العملاء' : 'Clients'}>
+    {items.map((t, i) => (
+      <button type="button" role="tab" id={`${uid}-t-${i}`} aria-controls={`${uid}-p-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="pp">
+        <span class="av" aria-hidden="true" dir="ltr">{initials(t.name)}</span>
+        <span class="pp-t" dir="auto">{t.company}</span>
+      </button>
+    ))}
+  </div>
+</div>
+<style>
+  .tm { display: grid; gap: var(--s-5); }
+  .panels { display: grid; gap: var(--s-6); }
+  .q { margin: 0; display: grid; gap: var(--s-4); align-content: start; }
+  blockquote { margin: 0; font-family: var(--font-display); font-size: clamp(1.125rem, 1rem + 0.6vw, 1.375rem); font-weight: 400; line-height: 1.55; color: var(--ink); }
+  blockquote:lang(ar) { line-height: 1.8; }
+  blockquote p::before { content: open-quote; color: var(--oasis); }
+  blockquote p::after { content: close-quote; color: var(--oasis); }
+  figcaption { display: grid; gap: 2px; font-size: var(--fs-sm); }
+  .who { font-weight: 600; }
+  .org { display: flex; flex-wrap: wrap; gap: 0 10px; color: var(--slate); }
+  .org span + span::before { content: ''; display: inline-block; inline-size: 3px; block-size: 3px; border-radius: 50%; background: currentColor; margin-inline-end: 10px; vertical-align: middle; opacity: 0.6; }
+  .tn { font-size: var(--fs-xs); color: var(--slate); margin-block-start: 4px; }
+  .people { display: none; flex-wrap: wrap; gap: 8px; }
+  .pp { display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; padding: 4px 14px 4px 4px; border: 0; border-radius: 999px; background: var(--limestone); color: var(--slate); font: 500 var(--fs-xs)/1.2 var(--font-body); cursor: pointer; transition: background-color var(--t-ui) ease, color var(--t-ui) ease, box-shadow var(--t-ui) ease; }
+  .pp:dir(rtl) { padding: 4px 4px 4px 14px; }
+  .pp .av { display: grid; place-items: center; inline-size: 34px; block-size: 34px; border-radius: 50%; background: #fff; color: var(--ink); font: 600 0.72rem/1 var(--font-display); box-shadow: inset 0 0 0 1px var(--line); }
+  .pp[aria-selected='true'] { background: var(--ink); color: #fff; }
+  .pp[aria-selected='true'] .av { background: var(--oasis); color: #fff; box-shadow: none; }
+  @media (hover: hover) and (pointer: fine) { .pp[aria-selected='false']:hover { color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2); } }
+  /* with JS: one cell, crossfade */
+  .tm:global(.has-js) .people { display: flex; }
+  .tm:global(.has-js) .panels { grid-template-areas: 'q'; }
+  .tm:global(.has-js) .q { grid-area: q; opacity: 0; translate: 0 6px; transition: opacity 360ms var(--ease-out), translate 420ms var(--ease-out); }
+  .tm:global(.has-js) .q:global(.is-on) { opacity: 1; translate: 0 0; }
+  @media (prefers-reduced-motion: reduce) { .tm:global(.has-js) .q { transition: none; translate: none; } }
+</style>

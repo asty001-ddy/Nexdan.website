@@ -1,0 +1,90 @@
+---
+// Larger mini UI mocks for the solutions band and the solution pages (illustrative):
+//   invoice-qr     a tax invoice with a QR block and a "cleared" state
+//   server-status  a systems status panel: services with live dots and response bars
+//   sensor-graph   a live temperature line staying inside its safe band
+// `lines` are the tiny strings the mock prints (from the copy). Plays once in view.
+import type { SolutionTileUi } from '../../i18n/types';
+interface Props { ui: SolutionTileUi; lines?: string[] }
+const { ui, lines = [] } = Astro.props;
+const qr = ['1111111001', '1000001011', '1011101000', '1011101101', '1000001010', '1111111011', '0000000100', '1101011011', '0110100110', '1011011101'];
+const pts = [52, 48, 50, 44, 47, 41, 45, 49, 43, 46, 40, 44, 47, 42, 45];
+const path = pts.map((y, i) => `${i === 0 ? 'M' : 'L'}${8 + i * 20} ${y}`).join(' ');
+---
+<div class:list={['sui', `sui-${ui}`]} data-live aria-hidden="true">
+  {ui === 'invoice-qr' && (
+    <div class="inv">
+      <div class="inv-main">
+        <span class="l1" dir="auto">{lines[0]}</span>
+        <span class="sk w70"></span><span class="sk w50"></span><span class="sk w60"></span>
+        <span class="amt" dir="auto">{lines[1]}</span>
+      </div>
+      <svg class="qr" viewBox="0 0 40 40">{qr.flatMap((r, y) => r.split('').map((b, x) => (b === '1' ? <rect x={x * 4} y={y * 4} width="4" height="4" /> : null)))}</svg>
+      <span class="stamp"><svg viewBox="0 0 16 16" width="13" height="13"><path d="M3.5 8.5l3 3 6-7" /></svg><span dir="auto">{lines[2]}</span></span>
+    </div>
+  )}
+  {ui === 'server-status' && (
+    <ul class="srv">
+      {lines.slice(0, 3).map((l, i) => (
+        <li style={`--i:${i}`}>
+          <span class="led"></span><span class="name" dir="auto">{l}</span>
+          <span class="spark">{[0, 1, 2, 3, 4, 5, 6, 7].map((k) => <i style={`--h:${30 + ((k * 37 + i * 23) % 60)}%`}></i>)}</span>
+        </li>
+      ))}
+    </ul>
+  )}
+  {ui === 'sensor-graph' && (
+    <div class="sens">
+      <div class="s-top"><span class="name" dir="auto">{lines[0]}</span><span class="read" dir="ltr">{lines[1]}</span></div>
+      <svg class="graph" viewBox="0 0 300 70" preserveAspectRatio="none">
+        <rect class="band" x="0" y="28" width="300" height="32" />
+        <path class="line" d={path} pathLength="1" />
+        <circle class="now" cx={8 + 14 * 20} cy={pts[14]} r="4" />
+      </svg>
+      <span class="range" dir="auto">{lines[2]}</span>
+    </div>
+  )}
+</div>
+<style>
+  .sui { display: grid; padding: 14px; border-radius: 14px; background: #fff; box-shadow: var(--sh-2); color: var(--ink); font-size: var(--fs-xs); }
+  .sk { display: block; block-size: 5px; border-radius: 3px; background: var(--ink); opacity: 0.1; }
+  .w70 { inline-size: 70%; } .w50 { inline-size: 50%; } .w60 { inline-size: 60%; }
+  /* invoice */
+  .inv { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 64px; gap: 12px; align-items: start; }
+  .inv-main { display: grid; gap: 7px; }
+  .l1 { font-weight: 600; font-size: var(--fs-xs); }
+  .amt { font-family: var(--font-display); font-size: 1rem; font-weight: 500; margin-block-start: 2px; }
+  .qr { inline-size: 64px; block-size: 64px; padding: 4px; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--line); }
+  .qr rect { fill: var(--ink); }
+  .stamp { grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; background: var(--oasis-tint); color: var(--oasis-deep); font-weight: 600; }
+  .stamp svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  /* status */
+  .srv { list-style: none; display: grid; gap: 8px; }
+  .srv li { display: grid; grid-template-columns: 10px minmax(0, 1fr) 64px; gap: 10px; align-items: center; padding: 7px 8px; border-radius: 8px; background: var(--limestone); }
+  .led { inline-size: 8px; block-size: 8px; border-radius: 50%; background: #2a9d8f; box-shadow: 0 0 0 3px rgb(42 157 143 / 0.18); }
+  .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+  .spark { display: flex; align-items: end; gap: 3px; block-size: 18px; }
+  .spark i { flex: 1; block-size: var(--h); border-radius: 2px; background: var(--oasis); opacity: 0.45; transform-origin: bottom; }
+  /* sensor */
+  .sens { display: grid; gap: 6px; }
+  .s-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .read { font-family: var(--font-display); font-size: 1.125rem; font-weight: 500; color: var(--oasis-deep); }
+  .graph { inline-size: 100%; block-size: 64px; overflow: visible; }
+  .band { fill: var(--oasis-tint); }
+  .line { fill: none; stroke: var(--oasis); stroke-width: 2.2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .now { fill: var(--oasis); stroke: #fff; stroke-width: 2; }
+  .range { color: var(--slate); }
+
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .sui:not(:global(.is-live)) :is(.stamp, .now) { opacity: 0; }
+    .sui:global(.is-live) .stamp { animation: su-stamp 380ms var(--ease-out) 700ms both; }
+    .sui:global(.is-live) .spark i { animation: su-bar 1.6s ease-in-out infinite alternate; animation-delay: calc(var(--i, 0) * 120ms); animation-iteration-count: 4; }
+    .sui:global(.is-live) .led { animation: su-blink 2s ease-in-out 3; }
+    .sui:global(.is-live) .line { stroke-dasharray: 1; animation: su-draw 1.4s var(--ease-out) both; }
+    .sui:global(.is-live) .now { animation: su-stamp 300ms ease-out 1.3s both; }
+  }
+  @keyframes su-stamp { from { opacity: 0; scale: 1.3; } to { opacity: 1; scale: 1; } }
+  @keyframes su-bar { from { scale: 1 0.5; } to { scale: 1 1; } }
+  @keyframes su-blink { 50% { opacity: 0.4; } }
+  @keyframes su-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+</style>
