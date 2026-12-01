@@ -1,21 +1,18 @@
 ---
-// Home hero (v2): headline, one line and two CTAs at the start; the living Saudi map as the
-// centrepiece at the end, bleeding towards the page edge. The h1 comes from page.h1 (passed by
-// the view as `title`). Only the hero elements get a staggered entrance (the one page-load moment).
+// Home hero (v2, after the brand poster): a dark navy band, the home page's one ink band.
+// Headline, one line and two CTAs at the start; the poster's Saudi map collage at the end, with
+// its gold nodes and arcs alive. The h1 comes from page.h1 (passed by the view as `title`).
+// Only the line and the buttons get a staggered entrance (the one page-load moment); the h1 and
+// the map picture (the LCP element) are never hidden.
 import HeroMap from '../visuals/HeroMap.astro';
 import Button from '../ui/Button.astro';
 import Marquee from '../ui/Marquee.astro';
 import { ctaHref } from '../../lib/links';
-import { page as saudiAi } from '../../i18n/pages/saudi-ai';
 import type { HeroMapSection, Lang } from '../../i18n/types';
 interface Props { s: HeroMapSection; lang: Lang; title: string; marquee?: { items: { label: string; href: string }[]; label: string } }
 const { s, lang, title, marquee } = Astro.props;
-// City names come from the Saudi AI page's map copy (one source for both maps).
-const mapAid = (saudiAi[lang].sections as any[]).find((x) => x.kind === 'visual-aid' && x.visual === 'saudi-map');
-const cities = (mapAid?.data?.cities ?? []) as { id: string; name: string }[];
-const keep = new Set(['riyadh', 'jeddah', 'dammam', 'madinah', 'abha', 'tabuk', 'jazan', 'qassim']);
 ---
-<section class="hero-map" id={s.id} aria-labelledby="page-title">
+<section class="hero-map tone-ink" id={s.id} aria-labelledby="page-title">
   <div class="wrap inner">
     <div class="copy">
       <h1 id="page-title">{title}</h1>
@@ -26,32 +23,38 @@ const keep = new Set(['riyadh', 'jeddah', 'dammam', 'madinah', 'abha', 'tabuk', 
       </div>
     </div>
     <div class="hm-stage" data-parallax="0.12">
-      <HeroMap lang={lang} data={{ label: s.mapLabel, caption: s.caption, cities: cities.filter((c) => keep.has(c.id)), chips: s.chips }} />
+      <HeroMap lang={lang} data={{ label: s.mapLabel, caption: s.caption, chips: s.chips }} />
     </div>
   </div>
 </section>
 {marquee && <Marquee items={marquee.items} label={marquee.label} />}
 <style>
-  .hero-map { position: relative; overflow: clip; padding-block: clamp(28px, 4vw, 56px) clamp(40px, 5vw, 72px); isolation: isolate; }
-  /* a quiet aurora on white: two soft washes, oasis and sand, far behind the map (no glow orbs) */
-  .hero-map::before {
-    content: ''; position: absolute; inset: -20% -10% auto auto; inline-size: 70%; block-size: 120%; z-index: -1; pointer-events: none;
-    background: radial-gradient(closest-side, rgb(42 157 143 / 0.10), transparent 70%), radial-gradient(closest-side at 30% 70%, rgb(196 154 70 / 0.10), transparent 70%);
+  /* The poster's navy: night at the edges, a deeper, bluer navy glowing softly behind the map
+     (navy only: no cyan, no orbs). */
+  .hero-map {
+    position: relative; overflow: clip; isolation: isolate;
+    padding-block: clamp(28px, 4vw, 56px) clamp(40px, 5vw, 72px);
+    background:
+      radial-gradient(120% 90% at 50% 0%, #0d1f3f 0%, transparent 60%),
+      var(--night);
   }
-  .hero-map:dir(rtl)::before { inset: -20% auto auto -10%; }
+  .hm-stage::before {
+    content: ''; position: absolute; inset: -18% -22% -14%; z-index: -1; pointer-events: none;
+    background: radial-gradient(closest-side, rgb(20 56 118 / 0.95), rgb(14 40 88 / 0.7) 45%, rgb(10 22 40 / 0) 100%);
+  }
   .inner { display: grid; gap: clamp(24px, 4vw, 40px); align-items: center; }
   .copy { display: grid; gap: var(--s-5); align-content: center; }
-  h1 { font-size: clamp(2rem, 1.25rem + 2.1vw, 3rem); line-height: 1.1; max-inline-size: 22ch; text-wrap: balance; }
+  h1 { color: #fff; font-size: clamp(2rem, 1.25rem + 2.1vw, 3rem); line-height: 1.1; max-inline-size: 22ch; text-wrap: balance; }
   h1:lang(ar) { font-size: clamp(2rem, 1.2rem + 2.4vw, 3.15rem); line-height: 1.25; max-inline-size: 20ch; }
-  .lead { max-inline-size: 44ch; }
+  .lead { color: rgb(255 255 255 / 0.86); max-inline-size: 44ch; }
   .actions { inline-size: fit-content; max-inline-size: 100%; margin-block-start: var(--s-2); }
   .actions > :global(.btn) { flex: 1 1 auto; }
-  .hm-stage { position: relative; }
+  .actions > :global(.btn-secondary) { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.5); color: #fff; }
+  .hm-stage { position: relative; z-index: 0; }
   /* The whole Kingdom and every chip stay inside the column at every width (no bleed). */
   @media (min-width: 1100px) {
     .inner { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.2fr); column-gap: var(--s-7); }
   }
-  /* Phones: the map comes straight after the line, before the buttons, so it shows near the top. */
   /* Up to 1099px one column: copy, then the map centred at up to 720px. */
   @media (max-width: 1099px) {
     .hm-stage { inline-size: min(100%, 720px); justify-self: center; }
@@ -63,12 +66,9 @@ const keep = new Set(['riyadh', 'jeddah', 'dammam', 'madinah', 'abha', 'tabuk', 
     .copy { display: contents; }
     h1 { order: 1; } .lead { order: 2; } .hm-stage { order: 3; } .actions { order: 4; margin-block-start: 0; }
   }
-  @media (max-width: 760px) {
-    .hero-map::before, .hero-map:dir(rtl)::before { inset: auto 0 10% 0; inline-size: 100%; block-size: 55%; }
-  }
   /* the one page-load moment: copy rises in, staggered (hero only) */
   @media (prefers-reduced-motion: no-preference) {
-    /* the h1 is the LCP element, so it is never hidden; the line and the buttons follow it */
+    /* the h1 is never hidden; the line and the buttons follow it */
     .copy > :nth-child(2) { animation: hm-rise 640ms var(--ease-out) 80ms both; }
     .copy > :nth-child(3) { animation: hm-rise 640ms var(--ease-out) 170ms both; }
   }

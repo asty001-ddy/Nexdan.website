@@ -462,9 +462,10 @@
   // page shows the final states. Transforms and opacity only; nothing runs off screen.
   var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  // 8a. Hero map: chips appear and resolve in turn while the map is on screen, then keep
-  // cycling (one chip re-runs every few seconds), and the chip's city lights up. Paused when
-  // off screen or when the tab is hidden.
+  // 8a. Hero map: chips appear and resolve one at a time while the map is on screen, then keep
+  // cycling (one chip every few seconds), and the chip's city node lights up. The map's CSS
+  // light (breathing nodes, arc pulses, outline shimmer) pauses with .is-paused, set while the
+  // map is off screen or the tab is hidden.
   document.querySelectorAll('[data-hero-map]').forEach(function (map) {
     if (!canLive) return;
     var chips = Array.prototype.slice.call(map.querySelectorAll('.chip'));
@@ -491,12 +492,13 @@
     }
     function play() { if (!timer) timer = setTimeout(tick, started ? 300 : 1300); started = true; }
     function stop() { clearTimeout(timer); timer = 0; }
+    function pause() { map.classList.toggle('is-paused', !visible || document.hidden); }
     new IntersectionObserver(function (en) {
       visible = en[0].isIntersecting;
-      map.classList.toggle('is-paused', !visible);
+      pause();
       if (visible) play(); else stop();
     }, { threshold: 0.15 }).observe(map);
-    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else if (visible) play(); });
+    document.addEventListener('visibilitychange', function () { pause(); if (document.hidden) stop(); else if (visible) play(); });
   });
 
   // 8b. Soft parallax: [data-parallax] gets --py (px) from its position in the viewport.

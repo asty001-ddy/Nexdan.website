@@ -1,7 +1,8 @@
 ---
-// Vision 2030 / Saudi AI band: the page's one dark band. Heading and line at the start; at the
-// end a layered stack (foundation first, at the bottom) drawn as tilted glass plates that rise
-// into place once in view, each plate a layer of what NEXDAN builds on. A sourced figure closes it.
+// Vision 2030 / Saudi AI band, on warm Najd sand (the home hero is the page's one ink band).
+// Heading and line at the start; at the end a layered stack (foundation first, at the bottom)
+// drawn as tilted paper plates that rise into place once in view, each plate a layer of what
+// NEXDAN builds on, the foundation in oasis green. A sourced figure closes it.
 import Shell from '../sections/Shell.astro';
 import Stat from '../ui/Stat.astro';
 import type { MoatSection, Lang } from '../../i18n/types';
@@ -10,7 +11,7 @@ const { s, lang } = Astro.props;
 const layers = [...s.layers].reverse(); // top of the stack first in the DOM order we draw
 const n = s.layers.length;
 ---
-<Shell id={s.id} tone="ink" texture={['grain']}>
+<Shell id={s.id} tone="sand" texture={['grain']}>
   <div class="moat">
     <div class="m-copy">
       <h2 id={`${s.id}-title`}>{s.heading}</h2>
@@ -29,7 +30,6 @@ const n = s.layers.length;
           </li>
         ))}
       </ol>
-      <span class="beam" aria-hidden="true"></span>
     </div>
   </div>
 </Shell>
@@ -38,37 +38,31 @@ const n = s.layers.length;
   @media (min-width: 1000px) { .moat { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--s-9); } }
   .m-copy { display: grid; gap: var(--s-5); align-content: start; }
   .m-copy h2 { max-inline-size: 14ch; font-size: clamp(2rem, 1.4rem + 2.6vw, 3.4rem); }
-  .m-copy .lead { color: var(--fog); max-inline-size: 42ch; }
-  .m-stat { margin-block-start: var(--s-4); padding-block-start: var(--s-5); border-block-start: 1px solid var(--night-line); }
-  .m-stat :global(.value) { color: #fff; }
+  .m-copy .lead { color: var(--fg-muted); max-inline-size: 42ch; }
+  .m-stat { margin-block-start: var(--s-4); padding-block-start: var(--s-5); border-block-start: 1px solid var(--rule); }
 
   .stack { position: relative; perspective: 1200px; padding-block: 12px; translate: 0 var(--py, 0); }
   .plates { list-style: none; display: grid; gap: 14px; transform-style: preserve-3d; }
   .plate { transform-style: preserve-3d; }
   .p-face {
     position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center;
-    padding: 18px 22px; border-radius: 18px; color: #fff;
-    background: linear-gradient(135deg, rgb(255 255 255 / 0.10), rgb(255 255 255 / 0.03));
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14), 0 24px 40px -24px rgb(0 0 0 / 0.6);
-    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    padding: 18px 22px; border-radius: 18px; color: var(--ink);
+    background: linear-gradient(135deg, #fffdf9, rgb(255 253 249 / 0.82));
+    box-shadow: inset 0 0 0 1px rgb(12 27 51 / 0.08), 0 2px 4px rgb(12 27 51 / 0.04), 0 24px 40px -24px rgb(84 62 24 / 0.35);
     transform: rotateX(18deg) translateZ(calc(var(--k) * 6px));
     transform-origin: center bottom;
   }
   /* the foundation (last in the list) is the solid, lit base */
-  .plate:last-child .p-face { background: linear-gradient(135deg, rgb(30 107 92 / 0.85), rgb(42 157 143 / 0.55)); box-shadow: inset 0 0 0 1px rgb(111 194 173 / 0.5), 0 30px 50px -24px rgb(0 0 0 / 0.7); }
+  .plate:last-child .p-face { color: #fff; background: linear-gradient(135deg, var(--oasis), #237a69); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14), 0 30px 50px -24px rgb(30 107 92 / 0.6); }
   .p-title { font-family: var(--font-display); font-size: var(--fs-h4); font-weight: 500; }
-  .p-text { grid-column: 1; font-size: var(--fs-sm); color: var(--fog); }
-  .plate:last-child .p-text { color: rgb(255 255 255 / 0.85); }
-  .p-tag { grid-column: 2; grid-row: 1 / span 2; padding: 4px 10px; border-radius: 8px; background: rgb(255 255 255 / 0.1); color: var(--oasis-bright); font-size: var(--fs-xs); font-weight: 600; }
-  /* a thin light running up the stack */
-  .beam { position: absolute; inset-block: 0; inset-inline-start: 34px; inline-size: 1px; background: linear-gradient(transparent, var(--oasis-bright), transparent); opacity: 0.5; }
+  .p-text { grid-column: 1; font-size: var(--fs-sm); color: var(--slate); }
+  .plate:last-child .p-text { color: rgb(255 255 255 / 0.9); }
+  .p-tag { grid-column: 2; grid-row: 1 / span 2; padding: 4px 10px; border-radius: 8px; background: var(--oasis-tint); color: var(--oasis-deep); font-size: var(--fs-xs); font-weight: 600; }
+  .plate:last-child .p-tag { background: rgb(255 255 255 / 0.16); color: #fff; }
 
   @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
     .stack:not(:global(.is-live)) .p-face { opacity: 0; transform: rotateX(28deg) translateY(30px); }
     .stack:global(.is-live) .p-face { animation: mt-rise 700ms var(--ease-out) both; animation-delay: calc(var(--k) * 150ms); /* foundation first, then up the stack */ }
-    .stack:global(.is-live) .beam { animation: mt-beam 2.8s ease-in-out 900ms infinite; animation-iteration-count: 3; }
   }
   @keyframes mt-rise { from { opacity: 0; transform: rotateX(28deg) translateY(30px); } to { opacity: 1; transform: rotateX(18deg) translateZ(calc(var(--k) * 6px)); } }
-  @keyframes mt-beam { 0% { opacity: 0; } 40% { opacity: 0.7; } 100% { opacity: 0; } }
-  @media (prefers-reduced-transparency: reduce) { .p-face { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--night-2); } }
 </style>
