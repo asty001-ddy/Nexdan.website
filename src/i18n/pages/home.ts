@@ -60,7 +60,7 @@ export const page = {
       {
         kind: 'hero-map',
         id: 'top',
-        lead: 'إيرادات محفوظة ووقت أكثر للمرضى: ذكاء اصطناعي سعودي يراجع المطالبات، ويرد على المرضى، ويكتب مسودات التوثيق، انسجاماً مع رؤية 2030.',
+        lead: 'للعيادات والمستشفيات: مطالبات مرفوضة أقل ووقت أقل في الأعمال الإدارية. ذكاء اصطناعي سعودي يدقق المطالبات قبل رفعها، ويرد على اتصالات المرضى، ويكتب مسودات التوثيق.',
         primary: { label: 'اطلب عرضاً تجريبياً', to: 'contact' },
         secondary: { label: 'ابدأ بمراجعة مجانية للمطالبات', to: 'contact', interest: 'claims-review' },
         caption: 'توضيحي: رؤيتنا لشبكة رعاية صحية ذكية في المملكة',
@@ -256,7 +256,7 @@ export const page = {
       {
         kind: 'hero-map',
         id: 'top',
-        lead: 'Protected revenue and more time for patients: Saudi AI that reviews claims, answers patients and drafts notes, in step with Vision 2030.',
+        lead: 'For clinics and hospitals: fewer rejected claims and less time lost to admin. Saudi AI that checks claims before submission, answers patient calls and drafts visit notes.',
         primary: { label: 'Request a demo', to: 'contact' },
         secondary: { label: 'Start with a free claims review', to: 'contact', interest: 'claims-review' },
         caption: 'Illustrative: our vision of a connected, intelligent healthcare network across the Kingdom',
