@@ -32,7 +32,7 @@ const panels = await Promise.all(tabs.map((t) => Astro.slots.render(t.id)));
   }
   :global(.tabs-ready) .tablist { display: flex; }
   [role='tab'] {
-    position: relative; z-index: 1; min-block-size: 40px; padding-inline: 16px; border: 0; border-radius: 7px;
+    position: relative; z-index: 1; min-block-size: 44px; padding-inline: 16px; border: 0; border-radius: 6px;
     background: none; cursor: pointer; font-size: var(--fs-sm); font-weight: 500; color: var(--fg-muted); white-space: nowrap;
     transition: color var(--t-ui) ease;
   }
@@ -42,9 +42,10 @@ const panels = await Promise.all(tabs.map((t) => Astro.slots.render(t.id)));
   /* Indicator: positioned in physical px by site.js (it measures the selected tab). */
   .glider {
     position: absolute; z-index: 0; inset-block: 4px; left: 0; inline-size: var(--w, 0); translate: var(--x, 0) 0;
-    border-radius: 7px; background: var(--surface); box-shadow: var(--sh-1);
+    border-radius: 6px; background: var(--surface); box-shadow: var(--sh-1);
   }
-  :global(.tabs-ready) .glider.ready { transition: translate var(--t-ui) var(--ease-out), inline-size var(--t-ui) var(--ease-out); }
+  /* the glider moves across the screen, so it eases in and out */
+  :global(.tabs-ready) .glider.ready { transition: translate var(--t-ui) var(--ease-in-out), inline-size var(--t-ui) var(--ease-in-out); }
   .panel + .panel { margin-block-start: var(--s-7); }
   :global(.tabs-ready) .panel + .panel { margin-block-start: 0; }
   .nojs-label { font-weight: 600; margin-block-end: var(--s-3); }

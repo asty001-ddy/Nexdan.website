@@ -66,5 +66,5 @@ const { lang, crumbs, h1, lead, meta, takeaways, toc } = Astro.props;
   .toc ol { display: grid; gap: 4px 32px; padding-inline-start: 1.4em; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); font-size: var(--fs-sm); }
   .toc ol:lang(ar) { font-size: 1rem; }
   .toc li::marker { color: var(--fg-muted); font-variant-numeric: tabular-nums; }
-  .toc a { display: inline-block; padding-block: 6px; color: var(--fg); text-underline-offset: 4px; text-decoration-color: var(--link-line); }
+  .toc a { display: inline-block; padding-block: 10px; min-block-size: 44px; color: var(--fg); text-underline-offset: 4px; text-decoration-color: var(--link-line); }
 </style>

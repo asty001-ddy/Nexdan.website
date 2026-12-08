@@ -167,23 +167,28 @@ const chev = iconSvg('chevron', 16, 'chev');
   .drop > summary { list-style: none; }
   .drop > summary::-webkit-details-marker { display: none; }
   .drop :global(.chev) { color: var(--slate-2); }
+  .drop :global(.chev) { transition: rotate 150ms var(--ease-out); }
   .drop[open] :global(.chev) { rotate: 180deg; }
   .drop[open] > summary { color: var(--ink); background: var(--limestone); }
   .drop-panel {
     position: absolute; inset-block-start: calc(100% + 8px); inset-inline-start: -8px; z-index: 5;
     inline-size: 340px; padding: 8px; background: #fff; border-radius: var(--r-md); box-shadow: var(--sh-pop);
-    transform-origin: top; animation: panel-in 140ms var(--ease-out);
+    /* Opens from its trigger (top, reading-start corner). Menus are used constantly, so the
+       motion is the shortest the rules allow: 150ms, from 0.95, opacity and scale only. */
+    transform-origin: top left; animation: panel-in 150ms var(--ease-out);
   }
-  @keyframes panel-in { from { opacity: 0; scale: 0.98; } }
+  .drop-panel:dir(rtl) { transform-origin: top right; }
+  @keyframes panel-in { from { opacity: 0; scale: 0.95; } }
   @media (prefers-reduced-motion: reduce) { .drop-panel { animation: none; } }
   /* AI and Solutions mega panels: live UI fragments instead of icons */
   .drop-panel.mega { inline-size: 600px; padding: 10px; border-radius: var(--r-lg); }
   .drop-panel.sol { inline-size: 640px; }
   .mega-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
   .mega-grid.three { grid-template-columns: repeat(3, 1fr); }
-  .mega-item { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px; border-radius: var(--r-md); text-decoration: none; }
+  /* Nested radii: inner = outer minus the padding between them (panel 20 - 10 = 10, item 14 - 10 = 4). */
+  .mega-item { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px; border-radius: 10px; text-decoration: none; }
   .mega-item.col { grid-template-columns: 1fr; gap: 10px; align-items: start; }
-  .pv { display: grid; place-items: center; padding: 8px; border-radius: 10px; background: var(--limestone); }
+  .pv { display: grid; place-items: center; padding: 8px; border-radius: 4px; background: var(--limestone); }
   .col .pv { padding: 10px 14px; }
   .mi-t { display: grid; gap: 3px; }
   .av { display: grid; place-items: center; inline-size: 32px; block-size: 32px; border-radius: 50%; background: var(--sand); color: var(--ink); font: 500 0.8125rem/1 var(--font-display); box-shadow: inset 0 0 0 1px var(--sand-2); flex: none; }
@@ -191,7 +196,7 @@ const chev = iconSvg('chevron', 16, 'chev');
   .drop-panel.list li a.li-item:not(.person) { padding-inline-start: 12px; }
   .da-sub { display: block; font-size: var(--fs-xs); color: var(--slate); font-weight: 400; }
   .drop-panel ul { list-style: none; }
-  .drop-panel li a { display: grid; gap: 2px; padding: 10px 12px; border-radius: var(--r-sm); text-decoration: none; }
+  .drop-panel li a { display: grid; gap: 2px; padding: 10px 12px; border-radius: 6px; text-decoration: none; }
   .drop-panel .mega-item { padding: 10px; }
   .drop-panel strong { font-size: var(--fs-sm); font-weight: 500; color: var(--ink); }
   .mi-t > span { font-size: var(--fs-xs); color: var(--slate); line-height: 1.45; }
@@ -208,7 +213,7 @@ const chev = iconSvg('chevron', 16, 'chev');
   }
 
   /* WhatsApp: a quiet round button beside the language link (desktop; phones use the float) */
-  .wa-btn { display: none; place-items: center; inline-size: 40px; block-size: 40px; border-radius: 50%; color: #128c4a; box-shadow: inset 0 0 0 1px var(--line-2); }
+  .wa-btn { display: none; place-items: center; inline-size: 44px; block-size: 44px; border-radius: 50%; color: #128c4a; box-shadow: inset 0 0 0 1px var(--line-2); }
   @media (min-width: 1080px) { .wa-btn { display: grid; } }
   @media (hover: hover) and (pointer: fine) { .wa-btn:hover { background: #e9f7ee; } }
 
@@ -235,8 +240,10 @@ const chev = iconSvg('chevron', 16, 'chev');
   @media (max-width: 1079px) {
     .bar { gap: var(--s-3); }
     .actions { gap: 4px; }
-    .lang-link { min-inline-size: 36px; }
-    .cta-bar { --btn-h: 40px; padding-inline: 12px; }
+    /* Narrow bars: the language link stays 36px wide, with an invisible 44px hit area */
+    .lang-link { min-inline-size: 36px; position: relative; }
+    .lang-link::after { content: ''; position: absolute; inset-block: 0; inset-inline: -4px; }
+    .cta-bar { --btn-h: 44px; padding-inline: 12px; }
   }
   @media (max-width: 359px) { .cta-bar { display: none; } }
   .menu-second { align-self: center; font-weight: 500; min-block-size: 44px; display: inline-flex; align-items: center; }
@@ -277,6 +284,7 @@ const chev = iconSvg('chevron', 16, 'chev');
   /* phones: logo, language, demo and menu must fit inside the 16px gutters (360px and up) */
   @media (max-width: 420px) {
     .bar :global(.logo img) { block-size: 30px; }
-    .menu-btn { inline-size: 40px; }
+    .menu-btn { inline-size: 40px; position: relative; }
+    .menu-btn::after { content: ''; position: absolute; inset-block: 0; inset-inline: -2px; }
   }
 </style>

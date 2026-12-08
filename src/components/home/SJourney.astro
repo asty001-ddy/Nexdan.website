@@ -50,7 +50,7 @@ const { s, lang, prevLabel = lang === 'ar' ? 'السابق' : 'Previous', nextLa
   .jr-nav { grid-column: 2; grid-row: 1 / span 2; display: none; gap: 8px; }
   :global(.has-js) > .jr-head > .jr-nav, .jr:global(.has-js) .jr-nav { display: flex; }
   .nb { display: grid; place-items: center; inline-size: 44px; block-size: 44px; border: 0; border-radius: 50%; background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2); cursor: pointer; transition: background-color var(--t-ui) ease, opacity var(--t-ui) ease, transform var(--t-press) var(--ease-out); }
-  .nb:active { transform: scale(0.94); }
+  .nb:active { transform: scale(0.97); }
   .nb:disabled { opacity: 0.35; cursor: default; }
   .nb :global(.back) { scale: -1 1; }
   .nb :global(.arrow:dir(rtl)) { scale: -1 1; }
@@ -71,7 +71,8 @@ const { s, lang, prevLabel = lang === 'ar' ? 'السابق' : 'Previous', nextLa
     position: relative; z-index: 1; display: grid; gap: 10px; block-size: 100%; padding: 18px; border-radius: var(--r-lg);
     background: #fff; box-shadow: inset 0 0 0 1px var(--line); color: var(--fg); text-decoration: none;
     transition: box-shadow var(--t-ui) ease, transform var(--t-press) var(--ease-out);
-    background-image: radial-gradient(280px circle at var(--mx, 50%) var(--my, 0%), rgb(42 157 143 / 0.07), transparent 60%);
+    /* the spotlight follows a fine pointer (site.js sets --mx/--my); until then it sits off the card */
+    background-image: radial-gradient(280px circle at var(--mx, -999px) var(--my, -999px), rgb(42 157 143 / 0.07), transparent 60%);
   }
   .jcard:active { transform: scale(0.99); }
   .num { display: grid; place-items: center; inline-size: 32px; block-size: 32px; border-radius: 50%; background: var(--ink); color: #fff; font: 500 var(--fs-sm)/1 var(--font-display); }

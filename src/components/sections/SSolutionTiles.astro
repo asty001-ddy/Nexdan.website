@@ -45,7 +45,7 @@ const { s, lang, tone = 'white', texture = [], feature = true, pilot } = Astro.p
     background: #fff; color: var(--fg); text-decoration: none; box-shadow: inset 0 0 0 1px var(--line), var(--sh-1);
     transform: perspective(900px) rotateX(var(--rx, 0)) rotateY(var(--ry, 0));
     transition: transform 400ms var(--ease-out), box-shadow var(--t-ui) ease;
-    background-image: radial-gradient(320px circle at var(--mx, 50%) var(--my, -20%), rgb(42 157 143 / 0.08), transparent 60%);
+    background-image: radial-gradient(320px circle at var(--mx, -999px) var(--my, -999px), rgb(42 157 143 / 0.08), transparent 60%);
   }
   .ht:active { transform: perspective(900px) scale(0.99); }
   .pv { display: grid; place-items: center; min-block-size: 170px; padding: 18px; border-radius: 14px; background: linear-gradient(160deg, var(--limestone), var(--sand)); margin-block-end: 8px; }

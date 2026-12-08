@@ -41,6 +41,8 @@ const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: i
   .qa::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; }
   .qa:not([open])::details-content { block-size: 0; }
   @media (prefers-reduced-motion: no-preference) {
-    .qa::details-content { transition: block-size var(--t-panel) var(--ease-out), content-visibility var(--t-panel) allow-discrete; }
+    .qa::details-content { transition: block-size 220ms var(--ease-out), content-visibility 220ms allow-discrete; }
+    /* opening takes 280ms; closing is 20% shorter (the rule above applies while closing) */
+    .qa[open]::details-content { transition-duration: var(--t-panel); }
   }
 </style>

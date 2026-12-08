@@ -73,8 +73,9 @@ const details = [
   .co dt { font-weight: 600; color: var(--ink); }
   .co dd { margin: 0; }
   .cols h2 { font-family: var(--font-body); font-size: var(--fs-sm); font-weight: 600; letter-spacing: 0; color: var(--ink); margin-block-end: var(--s-3); }
-  .cols ul { list-style: none; display: grid; gap: 2px; }
-  .cols a { display: inline-flex; align-items: center; min-block-size: 36px; color: var(--slate); text-decoration: none; font-size: var(--fs-sm); line-height: 1.4; }
+  .cols ul { list-style: none; display: grid; gap: 0; }
+  /* 44px rows; two-line labels break between words, never after a hyphen */
+  .cols a { display: inline-flex; align-items: center; min-block-size: 44px; min-inline-size: 44px; text-wrap: balance; hyphens: manual; color: var(--slate); text-decoration: none; font-size: var(--fs-sm); line-height: 1.4; }
   .cols a:lang(ar) { font-size: 1rem; }
   @media (hover: hover) and (pointer: fine) { .cols a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; } }
   .legal {

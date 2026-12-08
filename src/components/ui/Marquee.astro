@@ -17,20 +17,13 @@ const { items, label } = Astro.props;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
   .mq-track { display: flex; inline-size: max-content; }
   .mq-row { list-style: none; display: flex; gap: 12px; padding-inline-end: 12px; }
-  .mq-row a { display: inline-flex; align-items: center; gap: 10px; min-block-size: 40px; padding-inline: 16px; border-radius: 999px; background: var(--limestone); color: var(--ink); text-decoration: none; font-size: var(--fs-sm); font-weight: 500; white-space: nowrap; transition: background-color var(--t-ui) ease; }
+  .mq-row a { display: inline-flex; align-items: center; gap: 10px; min-block-size: 44px; padding-inline: 16px; border-radius: 999px; background: var(--limestone); color: var(--ink); text-decoration: none; font-size: var(--fs-sm); font-weight: 500; white-space: nowrap; transition: background-color var(--t-ui) ease; }
   .d { inline-size: 6px; block-size: 6px; border-radius: 50%; background: var(--data-grad); }
   @media (hover: hover) and (pointer: fine) { .mq-row a:hover { background: var(--oasis-tint); } }
-  @media (prefers-reduced-motion: no-preference) {
-    .mq-track { animation: mq 48s linear infinite; }
-    .mq:dir(rtl) .mq-track { animation-name: mq-rtl; }
-    .mq:hover .mq-track, .mq:focus-within .mq-track { animation-play-state: paused; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .mq { -webkit-mask-image: none; mask-image: none; }
-    .mq-track { inline-size: auto; }
-    .mq-row { flex-wrap: wrap; justify-content: center; inline-size: 100%; }
-    .dup { display: none; }
-  }
-  @keyframes mq { to { translate: -50% 0; } }
-  @keyframes mq-rtl { to { translate: 50% 0; } }
+  /* Still, for everyone: a row of links that scrolls by itself is motion with no feedback job,
+     and moving targets are hard to hit. The links wrap into one centred row instead. */
+  .mq { -webkit-mask-image: none; mask-image: none; }
+  .mq-track { inline-size: auto; }
+  .mq-row { flex-wrap: wrap; justify-content: center; inline-size: 100%; padding-inline-end: 0; }
+  .dup { display: none; }
 </style>

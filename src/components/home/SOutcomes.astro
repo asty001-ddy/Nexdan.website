@@ -63,6 +63,8 @@ const { s, lang } = Astro.props;
   .outcomes { list-style: none; display: grid; gap: var(--s-7) var(--s-6); }
   @media (min-width: 900px) { .outcomes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .oc { display: grid; gap: var(--s-3); align-content: start; }
+  /* the three titles sit on one line whatever the height of each product fragment */
+  @media (min-width: 900px) { .oc { grid-row: span 4; grid-template-rows: subgrid; } }
   .oc h3 { font-size: var(--fs-h3); margin-block-start: var(--s-3); }
   .t-text { color: var(--fg-muted); max-inline-size: 36ch; }
   .frag {
