@@ -22,7 +22,7 @@ Needs fonttools and brotli:  pip install fonttools brotli
 Run from the repo root:      python3 scripts/subset-fonts.py
 Optional --unhinted drops TrueType hinting from every face (about 25% smaller Plex files; text
 looks the same on phones and Macs, slightly softer on Windows at small sizes). Not used by
-default: see nexdan-work/perf-notes.md.
+default: see docs/work/perf-notes.md.
 Both fonts are SIL OFL 1.1 without Reserved Font Names, so subsets may keep their names.
 """
 import shutil

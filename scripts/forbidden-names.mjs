@@ -1,7 +1,7 @@
 // Brand-boundary check over a built site (no dependencies). Usage:
 //   node scripts/forbidden-names.mjs [dir=dist]
 //        node scripts/forbidden-names.mjs --self-test
-// Rules (CLAUDE.md, nexdan-work/BRIEF-v2.md):
+// Rules (CLAUDE.md, docs/work/BRIEF-v2.md):
 //  - Finova (Finova Solutions, the technical partner) may appear on the About pages (/about/,
 //    /en/about/), on Astafa Ali's founder pages (/about/astafa…/ in both languages), and on the
 //    two home pages in ONE attribution line only (at most one mention per home page).

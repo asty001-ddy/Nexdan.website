@@ -490,7 +490,7 @@ export type SectionKind = Section['kind'];
 
 
 /* ================================================================== */
-/* v2 shapes (BRIEF-v2). Documented in nexdan-work/content-notes.md.   */
+/* v2 shapes (BRIEF-v2). Documented in docs/work/content-notes.md.   */
 /* ================================================================== */
 
 /** Names of the tiny live UI previews the design agent draws in menus and tiles (no icons). */

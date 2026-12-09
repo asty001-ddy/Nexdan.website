@@ -8,7 +8,7 @@ import type { RouteKey } from './routes';
 
 /**
  * Offer terms used in copy across pages. These are PROPOSALS awaiting owner confirmation
- * (see /home/claude/nexdan-work/content-notes.md). Change them here and every page follows.
+ * (see docs/work/content-notes.md). Change them here and every page follows.
  */
 export const terms = {
   /** Maximum number of recently rejected claims in the free review sample. */

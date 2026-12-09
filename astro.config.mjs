@@ -19,7 +19,7 @@ export default defineConfig({
   trailingSlash: 'always',
   // Inline the page CSS: one request fewer before first paint. Measured against 'auto' (three
   // shared external stylesheets) on 30 Nov 2026: 'always' had the better cold-load FCP/LCP on
-  // every tested page (see nexdan-work/perf-notes.md).
+  // every tested page (see docs/work/perf-notes.md).
   build: { format: 'directory', inlineStylesheets: 'always' },
   vite: {
     build: {

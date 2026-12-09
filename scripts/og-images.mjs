@@ -7,7 +7,7 @@
 // It reads each built page's og:title, <html lang> and og:image path (Base.astro decides the
 // path: /og/<lang>/<page>.jpg), renders the card with Playwright and writes it to public/og/.
 // Brand: white ground, ink type (Alexandria), the colour logo, and a Najd-sand band with the
-// dune contours, per nexdan-work/design-notes.md. No eyebrow labels, glows or gradients.
+// dune contours, per docs/work/design-notes.md. No eyebrow labels, glows or gradients.
 import { readFileSync, readdirSync, statSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
