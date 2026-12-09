@@ -1,12 +1,12 @@
 // `npm run check`: everything a change must pass before it is committed. Exits non-zero on any
 // failure, after running every step so one run shows every problem.
-//   1. lockfile-check   package.json, package-lock.json, Node and netlify.toml NODE_VERSION agree
+//   1. lockfile-check   package.json, package-lock.json, Node and .nvmrc agree
 //   2. astro check      TypeScript and Astro diagnostics (errors fail; warnings and hints do not)
 //   3. astro build      into a temporary folder, so dist/ and other builds are left alone
 //   4. seo-check        titles, canonicals, hreflang, sitemap, JSON-LD, links and anchors
 //   5. forbidden-names  self-test, then the build: Finova only on About, Astafa's founder page
 //                       and one home attribution line; never Awaaz, Layla, Ordium or QualiCall
-//   6. deploy-check     Netlify Forms markup, no inline scripts, 404, security.txt
+//   6. deploy-check     form -> contact.php, .htaccess, no inline scripts, 404, security.txt
 // Usage: node scripts/check.mjs [--out <dir>] [--keep]
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';

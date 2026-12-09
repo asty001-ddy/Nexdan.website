@@ -1,7 +1,7 @@
 ---
-// Demo / free claims review request form. Netlify Forms: one form name for both languages
-// (`demo-request`) plus hidden `language` and `source` fields, data-netlify, a hidden form-name,
-// the `bot-field` honeypot, and action = the thank-you page in the visitor's language.
+// Demo / free claims review request form. Posts to /api/contact.php (public/api/contact.php on
+// Hostinger), which saves and emails the request and sends the visitor to the thank-you page in
+// their language (hidden `language` field). Hidden `source` field, `bot-field` honeypot.
 //
 // Order (form CRO): the routing choice first (it is pre-selected when the visitor arrives from a
 // product page, ?interest=), then the three required fields, then the optional ones. One column.
@@ -17,23 +17,23 @@ import Button from './Button.astro';
 import { site, contactEmail } from '../../i18n/site';
 import { href } from '../../i18n/routes';
 import type { Lang } from '../../i18n/types';
+/** The form handler (public/api/contact.php). scripts/deploy-check.mjs checks the form against it. */
+const FORM_ENDPOINT = '/api/contact.php';
 interface Props {
   lang: Lang; submit: string; formName?: string;
-  /** Style guide copy: no form name, action, Netlify attributes or form-name field, so Netlify's
-      form detection never sees it and a test submission goes nowhere (site.js stops it). */
+  /** Style guide copy: no name or action, so a test submission goes nowhere (site.js stops it). */
   specimen?: boolean;
 }
 const { lang, submit, formName = 'demo-request', specimen = false } = Astro.props;
 const live = specimen
   ? { 'data-specimen': '' }
-  : { name: formName, method: 'POST', action: href(lang, 'thanks'), 'data-netlify': 'true', 'netlify-honeypot': 'bot-field' };
+  : { name: formName, method: 'POST', action: FORM_ENDPOINT };
 const f = site[lang].form;
 const p = `${formName}-${lang}`;
 const mailto = `mailto:${contactEmail}?subject=${encodeURIComponent(f.mailtoSubject)}`;
 ---
 <form class="demo-form" {...live}
   data-form data-submit-by={JSON.stringify(f.submitBy)} data-calc-msg={f.calculatorMessage} data-sending={f.sending}>
-  {!specimen && <input type="hidden" name="form-name" value={formName} />}
   <input type="hidden" name="language" value={lang} />
   <input type="hidden" name="source" value="" data-source />
   <p class="visually-hidden" aria-hidden="true">

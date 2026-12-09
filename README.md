@@ -63,7 +63,22 @@ White ground, deep ink from the logo navy, an oasis green accent, Najd sand for 
 
 ## Deployment
 
-The build output in `dist/` is a static site and can be hosted on Netlify, Vercel, Cloudflare Pages or GitHub Pages.
+### Deploy (Hostinger)
+
+Push to `main`. `.github/workflows/deploy.yml` runs `npm run build:deploy` (lockfile check, build,
+forbidden-names check, deploy check) and the SEO check, then publishes `dist/` as a commit on the
+`hostinger` branch. If a check fails, nothing is published.
+
+One-time setup in hPanel (Websites > nexdan.sa):
+1. Advanced > PHP configuration: PHP 8.2 or newer (the form handler needs 8.1+).
+2. Emails: create the mailbox `website@nexdan.sa` (the form sends from it; see `FROM` in
+   `public/api/contact.php`). Requests go to `info@nexdan.sa` and are also saved, month by month,
+   in `nexdan-leads/` next to `public_html` (File Manager), so none is lost if mail fails.
+3. Advanced > Git: repository `https://github.com/Finova-Solutions/Nexdan-website.git`, branch
+   `hostinger`, directory empty (public_html must be empty for the first deploy). Then turn on
+   Auto deployment and add the webhook URL it shows under the repo's Settings > Webhooks.
+4. Point the nexdan.sa DNS (and www) at Hostinger and turn on SSL. Hosting files:
+   `public/.htaccess` (redirects, 404, headers, caching) and `public/api/contact.php` (form).
 
 ## Ownership
 

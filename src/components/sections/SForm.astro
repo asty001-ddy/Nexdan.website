@@ -7,7 +7,7 @@ import DemoForm from '../ui/DemoForm.astro';
 import { iconSvg } from '../icons';
 import { site, company } from '../../i18n/site';
 import type { FormSection, MechanismSection, Lang } from '../../i18n/types';
-interface Props { s: FormSection; lang: Lang; next?: MechanismSection; /** style guide: render the form without Netlify wiring */ specimen?: boolean }
+interface Props { s: FormSection; lang: Lang; next?: MechanismSection; /** style guide: render the form without the handler wiring */ specimen?: boolean }
 const { s, lang, next, specimen = false } = Astro.props;
 const cl = site[lang].companyLabels;
 const wa = company.whatsapp ? `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(company.whatsappMessage[lang])}` : '';

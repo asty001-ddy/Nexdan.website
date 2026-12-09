@@ -22,7 +22,7 @@ export interface Cta {
   interest?: Interest;
 }
 
-/** Stable values of the contact form's interest choice (also the Netlify field values). */
+/** Stable values of the contact form's interest choice (also the values contact.php accepts). */
 export type Interest = 'claims-review' | 'receptionist' | 'documentation' | 'follow-up' | 'solutions' | 'other';
 
 export interface ExternalLink {

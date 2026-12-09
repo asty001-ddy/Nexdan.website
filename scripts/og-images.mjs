@@ -1,5 +1,5 @@
 // Per-page social cards (1200×630 JPEG, under ~120 KB) for every indexable page in both languages.
-// The cards are committed in public/og/ (Netlify's build has no browser), so re-run this after
+// The cards are committed in public/og/ (the deploy build has no browser), so re-run this after
 // changing a page's ogTitle in src/i18n:
 //
 //   npx astro build --outDir /tmp/build-og && node scripts/og-images.mjs /tmp/build-og

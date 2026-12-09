@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "build:netlify": "node scripts/lockfile-check.mjs --committed && astro build && node scripts/forbidden-names.mjs dist && node scripts/deploy-check.mjs dist",
+    "build:deploy": "node scripts/lockfile-check.mjs --committed && astro build && node scripts/forbidden-names.mjs dist && node scripts/deploy-check.mjs dist",
     "preview": "astro preview",
     "astro": "astro",
     "check": "node scripts/check.mjs",

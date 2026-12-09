@@ -1,11 +1,10 @@
 // Deploy check over a built site (no dependencies). Usage: node scripts/deploy-check.mjs [dir=dist]
-// Fails (exit 1) on anything that would break production on Netlify:
-//  - Netlify Forms: every <form data-netlify> has a name, method POST, netlify-honeypot="bot-field"
-//    with that input present, a hidden form-name equal to its name, an action that is a built page,
-//    no enctype other than urlencoded, and exactly the fields registered for demo-request (Netlify
-//    stores only fields it saw in the deployed HTML, so a field added only by JS is dropped).
+// Fails (exit 1) on anything that would break production on Hostinger:
+//  - Forms: every live form posts (urlencoded) to /api/contact.php with a hidden language field
+//    matching the page, and sends exactly the fields in contact.php's FIELDS list.
+//  - Hosting files: api/contact.php and .htaccess (CSP header, 404 page, dotfiles blocked).
 //  - CSP: no inline <script> other than JSON-LD, and no inline on* event handlers (blocked by
-//    script-src 'self' in netlify.toml).
+//    script-src 'self' in .htaccess).
 //  - 404.html exists and is noindex; thanks pages are noindex.
 //  - /.well-known/security.txt has Contact, a future Expires (warns within 30 days) and Canonical.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
@@ -21,11 +20,31 @@ const attr = (tag, name) => {
 };
 const pageExists = (url) => existsSync(join(root, url.replace(/^\//, ''), 'index.html'));
 
-// Fields registered for demo-request in Netlify (get-forms-for-project, 1 Dec 2026). If a field
-// is added on purpose, add it here too; Netlify registers it on the next deploy.
-const FORMS = {
-  'demo-request': ['language', 'source', 'bot-field', 'interest', 'name', 'email', 'organisation', 'role', 'phone', 'message'],
-};
+// The form handler on Hostinger. Its FIELDS list is the contract: every field the form sends.
+const ENDPOINT = '/api/contact.php';
+const handlerFile = join(root, 'api', 'contact.php');
+let handlerFields = [];
+let handlerInterests = [];
+if (!existsSync(handlerFile)) problems.push(`${ENDPOINT} missing from the build (public/api/contact.php)`);
+else {
+  const php = readFileSync(handlerFile, 'utf8');
+  const list = php.match(/const FIELDS = \[([^\]]*)\]/)?.[1];
+  if (!list) problems.push('contact.php: no FIELDS list');
+  else handlerFields = [...list.matchAll(/'([^']+)'/g)].map((x) => x[1]);
+  const ints = php.match(/const INTERESTS = \[([^\]]*)\]/)?.[1];
+  handlerInterests = ints ? [...ints.matchAll(/'([^']+)'/g)].map((x) => x[1]) : [];
+  for (const p of Object.values({ ar: '/contact/thanks/', en: '/en/contact/thanks/' })) if (!php.includes(`'${p}'`)) problems.push(`contact.php does not redirect to ${p}`);
+}
+// Hostinger reads .htaccess for redirects, the 404 page and the security headers.
+const htFile = join(root, '.htaccess');
+if (!existsSync(htFile)) problems.push('.htaccess missing from the build (public/.htaccess)');
+else {
+  const ht = readFileSync(htFile, 'utf8');
+  if (!/Header always set Content-Security-Policy "[^"]*script-src 'self';/.test(ht)) problems.push(".htaccess: no Content-Security-Policy with script-src 'self'");
+  if (!/ErrorDocument 404 \/404\.html/.test(ht)) problems.push('.htaccess: no ErrorDocument 404 /404.html');
+  if (!/RedirectMatch 404 .*\\\./.test(ht)) problems.push('.htaccess: dotfiles (.git) are not blocked');
+}
+
 const THANKS = { ar: '/contact/thanks/', en: '/en/contact/thanks/' };
 
 if (!existsSync(join(root, 'index.html'))) { console.error(`deploy-check: ${root}/index.html not found. Build first.`); process.exit(2); }
@@ -44,45 +63,36 @@ for (const f of html) {
   const handler = s.match(/<[a-z][^>]*\son[a-z]+\s*=/i);
   if (handler) problems.push(`${rel}: inline event handler "${handler[0].slice(0, 60)}…" (blocked by the CSP)`);
 
-  // Netlify Forms
+  // Demo-request form -> /api/contact.php
   for (const m of s.matchAll(/<form\b[^>]*>[\s\S]*?<\/form>/gi)) {
     const formHtml = m[0];
     const tag = formHtml.match(/<form\b[^>]*>/i)[0];
-    if (attr(tag, 'data-netlify') === undefined && attr(tag, 'netlify') === undefined) continue;
+    if (attr(tag, 'data-specimen') !== undefined) continue; // style guide copy, never sent
     forms++;
     const name = attr(tag, 'name');
-    const where = `${rel} form "${name}"`;
-    if (!name) { problems.push(`${rel}: Netlify form without a name`); continue; }
-    if (attr(tag, 'data-netlify') !== 'true') problems.push(`${where}: data-netlify should be "true"`);
+    const where = `${rel} form "${name ?? '(no name)'}"`;
+    if (attr(tag, 'data-netlify') !== undefined) problems.push(`${where}: still has Netlify attributes (the site is on Hostinger)`);
     if ((attr(tag, 'method') ?? '').toUpperCase() !== 'POST') problems.push(`${where}: method must be POST`);
     const enc = attr(tag, 'enctype');
     if (enc && enc !== 'application/x-www-form-urlencoded') problems.push(`${where}: enctype ${enc} (no file fields expected)`);
-    const hp = attr(tag, 'netlify-honeypot');
-    if (hp !== 'bot-field') problems.push(`${where}: netlify-honeypot should be "bot-field"`);
+    if (attr(tag, 'action') !== ENDPOINT) problems.push(`${where}: action ${attr(tag, 'action')}, expected ${ENDPOINT}`);
     const inputs = [...formHtml.matchAll(/<(input|textarea|select)\b[^>]*>/gi)].map((x) => x[0]);
     const names = new Set(inputs.map((i) => attr(i, 'name')).filter(Boolean));
-    if (hp && !names.has(hp)) problems.push(`${where}: honeypot field "${hp}" missing`);
-    const fn = inputs.find((i) => attr(i, 'name') === 'form-name');
-    if (!fn || attr(fn, 'type') !== 'hidden' || attr(fn, 'value') !== name) problems.push(`${where}: needs <input type="hidden" name="form-name" value="${name}">`);
-    const action = attr(tag, 'action');
-    // English pages thank in English, Arabic pages in Arabic (the style guide shows both).
-    const lang = rel.startsWith('/en/') ? 'en' : rel.startsWith('/styleguide/') ? null : 'ar';
-    if (!action) problems.push(`${where}: no action (Netlify would show its generic success page)`);
-    else if (!pageExists(action)) problems.push(`${where}: action ${action} is not a built page`);
-    else if (name === 'demo-request' && (lang ? action !== THANKS[lang] : !Object.values(THANKS).includes(action))) problems.push(`${where}: action ${action}, expected ${lang ? THANKS[lang] : 'a thank-you page'}`);
-    const expected = FORMS[name];
-    if (!expected) problems.push(`${where}: form name not registered in scripts/deploy-check.mjs`);
-    else {
-      names.delete('form-name');
-      const missing = expected.filter((n) => !names.has(n));
-      const extra = [...names].filter((n) => !expected.includes(n));
-      if (missing.length) problems.push(`${where}: fields missing from the static HTML: ${missing.join(', ')}`);
-      if (extra.length) problems.push(`${where}: fields not registered in Netlify yet (they register on the next deploy; update FORMS): ${extra.join(', ')}`);
-    }
+    const lang = inputs.find((i) => attr(i, 'name') === 'language');
+    const pageLang = rel.startsWith('/en/') ? 'en' : 'ar';
+    if (!lang || attr(lang, 'type') !== 'hidden') problems.push(`${where}: needs a hidden "language" field (picks the thank-you page)`);
+    else if (!rel.startsWith('/styleguide/') && attr(lang, 'value') !== pageLang) problems.push(`${where}: language ${attr(lang, 'value')} on a ${pageLang} page`);
+    const choices = inputs.filter((i) => attr(i, 'name') === 'interest').map((i) => attr(i, 'value'));
+    const refused = choices.filter((v) => !handlerInterests.includes(v));
+    if (refused.length) problems.push(`${where}: contact.php would refuse interest ${refused.join(', ')} (add to INTERESTS)`);
+    const missing = handlerFields.filter((n) => !names.has(n));
+    const extra = [...names].filter((n) => !handlerFields.includes(n));
+    if (missing.length) problems.push(`${where}: fields the handler expects are missing: ${missing.join(', ')}`);
+    if (extra.length) problems.push(`${where}: fields the handler ignores (add them to FIELDS in contact.php): ${extra.join(', ')}`);
   }
 }
-if (forms === 0) problems.push('no Netlify form found in the build');
-else notes.push(`${forms} Netlify form(s) checked`);
+if (forms === 0) problems.push('no demo-request form found in the build');
+else notes.push(`${forms} form(s) checked against ${ENDPOINT}`);
 for (const p of Object.values(THANKS)) {
   if (!pageExists(p)) problems.push(`thank-you page ${p} missing`);
   else if (!/<meta name="robots" content="noindex/.test(readFileSync(join(root, p, 'index.html'), 'utf8'))) problems.push(`${p} is not noindex`);
@@ -90,7 +100,7 @@ for (const p of Object.values(THANKS)) {
 
 // 404
 const nf = join(root, '404.html');
-if (!existsSync(nf)) problems.push('404.html missing (Netlify would show its own 404 page)');
+if (!existsSync(nf)) problems.push('404.html missing (the host would show its own 404 page)');
 else if (!/<meta name="robots" content="noindex/.test(readFileSync(nf, 'utf8'))) problems.push('404.html is not noindex');
 
 // security.txt
@@ -113,4 +123,4 @@ if (problems.length) {
   for (const p of problems) console.error('  ' + p);
   process.exit(1);
 }
-console.log(`deploy-check: OK (${html.length} HTML files: forms, no inline scripts, 404, security.txt)`);
+console.log(`deploy-check: OK (${html.length} HTML files: forms, handler, .htaccess, no inline scripts, 404, security.txt)`);

@@ -417,14 +417,14 @@
         return;
       }
       if (summary) summary.hidden = true;
-      // The style guide's specimen form is not wired to Netlify: never send it anywhere.
+      // The style guide's specimen form is not wired to the handler: never send it anywhere.
       if (form.hasAttribute('data-specimen')) { e.preventDefault(); return; }
       if (btn) {
         btn.setAttribute('aria-busy', 'true');
         if (btnLabel && form.getAttribute('data-sending')) btnLabel.textContent = form.getAttribute('data-sending');
       }
       // The thank-you page tailors "what to prepare" to the choice (a per-tab convenience only;
-      // the action URL stays exactly as Netlify expects).
+      // the handler picks the thank-you page from the hidden language field).
       var on = radios.filter(function (x) { return x.checked; })[0];
       try { if (on) sessionStorage.setItem('nexdan-interest', on.value); } catch (err) {}
     });

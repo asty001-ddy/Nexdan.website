@@ -1,14 +1,13 @@
 // Lockfile and Node checks (no dependencies). Usage: node scripts/lockfile-check.mjs [--committed]
-//   --committed  read package-lock.json from git HEAD instead of the working tree. Netlify runs
-//                `npm install` before the build command, which silently rewrites a stale lockfile;
-//                the committed copy is the one that shows the drift. Used by `build:netlify`.
+//   --committed  read package-lock.json from git HEAD instead of the working tree, so a lockfile
+//                rewritten by an install during the build can't hide drift. Used by `build:deploy`.
 // Fails (exit 1) when:
 //  - package-lock.json is missing, or not lockfileVersion 3 (npm 7+);
 //  - the lockfile's root dependencies/devDependencies/engines differ from package.json, i.e. someone
-//    edited package.json without running `npm install` (Netlify's `npm install` would then resolve
-//    versions nobody tested; `npm ci` would refuse);
+//    edited package.json without running `npm install` (`npm ci` in the deploy workflow would refuse);
 //  - a direct dependency is not pinned to an exact version, or the locked version differs from it;
-//  - the running Node, or NODE_VERSION in netlify.toml, does not satisfy package.json "engines"
+//  - the running Node, or the exact version in .nvmrc (used by the deploy workflow), does not
+//    satisfy package.json "engines"
 //    (a ">=x.y.z" lower bound and an optional "<N" upper bound, which is all this project uses).
 import { readFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -53,15 +52,14 @@ const satisfies = (version, label) => {
   }
 };
 satisfies(process.versions.node, 'Node');
-const toml = existsSync('netlify.toml') ? readFileSync('netlify.toml', 'utf8') : '';
-const nv = toml.match(/^\s*NODE_VERSION\s*=\s*"([^"]+)"/m)?.[1];
-if (!nv) fail.push('netlify.toml has no NODE_VERSION');
-else if (!/^\d+\.\d+\.\d+$/.test(nv)) fail.push(`netlify.toml NODE_VERSION "${nv}" should be an exact version`);
-else satisfies(nv, 'netlify.toml NODE_VERSION');
+const nv = existsSync('.nvmrc') ? readFileSync('.nvmrc', 'utf8').trim() : '';
+if (!nv) fail.push('.nvmrc is missing (the deploy workflow reads the Node version from it)');
+else if (!/^\d+\.\d+\.\d+$/.test(nv)) fail.push(`.nvmrc "${nv}" should be an exact version`);
+else satisfies(nv, '.nvmrc');
 
 if (fail.length) {
   console.error('lockfile-check: ' + fail.length + ' problem(s)');
   for (const f of fail) console.error('  ' + f);
   process.exit(1);
 }
-console.log(`lockfile-check: OK (lockfile in sync, ${Object.keys({ ...pkg.dependencies, ...pkg.devDependencies }).length} exact pins, Node ${process.versions.node} and NODE_VERSION ${nv} satisfy "${range}")`);
+console.log(`lockfile-check: OK (lockfile in sync, ${Object.keys({ ...pkg.dependencies, ...pkg.devDependencies }).length} exact pins, Node ${process.versions.node} and .nvmrc ${nv} satisfy "${range}")`);

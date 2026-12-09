@@ -4,18 +4,17 @@ import sitemap from '@astrojs/sitemap';
 import { thinFounderPaths } from './src/lib/founders.ts';
 
 // The public origin used for canonicals, hreflang, og:url, JSON-LD @ids, the sitemap, robots.txt
-// and llms.txt. Defaults to the production domain. Set SITE_URL in the Netlify UI (or the shell)
-// only to switch domains without a code change, e.g. SITE_URL=https://www.nexdan.sa.
-// Do NOT point it at Netlify's own `URL` variable: before the domain is connected that is the
-// netlify.app address, and canonicals must always name the real domain.
+// and llms.txt. Defaults to the production domain. Set SITE_URL (a GitHub Actions variable, or the
+// shell) only to switch domains without a code change, e.g. SITE_URL=https://www.nexdan.sa.
+// Never point it at a temporary hosting address: canonicals must always name the real domain.
 const SITE = (process.env.SITE_URL || 'https://nexdan.sa').trim().replace(/\/+$/, '');
 if (!/^https:\/\/[a-z0-9.-]+$/i.test(SITE)) throw new Error(`SITE_URL must be an https origin without a path, got "${SITE}"`);
 
 // Arabic is the default language (served at /), English lives under /en/.
 export default defineConfig({
   site: SITE,
-  // One URL per page: every page is a folder (claims/index.html) served at /claims/. Netlify
-  // 301s /claims to /claims/ on its own, and every internal link, canonical and sitemap entry
+  // One URL per page: every page is a folder (claims/index.html) served at /claims/. .htaccess
+  // 301s /claims to /claims/, and every internal link, canonical and sitemap entry
   // already ends in a slash. 'always' makes `astro dev` flag a link without one.
   trailingSlash: 'always',
   // Inline the page CSS: one request fewer before first paint. Measured against 'auto' (three

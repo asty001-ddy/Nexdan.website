@@ -1,0 +1,60 @@
+# Build, check and publish the site for Hostinger.
+# Every push and pull request runs the full deploy build (lockfile, Astro build, forbidden names,
+# deploy check). A push to main then publishes dist/ as a commit on the `hostinger` branch.
+# hPanel > Websites > nexdan.sa > Advanced > Git deploys that branch into public_html, and its
+# auto-deployment webhook (added under this repo's Settings > Webhooks) pulls each new commit.
+# If any check fails, nothing is published and the live site stays as it was.
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # push the built site to the hostinger branch
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Build and check
+        run: npm run build:deploy
+        env:
+          # Optional repo variable to change domain without a code change; empty = https://nexdan.sa.
+          SITE_URL: ${{ vars.SITE_URL }}
+
+      - name: SEO check
+        run: node scripts/seo-check.mjs dist > /dev/null
+
+      - name: Publish to the hostinger branch
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          cd dist
+          git init -q -b hostinger
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          # Build on top of the branch's last commit, so each deploy is one readable diff.
+          if git fetch -q --depth 1 origin hostinger; then git reset -q --soft FETCH_HEAD; fi
+          git add -A
+          if git diff --cached --quiet; then echo "Built site unchanged; nothing to publish."; exit 0; fi
+          git commit -q -m "Deploy ${GITHUB_SHA::7}: $(printf '%s' "${MSG:-manual run}" | head -n 1)"
+          git push -q origin HEAD:hostinger
+          echo "Published ${GITHUB_SHA::7} to the hostinger branch."

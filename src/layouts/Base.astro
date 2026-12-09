@@ -25,7 +25,7 @@ import plexLa500 from '../assets/fonts/plex-latin-500.woff2?url';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 // site.js is not fingerprinted by the build (it lives in public/). A content hash in the query
-// lets netlify.toml cache /js/* for a year: a changed file gets a new URL in fresh HTML.
+// lets .htaccess cache /js/* for a year: a changed file gets a new URL in fresh HTML.
 const siteJsVersion = createHash('sha256').update(readFileSync(new URL('public/js/site.js', `file://${process.cwd()}/`))).digest('hex').slice(0, 10);
 
 export interface Crumb { label: string; href: string }
