@@ -1,0 +1,1745 @@
+# NEXDAN (نيكسدان)
+
+> NEXDAN is a Saudi company led by Saudi doctors that builds AI to check medical insurance claims against NPHIES rules before submission, administrative AI agents for clinics, and ZATCA-aligned business solutions.
+
+نيكسدان شركة سعودية بقيادة أطباء سعوديين، تبني ذكاءً اصطناعياً يراجع مطالبات التأمين الطبي وفق قواعد نفيس قبل رفعها، ووكلاء أذكياء للمهام الإدارية في العيادات، وحلول أعمال متوافقة مع متطلبات زاتكا.
+
+## English pages
+
+## Smarter healthcare across the Kingdom
+
+URL: https://nexdan.sa/en/
+
+NEXDAN is a Saudi healthcare AI company: NPHIES claims review before submission, an AI receptionist, clinical notes, plus software, IT and IoT solutions.
+
+For clinics and hospitals: fewer rejected claims and less time lost to admin. Saudi AI that checks claims before submission, answers patient calls and drafts visit notes.
+
+### What AI changes for your organisation
+
+- Revenue protected: Rejections caught before submission. (71 official NPHIES rejection reason codes ([NPHIES Implementation Guide: Adjudication Reason code system](https://portal.nphies.sa/ig/CodeSystem-adjudication-reason.html)))
+- Time back for your team: The note is drafted; the doctor approves.
+- Patients who get an answer: Instant replies, and a reminder before every visit.
+
+### Claims reviewed before submission
+
+Every claim checked against NPHIES rules, with the expected rejection code and the fix.
+
+### The clinic’s AI assistant
+
+Built to understand Saudi dialect: it answers, books, and confirms on WhatsApp.
+
+### AI across the patient journey
+
+1. Booking: undefined
+2. Visit: undefined
+3. Claim: undefined
+4. Follow-up: undefined
+
+### Designed in the Kingdom, for the Kingdom
+
+Arabic first, built around Saudi rules, serving the health sector’s transformation.
+
+- Designed for hosting in the Kingdom: Under the PDPL
+- Saudi rules at the core: NPHIES, coding standards and ZATCA
+- Arabic first: Built to understand Saudi dialect
+- Led by Saudi doctors: Experience from inside the clinic
+
+- 100%: of the population targeted to have a unified digital medical record under Vision 2030 ([Vision 2030: Health Sector Transformation Program](https://www.vision2030.gov.sa/en/explore/programs/health-sector-transformation-program))
+
+### And technology that completes the picture
+
+- Software and e-invoicing: Custom systems, ERP and Fatoora.
+- IT solutions: Cloud, integration and security.
+- IoT: Live equipment monitoring.
+
+### Common questions about NEXDAN
+
+**What does NEXDAN offer hospitals and clinics?**
+Our focus is AI for healthcare: a platform that checks insurance claims against NPHIES rules before submission, and AI agents for administrative work such as answering calls, booking appointments, drafting notes and sending reminders. We also deliver software, IT and IoT solutions. You can start with a free review of your rejected claims.
+
+**Is NEXDAN a Saudi company?**
+Yes. NEXDAN is a Saudi company founded by two Saudi doctors with a technical partner, serving organisations in the Kingdom. Our products are Arabic first, built around Saudi rules (NPHIES, the Kingdom’s coding standards, ZATCA and the Personal Data Protection Law) and designed for hosting inside the Kingdom. The two doctors decide what each product must do for healthcare providers.
+
+**Do the AI agents give medical advice?**
+No. Our agents are administrative only: they book appointments, remind patients, draft a note that the doctor reviews and approves, and review call quality. They do not diagnose, triage or give medical advice. Any medical question, or any mention of symptoms, goes straight to the clinic team. Every agent is designed to introduce itself as an AI assistant.
+
+**Where is our organisation’s data kept?**
+Our platform is designed for hosting inside the Kingdom and follows the Personal Data Protection Law, which treats health data as sensitive data. We confirm the hosting location to each client in writing before go-live. Our security and compliance page explains who can access data, how it is deleted, and which standards we are working towards.
+
+## Reduce medical claim rejections by checking every claim before it goes to NPHIES
+
+URL: https://nexdan.sa/en/claims/
+
+A Saudi platform that checks every medical claim against NPHIES rules before submission: eligibility, prior authorisation, coding and documentation.
+
+NEXDAN Claims reviews every claim before submission: beneficiary eligibility, prior authorisation, coding consistency and documentation. Each finding shows the NPHIES rejection code it would have caused, and what to fix.
+
+The first review is free and starts from an export file, with no technical integration.
+
+### A rejected claim is revenue you earned and have not collected
+
+The clinic delivered the service, paid the salaries and used the supplies. Then the claim comes back with a rejection code, the claims team works it again, and the money waits another cycle.
+
+Most rejection reasons are published in advance in the NPHIES guide: prior authorisation not obtained, a diagnosis that does not match the procedure, vital signs not recorded, a submission window that has closed. All of them are visible in the claim before it is sent, if someone checks it against the same rules.
+
+### What the published sources say
+
+There is no official, published claim rejection rate for Saudi Arabia, so we do not quote one. This is what the evidence supports:
+
+- 71: official NPHIES rejection reason codes, in five groups (Every rejection has a published code, which is what makes it possible to catch before submission.) ([NPHIES Implementation Guide: Adjudication Reason code system](https://portal.nphies.sa/ig/CodeSystem-adjudication-reason.html))
+- 47.3%: of rejected claims were documentation-related, in a study of two public hospitals in eastern Saudi Arabia (At the hospital without a clinical documentation improvement unit, the share was 86.2%.) ([Alumran et al., Risk Management and Healthcare Policy, April 2026](https://www.dovepress.com/optimizing-health-insurance-claims-processing-the-role-of-clinical-doc-peer-reviewed-fulltext-article-RMHP))
+
+### How the check works
+
+1. The claim arrives from your system: We start with an export from your hospital information system (HIS), then connect to it directly when you are ready. Your team keeps working in the system it already uses.
+2. It is checked against four groups of rules: Eligibility and coverage, prior authorisation, coding consistency with age, gender and encounter type, and documentation completeness. The rules are built on the official NPHIES codes and the coding standards used in the Kingdom.
+3. Each finding shows its code and the fix: Your team does not need to memorise 71 codes. The platform names the code the claim would have been rejected with, the missing information, and who needs to correct it.
+4. Your team corrects and submits: Your staff decide what is submitted and when. The platform is designed to keep a record of every check and every correction, so you can see later where errors repeat.
+
+### The check behind each group of rejection codes
+
+Every check in the platform targets specific codes from the NPHIES list. The main ones:
+
+| Pre-submission check | Rejection codes it targets | What your team sees |
+| --- | --- | --- |
+| Eligibility, network and coverage | CV-2-1, CV-1-1, CV-1-3, CV-1-4 | Coverage not active, a provider outside the beneficiary network, or a diagnosis or service not covered |
+| Benefit limits and frequency | CV-1-8, CV-3-1, CV-3-2, CV-1-9 | Annual limit exceeded, a service repeated too often, or a consultation within the 14-day follow-up period |
+| Prior authorisation | BE-1-4, BE-1-5, AD-2-6 | An item that needs authorisation without one, an item that differs from what was authorised, or a service outside the authorisation dates |
+| Coding consistency | AD-1-4, AD-1-2, AD-3-5 to AD-3-8 | A diagnosis inconsistent with the procedure, the clinician specialty, or the patient’s age or gender |
+| Bundling and duplicates | AD-3-2, CV-4-9, AD-2-4 | An item included within another service, or the same service code twice on one date |
+| Documentation completeness | SE-1-1 to SE-1-9 | Vital signs, chief complaint, physical examination or treatment plan not recorded |
+| Deadlines and clinician registration | AD-2-5, AD-1-8 | A claim close to the end of its submission window, or a clinician registration that is not valid |
+
+The check list is configured for each provider according to its insurer contracts.
+
+([NPHIES Implementation Guide: Adjudication Reason code system](https://portal.nphies.sa/ig/CodeSystem-adjudication-reason.html))
+
+### What you get
+
+We start by working on your data ourselves. Then the platform takes over the daily check.
+
+- Your rejection map: We sort a sample of your recently rejected claims by NPHIES rejection code and show the check that would have prevented each one.
+- Every claim checked before submission: Eligibility, prior authorisation, coding consistency and documentation completeness, on every claim before it is sent.
+- Submission deadline tracking: A list of claims close to the end of their submission window, so none is rejected with code AD-2-5.
+- Monthly report by rejection group: Which codes repeat, in which department or with which doctor, and what changed since last month.
+- A training session for the claims team: A short session on the codes that appear most often in your own data, not generic examples.
+- Start without changing your system: We start from an export file and arrange the HIS connection later, with your technical team.
+
+Pricing depends on monthly claim volume or number of branches. We quote in SAR after the free review, once we know the size of the work.
+
+### Start with a free review built on your own claims
+
+Send us a sample of your recently rejected claims, up to 100. Within 5 working days of receiving a complete file, we return them sorted by NPHIES rejection code, with the check that would have prevented each rejection. You keep the rejection map whatever you decide, with no commitment.
+
+- An export file without patient names or ID numbers. We send you a template that lists the columns we need.
+- We sign a non-disclosure agreement before receiving any file, if you ask.
+- We delete the file after delivering the findings and confirm the deletion in writing.
+- If you decide to continue, we start with a 3-month pilot on one branch and a measure agreed in advance. If the measure is not met, the subscription is not renewed.
+
+### Questions claims managers ask
+
+**What are the most common reasons NPHIES claims are rejected?**
+NPHIES publishes 71 official rejection reason codes in five groups: billing and contracts, coverage and benefits, data consistency and dates, documentation adequacy, and medical necessity. Which codes repeat varies from one provider to another, so the free review starts by sorting the claims you actually had rejected against these codes.
+
+**Do we need to integrate with our HIS to start?**
+No. The first review starts from an Excel or CSV export of rejected claims, with no technical integration. When the daily check goes live, we arrange the connection to your hospital information system with your technical team and your system vendor, and your staff keep working in the system they know.
+
+**Do you guarantee a specific reduction in rejections?**
+We do not guarantee a percentage, because rejections depend on your insurer contracts and on the quality of your documentation. What we commit to is the mechanism: every claim is checked before submission and every finding shows its code. In a one-branch pilot we agree a measurable target, and if it is not met the subscription is not renewed.
+
+**How do we send claims for the free review without patient data?**
+We send you a template listing the columns we need: rejection code, diagnoses and procedures, amounts, dates and encounter type. Names, ID numbers and mobile numbers are removed before sending. The file reaches us through a secure channel we agree on, never the website form, and we delete it after delivering the findings.
+
+**What is the difference between an NPHIES error and an insurer rejection?**
+An NPHIES error means the message failed validation and never reached the insurer; you correct it and send it again. A rejection is the insurer’s decision after assessing the claim, and it comes with a reason code such as BE-1-4. The platform checks for both before sending, and the rejections guide explains the difference in detail.
+
+**Is the platform certified by NPHIES or the Council of Health Insurance?**
+We do not claim certification we do not hold. The platform is built around the rules published in the NPHIES implementation guide and the coding standards used in the Kingdom: ICD-10-AM, ACHI and the Saudi Billing System (SBS). Our security and compliance page sets out what we commit to and what we are working towards, and notes any change.
+
+**How much does the claims platform cost?**
+Cost depends on monthly claim volume or the number of branches. So we start with the free review: we learn the size of the work and your rejection patterns, then send a written quote in SAR that sets out what the price includes and what it does not. The review itself has no fee and no commitment.
+
+## Why NPHIES claims are rejected, and how to prevent rejections before submission
+
+URL: https://nexdan.sa/en/guides/nphies-claim-rejections/
+
+Why NPHIES claims get rejected: the 71 official codes, NPHIES errors versus insurer rejections, Saudi coding standards and a checklist before submission.
+
+A medical claim in NPHIES is rejected for one of 71 published, official reasons. This guide explains the difference between a platform error and an insurer rejection, lists every code in its official wording, sets out the coding standards in use, and gives a checklist that prevents each group of rejections before the claim is submitted.
+
+Published: 2026-11-30 · Last reviewed: 2026-11-30 · Written by: The NEXDAN team
+
+### Key points
+
+- NPHIES validates messages and rejects invalid ones, but it does not adjudicate claims. The insurer decides.
+- An NPHIES error or an insurer error means the claim was not assessed. A rejection is a decision after assessment, with a reason code.
+- There are 71 official adjudication reason codes in five groups: BE, CV, AD, SE and MN. ([NPHIES Implementation Guide: Adjudication Reason code system](https://portal.nphies.sa/ig/CodeSystem-adjudication-reason.html))
+- In a study of two public hospitals in eastern Saudi Arabia, documentation caused 47.3% of rejected claims. ([Alumran et al., Risk Management and Healthcare Policy, April 2026](https://www.dovepress.com/optimizing-health-insurance-claims-processing-the-role-of-clinical-doc-peer-reviewed-fulltext-article-RMHP))
+- Most codes can be checked before submission: eligibility, prior authorisation, coding consistency, documentation and deadlines.
+
+### What is NPHIES, and what does it do with a claim?
+
+NPHIES is Saudi Arabia’s national platform for exchanging health insurance information. Its implementation guide describes it as a centralised, standards-based information exchange gateway that validates messages between healthcare providers and insurers. It rejects invalid submissions, but it does not process or adjudicate claims.
+
+The platform is built on HL7 FHIR 4.0.1. Every message has a defined structure and mandatory fields, and an invalid message is rejected before it reaches the insurer. ([NPHIES Implementation Guide: introduction](https://portal.nphies.sa/ig/introduction.html))
+
+Accepting or rejecting the claim is the insurer’s decision, and it returns to the provider through the platform. ([NPHIES Implementation Guide: introduction](https://portal.nphies.sa/ig/introduction.html); [NPHIES Implementation Guide: use cases](https://portal.nphies.sa/ig/usecases.html))
+
+### What stages does a claim go through in NPHIES?
+
+A transaction usually goes through an eligibility check, then prior authorisation where needed, then claim submission, then an exchange of supporting information if the insurer asks for it, and finally payment notification and reconciliation. Each stage has a defined message in the NPHIES use cases guide.
+
+1. Eligibility: the provider checks that the patient’s coverage is currently active.
+2. Prior authorisation: the provider sends the list of services it intends to perform. The insurer can also authorise without a request, called Advanced Authorization.
+3. Claim submission: the list of services actually performed, on its own or in a batch for a single insurer.
+4. Communication: the insurer requests supporting information, or the provider submits it.
+5. Payment: a payment notice, and a reconciliation report that allocates the payment to the settled claims. ([NPHIES Implementation Guide: use cases](https://portal.nphies.sa/ig/usecases.html))
+
+There are also supporting messages: status check, cancellation, and polling to retrieve undelivered messages. A response to a batch reflects validation only; the adjudicated response comes later from the insurer. ([NPHIES Implementation Guide: use cases](https://portal.nphies.sa/ig/usecases.html))
+
+### What is the difference between an NPHIES error, an insurer error and a rejection?
+
+An NPHIES error means the message failed the platform’s validation rules and never reached the insurer. An insurer error means it arrived but was not valid in business terms, so it was not assessed. A rejection is a decision after full assessment, and it comes with an official reason code.
+
+| Case | Sent by | Reached the insurer? | Assessed? | What to do |
+| --- | --- | --- | --- | --- |
+| NPHIES error | NPHIES (validation rules) | No | No | Look up the validation code, correct the message and send it again |
+| Insurer error | Insurer | Yes | No | A message that is invalid in business terms, such as a maternity service for a male patient. Correct it and send a new request |
+| Rejected | Insurer | Yes | Yes | A complete response with the outcome “rejected” and a reason code. Not an error but a decision, handled by correction or appeal |
+
+Summarised from the NPHIES guideline on errors received by providers. ([NPHIES: Error received by HCP guideline](https://portal.nphies.sa/ig/Error%20received%20by%20HCP-Guideline.pdf))
+
+Insurer errors have their own code system (Adjudication Error), for example: 1670 “Service code is inconsistent with the patient’s gender”, 1672 “Services performed outside the coverage effective period”, 1662 “Tooth number is missing” and 1199 “Missing element: [patient.birthDate] within the message”. ([NPHIES Implementation Guide: Adjudication Error code system](https://portal.nphies.sa/ig/CodeSystem-adjudication-error.html))
+
+### What are the official NPHIES claim rejection codes?
+
+NPHIES publishes 71 official adjudication reason codes in five groups. The table lists them all in their official wording; search it by code or keyword, or filter it by group.
+
+- BE (Billing and contracts, 10): Match each item to its prior authorisation and to the insurer contract, and check the calculations before submission.
+- CV (Coverage and benefits, 26): Check eligibility, network, benefit limits and the formulary before the service and before submission.
+- AD (Data consistency, dates and bundling, 23): Check that the diagnosis fits the procedure, specialty, age and gender, that dates are valid, that bundled codes are used, and that the submission window is open.
+- SE (Documentation adequacy, 10): Make sure vital signs, complaint, history, examination, plan and quantity are recorded in the visit file.
+- MN (Medical necessity, 2): Make sure the supporting diagnosis is documented and linked to the service. Clinical judgement stays with the doctor.
+
+| Code | Reason (official wording) |
+| --- | --- |
+| BE-1-1 | Co-pay was not collected from member |
+| BE-1-2 | Service was not performed |
+| BE-1-3 | Submission not compliant with contractual agreement between provider & payer |
+| BE-1-4 | Preauthorization is required and was not obtained |
+| BE-1-5 | Claim information is inconsistent with preauthorized services |
+| BE-1-6 | Calculation discrepancy |
+| BE-1-7 | Incorrect billing regime |
+| BE-1-8 | Appeal procedures not followed or time limits not met |
+| BE-1-9 | Recovery of Payment |
+| BE-1-10 | Fraud |
+| CV-1-1 | Provider is out of beneficiary network |
+| CV-1-2 | Provider is not eligible for the service |
+| CV-1-3 | Diagnosis is not covered |
+| CV-1-4 | Service/procedure is not covered |
+| CV-1-5 | Service/procedure does not meet the criteria of urgency criteria |
+| CV-1-6 | Pre-existing diagnosis/condition is not covered |
+| CV-1-7 | Pre-existing diagnosis/condition was not disclosed |
+| CV-1-8 | Annual limit/sublimit amount exceeded |
+| CV-1-9 | Consultation is within 14-day follow up period |
+| CV-1-10 | Work related injury is not covered |
+| CV-2-1 | Patient is not a covered member |
+| CV-3-1 | Benefit maximum for this time period or occurrence has been reached |
+| CV-3-2 | Service/procedure may be appropriate, but too frequent |
+| CV-3-3 | Service/procedure exceeds number of times per life |
+| CV-3-4 | Service/procedure exceeds number of times per policy |
+| CV-3-5 | Service/procedure is above Saudi Riyals threshold per policy |
+| CV-4-1 | Inappropriate medication dose |
+| CV-4-2 | Inappropriate medication duration |
+| CV-4-3 | Authorization quantity exceeds prescription quantity |
+| CV-4-4 | Prescription out of date |
+| CV-4-5 | Medication is not listed in formulary |
+| CV-4-6 | Milk Products do not meet coverage criteria |
+| CV-4-7 | Device is not consistent with the service/procedure |
+| CV-4-8 | Refill too soon |
+| CV-4-9 | Service/procedure/device/medication was included within another service/procedure |
+| CV-4-10 | Device/medications is not approved by the Saudi FDA |
+| AD-1-1 | Diagnosis is inconsistent with provider type |
+| AD-1-2 | Diagnosis is inconsistent with clinician specialty |
+| AD-1-3 | Diagnosis is inconsistent with encounter type |
+| AD-1-4 | Diagnosis is inconsistent with service/procedure |
+| AD-1-5 | Service/procedure is inconsistent with provider type |
+| AD-1-6 | Service/procedure is inconsistent with clinician specialty |
+| AD-1-7 | Service/procedure is inconsistent with encounter type |
+| AD-1-8 | Clinician registration is invalid or expired |
+| AD-1-9 | Mismatch in member information |
+| AD-2-1 | Date of birth follows date of service/procedure |
+| AD-2-2 | Date of death precedes the date of service/procedure |
+| AD-2-3 | Date of service/procedure is prior to coverage effective date |
+| AD-2-4 | Duplicate service/procedure code based on the date |
+| AD-2-5 | Time limit for submission has expired |
+| AD-2-6 | Service was performed outside authorization validity date |
+| AD-3-1 | Authorization not required for service/procedure during admitted care |
+| AD-3-2 | Use bundled code |
+| AD-3-3 | Room services and food are included in room and board expenses |
+| AD-3-4 | Incorrect DRG calculated |
+| AD-3-5 | Diagnosis is inconsistent with patient's age |
+| AD-3-6 | Diagnosis is inconsistent with patient's gender |
+| AD-3-7 | Service/procedure is inconsistent with patient's age |
+| AD-3-8 | Service/procedure is inconsistent with patient's gender |
+| SE-1-1 | Vital signs are inadequate or missing |
+| SE-1-2 | History of present illness is inadequate or missing |
+| SE-1-3 | Chief complaint is inadequate or missing |
+| SE-1-4 | Physical examination is inadequate or missing |
+| SE-1-5 | Past medical history is inadequate or missing |
+| SE-1-6 | Investigation result is inadequate or missing |
+| SE-1-7 | Type of diagnosis is inadequate or missing |
+| SE-1-8 | Treatment plan is inadequate or missing |
+| SE-1-9 | Quantity of service/procedure is inappropriate or missing |
+| SE-1-10 | Patient occupation is inappropriate or missing |
+| MN-1-1 | Service is not clinically justified based on clinical practice guideline, without additional supporting diagnosis |
+| MN-1-2 | Patient is enrolled in hospice/palliative care |
+
+Group names are our descriptive labels. Code wording is as published in the NPHIES guide.
+
+([NPHIES Implementation Guide: Adjudication Reason code system](https://portal.nphies.sa/ig/CodeSystem-adjudication-reason.html))
+
+### Which coding standards apply to claims in Saudi Arabia?
+
+The Council of Health Insurance uses the Australian modification of the International Classification of Diseases, ICD-10-AM, with the ACHI procedure classification and the ACS coding standards, 10th edition, since 1 January 2020. Services are coded for billing with the Saudi Billing System (SBS), version 2 of which has applied since 1 June 2023.
+
+- ICD-10-AM for diagnoses, ACHI for procedures and ACS for coding rules, all 10th edition.
+- SBS is the billing code set adopted by the Council and built on ACHI. Version 2 is used with ACS 10th edition and added mandatory non-billable codes.
+- Medicines are coded with Saudi FDA GTIN codes, and medical devices with GMDN codes. ([Al Tamimi & Company: CHI coding and billing standards updates, August 2024](https://tamimi.com/news/saudi-billing-system-coding-standards-updates-from-chi); [Ministry of Health: introduction to ICD-10-AM](https://www.moh.gov.sa/en/HICC/ICD10AM/Pages/Introduction.aspx))
+
+According to a peer-reviewed study, SBS contains 7,947 codes, including 1,774 added to ACHI 10th edition. ([Reka et al., BMC Health Services Research, April 2025](https://doaj.org/article/2e0c866f90c44054a413c3f577fb04b9))
+
+Several AD-group codes concern the links between these standards: a diagnosis inconsistent with the procedure (AD-1-4), with the clinician specialty (AD-1-2) or with the patient’s age and gender (AD-3-5 to AD-3-8), or an item that should have used a bundled code (AD-3-2). ([NPHIES Implementation Guide: Adjudication Reason code system](https://portal.nphies.sa/ig/CodeSystem-adjudication-reason.html))
+
+### When is a claim rejected for prior authorisation?
+
+A claim is rejected with BE-1-4 when the service required prior authorisation that was not obtained, with BE-1-5 when the claim differs from what was authorised, and with AD-2-6 when the service was performed outside the authorisation’s validity dates. A check that matches each claim item to its authorisation before submission prevents all three.
+
+- The provider sends the authorisation request with the list of expected services before performing them.
+- The insurer may authorise without a request; the NPHIES guide calls this Advanced Authorization.
+- For accidents, the guide requires the accident type (work-related WPA or motor vehicle MVA) on claims and prior authorisations when the diagnosis matches the listed value sets.
+- On institutional inpatient claims, admission weight is mandatory for infants under 365 days old. ([NPHIES Implementation Guide: use cases](https://portal.nphies.sa/ig/usecases.html))
+
+We do not quote response times for authorisation requests here, because we found no current official source for them. Check the latest Council of Health Insurance circulars and your insurer contracts.
+
+### How does an eligibility check prevent rejections?
+
+An eligibility check in NPHIES confirms that the patient’s coverage is currently active before the service. Running it at reception, then matching it again at submission, prevents codes such as CV-2-1 (patient is not a covered member), CV-1-1 (provider out of network) and AD-2-3 (service before the coverage start date).
+
+Newborns have a dedicated extension in eligibility messages. A related insurer error is 1665 “New born exceeds 30 days of age”. ([NPHIES Implementation Guide: use cases](https://portal.nphies.sa/ig/usecases.html); [NPHIES Implementation Guide: Adjudication Error code system](https://portal.nphies.sa/ig/CodeSystem-adjudication-error.html))
+
+Benefit limits include codes such as CV-1-8 (annual limit exceeded), CV-3-1 (benefit maximum reached) and CV-1-9 (consultation within the 14-day follow-up period). They are worth checking before the service, not only at submission. ([NPHIES Implementation Guide: Adjudication Reason code system](https://portal.nphies.sa/ig/CodeSystem-adjudication-reason.html))
+
+### What does research say about why claims are rejected in Saudi Arabia?
+
+There is no official, published claim rejection rate for the Kingdom. The clearest published evidence is a peer-reviewed study of 203 rejected claims at two public hospitals in eastern Saudi Arabia, a limited sample that does not represent the whole Kingdom.
+
+- 47.3%: of rejected claims in the study were documentation-related ([Alumran et al., Risk Management and Healthcare Policy, April 2026](https://www.dovepress.com/optimizing-health-insurance-claims-processing-the-role-of-clinical-doc-peer-reviewed-fulltext-article-RMHP))
+- 86.2%: documentation-related share at the hospital without a clinical documentation improvement unit ([Alumran et al., Risk Management and Healthcare Policy, April 2026](https://www.dovepress.com/optimizing-health-insurance-claims-processing-the-role-of-clinical-doc-peer-reviewed-fulltext-article-RMHP))
+
+### A checklist before submitting a claim
+
+Check every claim against eight points before submission; each point targets specific rejection codes. You can run the checklist by hand on a sample of claims, or automatically on every claim before it is sent to NPHIES.
+
+| Check | Rejection codes | The question it asks |
+| --- | --- | --- |
+| Eligibility and network | CV-2-1, CV-1-1, AD-2-3 | Is coverage active on the service date, and is the provider in the beneficiary’s network? |
+| Benefit limits and frequency | CV-1-8, CV-3-1 to CV-3-5, CV-1-9 | Does the service exceed an annual limit or allowed count, or fall in the follow-up period? |
+| Prior authorisation | BE-1-4, BE-1-5, AD-2-6 | Does every item that needs authorisation have one, does it match, and is it within its validity dates? |
+| Coding consistency | AD-1-1 to AD-1-7, AD-3-5 to AD-3-8 | Is the diagnosis consistent with the procedure, encounter type, clinician specialty, and the patient’s age and gender? |
+| Bundling and duplicates | AD-3-2, CV-4-9, AD-2-4 | Is the item included within another service, or repeated on the same date? |
+| Documentation | SE-1-1 to SE-1-10 | Are vital signs, complaint, history, examination, plan and quantity recorded? |
+| Submission window | AD-2-5 | Is the claim still within the submission window agreed in the contract? |
+| Clinician registration and member data | AD-1-8, AD-1-9 | Is the clinician’s registration valid, and does the patient’s data match the insurer’s? | ([NPHIES Implementation Guide: Adjudication Reason code system](https://portal.nphies.sa/ig/CodeSystem-adjudication-reason.html))
+
+Want to run this checklist on claims that were actually rejected? We sort a sample of yours by rejection code, free.
+
+### What should you do after a claim is rejected?
+
+After a rejection or partial approval, the provider can send supporting information in a communication message that references the claim, and the insurer can issue a new response. Appeal and resubmission windows are set by contracts and Council of Health Insurance circulars; we found no official source that sets one period for every case.
+
+1. Read the reason code and identify its group.
+2. Fix the cause, not only the claim: if documentation was missing, complete the file; if authorisation was missing, review how authorisations are requested.
+3. Send the supporting information or corrected claim within the window in your contract, and avoid code BE-1-8 (appeal procedures not followed or time limits not met).
+4. Log the code and its root cause so you can see where rejections repeat and who needs training. ([NPHIES Implementation Guide: use cases](https://portal.nphies.sa/ig/usecases.html); [NPHIES Implementation Guide: Adjudication Reason code system](https://portal.nphies.sa/ig/CodeSystem-adjudication-reason.html))
+
+### Common questions about NPHIES claim rejections
+
+**What does rejection code BE-1-4 mean in NPHIES?**
+BE-1-4 means the service required prior authorisation from the insurer and it was not obtained before the service was performed. A check that matches every claim item against the services needing authorisation in your contract, and confirms a valid authorisation number before submission, or before the service where possible, prevents it.
+
+**How many claim rejection codes does NPHIES have?**
+The NPHIES implementation guide publishes 71 official adjudication reason codes in five groups: 10 for billing and contracts (BE), 26 for coverage and benefits (CV), 23 for data consistency and dates (AD), 10 for documentation adequacy (SE) and 2 for medical necessity (MN). Insurer errors use a separate code system. This guide lists them all in a searchable table.
+
+**Does NPHIES itself reject claims?**
+No. NPHIES validates each message and rejects invalid ones before they reach the insurer; that is called an error, not a rejection. Rejecting a claim is the insurer’s decision after assessing it, and it comes back to the provider through NPHIES with an official reason code from the list of 71.
+
+**Can a rejected claim be resubmitted?**
+After a rejection or partial approval, the provider can send supporting information in a communication message that references the claim, and the insurer may issue a new response. Contracts and Council of Health Insurance circulars set the appeal window and procedure, so check them before sending to avoid code BE-1-8. Log the reason so it does not repeat.
+
+**What is SBS in medical claims?**
+SBS is the Saudi Billing System adopted by the Council of Health Insurance for coding services on claims, built on the ACHI procedure classification. Version 2 has applied since 1 June 2023, is used with the ACS coding standards 10th edition, and added mandatory non-billable codes.
+
+**How can a provider reduce medical claim rejections?**
+Start by sorting your rejected claims by reason code to see which groups repeat most. Then check every claim before submission for eligibility, prior authorisation, coding consistency, documentation and deadlines, and fix root causes with the team responsible, such as documentation with doctors and authorisations with reception.
+
+## AI for healthcare that handles the admin and leaves medicine to doctors
+
+URL: https://nexdan.sa/en/ai-agents/
+
+AI for healthcare providers in Saudi Arabia: NPHIES claims review, an AI receptionist, clinical documentation and patient follow-up. Administrative only.
+
+Claims reviewed before submission, calls answered, notes ready for the doctor, and reminders that reach patients. Each solution has a written administrative scope, and anything outside it goes to a member of staff.
+
+Start with one agent on one branch. You can switch it off at any time and calls go back to your team.
+
+### AI solutions
+
+- Claims review: Every claim checked against NPHIES rules before submission, with the expected rejection code and the fix.
+- AI receptionist: Answers calls and WhatsApp, and books appointments in the clinic system.
+- Clinical documentation: A draft visit note from the conversation, which the doctor reviews and approves.
+- Patient follow-up: Appointment reminders, rescheduling and call quality review.
+
+### What each agent handles, and what it does not
+
+| Agent | Handles | Does not handle |
+| --- | --- | --- |
+| AI receptionist | Answering calls and WhatsApp, booking and changing appointments, questions about hours, location and accepted insurance | Assessing symptoms, prioritising cases, or giving medical advice |
+| Documentation assistant | Drafting the note from what was said in the visit, and flagging missing fields | Suggesting a diagnosis or treatment, or approving the note in place of the doctor |
+| Follow-up and reminders | Reminding, confirming and rescheduling appointments, and administrative messages after the visit | Interpreting test results or changing medication |
+| Call quality review | Scoring calls against the service standards the clinic sets | Assessing doctors’ clinical decisions |
+
+This scope is deliberate. Saudi FDA guidance excludes from the medical device definition health IT intended solely for administrative or communication support, such as appointment scheduling, billing processing and messaging.
+
+([Saudi FDA, Guidance on Digital Health Products MDS-G27, section 1.2.4](https://sfda.gov.sa/sites/default/files/2026-08/MDS-G027.pdf))
+
+### Questions about AI in clinics
+
+**Is clinic AI a medical device that needs Saudi FDA approval?**
+It depends on the software’s intended use. Saudi FDA guidance MDS-G27 excludes systems intended solely for administrative or communication support, such as appointment scheduling, billing processing and messaging. We design our agents to stay inside that scope, with no diagnosis or treatment recommendations, and set each agent’s scope in writing. Every provider should still check its own regulatory requirements.
+
+**Does the agent replace receptionists?**
+No. The agent takes the high volume of repetitive calls, the after-hours calls and the WhatsApp backlog. Your staff stay with the patients in front of them, the cases the agent passes to them, and the decisions that need human judgement. You can start with after-hours calls only, then widen the scope once our weekly reports show results.
+
+**What happens if the agent does not understand the patient?**
+The agent asks the patient to clarify once. If the request is still unclear, it transfers the call to staff during working hours, or records a callback request after hours and tells the patient when the team will call. The agent is designed to keep a recording and transcript of every conversation, used with your team to improve its scripts.
+
+**Does the agent understand Saudi dialect?**
+The agent is built to understand Saudi dialect and reply in it on calls, and to use Modern Standard Arabic in written messages if you prefer. Because dialects vary between regions, the demo runs on your own services and your patients’ common questions, so you hear it before you agree, and we adjust the scripts to your feedback before go-live.
+
+## An AI receptionist for clinics that answers calls and books appointments
+
+URL: https://nexdan.sa/en/ai-agents/receptionist/
+
+An AI receptionist built for Saudi dialect: answers clinic calls and WhatsApp, books appointments in your system, and passes medical questions to staff.
+
+NEXDAN Reception is designed to answer calls and WhatsApp messages, and built to understand Saudi dialect. It books and changes appointments in the clinic system, and passes every medical question, and anything it is not set up for, to your team.
+
+You can start with after-hours calls on one branch, and switch it off at any time.
+
+### An unanswered call is an appointment not booked
+
+A patient calls at peak hour or after the clinic closes and nobody answers. Some call again; some book somewhere else. WhatsApp messages pile up until the next morning.
+
+A receptionist cannot answer the phone and serve the patient standing at the desk at the same moment.
+
+### What the AI receptionist handles
+
+- Calls and WhatsApp: Designed to answer around the clock, in Arabic and English, on the number your patients already know.
+- Booking, changing and cancelling: Designed to book directly in your appointment schedule, by doctor, service and branch.
+- Common questions: Opening hours, location, published prices and the insurers you work with, in the wording you approve.
+- Handover to your team: Any medical question, complaint or request to speak to a person reaches your team with a written call summary.
+- A record of every conversation: Designed to keep a recording and a transcript of every call and message, for the supervisor to review at any time.
+
+### Start with after-hours calls
+
+In the pilot, the agent answers only the calls that arrive after the clinic closes, on one branch. Nothing changes at the front desk during the day, and you see every call and its outcome in a weekly report.
+
+- A demo on your own services and doctors before any agreement.
+- You approve the agent’s scripts and handover rules in writing before go-live.
+- You can switch it off at any time, and calls return to your usual number.
+- We do the setup and the connection to your appointment schedule ourselves.
+
+### Questions about the AI receptionist
+
+**Does the AI receptionist speak Saudi dialect?**
+The agent is built to understand Saudi dialect and reply in it on calls, to write Modern Standard Arabic in messages if you prefer, and to speak English. Because dialects vary between regions, the demo runs on your patients’ common questions, so you hear how it performs, and we adjust the scripts to your feedback before go-live.
+
+**Does it connect to our appointment system?**
+Yes. The agent is designed to book and change appointments directly in your schedule, by doctor, service and branch, so every booking shows in your team’s system. We build the connection with your technical team and your system vendor. If a direct connection is not possible at first, the agent records the request and your team confirms it.
+
+**What happens if a patient asks a medical question?**
+The agent does not answer medical questions, assess symptoms or judge urgency. It tells the patient it will transfer them, then passes the call to staff with a written summary. Every call opens with the same notice for everyone: in an emergency, call 997 or go to the nearest emergency department. After hours, it records a callback request.
+
+**Does it answer WhatsApp messages?**
+Yes. The agent answers WhatsApp messages with the same rules it follows on calls: it books, changes and answers administrative questions, and passes medical ones to your team. It also sends booking confirmations and reminders on WhatsApp, so the patient’s conversation with the clinic stays in one place. You approve the message wording before go-live.
+
+**Do patients know they are talking to AI?**
+Yes. The agent is designed to introduce itself at the start of every call as the clinic’s AI assistant, and the patient can ask to speak to a person at any moment and is transferred straight away. We agree the wording with the clinic before go-live, because being clear with patients is part of their trust in the clinic.
+
+**How much does the AI receptionist cost?**
+Cost depends on the number of branches and the volume of calls and messages. After the demo, once we know the size of the work and the pilot scope, we send a written quote in SAR that sets out what it includes, such as setup, the schedule connection and weekly reports. The demo has no fee and no commitment.
+
+## An AI documentation assistant that drafts the visit note for the doctor to approve
+
+URL: https://nexdan.sa/en/ai-agents/documentation/
+
+An AI documentation assistant that drafts the visit note from the doctor–patient conversation and flags missing fields before they become a rejection.
+
+NEXDAN Notes listens to the visit with the patient’s consent and writes a structured draft: chief complaint, history of present illness, examination, and the plan as the doctor stated it. It flags what was not said, such as vital signs, before it becomes a rejection.
+
+### A note written after clinic is written from memory
+
+When doctors leave visit notes until after the last patient, they write them from memory. What slips at that moment, such as vital signs or the treatment plan, comes back to the clinic later as a rejection code from the NPHIES documentation group.
+
+And a doctor who types during the visit looks at the screen more than at the patient.
+
+### From the visit to the medical record
+
+1. Patient consent: The patient is told the visit is recorded to write the note, and recording starts only with their consent.
+2. A structured draft: After the visit, the draft appears in the fields your clinic uses, with missing fields marked.
+3. The doctor reviews, edits and signs: The doctor changes anything, completes what is missing, and approves the note under their own name.
+4. Saved to your system: The approved note moves to the medical record in your system, and the audio is deleted under the policy you agree with us.
+
+### What the assistant writes, and what stays with the doctor
+
+| Task | Who does it |
+| --- | --- |
+| Transcribing the conversation and arranging it in note fields | The assistant |
+| Flagging missing fields before signing | The assistant |
+| Diagnosis | The doctor only |
+| Medicines, doses and the treatment plan | The doctor only |
+| Approving the note and saving it to the medical record | The doctor only |
+| Checking the claim before it goes to NPHIES | The claims team, with NEXDAN Claims |
+
+### Why a complete note matters
+
+- 10: NPHIES rejection codes concern documentation adequacy (Including vital signs, chief complaint, physical examination and treatment plan (SE-1-1 to SE-1-10).) ([NPHIES Implementation Guide: Adjudication Reason code system](https://portal.nphies.sa/ig/CodeSystem-adjudication-reason.html))
+- 86.2%: of rejected claims were documentation-related at a public hospital without a clinical documentation improvement unit (From a study of 203 rejected claims at two public hospitals in eastern Saudi Arabia.) ([Alumran et al., Risk Management and Healthcare Policy, April 2026](https://www.dovepress.com/optimizing-health-insurance-claims-processing-the-role-of-clinical-doc-peer-reviewed-fulltext-article-RMHP))
+
+### Questions about AI clinical documentation
+
+**Does the documentation assistant diagnose patients or suggest treatment?**
+No. The assistant writes down what the doctor and patient said in the visit, arranges it in note fields and flags missing ones, which stay marked until the doctor completes them. Diagnosis, treatment and doses are decided by the doctor alone, and the note is not saved to the medical record until the doctor reviews, edits and signs it.
+
+**Does it understand doctor–patient conversations in dialect?**
+The assistant is built to understand conversations in Arabic, including Saudi dialect, and to write the note in Modern Standard Arabic or English as your clinic prefers. Because terminology differs between specialties, the demo runs on sample visits from your specialty before you agree to anything; your doctors judge the drafts, and we adjust the note fields to their feedback.
+
+**Is the patient’s voice recorded, and where is the recording kept?**
+The visit audio is recorded only with the patient’s consent, and only to write the draft. The platform is designed for hosting inside the Kingdom, and access to recordings is limited to people you name. Recordings are deleted after the note is approved, or after a period you agree with us, as the Personal Data Protection Law requires.
+
+**Does it work with our medical record system?**
+Yes. The aim is for the approved note to move into the medical record in your current system automatically, without retyping. We arrange the connection, and when it starts, with your technical team and your system vendor. Until it is in place, the doctor can copy the approved note into the system in one step.
+
+**Does it suit every specialty?**
+We usually start with outpatient clinics and set up the note fields for each specialty with your doctors, because a dental note differs from a general practice note. The pilot covers one specialty and a few doctors, with a draft-quality measure agreed in advance, and expands once the doctors are satisfied with the drafts.
+
+## Remind patients of appointments, follow up after the visit, and review the quality of every call
+
+URL: https://nexdan.sa/en/ai-agents/patient-follow-up/
+
+Appointment reminders by WhatsApp and phone, freed slots offered to your waiting list, admin follow-up after visits, and call quality review.
+
+WhatsApp messages and calls remind patients of their appointment and let them confirm or change it with one reply. When an appointment is cancelled, it is offered to the waiting list. After the visit there is administrative follow-up, and front-desk calls are reviewed against your standards.
+
+### A missed appointment does not come back
+
+When a patient neither comes nor cancels, the doctor’s time sits empty while another patient waits who could have taken the slot.
+
+Calling every patient to confirm takes front-desk time that a busy day does not have.
+
+### What the assistant handles
+
+- Reminders and confirmations: WhatsApp messages and calls at the times you set, with the option to confirm, change or cancel in one reply.
+- Rescheduling and the waiting list: When an appointment is cancelled, it is offered to waiting-list patients in the order you choose.
+- Administrative follow-up after the visit: Reminders of the follow-up visit, short satisfaction questions, and a notice that a test result is ready to collect. Any medical question goes to the clinic team.
+- Call quality review: Front-desk calls, from staff and from the AI receptionist, scored against the service standards you set, with a weekly report for the supervisor.
+
+### What call quality review measures
+
+In NEXDAN Call Review, the supervisor sets the standards and they are applied to every call, so the review is not limited to a small sample listened to by hand.
+
+| Standard | Example of what is checked |
+| --- | --- |
+| Greeting and introduction | Did the speaker name the clinic and themselves at the start of the call? |
+| Accurate information | Did answers about hours, prices and insurance match what the clinic approved? |
+| Request completed | Did the call end in a booking, a change or a clear handover? |
+| Timely handover | Did the medical question or complaint reach the right person? |
+| Waiting | How long did the caller wait before an answer, and how many times were they transferred? |
+| Manner | Was the language of the call polite and clear? |
+
+Illustrative standards. Each clinic sets its own standards and weights.
+
+### Questions about reminders and follow-up
+
+**How can a clinic reduce patient no-shows?**
+Start with a reminder that arrives at a sensible time and lets the patient confirm, change or cancel in one reply, then call those who do not answer. An appointment cancelled early can be offered to the waiting list instead of sitting empty. The assistant runs these steps automatically at the times you set.
+
+**Are reminders sent by WhatsApp or by phone?**
+Both. The reminder starts with a WhatsApp message, and if the patient does not reply, the AI assistant calls at the time you choose. You can set the order and timing for each appointment type, for example one message for follow-up visits and an extra call for long procedures. You approve every message before it reaches patients.
+
+**Do follow-up messages after the visit include medical advice?**
+No. Follow-up messages are administrative: a reminder of the follow-up visit, short satisfaction questions, and a notice that a result is ready to collect. They never interpret results or change medication. Every call and message carries the same notice: in an emergency, call 997. Any medical question goes to the clinic team without the assistant assessing it.
+
+**How is call quality scored, and does it cover our staff?**
+Yes, it covers staff calls and the AI receptionist’s calls. The supervisor sets the standards, such as greeting, accurate information and completing the request; every call is scored against them, and a weekly report brings example calls. The aim is training and better service. The supervisor can listen to any call, review its score and has the final say.
+
+**Do we need a separate WhatsApp number for the clinic?**
+Messages are sent from a WhatsApp Business number in your clinic’s name, so patients know who they are from. If you already have one active, we use it; if not, we help you set it up during onboarding, along with the message templates you need. Patients’ conversations with the clinic stay where their booking confirmation arrives.
+
+## Technology that completes the AI in your organisation
+
+URL: https://nexdan.sa/en/solutions/
+
+Technology for Saudi organisations: custom software, ERP and Fatoora e-invoicing; cloud, integration, security and support; and IoT monitoring.
+
+Alongside AI for healthcare, we build software, technology infrastructure and IoT solutions for healthcare providers and businesses in the Kingdom.
+
+### Choose what fits your organisation
+
+- Software and e-invoicing: Custom software, ERP and accounting, and Fatoora integration before the Wave 25 deadline.
+- IT solutions: Cloud, HIS, medical record, NPHIES and ERP integration, security and support.
+- IoT: Cold-chain, equipment and facility monitoring, and machinery monitoring with ML.
+
+## Custom software, ERP and e-invoicing ready for ZATCA requirements
+
+URL: https://nexdan.sa/en/solutions/software/
+
+Custom software, ERP and accounting, and Fatoora e-invoicing integration before the ZATCA Wave 25 deadline of 1 February 2027. Free readiness check.
+
+We build the systems your organisation needs, from a custom app to a full ERP, and connect them to ZATCA’s Fatoora platform under the phase two e-invoicing requirements.
+
+### Wave 25: integration due by 1 February 2027
+
+ZATCA published the criteria for Wave 25 of phase two on 24 July 2026.
+
+- SAR 187,500: VAT-subject revenue above this threshold in any year from 2022 to 2025 puts an organisation in Wave 25 ([KPMG, July 2026, reporting ZATCA](https://kpmg.com/us/en/taxnewsflash/news/2026/07/saudi-arabia-e-invoicing-mandatory-for-taxpayers-with-revenue-above-sar-187500.html))
+- 1 February 2027: deadline to complete integration with Fatoora for organisations in Wave 25 ([KPMG, July 2026, reporting ZATCA](https://kpmg.com/us/en/taxnewsflash/news/2026/07/saudi-arabia-e-invoicing-mandatory-for-taxpayers-with-revenue-above-sar-187500.html))
+
+### What we build
+
+- Custom software: Web and mobile apps and dashboards built around how your organisation works.
+- ERP and accounting: An ERP or accounting system sized for your organisation, with your data migrated and your team trained.
+- E-invoicing: A readiness check, integration with Fatoora, and invoice testing in a sandbox before go-live.
+- Document automation: AI agents that read invoices, contracts and forms and enter their data into your systems after your team reviews it.
+
+### A free Wave 25 readiness check
+
+In one session we review with you whether your organisation is in the wave, whether your current system can connect to Fatoora, and what has to happen before 1 February 2027. You get a written list of steps, whether you carry them out with us or with someone else.
+
+- A remote session with your finance or technical team.
+- A written list of steps after the session.
+- A separate quote in SAR if you need implementation, with no obligation.
+
+### How we deliver a project
+
+1. Readiness check: We learn your current systems and what the organisation needs, and identify the gaps.
+2. A plan and a fixed-scope quote: A written scope, timeline and price in SAR before work starts.
+3. Build and test: We build, connect and test in a sandbox with your team before anything goes live.
+4. Go-live and support: We move the system into production, train your team, and stay with you after launch.
+
+### Questions about software and e-invoicing
+
+**Is my organisation in Wave 25 of e-invoicing?**
+Wave 25 covers organisations whose VAT-subject revenue exceeded SAR 187,500 in any of 2022, 2023, 2024 or 2025. They must complete integration with Fatoora by 1 February 2027. Check for ZATCA’s official notification to your organisation, or request our free readiness check.
+
+**What is the difference between phase one and phase two of e-invoicing?**
+Phase one, the generation phase, began on 4 December 2021 and requires invoices to be generated electronically, with a QR code, instead of by hand. Phase two, the integration phase, requires your e-invoicing solution to connect to Fatoora and invoices to follow a specified format with additional fields. The readiness check shows what your organisation needs.
+
+**Do I need to change my accounting system to integrate with Fatoora?**
+Not always. If your current system supports integration with Fatoora, we configure and test it. If it does not, we add an integration layer between it and the platform, or suggest a replacement where that costs you less. The readiness check settles which option fits before you commit to anything, and we set out the cost of each.
+
+**Do you build software outside healthcare?**
+Yes. We offer e-invoicing, ERP and accounting, automation, apps and IoT to organisations across sectors in the Kingdom. Healthcare providers get one extra benefit: these systems can work alongside our claims platform and clinic agents. We start with a readiness check or a short introductory call to understand what you need.
+
+## IT solutions: cloud, systems integration, security and support for your organisation
+
+URL: https://nexdan.sa/en/solutions/it/
+
+IT solutions for Saudi healthcare providers and businesses: cloud, HIS and EMR integration with NPHIES and ERP, cybersecurity and technical support.
+
+We design and run your technology base: cloud hosting with in-Kingdom options, integration between your systems, and ongoing protection and support.
+
+### What we deliver
+
+- Cloud and hosting: Cloud architecture and migration, with in-Kingdom hosting options for sensitive data.
+- Systems integration: Connecting your HIS and electronic medical record to ERP and accounting, and supporting NPHIES connectivity with your system vendor.
+- Cybersecurity: Role-based access, backups and security event monitoring, in line with the Personal Data Protection Law.
+- Support and operations: System monitoring and updates, and technical support for your team under a written service-level agreement.
+
+### How we work
+
+1. Assess your current systems: We review your systems, data and weak points, and set priorities.
+2. A written plan and scope: A proposed architecture, timeline and price in SAR before work starts.
+3. Build and test: We build, connect and test in a sandbox before anything goes live.
+4. Run and support: We monitor and update your systems and send a regular report of the work done.
+
+### Questions about IT solutions
+
+**Do you connect our healthcare system to NPHIES?**
+We support HIS connectivity to NPHIES together with your system vendor, because the connection usually runs through the system you use. We first review which eligibility, authorisation and claim messages your system supports, then define the integration and testing needed before go-live, and set it out in a written plan.
+
+**Is the cloud hosting inside the Kingdom?**
+We design the architecture for hosting inside the Kingdom where the data requires it, such as health data, which the Personal Data Protection Law classifies as sensitive. We agree the hosting provider and location with your team in writing before go-live, and state any processing outside the Kingdom in the contract.
+
+**Do you provide technical support after go-live?**
+Yes. We agree a service-level agreement with you that sets support hours, response times for each level of fault, and how to reach us. We monitor and update the systems and send a regular report of the work done. Support is priced by system size and the coverage hours you need, as set out in the quote.
+
+**Do you work with organisations outside healthcare?**
+Yes. We offer cloud, systems integration, security and support to organisations in any sector in the Kingdom. Because we build for healthcare first, we design for medical-record integration from the start and work with your system vendor to connect to NPHIES. We always start with an introductory call and an assessment of your current systems before any quote.
+
+## IoT: sensors and live monitoring dashboards for your organisation
+
+URL: https://nexdan.sa/en/solutions/iot/
+
+IoT in Saudi Arabia: cold-chain monitoring for vaccines and medicines, medical equipment tracking, and facility and machinery monitoring with ML.
+
+We connect equipment and facilities to sensors, show their readings in one dashboard, and alert your team when a reading leaves its range.
+
+### What we deliver
+
+- Connected clinics and facilities: Room temperature and humidity, energy use, and the state of equipment in the building.
+- Cold chain: Monitoring of vaccine and medicine fridges, with a temperature log you can review.
+- Equipment and asset tracking: Where medical equipment is, its condition and its maintenance dates, in one dashboard.
+- Machinery monitoring with ML: Models that learn each machine’s normal behaviour and alert you when it starts to drift.
+
+### How we work
+
+1. Decide what to monitor: We agree with you which equipment and spaces need monitoring, and each one’s allowed range.
+2. Install and connect sensors: We choose the right sensor and connection for each location, and test it.
+3. Dashboard and alerts: One dashboard, and an alert to the named person when a reading leaves its range.
+4. Improve with data: We review readings with you regularly, and add ML models once there is enough data.
+
+### Questions about IoT
+
+**How do I monitor a vaccine fridge’s temperature?**
+With a temperature sensor inside the fridge that sends readings at regular intervals to a monitoring dashboard. You set the allowed range, for example 2 to 8 degrees, the responsible person is alerted when a reading leaves it, and the temperature log is kept for review. We choose the sensor and connection to suit the fridge’s location.
+
+**Do the sensors work with our current systems?**
+In most cases, yes. We connect the sensors to your own monitoring dashboard, and readings and alerts can be passed to maintenance or ERP systems through integration interfaces. We review your systems first, and the written plan sets out what can be connected and what needs extra development.
+
+**What does ML add to machinery monitoring?**
+The model learns a machine’s normal operation from its readings, such as vibration, temperature and energy use, then alerts you when performance starts to drift. That helps the maintenance team step in early. We start with one machine or line to confirm the model is useful before expanding.
+
+**Do you offer IoT for factories and warehouses?**
+Yes. We design IoT solutions for healthcare providers and for warehouses, facilities and factories in the Kingdom, from cold chain to machinery monitoring. We start with an introductory call to decide what is worth monitoring, then a small pilot at one site before any expansion.
+
+## Saudi AI, built for the Kingdom’s organisations and its rules
+
+URL: https://nexdan.sa/en/saudi-ai/
+
+Why NEXDAN: Saudi-made AI, Arabic first, built around NPHIES and ZATCA rules, designed for hosting in the Kingdom and led by Saudi doctors.
+
+NEXDAN is Saudi in origin and identity. We build AI that speaks your patients’ language, knows NPHIES and ZATCA rules, and is designed for hosting inside the Kingdom, in line with Vision 2030’s goals for digital health.
+
+### Where Saudi healthcare is heading
+
+Digital health is a stated goal of Vision 2030. Some of its official figures:
+
+- 100%: of the population targeted to have a unified digital medical record, a Health Sector Transformation Program indicator ([Vision 2030: Health Sector Transformation Program](https://www.vision2030.gov.sa/en/explore/programs/health-sector-transformation-program))
+- 31 million: people have benefited from the Sehhaty app, according to the Health Sector Transformation Report 2025 ([Ministry of Health, 20 June 2026](https://www.moh.gov.sa/en/ministry/mediacenter/news/pages/news-2026-06-20-001.aspx))
+- 241: health facilities linked to SEHA Virtual Hospital, which has served more than 365,000 beneficiaries ([Ministry of Health, 20 June 2026](https://www.moh.gov.sa/en/ministry/mediacenter/news/pages/news-2026-06-20-001.aspx))
+
+### Questions to ask any AI vendor
+
+Before you choose a vendor for your organisation, ask these questions. Here are our answers:
+
+| Question | NEXDAN’s answer |
+| --- | --- |
+| Which language was the product designed in first? | Arabic, then English. |
+| Does it know NPHIES codes and the Kingdom’s coding standards? | The platform is built around them and shows every finding with its official code. |
+| Where is my organisation’s data hosted? | The platform is designed for hosting inside the Kingdom, and we confirm the location in writing before go-live. |
+| What does the agent do with a medical question? | It passes it to a member of staff. Our agents are administrative and give no medical advice. |
+| What currency is it priced in? | Saudi riyals. |
+| Who stands behind the product? | A Saudi company co-founded by two Saudi doctors and a technical partner. |
+
+### Why we built NEXDAN here
+
+From inside the clinic, we saw claims come back rejected for reasons that could have been caught before submission, and front-desk phones ring with nobody free to answer.
+
+We wanted tools built for NPHIES rules, for our patients’ dialect and for the Kingdom’s data protection law. So we decided to build them here, with doctors who know the work, and to keep them administrative, with a clear scope that respects the doctor’s role.
+
+Dr Wisam and Dr Abdul Rahman, co-founders
+
+### Questions about Saudi AI
+
+**What does Saudi AI for healthcare mean?**
+We mean AI designed for Saudi organisations from the start: Arabic first, built to understand Saudi dialect on calls, built around NPHIES rules, the Kingdom’s coding standards, ZATCA requirements and the Personal Data Protection Law, designed for hosting inside the Kingdom, priced in Saudi riyals, and backed by a Saudi company led by doctors.
+
+**Does AI data stay inside the Kingdom?**
+Our platform is designed for hosting inside the Kingdom, and we confirm the hosting location and provider to each client in writing before go-live. Any processing outside the Kingdom is stated in the contract and happens only with your consent and the safeguards the Personal Data Protection Law requires. Our security and compliance page explains this in full.
+
+**How does NEXDAN fit Vision 2030?**
+Vision 2030’s Health Sector Transformation Program targets a unified digital medical record for the whole population and services that are easier to reach and better value. Our products serve that direction from inside the provider, within the Kingdom’s regulations: more accurate claims before submission, more complete documentation, and patients who get an answer and a reminder.
+
+## Security and compliance: how we protect your organisation’s and patients’ data
+
+URL: https://nexdan.sa/en/trust/
+
+How NEXDAN protects patient data under the PDPL: hosting designed for the Kingdom, human review, administrative-only agents and NPHIES rules built in.
+
+This page is for procurement, IT and compliance teams. It explains where data is hosted, who can reach it, the limits of AI in our products, and what we are working towards but have not reached yet.
+
+### How do you handle health data under the Personal Data Protection Law?
+
+Saudi Arabia’s Personal Data Protection Law classifies health data as sensitive data, and the Saudi Data and AI Authority (SDAIA) enforces it. So we collect as little data as possible, limit access to the people who need it, and delete data once its purpose is served.
+
+The law came into force on 14 September 2023 and became fully enforceable when the grace period ended on 14 September 2024. It requires appropriate safeguards when data is transferred to countries not deemed adequate. ([Clyde & Co, September 2024](https://www.clydeco.com/en/insights/2024/09/saudi-arabia-s-personal-data-protection-law-become))
+
+- We ask only for the data the service needs. The free claims review starts from a file without patient names or ID numbers.
+- The platform is designed to grant access by role and to log every access.
+- Call and visit recordings are kept for the period you agree with us, then deleted.
+- We sign a data processing agreement with every client that sets out roles and responsibilities. ([Personal Data Protection Law, Article 1 (definitions) and Article 4 (rights)](https://misa.gov.sa/app/uploads/2025/08/PersonalDataProtectionLaw.pdf))
+
+### Why do your agents stay within administrative work?
+
+Saudi FDA guidance excludes from the medical device definition health IT intended solely for administrative or communication support, such as appointment scheduling, patient admission, billing processing and secure messaging. We designed our agents to stay inside that scope: no diagnosis, no triage and no treatment recommendations.
+
+How software is classified depends on its intended use. Software that analyses medical information to suggest a diagnosis or treatment may be a medical device, which is why we set each agent’s limits in writing and agree the rules for handing over to staff with every clinic before go-live. ([Saudi FDA, Guidance on Digital Health Products MDS-G27, version 1.0, section 1.2.4](https://sfda.gov.sa/sites/default/files/2026-08/MDS-G027.pdf))
+
+Every agent is designed to introduce itself as an AI assistant, and every medical question is passed to a member of the clinic team.
+
+### Who reviews what the AI writes?
+
+No AI output reaches a patient’s record or an insurer without a person reviewing it. The doctor approves and signs the draft note, the claims team decides what is submitted after the check, and the supervisor reviews call quality reports.
+
+- The claims check shows the finding, its code and its cause; the decision is the staff member’s.
+- A draft note is not saved to the medical record before the doctor signs it.
+- The AI receptionist only books and confirms, and passes everything else on.
+- The platform is designed to keep a record of every conversation and every check, which you can go back to.
+
+### Is the claims platform certified by NPHIES?
+
+We do not claim certification we do not hold. The claims platform is built around the rules published in the NPHIES implementation guide, including the official rejection reason codes, and around the coding standards used in the Kingdom. NPHIES itself validates messages and rejects invalid ones; it does not adjudicate claims.
+
+The Kingdom has used ICD-10-AM, ACHI and ACS 10th edition since 1 January 2020, and version 2 of the Saudi Billing System (SBS) since 1 June 2023. The platform’s rules are updated whenever an official update is published. ([Al Tamimi & Company, August 2024](https://tamimi.com/news/saudi-billing-system-coding-standards-updates-from-chi); [NPHIES Implementation Guide: Adjudication Reason code system](https://portal.nphies.sa/ig/CodeSystem-adjudication-reason.html); [NPHIES Implementation Guide: introduction](https://portal.nphies.sa/ig/introduction.html))
+
+### How we build and run the platform, and what we are working towards
+
+These are our commitments in how the platform is designed and run, set out for each client in the contract before go-live. We keep them separate from what we have not reached yet.
+
+| Area | How we build and run it | Working towards |
+| --- | --- | --- |
+| Data protection | We follow the Personal Data Protection Law and sign a data processing agreement with every client before go-live | Appointing a data protection officer and documenting the record of processing |
+| Hosting | The platform is designed for hosting inside the Kingdom, and the location is confirmed to each client in writing | Publishing our list of hosting providers and sub-processors |
+| Information security | Designed for encrypted connections, role-based access and a log of every access | Working towards ISO 27001 certification |
+| AI | A written administrative scope for every agent, and human review of every output before it reaches a patient record or an insurer | Publishing our AI use policy |
+| Health insurance rules | Built around the NPHIES implementation guide and the Kingdom’s coding standards | Updating the rules with every new official release |
+
+We currently hold no certification or accreditation from any regulator. We will update this table when that changes.
+
+### Questions from procurement and compliance teams
+
+**Do you sign NDAs and data processing agreements?**
+Yes. We sign a non-disclosure agreement before receiving any file if you ask, including for the free review. When we contract, we sign a data processing agreement that sets out the data, the purpose, the retention period, how it is deleted, and each party’s responsibilities under the Personal Data Protection Law. We send you the draft to review.
+
+**Where is patient data hosted?**
+The platform is designed for hosting inside the Kingdom, and we confirm the hosting location and provider to each client in writing before go-live. Any processing outside the Kingdom, if there is any, is stated in the contract and the data processing agreement, and happens only with your consent and the safeguards the Saudi Personal Data Protection Law requires.
+
+**Do you use our data to train AI models?**
+We do not use your organisation’s or patients’ data to train models that serve other clients. Data is used only to provide the service to you, under the data processing agreement. If you want the agent tuned to your own cases, we agree that in writing and define which data is used. You can withdraw that agreement at any time.
+
+**What happens to our data when the contract ends?**
+We hand your data back in a readable format if you ask, then delete it from the platform within the period agreed in the contract and confirm the deletion in writing. Each patient keeps the right to access, correct or request deletion of their data under the Personal Data Protection Law, and we help you respond to those requests.
+
+**Are you ISO 27001 certified?**
+Not yet; we are working towards it. Today we hold no certification or accreditation from any regulator, and we do not claim what we do not have. The platform is designed for encrypted connections, role-based access and a log of every access to data. We answer your security questionnaires in detail and update this page when anything changes.
+
+## NEXDAN is a Saudi company led by doctors, solving problems they saw inside the clinic
+
+URL: https://nexdan.sa/en/about/
+
+Meet NEXDAN: a Saudi company led by doctors who saw claim rejections and administrative load inside the clinic, and built AI for the Kingdom’s providers.
+
+We build AI for healthcare providers and businesses in the Kingdom: a platform that checks claims before submission, agents that handle administrative work, and software, IT and IoT solutions.
+
+### Our story
+
+NEXDAN started from everyday work in the clinic. Two of our co-founders, who are Saudi doctors, saw claims come back rejected for reasons that could have been caught before submission, front desks that could not keep up with calls, and doctors finishing their notes after hours.
+
+These are administrative problems, but they reach the provider’s revenue and the patient’s experience. So they decided to build solutions for them in the Kingdom, Arabic first and around NPHIES and Saudi rules, with a technical partner that specialises in AI.
+
+Every product keeps one clear line: AI handles the administrative work, and the medical decision stays with the doctor.
+
+### What the name means
+
+NEXDAN stands for Next Digital Advancement Network. The name describes what we build: connected systems that move an organisation one digital step forward.
+
+### Our mission and values
+
+Our mission is to build AI for Saudi healthcare providers and businesses that saves their teams time and protects their revenue, working within the Kingdom’s regulations and in its language.
+
+- Clarity before promises: We do not quote a number we cannot prove, or a certification we do not hold. We say what the product does, and what it does not.
+- Medicine belongs to doctors: Our products are administrative, with a written scope. Every medical decision stays with the doctor, and every medical question reaches a person.
+- Data is held in trust: We collect the least we need, design for hosting inside the Kingdom, and delete what is no longer needed.
+- Results on your own data: We start with a review or a pilot on your organisation’s data, and expand when the result shows in your numbers.
+
+## الصفحات العربية
+
+## رعاية صحية أذكى في المملكة
+
+URL: https://nexdan.sa/
+
+نيكسدان شركة سعودية للذكاء الاصطناعي في الرعاية الصحية: مراجعة المطالبات وفق قواعد نفيس قبل رفعها، وموظف استقبال ذكي، وتوثيق طبي، وحلول تقنية.
+
+للعيادات والمستشفيات: مطالبات مرفوضة أقل ووقت أقل في الأعمال الإدارية. ذكاء اصطناعي سعودي يدقق المطالبات قبل رفعها، ويرد على اتصالات المرضى، ويكتب مسودات التوثيق.
+
+### ما يغيّره الذكاء الاصطناعي في منشأتك
+
+- إيرادات محفوظة: يُكتشف سبب الرفض قبل رفع المطالبة. (71 رمزاً رسمياً لأسباب الرفض في نفيس ([دليل تنفيذ نفيس: رموز أسباب القرار](https://portal.nphies.sa/ig/CodeSystem-adjudication-reason.html)))
+- وقت يعود إلى فريقك: المسودة جاهزة، والاعتماد للطبيب.
+- مرضى يجدون من يرد: رد فوري، وتذكير قبل الموعد.
+
+### مراجعة المطالبات قبل الرفع
+
+نفحص كل مطالبة وفق قواعد نفيس، ونبيّن رمز الرفض المتوقع وطريقة التصحيح.
+
+### مساعد العيادة الذكي
+
+بُني ليفهم اللهجة السعودية: يرد ويحجز ويرسل التأكيد على واتساب.
+
+### رحلة المريض بالذكاء الاصطناعي
+
+1. الحجز: undefined
+2. الزيارة: undefined
+3. المطالبة: undefined
+4. المتابعة: undefined
+
+### صُمم في المملكة، للمملكة
+
+عربي أولاً، ومبني حول أنظمة المملكة، ويخدم تحوّل القطاع الصحي في رؤية 2030.
+
+- استضافة مصممة داخل المملكة: وفق نظام حماية البيانات الشخصية
+- أنظمة المملكة في صلب المنتج: نفيس ومعايير الترميز وزاتكا
+- عربي أولاً: بُني ليفهم اللهجة السعودية
+- بقيادة أطباء سعوديين: خبرة من داخل العيادة
+
+- 100%: من السكان هو المستهدف لتغطيتهم بسجل طبي رقمي موحد في رؤية 2030 ([رؤية 2030: برنامج تحول القطاع الصحي](https://www.vision2030.gov.sa/en/explore/programs/health-sector-transformation-program))
+
+### وحلول تقنية تكمل الصورة
+
+- البرمجيات والفوترة الإلكترونية: أنظمة مخصصة، وERP، والربط مع فاتورة.
+- تقنية المعلومات: الحوسبة السحابية، وربط الأنظمة، وأمن المعلومات.
+- إنترنت الأشياء: مراقبة الأجهزة لحظياً.
+
+### أسئلة شائعة عن نيكسدان
+
+**وش تقدم نيكسدان للمستشفيات والعيادات؟**
+نركز على الذكاء الاصطناعي للرعاية الصحية: منصة تراجع مطالبات التأمين وفق قواعد نفيس قبل رفعها، ووكلاء أذكياء للمهام الإدارية مثل الرد على المكالمات وحجز المواعيد ومسودات التوثيق والتذكير. ونقدّم أيضاً حلول برمجيات وتقنية معلومات وإنترنت أشياء. ويمكنكم البدء بمراجعة مجانية للمطالبات المرفوضة.
+
+**هل نيكسدان شركة سعودية؟**
+نعم. نيكسدان شركة سعودية أسسها طبيبان سعوديان مع شريك تقني، وتخدم المنشآت داخل المملكة. منتجاتنا عربية أولاً، ومبنية حول أنظمة المملكة: قواعد نفيس، ومعايير الترميز المعتمدة، ومتطلبات زاتكا، ونظام حماية البيانات الشخصية، ومصممة للاستضافة داخل المملكة. والطبيبان الشريكان يحددان ما يجب أن يقدمه كل منتج للمنشآت الصحية.
+
+**هل يقدّم الوكلاء الأذكياء استشارات طبية؟**
+لا. وكلاؤنا للعمل الإداري فقط: يحجزون المواعيد، ويذكّرون المرضى، ويكتبون مسودة ملاحظة يراجعها الطبيب ويعتمدها، ويراجعون جودة المكالمات. لا يشخّصون، ولا يفرزون الحالات، ولا يقدمون نصيحة طبية. وأي سؤال طبي أو ذكر لأعراض يُحوَّل مباشرة إلى موظف من فريق العيادة. وصُمم كل وكيل ليعرّف بنفسه بوصفه مساعداً ذكياً.
+
+**أين تُحفظ بيانات منشأتنا؟**
+منصتنا مصممة للاستضافة داخل المملكة، وتتبع متطلبات نظام حماية البيانات الشخصية الذي يعامل البيانات الصحية بوصفها بيانات حساسة. ونؤكد موقع الاستضافة لكل عميل كتابياً قبل التشغيل. وتشرح صفحة الأمان والامتثال من يصل إلى البيانات، وكيف تُحذف، وما نعمل عليه من معايير.
+
+## قلّل رفض المطالبات الطبية بفحص كل مطالبة قبل رفعها على نفيس
+
+URL: https://nexdan.sa/claims/
+
+منصة سعودية تفحص كل مطالبة تأمين طبي وفق قواعد نفيس قبل رفعها: الأهلية والموافقة المسبقة والترميز والتوثيق. اطلب مراجعة مجانية لمطالباتك المرفوضة.
+
+تراجع «نيكسدان للمطالبات» كل مطالبة قبل رفعها: أهلية المستفيد، والموافقة المسبقة، واتساق الترميز، واكتمال التوثيق. وتظهر كل ملاحظة مع رمز الرفض المتوقع في منصة نفيس (NPHIES)، وما يلزم لتصحيحها.
+
+المراجعة الأولى مجانية، وتبدأ من ملف تصدير دون أي ربط تقني مع نظامكم.
+
+### المطالبة المرفوضة دخلٌ تحقق ولم يُحصَّل
+
+قدّمت العيادة الخدمة، ودفعت الرواتب، واستهلكت المواد. ثم تعود المطالبة برمز رفض، فيعيد فريق المطالبات العمل عليها، وينتظر الدخل دورة أخرى.
+
+أغلب أسباب الرفض معلنة مسبقاً في دليل نفيس: موافقة مسبقة لم يُحصل عليها، وتشخيص لا يتسق مع الإجراء، وعلامات حيوية لم تُسجَّل، ومهلة رفع انتهت. وكلها يمكن اكتشافها في المطالبة قبل رفعها، إذا فُحصت وفق القواعد نفسها.
+
+### ما تقوله المصادر المنشورة
+
+لا توجد نسبة رسمية منشورة لرفض المطالبات على مستوى المملكة، لذلك لا نذكر رقماً عاماً. وهذا ما يمكن الاستناد إليه:
+
+- 71: رمزاً رسمياً لأسباب الرفض في نفيس، في خمس مجموعات (لكل رفض رمز معلن، وهذا ما يجعل اكتشافه قبل الرفع ممكناً.) ([دليل تنفيذ نفيس: رموز أسباب القرار (Adjudication Reason)](https://portal.nphies.sa/ig/CodeSystem-adjudication-reason.html))
+- 47.3%: من المطالبات المرفوضة كان سببها التوثيق، في دراسة شملت مستشفيين حكوميين في شرق المملكة (وبلغت النسبة 86.2% في المستشفى الذي لا يملك وحدة لتحسين التوثيق السريري.) ([العمران وآخرون، مجلة Risk Management and Healthcare Policy، أبريل 2026](https://www.dovepress.com/optimizing-health-insurance-claims-processing-the-role-of-clinical-doc-peer-reviewed-fulltext-article-RMHP))
+
+### كيف يعمل الفحص
+
+1. تصل المطالبة من نظامكم: نبدأ بملف تصدير من نظام المعلومات الصحية (HIS) لديكم، ثم نربط المنصة به مباشرة حين تكونون جاهزين. يواصل فريقكم العمل على نظامه الحالي.
+2. تُفحص وفق أربع مجموعات من القواعد: الأهلية والتغطية، والموافقة المسبقة، واتساق الترميز مع العمر والجنس ونوع الزيارة، واكتمال التوثيق. القواعد مبنية على رموز نفيس الرسمية ومعايير الترميز المعتمدة في المملكة.
+3. تظهر كل ملاحظة مع رمزها وطريقة تصحيحها: لا يحتاج فريقكم إلى حفظ 71 رمزاً. تعرض المنصة الرمز الذي كانت المطالبة ستُرفض به، والبيان الناقص، ومن يتولى تصحيحه.
+4. يصحح فريقكم ويرفع: القرار لموظفيكم في ما يُرفع ومتى. وصُممت المنصة لتحفظ سجلاً لكل فحص وكل تصحيح، فتعرفون لاحقاً أين تتكرر الأخطاء.
+
+### الفحص الذي يقابل كل مجموعة من رموز الرفض
+
+كل فحص في المنصة يستهدف رموزاً بعينها من قائمة نفيس. هذه أبرزها:
+
+| الفحص قبل الرفع | رموز الرفض التي يستهدفها | ما يظهر لفريقكم |
+| --- | --- | --- |
+| الأهلية والشبكة والتغطية | CV-2-1، CV-1-1، CV-1-3، CV-1-4 | تغطية غير سارية، أو مقدم خدمة خارج شبكة المستفيد، أو تشخيص أو خدمة غير مغطاة |
+| حدود المنافع وتكرار الخدمة | CV-1-8، CV-3-1، CV-3-2، CV-1-9 | تجاوز الحد السنوي، أو تكرار الخدمة، أو استشارة داخل فترة المتابعة البالغة 14 يوماً |
+| الموافقة المسبقة | BE-1-4، BE-1-5، AD-2-6 | بند يحتاج موافقة لم يُحصل عليها، أو لا يطابق الموافقة الصادرة، أو نُفّذ خارج مدة صلاحيتها |
+| اتساق الترميز | AD-1-4، AD-1-2، AD-3-5 إلى AD-3-8 | تشخيص لا يتسق مع الإجراء، أو مع تخصص الطبيب، أو مع عمر المريض وجنسه |
+| التجميع والتكرار | AD-3-2، CV-4-9، AD-2-4 | بند مشمول في خدمة أخرى، أو رمز خدمة مكرر في التاريخ نفسه |
+| اكتمال التوثيق | SE-1-1 إلى SE-1-9 | علامات حيوية أو شكوى رئيسية أو فحص سريري أو خطة علاج غير مسجلة |
+| المهل وتسجيل الممارسين | AD-2-5، AD-1-8 | مطالبة تقترب من نهاية مهلة الرفع، أو تسجيل ممارس غير سارٍ |
+
+تُضبط قائمة الفحوص لكل منشأة حسب عقودها مع شركات التأمين.
+
+([دليل تنفيذ نفيس: رموز أسباب القرار (Adjudication Reason)](https://portal.nphies.sa/ig/CodeSystem-adjudication-reason.html))
+
+### ما تحصلون عليه
+
+نبدأ نحن بالعمل على بياناتكم، ثم تتولى المنصة الفحص اليومي.
+
+- خريطة الرفض لديكم: نصنّف عينة من مطالباتكم المرفوضة مؤخراً حسب رمز الرفض في نفيس، ونبيّن الفحص الذي كان سيمنع كل واحدة.
+- فحص كل مطالبة قبل الرفع: الأهلية والموافقة المسبقة واتساق الترميز واكتمال التوثيق، لكل مطالبة قبل رفعها.
+- متابعة مهل الرفع: قائمة بالمطالبات القريبة من نهاية مهلة الرفع، حتى لا تُرفض بالرمز AD-2-5.
+- تقرير شهري حسب مجموعات الرفض: أي الرموز تتكرر، وفي أي قسم أو عند أي طبيب، وما تغيّر عن الشهر السابق.
+- جلسة تدريب لفريق المطالبات: جلسة قصيرة عن أكثر الرموز تكراراً في بياناتكم أنتم، لا عن أمثلة عامة.
+- البدء دون تغيير نظامكم: نبدأ من ملف تصدير، ونرتّب الربط مع نظام المعلومات الصحية لاحقاً بالتنسيق مع فريقكم التقني.
+
+نسعّر حسب حجم المطالبات الشهري أو عدد الفروع، ونقدّم عرض السعر بالريال بعد المراجعة المجانية، حين نعرف حجم العمل.
+
+### ابدؤوا بمراجعة مجانية لمطالباتكم أنتم
+
+أرسلوا لنا عينة من مطالباتكم المرفوضة مؤخراً، حتى 100 مطالبة. خلال 5 أيام عمل من استلام ملف مكتمل نعيدها إليكم مصنّفة حسب رمز الرفض في نفيس، مع الفحص الذي كان سيمنع كل رفض. وتبقى خريطة الرفض لكم مهما قررتم، دون أي التزام.
+
+- ملف تصدير دون أسماء المرضى أو أرقام هوياتهم. نرسل لكم قالباً يوضح الأعمدة المطلوبة.
+- نوقّع اتفاقية عدم إفصاح قبل استلام أي ملف، إن طلبتم ذلك.
+- نحذف الملف بعد تسليم النتائج، ونؤكد الحذف كتابياً.
+- إن قررتم المتابعة، نبدأ بتجربة على فرع واحد لمدة 3 أشهر ومؤشر نتفق عليه مسبقاً، فإن لم يتحقق المؤشر لا يُجدَّد الاشتراك.
+
+### أسئلة يطرحها مديرو المطالبات
+
+**وش أكثر أسباب رفض المطالبات الطبية في نفيس؟**
+تنشر نفيس 71 رمزاً رسمياً لأسباب الرفض في خمس مجموعات: الفوترة والعقود، والتغطية والمنافع، واتساق البيانات والتواريخ، وكفاية التوثيق، والضرورة الطبية. أي الرموز يتكرر عندكم يختلف من منشأة إلى أخرى، لذلك تبدأ المراجعة المجانية بتصنيف مطالباتكم المرفوضة فعلاً حسب هذه الرموز.
+
+**هل نحتاج ربطاً مع نظام العيادة (HIS) حتى نبدأ؟**
+لا. المراجعة الأولى تبدأ من ملف تصدير Excel أو CSV للمطالبات المرفوضة، دون أي ربط تقني. وعند تشغيل الفحص اليومي نرتّب الربط مع نظام المعلومات الصحية لديكم بالتنسيق مع فريقكم التقني ومزوّد النظام، ويستمر موظفوكم في العمل على النظام الذي يعرفونه.
+
+**هل تضمنون نسبة معينة لتقليل الرفض؟**
+لا نضمن نسبة، لأن الرفض يعتمد على عقودكم مع شركات التأمين وعلى جودة التوثيق لديكم. ما نلتزم به هو الآلية: كل مطالبة تُفحص قبل الرفع، وكل ملاحظة تظهر مع رمزها. وفي التجربة على فرع واحد نتفق على مؤشر قابل للقياس، فإن لم يتحقق لا يُجدَّد الاشتراك.
+
+**كيف نرسل المطالبات للمراجعة المجانية بدون بيانات المرضى؟**
+نرسل لكم قالباً يحدد الأعمدة المطلوبة: رمز الرفض، والتشخيصات والإجراءات، والمبالغ، والتواريخ، ونوع الزيارة. تُحذف منه الأسماء وأرقام الهوية والجوال قبل الإرسال. ويصلنا الملف عبر قناة آمنة نتفق عليها، لا عبر نموذج الموقع، ونحذفه بعد تسليم النتائج ونؤكد الحذف كتابياً.
+
+**ما الفرق بين خطأ نفيس ورفض شركة التأمين؟**
+خطأ نفيس يعني أن الرسالة لم تجتز التحقق، فلم تصل إلى شركة التأمين أصلاً، وتُصحَّح ثم يعاد إرسالها. أما الرفض فقرار من شركة التأمين بعد دراسة المطالبة، ويأتي مع رمز سبب مثل BE-1-4. وتفحص المنصة المطالبة تحسباً للنوعين قبل الرفع، والتفصيل في دليل أسباب الرفض.
+
+**هل المنصة معتمدة من نفيس أو مجلس الضمان الصحي؟**
+لا ندّعي اعتماداً لا نملكه. المنصة مبنية حول القواعد المنشورة في دليل تنفيذ نفيس، وحول معايير الترميز المعتمدة في المملكة: ICD-10-AM وACHI والنظام السعودي للفوترة SBS. وفي صفحة الأمان والامتثال نوضح ما نلتزم به اليوم، وما نعمل عليه، وإن تغيّر ذلك فسنذكره فيها.
+
+**كم تكلفة منصة فحص المطالبات؟**
+تعتمد التكلفة على عدد المطالبات الشهرية أو عدد الفروع. لذلك نبدأ بالمراجعة المجانية: نتعرف على حجم العمل وأنواع الرفض لديكم، ثم نقدّم عرض سعر مكتوباً بالريال يوضح ما يشمله السعر وما لا يشمله. والمراجعة نفسها بلا رسوم، ولا يترتب عليها أي التزام.
+
+## لماذا تُرفض مطالبات نفيس، وكيف تمنع الرفض قبل الرفع
+
+URL: https://nexdan.sa/guides/nphies-claim-rejections/
+
+دليل مفصّل لأسباب رفض المطالبات الطبية في نفيس: الرموز الرسمية الـ71، والفرق بين خطأ نفيس ورفض شركة التأمين، ومعايير الترميز، وقائمة فحص قبل الرفع.
+
+تُرفض المطالبة الطبية في نفيس لسبب من 71 سبباً رسمياً منشوراً. يشرح هذا الدليل الفرق بين خطأ المنصة ورفض شركة التأمين، ويعرض الرموز كلها بنصها الرسمي، ومعايير الترميز المعتمدة، وقائمة فحص تمنع كل مجموعة من الرفض قبل أن تُرفع المطالبة.
+
+نُشر في: 2026-11-30 · آخر مراجعة: 2026-11-30 · إعداد: فريق نيكسدان
+
+### الخلاصة
+
+- تتحقق نفيس من صحة الرسائل وترفض غير الصالح منها، لكنها لا تبتّ في المطالبات، فالقرار لشركة التأمين.
+- خطأ نفيس وخطأ شركة التأمين يعنيان أن المطالبة لم تُدرس. أما الرفض فقرار بعد الدراسة، ومعه رمز سبب.
+- تضم قائمة أسباب القرار الرسمية 71 رمزاً في خمس مجموعات: BE وCV وAD وSE وMN. ([دليل تنفيذ نفيس: رموز أسباب القرار (Adjudication Reason)](https://portal.nphies.sa/ig/CodeSystem-adjudication-reason.html))
+- في دراسة شملت مستشفيين حكوميين في شرق المملكة، كان التوثيق سبب 47.3% من المطالبات المرفوضة. ([العمران وآخرون، Risk Management and Healthcare Policy، أبريل 2026](https://www.dovepress.com/optimizing-health-insurance-claims-processing-the-role-of-clinical-doc-peer-reviewed-fulltext-article-RMHP))
+- أغلب الرموز يمكن فحصها قبل الرفع: الأهلية، والموافقة المسبقة، واتساق الترميز، واكتمال التوثيق، والمهل.
+
+### ما هي منصة نفيس، وماذا تفعل بالمطالبة؟
+
+نفيس (NPHIES) هي المنصة الوطنية لتبادل معلومات التأمين الصحي في المملكة. يصفها دليل التنفيذ بأنها بوابة مركزية لتبادل المعلومات وفق معايير موحدة، تتحقق من صحة الرسائل بين مقدمي الخدمة وشركات التأمين. وهي ترفض الرسائل غير الصالحة، لكنها لا تعالج المطالبات ولا تبتّ فيها.
+
+تعمل المنصة بمعيار HL7 FHIR بإصداره 4.0.1، ولكل رسالة بنية محددة وحقول إلزامية، وتُرفض الرسالة غير الصالحة قبل أن تصل إلى شركة التأمين. ([دليل تنفيذ نفيس: المقدمة](https://portal.nphies.sa/ig/introduction.html))
+
+أما قبول المطالبة أو رفضها فقرار تتخذه شركة التأمين، ويعود إلى مقدم الخدمة عبر المنصة. ([دليل تنفيذ نفيس: المقدمة](https://portal.nphies.sa/ig/introduction.html); [دليل تنفيذ نفيس: حالات الاستخدام](https://portal.nphies.sa/ig/usecases.html))
+
+### ما المراحل التي تمر بها المطالبة في نفيس؟
+
+تمر المعاملة عادةً بالتحقق من الأهلية، ثم الموافقة المسبقة عند الحاجة، ثم رفع المطالبة، ثم تبادل المعلومات الإضافية إن طلبتها شركة التأمين، وأخيراً إشعار الدفع وتسويته. ولكل مرحلة رسالة معرّفة في دليل حالات الاستخدام في نفيس.
+
+1. التحقق من الأهلية: يتأكد مقدم الخدمة من أن تغطية المريض سارية حالياً.
+2. الموافقة المسبقة: يرسل مقدم الخدمة قائمة الخدمات التي ينوي تقديمها. ويمكن لشركة التأمين أن تمنح موافقة دون طلب، وتسمى Advanced Authorization.
+3. رفع المطالبة: قائمة الخدمات التي قُدّمت فعلاً، منفردة أو ضمن دفعة (Batch) لشركة تأمين واحدة.
+4. التواصل: طلب معلومات داعمة من شركة التأمين، أو إرسالها من مقدم الخدمة.
+5. الدفع: إشعار بالدفع، وتقرير تسوية يوزع المبلغ على المطالبات المسددة. ([دليل تنفيذ نفيس: حالات الاستخدام](https://portal.nphies.sa/ig/usecases.html))
+
+وهناك رسائل مساندة: الاستعلام عن الحالة، والإلغاء، والاستطلاع (Polling) لجلب الرسائل التي لم تُسلَّم. والرد على الدفعة يعكس نتيجة التحقق فقط، أما نتيجة الدراسة فتصل لاحقاً من شركة التأمين. ([دليل تنفيذ نفيس: حالات الاستخدام](https://portal.nphies.sa/ig/usecases.html))
+
+### ما الفرق بين خطأ نفيس، وخطأ شركة التأمين، ورفض المطالبة؟
+
+خطأ نفيس يعني أن الرسالة لم تجتز قواعد التحقق في المنصة، فلم تصل إلى شركة التأمين. وخطأ شركة التأمين يعني أنها وصلت لكنها غير صالحة من حيث المضمون، فلم تُدرس. أما الرفض فقرار بعد دراسة كاملة، ويأتي مع رمز سبب رسمي.
+
+| الحالة | المُرسِل | وصلت إلى شركة التأمين؟ | دُرست؟ | الإجراء |
+| --- | --- | --- | --- | --- |
+| خطأ من نفيس | منصة نفيس (قواعد التحقق) | لا | لا | ابحث عن رمز التحقق، وصحّح الرسالة، وأعد إرسالها |
+| خطأ من شركة التأمين | شركة التأمين | نعم | لا | رسالة غير صالحة من حيث المضمون، مثل خدمة أمومة لمريض ذكر. صحّحها وأرسل طلباً جديداً |
+| مرفوضة | شركة التأمين | نعم | نعم | رد كامل بنتيجة «مرفوضة» ورمز سبب. ليس خطأً، بل قرار يُعالج بالتصحيح أو الاعتراض |
+
+ملخص من إرشادات نفيس للأخطاء التي تصل مقدم الخدمة. ([نفيس: إرشادات الأخطاء التي تصل مقدم الخدمة](https://portal.nphies.sa/ig/Error%20received%20by%20HCP-Guideline.pdf))
+
+لأخطاء شركات التأمين نظام رموز خاص (Adjudication Error)، منها: 1670 «رمز الخدمة غير متسق مع جنس المريض»، و1672 «خدمات نُفذت خارج فترة سريان التغطية»، و1662 «رقم السن مفقود»، و1199 «عنصر مفقود: تاريخ ميلاد المريض». ([دليل تنفيذ نفيس: رموز أخطاء شركات التأمين (Adjudication Error)](https://portal.nphies.sa/ig/CodeSystem-adjudication-error.html))
+
+### ما هي رموز رفض المطالبات الرسمية في نفيس؟
+
+تنشر نفيس 71 رمزاً رسمياً لأسباب القرار في خمس مجموعات. يعرضها الجدول كلها بنصها الرسمي، ويمكنك البحث فيه برمز أو بكلمة، أو تصفيته حسب المجموعة.
+
+- BE (الفوترة والعقود, 10): مطابقة البنود للموافقة المسبقة وللعقد مع شركة التأمين، والتحقق من الحسابات قبل الرفع.
+- CV (التغطية والمنافع, 26): التحقق من الأهلية والشبكة وحدود المنافع وقائمة الأدوية المعتمدة قبل تقديم الخدمة وقبل الرفع.
+- AD (اتساق البيانات والتواريخ والتجميع, 23): فحص اتساق التشخيص مع الإجراء والتخصص والعمر والجنس، وصحة التواريخ، والرموز المجمعة، ومهلة الرفع.
+- SE (كفاية التوثيق, 10): التأكد من تسجيل العلامات الحيوية والشكوى وتاريخ المرض والفحص والخطة والكمية في ملف الزيارة.
+- MN (الضرورة الطبية, 2): التأكد من أن التشخيص الداعم موثق ومربوط بالخدمة، ويبقى الحكم السريري للطبيب.
+
+| الرمز | السبب (النص الرسمي) |
+| --- | --- |
+| BE-1-1 | لم يتم تحصيل المشاركة المالية (التحمل) من العضو |
+| BE-1-2 | لم يتم تنفيذ الخدمة |
+| BE-1-3 | رفع المطالبات غير متوافق مع الاتفاقية التعاقدية بين مقدم الخدمة والدافع |
+| BE-1-4 | الخدمة تتطلب الموافقة المسبقة ولم يتم الحصول عليها |
+| BE-1-5 | معلومات المطالبة غير متوافقة مع الخدمات التي تمت الموافقة عليها مسبقًا |
+| BE-1-6 | اختلاف في الحساب |
+| BE-1-7 | طريقة الفوترة غير صحيحة |
+| BE-1-8 | لم يتم اتباع إجراءات الاستئناف أو لم يتم الوفاء بالحدود الزمنية |
+| BE-1-9 | استرداد الدفع |
+| BE-1-10 | احتيال |
+| CV-1-1 | مقدم الخدمة خارج شبكة التغطية |
+| CV-1-2 | مقدم الخدمة غير مؤهل للخدمة |
+| CV-1-3 | التشخيص غير مغطى |
+| CV-1-4 | الخدمة/الإجراء غير مغطاة |
+| CV-1-5 | الخدمة/الإجراء لا يفي بمعايير الاستعجال |
+| CV-1-6 | لا يتم تغطية التشخيص/الحالة الموجودة مسبقًا |
+| CV-1-7 | لم يتم الكشف عن (المصارحة ب) التشخيص/الحالة الموجودة مسبقًا |
+| CV-1-8 | تم تجاوز الحد/الحد الفرعي السنوي |
+| CV-1-9 | الاستشارة تكون خلال فترة متابعة مدتها 14 يومًا |
+| CV-1-10 | إصابة العمل غير مشمولة بالتأمين |
+| CV-2-1 | المريض ليس عضوا مغطى |
+| CV-3-1 | تم الوصول إلى الحد الأقصى للمنفعة التأمينية لهذه الفترة الزمنية أو الحدث |
+| CV-3-2 | قد تكون الخدمة/الإجراء مناسبًا، ولكنه متكرر جدًا |
+| CV-3-3 | الخدمة/الإجراء يتجاوز عدد المرات المسموح بها خلال الحياة |
+| CV-3-4 | تتجاوز الخدمة/الإجراء عدد المرات المسموح به لكل وثيقة تأمين |
+| CV-3-5 | الخدمة/الإجراء أعلى من حد الريالات السعودية لكل وثيقة تأمين |
+| CV-4-1 | جرعة الدواء غير مناسبة |
+| CV-4-2 | مدة الدواء غير مناسبة |
+| CV-4-3 | الكمية المدرجة للموافقة المسبقة تتجاوز الكمية المحددة في الوصفة الطبية |
+| CV-4-4 | وصفة طبية منتهية الصلاحية |
+| CV-4-5 | الدواء غير مدرج في لائحة الأدوية المعتمدة |
+| CV-4-6 | منتجات الألبان لا تلبي معايير التغطية |
+| CV-4-7 | الجهاز غير متوافق مع الخدمة/الإجراء |
+| CV-4-8 | إعادة وصف الأدوية قبل وقتها المحدد |
+| CV-4-9 | تم تضمين الخدمة/الإجراء/الجهاز/الدواء ضمن خدمة/إجراء آخر |
+| CV-4-10 | الجهاز/الأدوية غير معتمدة من قبل هيئة الغذاء والدواء السعودية |
+| AD-1-1 | التشخيص غير متسق مع نوع مقدم الخدمة |
+| AD-1-2 | التشخيص غير متسق مع تخصص الطبيب |
+| AD-1-3 | التشخيص غير متسق مع نوع اللقاء الطبي |
+| AD-1-4 | التشخيص غير متسق مع الخدمة/الإجراء |
+| AD-1-5 | الخدمة/الإجراء غير متسقة مع نوع مقدم الخدمة |
+| AD-1-6 | الخدمة/الإجراء غير متسقة مع تخصص الطبيب |
+| AD-1-7 | الخدمة/الإجراء غير متسقة مع نوع اللقاء الطبي |
+| AD-1-8 | تسجيل الطبيب غير سار أو منتهي الصلاحية |
+| AD-1-9 | عدم تطابق في معلومات العضو |
+| AD-2-1 | تاريخ الولادة يعقب تاريخ الخدمة/الإجراء |
+| AD-2-2 | تاريخ الوفاة يسبق تاريخ الخدمة/الإجراء |
+| AD-2-3 | تاريخ الخدمة/الإجراء يسبق تاريخ سريان التغطية |
+| AD-2-4 | تكرار رمز الخدمة/الإجراء بناءً على التاريخ |
+| AD-2-5 | لقد انتهت المهلة الزمنية للإرسال |
+| AD-2-6 | تم تنفيذ الخدمة خارج تاريخ صلاحية الموافقة المسبقة |
+| AD-3-1 | الموافقة المسبقة غير مطلوبة للخدمة/الإجراء |
+| AD-3-2 | استخدم الكود المجمع |
+| AD-3-3 | يتم تضمين خدمات الغرف والطعام في نفقات الغرفة والطعام |
+| AD-3-4 | تم حساب الDRG (المجموعة المتعلقة بالمرض) بطريقة خاطئة |
+| AD-3-5 | التشخيص لا يتوافق مع عمر المريض |
+| AD-3-6 | التشخيص لا يتوافق مع جنس المريض |
+| AD-3-7 | الخدمة/الإجراء لا يتوافق مع عمر المريض |
+| AD-3-8 | الخدمة/الإجراء لا يتوافق مع جنس المريض |
+| SE-1-1 | العلامات الحيوية غير كافية أو مفقودة |
+| SE-1-2 | تاريخ المرض الحالي غير كاف أو مفقود |
+| SE-1-3 | الشكوى الرئيسية غير كافية أو مفقودة |
+| SE-1-4 | الفحص البدني غير كاف أو مفقود |
+| SE-1-5 | التاريخ الطبي السابق غير كاف أو مفقود |
+| SE-1-6 | نتيجة الفحص غير كافية أو مفقودة |
+| SE-1-7 | نوع التشخيص غير كاف أو مفقود |
+| SE-1-8 | خطة العلاج غير كافية أو مفقودة |
+| SE-1-9 | كمية الخدمة/الإجراء غير مناسبة أو مفقودة |
+| SE-1-10 | مهنة المريض غير مناسبة أو مفقودة |
+| MN-1-1 | الخدمة غير مبررة طبياً بناءً على إرشادات «الممارسة الكلينيكية»، دون تشخيص إضافي داعم |
+| MN-1-2 | المريض مسجل في دار رعاية المسنين/الرعاية التلطيفية |
+
+أسماء المجموعات وصفية من إعدادنا. نصوص الرموز كما وردت في دليل نفيس، مع تصحيح إملائي طفيف في الرمز BE-1-4.
+
+([دليل تنفيذ نفيس: رموز أسباب القرار (Adjudication Reason)](https://portal.nphies.sa/ig/CodeSystem-adjudication-reason.html))
+
+### ما معايير الترميز المعتمدة للمطالبات في المملكة؟
+
+يعتمد مجلس الضمان الصحي التصنيف الدولي للأمراض بنسخته الأسترالية ICD-10-AM، مع تصنيف الإجراءات ACHI ومعايير الترميز ACS، بالإصدار العاشر منذ 1 يناير 2020. وتُرمَّز الخدمات للفوترة بالنظام السعودي للفوترة SBS، المطبق بإصداره الثاني منذ 1 يونيو 2023.
+
+- ICD-10-AM لترميز التشخيصات، وACHI للإجراءات، وACS لقواعد الترميز، بالإصدار العاشر.
+- SBS نظام الفوترة الذي اعتمده المجلس، وهو مبني على ACHI. يُستخدم إصداره الثاني مع ACS بإصدارها العاشر، وقد أضاف رموزاً إلزامية غير قابلة للفوترة.
+- تُرمَّز الأدوية برموز GTIN المعتمدة من الهيئة العامة للغذاء والدواء، والأجهزة الطبية برموز GMDN. ([التميمي ومشاركوه: تحديثات مجلس الضمان الصحي لمعايير الترميز والفوترة، أغسطس 2024](https://tamimi.com/news/saudi-billing-system-coding-standards-updates-from-chi); [وزارة الصحة: مقدمة ICD-10-AM](https://www.moh.gov.sa/en/HICC/ICD10AM/Pages/Introduction.aspx))
+
+ويضم SBS بحسب دراسة محكّمة 7,947 رمزاً، منها 1,774 رمزاً أضيفت إلى ACHI بإصداره العاشر. ([Reka وآخرون، BMC Health Services Research، أبريل 2025](https://doaj.org/article/2e0c866f90c44054a413c3f577fb04b9))
+
+وعدد من رموز مجموعة AD يتعلق بالربط بين هذه المعايير: تشخيص لا يتسق مع الإجراء (AD-1-4)، أو مع تخصص الطبيب (AD-1-2)، أو مع عمر المريض وجنسه (AD-3-5 إلى AD-3-8)، أو بند كان يجب أن يُرمَّز برمز مجمّع (AD-3-2). ([دليل تنفيذ نفيس: رموز أسباب القرار (Adjudication Reason)](https://portal.nphies.sa/ig/CodeSystem-adjudication-reason.html))
+
+### متى تُرفض المطالبة بسبب الموافقة المسبقة؟
+
+تُرفض بالرمز BE-1-4 إذا كانت الخدمة تتطلب موافقة مسبقة ولم يُحصل عليها، وبالرمز BE-1-5 إذا اختلفت معلومات المطالبة عن الموافقة الصادرة، وبالرمز AD-2-6 إذا نُفذت الخدمة خارج مدة صلاحية الموافقة. ويمنعها فحص يطابق كل بند في المطالبة مع الموافقة الخاصة به قبل الرفع.
+
+- يرسل مقدم الخدمة طلب الموافقة بقائمة الخدمات المتوقعة قبل تقديمها.
+- قد تمنح شركة التأمين موافقة دون طلب، وتسمى في دليل نفيس Advanced Authorization.
+- في حالات الحوادث، يشترط الدليل تحديد نوع الحادث (حادث عمل WPA أو حادث مركبة MVA) في المطالبة والموافقة المسبقة حين يطابق التشخيص قوائم القيم المحددة.
+- في مطالبات التنويم المؤسسية، وزن الدخول إلزامي للرضّع الذين تقل أعمارهم عن 365 يوماً. ([دليل تنفيذ نفيس: حالات الاستخدام](https://portal.nphies.sa/ig/usecases.html))
+
+لم نذكر هنا مهلاً زمنية للرد على طلبات الموافقة، لأننا لم نجد لها مصدراً رسمياً حديثاً. راجع آخر تعاميم مجلس الضمان الصحي وعقودك مع شركات التأمين.
+
+### كيف يمنع التحقق من الأهلية رفض المطالبة؟
+
+يؤكد التحقق من الأهلية في نفيس أن تغطية المريض سارية حالياً قبل تقديم الخدمة. إجراؤه في الاستقبال، ثم مطابقته عند الرفع، يمنع رموزاً مثل CV-2-1 (المريض ليس عضواً مغطى)، وCV-1-1 (مقدم الخدمة خارج الشبكة)، وAD-2-3 (الخدمة قبل سريان التغطية).
+
+للمواليد الجدد امتداد خاص في رسائل الأهلية. ومن أخطاء شركات التأمين المرتبطة بذلك الخطأ 1665 «تجاوز عمر المولود 30 يوماً». ([دليل تنفيذ نفيس: حالات الاستخدام](https://portal.nphies.sa/ig/usecases.html); [دليل تنفيذ نفيس: رموز أخطاء شركات التأمين (Adjudication Error)](https://portal.nphies.sa/ig/CodeSystem-adjudication-error.html))
+
+وتشمل حدود المنافع رموزاً مثل CV-1-8 (تجاوز الحد السنوي)، وCV-3-1 (بلوغ الحد الأقصى للمنفعة)، وCV-1-9 (استشارة داخل فترة متابعة مدتها 14 يوماً). والأجدى التحقق منها قبل تقديم الخدمة، لا عند الرفع فقط. ([دليل تنفيذ نفيس: رموز أسباب القرار (Adjudication Reason)](https://portal.nphies.sa/ig/CodeSystem-adjudication-reason.html))
+
+### ماذا تقول الأبحاث عن أسباب الرفض في المملكة؟
+
+لا توجد نسبة رسمية منشورة لرفض المطالبات على مستوى المملكة. وأوضح ما هو منشور دراسة محكّمة على 203 مطالبات مرفوضة في مستشفيين حكوميين في شرق المملكة، وهي عينة محدودة لا تمثل المملكة كلها.
+
+- 47.3%: من المطالبات المرفوضة في الدراسة كان سببها التوثيق ([العمران وآخرون، Risk Management and Healthcare Policy، أبريل 2026](https://www.dovepress.com/optimizing-health-insurance-claims-processing-the-role-of-clinical-doc-peer-reviewed-fulltext-article-RMHP))
+- 86.2%: نسبة الرفض بسبب التوثيق في المستشفى الذي لا يملك وحدة لتحسين التوثيق السريري ([العمران وآخرون، Risk Management and Healthcare Policy، أبريل 2026](https://www.dovepress.com/optimizing-health-insurance-claims-processing-the-role-of-clinical-doc-peer-reviewed-fulltext-article-RMHP))
+
+### قائمة فحص قبل رفع المطالبة
+
+افحص كل مطالبة وفق ثماني نقاط قبل رفعها، ولكل نقطة رموز الرفض التي تمنعها. ويمكن تطبيق القائمة يدوياً على عينة من المطالبات، أو آلياً على كل مطالبة قبل رفعها على نفيس.
+
+| الفحص | رموز الرفض | السؤال الذي تطرحه |
+| --- | --- | --- |
+| الأهلية والشبكة | CV-2-1، CV-1-1، AD-2-3 | هل التغطية سارية في تاريخ الخدمة، ومقدم الخدمة ضمن شبكة المستفيد؟ |
+| حدود المنافع والتكرار | CV-1-8، CV-3-1 إلى CV-3-5، CV-1-9 | هل تتجاوز الخدمة حداً سنوياً أو عدد مرات مسموحاً، أو تقع في فترة المتابعة؟ |
+| الموافقة المسبقة | BE-1-4، BE-1-5، AD-2-6 | هل لكل بند يحتاج موافقة رقم موافقة، وهل يطابقها ويقع في مدة صلاحيتها؟ |
+| اتساق الترميز | AD-1-1 إلى AD-1-7، AD-3-5 إلى AD-3-8 | هل التشخيص متسق مع الإجراء ونوع الزيارة وتخصص الطبيب وعمر المريض وجنسه؟ |
+| التجميع والتكرار | AD-3-2، CV-4-9، AD-2-4 | هل البند مشمول في خدمة أخرى، أو مكرر في التاريخ نفسه؟ |
+| التوثيق | SE-1-1 إلى SE-1-10 | هل سُجّلت العلامات الحيوية والشكوى وتاريخ المرض والفحص والخطة والكمية؟ |
+| مهلة الرفع | AD-2-5 | هل ما زالت المطالبة داخل مهلة الرفع المتفق عليها في العقد؟ |
+| تسجيل الممارس وبيانات العضو | AD-1-8، AD-1-9 | هل تسجيل الطبيب سارٍ، وهل تطابق بيانات المريض بيانات شركة التأمين؟ | ([دليل تنفيذ نفيس: رموز أسباب القرار (Adjudication Reason)](https://portal.nphies.sa/ig/CodeSystem-adjudication-reason.html))
+
+تريد تطبيق هذه القائمة على مطالباتك المرفوضة فعلاً؟ نصنّف لك عينة منها حسب رمز الرفض، مجاناً.
+
+### ماذا تفعل بعد رفض المطالبة؟
+
+بعد الرفض أو القبول الجزئي، يمكن لمقدم الخدمة أن يرسل معلومات داعمة عبر رسالة تواصل تشير إلى المطالبة، ويمكن لشركة التأمين أن تصدر رداً جديداً. أما مهلة الاعتراض وإعادة الرفع فتحددها العقود وتعاميم مجلس الضمان الصحي، ولم نجد مصدراً رسمياً يحدد مدة واحدة لكل الحالات.
+
+1. اقرأ رمز السبب، وحدد مجموعته.
+2. صحّح السبب نفسه لا المطالبة وحدها: إن كان توثيقاً ناقصاً فأكمل الملف، وإن كانت موافقة مفقودة فراجع إجراء طلب الموافقات.
+3. أرسل المعلومات الداعمة أو المطالبة المصححة ضمن المهلة المحددة في عقدك، وتجنب الرمز BE-1-8 (عدم اتباع إجراءات الاستئناف أو حدودها الزمنية).
+4. سجّل الرمز وسببه الجذري، لتعرف أين يتكرر الرفض ومن يحتاج إلى تدريب. ([دليل تنفيذ نفيس: حالات الاستخدام](https://portal.nphies.sa/ig/usecases.html); [دليل تنفيذ نفيس: رموز أسباب القرار (Adjudication Reason)](https://portal.nphies.sa/ig/CodeSystem-adjudication-reason.html))
+
+### أسئلة شائعة عن رفض المطالبات في نفيس
+
+**وش معنى رمز الرفض BE-1-4 في نفيس؟**
+BE-1-4 يعني أن الخدمة تتطلب موافقة مسبقة من شركة التأمين، ولم يُحصل عليها قبل تقديمها. يمنعه فحص يطابق كل بند في المطالبة بقائمة الخدمات التي تحتاج موافقة في عقدك، ويتأكد من وجود رقم موافقة سارٍ قبل الرفع، أو قبل تقديم الخدمة إن أمكن.
+
+**كم عدد رموز رفض المطالبات في نفيس؟**
+ينشر دليل تنفيذ نفيس 71 رمزاً رسمياً لأسباب القرار، في خمس مجموعات: 10 للفوترة والعقود (BE)، و26 للتغطية والمنافع (CV)، و23 لاتساق البيانات والتواريخ (AD)، و10 لكفاية التوثيق (SE)، و2 للضرورة الطبية (MN). ولأخطاء شركات التأمين نظام رموز منفصل. ويعرضها هذا الدليل كلها في جدول قابل للبحث.
+
+**هل نفيس هي اللي ترفض المطالبة؟**
+لا. تتحقق نفيس من صحة الرسالة وترفض غير الصالح منها قبل أن يصل إلى شركة التأمين، وهذا يُسمى خطأً لا رفضاً. أما رفض المطالبة فقرار تتخذه شركة التأمين بعد دراستها، ويعود إلى مقدم الخدمة عبر نفيس مع رمز سبب رسمي من قائمة الرموز الـ71.
+
+**هل يمكن إعادة رفع المطالبة المرفوضة؟**
+يمكن لمقدم الخدمة بعد الرفض أو القبول الجزئي أن يرسل معلومات داعمة عبر رسالة تواصل تشير إلى المطالبة، وقد تصدر شركة التأمين رداً جديداً. وتحدد العقود وتعاميم مجلس الضمان الصحي مهلة الاعتراض وإجراءاته، فراجعها قبل الإرسال لتجنب الرمز BE-1-8. وسجّل سبب الرفض لتمنع تكراره.
+
+**وش هو SBS في المطالبات الطبية؟**
+SBS هو النظام السعودي للفوترة الذي اعتمده مجلس الضمان الصحي لترميز الخدمات في المطالبات، وهو مبني على تصنيف الإجراءات ACHI. طُبّق إصداره الثاني منذ 1 يونيو 2023، ويُستخدم مع معايير الترميز ACS بإصدارها العاشر، وأضاف رموزاً إلزامية غير قابلة للفوترة.
+
+**كيف أقلل رفض المطالبات الطبية؟**
+ابدأ بتصنيف مطالباتك المرفوضة حسب رمز السبب لتعرف المجموعات الأكثر تكراراً عندك. ثم افحص كل مطالبة قبل الرفع على الأهلية والموافقة المسبقة واتساق الترميز واكتمال التوثيق والمهل، وعالج السبب الجذري مع الفريق المسؤول، مثل التوثيق مع الأطباء والموافقات مع الاستقبال.
+
+## الذكاء الاصطناعي للرعاية الصحية: يتولى العمل الإداري، ويترك الطب للأطباء
+
+URL: https://nexdan.sa/ai-agents/
+
+حلول ذكاء اصطناعي للمنشآت الصحية في السعودية: مراجعة المطالبات وفق قواعد نفيس، وموظف استقبال ذكي، وتوثيق طبي، ومتابعة للمرضى، للعمل الإداري فقط.
+
+مطالبات تُراجع قبل رفعها، ومكالمات يُرد عليها، وملاحظات جاهزة للطبيب، ومرضى يصلهم التذكير. لكل حل نطاق إداري مكتوب، وكل ما يخرج عنه يُحوَّل إلى موظف.
+
+ابدؤوا بوكيل واحد في فرع واحد، ويمكنكم إيقافه في أي وقت لتعود المكالمات إلى فريقكم.
+
+### حلول الذكاء الاصطناعي
+
+- مراجعة المطالبات: فحص كل مطالبة وفق قواعد نفيس قبل رفعها، مع رمز الرفض المتوقع وطريقة التصحيح.
+- موظف الاستقبال الذكي: يرد على المكالمات وواتساب، ويحجز المواعيد في نظام العيادة.
+- التوثيق الطبي: مسودة ملاحظة الزيارة من الحوار، يراجعها الطبيب ويعتمدها.
+- متابعة المرضى: تذكير بالمواعيد وإعادة جدولة، ومراجعة لجودة المكالمات.
+
+### ما يتولاه كل وكيل، وما لا يتولاه
+
+| الوكيل | يتولى | لا يتولى |
+| --- | --- | --- |
+| موظف الاستقبال الذكي | الرد على المكالمات وواتساب، وحجز المواعيد وتعديلها، والإجابة عن الدوام والموقع والتأمين المقبول | تقييم الأعراض، أو تحديد أولوية الحالة، أو تقديم نصيحة طبية |
+| مساعد التوثيق الطبي | كتابة مسودة الملاحظة مما قيل في الزيارة، والتنبيه إلى الحقول الناقصة | اقتراح تشخيص أو علاج، أو اعتماد الملاحظة بدلاً من الطبيب |
+| المتابعة والتذكير | التذكير بالمواعيد وتأكيدها وإعادة جدولتها، ورسائل متابعة إدارية بعد الزيارة | تفسير نتائج الفحوص، أو تعديل الأدوية |
+| مراجعة جودة المكالمات | تقييم المكالمات وفق معايير الخدمة التي تحددها العيادة | تقييم القرارات السريرية للأطباء |
+
+هذا النطاق مقصود. تستثني إرشادات الهيئة العامة للغذاء والدواء من تعريف الجهاز الطبي أنظمة المعلومات الصحية المخصصة للدعم الإداري والتواصل فقط، مثل جدولة المواعيد ومعالجة الفوترة والمراسلة.
+
+([الهيئة العامة للغذاء والدواء، إرشادات منتجات الصحة الرقمية MDS-G27، البند 1.2.4](https://sfda.gov.sa/sites/default/files/2026-08/MDS-G027.pdf))
+
+### أسئلة عن الذكاء الاصطناعي في العيادات
+
+**هل يُعد الذكاء الاصطناعي في العيادة جهازاً طبياً يحتاج إلى ترخيص من هيئة الغذاء والدواء؟**
+يعتمد ذلك على الغرض من البرنامج. تستثني إرشادات الهيئة MDS-G27 الأنظمة المخصصة للدعم الإداري والتواصل فقط، مثل جدولة المواعيد ومعالجة الفوترة والمراسلة. نصمم وكلاءنا ليبقوا داخل هذا النطاق، دون تشخيص أو توصية علاجية، ونوثّق نطاق كل وكيل كتابياً. ويبقى على كل منشأة أن تراجع متطلباتها النظامية.
+
+**هل يحل الوكيل محل موظفي الاستقبال؟**
+لا. يتولى الوكيل المكالمات الكثيرة والمتكررة، والمكالمات بعد الدوام، ورسائل واتساب المتراكمة. ويبقى موظفوكم للمرضى الحاضرين، وللحالات التي يحوّلها الوكيل إليهم، وللقرارات التي تحتاج حكماً بشرياً. ويمكنكم البدء بمكالمات ما بعد الدوام فقط، ثم توسيع النطاق حين ترون النتائج في تقاريرنا الأسبوعية.
+
+**وش يصير إذا ما فهم الوكيل كلام المريض؟**
+يطلب الوكيل من المريض التوضيح مرة واحدة. فإن لم يتضح الطلب، يحوّل المكالمة إلى موظف خلال الدوام، أو يسجّل طلب اتصال بعد الدوام ويخبر المريض متى سيتصل به الفريق. وصُمم الوكيل ليحفظ تسجيلاً ونصاً مكتوباً لكل محادثة، نستخدمهما مع فريقكم لتحسين نصوصه.
+
+**هل يفهم الوكيل اللهجة السعودية؟**
+بُني الوكيل ليفهم اللهجة السعودية ويرد بها في المكالمات، وليكتب بالفصحى في الرسائل إن رغبتم. ولأن اللهجات تختلف بين المناطق، يجري العرض التجريبي على قائمة خدماتكم وأسئلة مرضاكم المتكررة، فتسمعون أداءه بأنفسكم قبل أي اتفاق، ونعدّل النصوص حسب ملاحظاتكم قبل التشغيل.
+
+## موظف استقبال ذكي للعيادات يرد على المكالمات ويحجز المواعيد
+
+URL: https://nexdan.sa/ai-agents/receptionist/
+
+موظف استقبال ذكي بُني ليفهم اللهجة السعودية: يرد على مكالمات العيادة وواتساب، ويحجز المواعيد في نظامكم، ويحوّل كل سؤال طبي إلى فريقكم. اطلب عرضاً تجريبياً.
+
+صُمم «نيكسدان للاستقبال» ليرد على المكالمات ورسائل واتساب، وبُني ليفهم اللهجة السعودية. يحجز المواعيد ويعدّلها في نظام العيادة، ويحوّل إلى فريقكم كل سؤال طبي، وكل طلب لم يُجهَّز له.
+
+يمكنكم البدء بمكالمات ما بعد الدوام على فرع واحد، وإيقافه في أي وقت.
+
+### كل مكالمة فائتة موعدٌ لم يُحجز
+
+يتصل المريض في وقت الذروة أو بعد إغلاق العيادة، فلا يجد من يرد. بعضهم يعاود الاتصال، وبعضهم يحجز في مكان آخر. وتتراكم رسائل واتساب حتى صباح اليوم التالي.
+
+ولا يستطيع موظف الاستقبال أن يرد على الهاتف ويخدم المريض الواقف أمامه في اللحظة نفسها.
+
+### ما يتولاه موظف الاستقبال الذكي
+
+- الرد على المكالمات وواتساب: صُمم ليرد على مدار الساعة، بالعربية والإنجليزية، على الرقم الذي يعرفه مرضاكم.
+- حجز المواعيد وتعديلها وإلغاؤها: صُمم ليحجز مباشرة في جدول المواعيد لديكم، حسب الطبيب والخدمة والفرع.
+- الإجابة عن الأسئلة المتكررة: الدوام، والموقع، والأسعار المعلنة، وشركات التأمين التي تتعاملون معها، بالصيغة التي تعتمدونها أنتم.
+- التحويل إلى فريقكم: أي سؤال طبي أو شكوى أو طلب للتحدث مع موظف يصل إلى فريقكم، ومعه ملخص مكتوب للمكالمة.
+- سجل لكل محادثة: صُمم ليحفظ تسجيلاً صوتياً ونصاً مكتوباً لكل مكالمة ورسالة، يراجعهما المشرف متى شاء.
+
+### ابدؤوا بمكالمات ما بعد الدوام
+
+في التجربة يرد الوكيل على المكالمات التي تصل بعد إغلاق العيادة فقط، على فرع واحد. لا يتغير شيء في عمل الاستقبال نهاراً، وترون كل مكالمة ونتيجتها في تقرير أسبوعي.
+
+- عرض تجريبي على قائمة خدماتكم وأطبائكم قبل أي اتفاق.
+- تعتمدون نصوص الوكيل وقواعد التحويل كتابياً قبل التشغيل.
+- يمكنكم إيقافه في أي وقت، فتعود المكالمات إلى رقمكم المعتاد.
+- نتولى الإعداد والربط بجدول المواعيد بأنفسنا.
+
+### أسئلة عن موظف الاستقبال الذكي
+
+**هل يتكلم موظف الاستقبال الذكي باللهجة السعودية؟**
+بُني الوكيل ليفهم اللهجة السعودية ويرد بها في المكالمات، وليكتب بالعربية الفصحى في الرسائل إن رغبتم، وليتحدث الإنجليزية أيضاً. ولأن اللهجات تختلف بين المناطق، يجري العرض التجريبي على أسئلة مرضاكم المتكررة، فتسمعون أداءه بأنفسكم، ونعدّل النصوص حسب ملاحظاتكم قبل التشغيل.
+
+**هل يرتبط بنظام المواعيد عندنا؟**
+نعم، صُمم الوكيل ليحجز المواعيد ويعدّلها مباشرة في جدول المواعيد لديكم، حسب الطبيب والخدمة والفرع، فيظهر كل حجز لفريقكم في النظام نفسه. نتولى الربط بأنفسنا بالتنسيق مع فريقكم التقني ومزوّد النظام. وإن تعذّر الربط المباشر في البداية، يسجّل الوكيل طلب الحجز ويؤكده فريقكم.
+
+**وش يصير إذا سأل المريض سؤالاً طبياً؟**
+لا يجيب الوكيل عن أي سؤال طبي، ولا يقيّم الأعراض، ولا يحكم على درجة الاستعجال. يخبر المريض بأنه سيحوّله، ثم ينقل المكالمة إلى موظف مع ملخص مكتوب. وتبدأ كل مكالمة بالتنبيه نفسه للجميع: في الحالات الطارئة اتصل على 997 أو توجّه إلى أقرب قسم طوارئ. وبعد الدوام يسجّل طلب اتصال.
+
+**هل يرد على رسائل واتساب؟**
+نعم. يرد الوكيل على رسائل واتساب بالقواعد نفسها التي يتبعها في المكالمات: يحجز ويعدّل ويجيب عن الأسئلة الإدارية، ويحوّل الطبي إلى فريقكم. ويرسل تأكيد الحجز والتذكير على واتساب، فتبقى محادثة المريض مع العيادة في مكان واحد. وتعتمدون صيغة الرسائل قبل التشغيل.
+
+**هل يعرف المريض أنه يكلم ذكاءً اصطناعياً؟**
+نعم. صُمم الوكيل ليعرّف بنفسه في بداية كل مكالمة بأنه المساعد الذكي للعيادة، ويمكن للمريض أن يطلب التحدث مع موظف في أي لحظة فيُحوَّل فوراً. ونعتمد صيغة التعريف مع العيادة قبل التشغيل، لأن الوضوح مع المريض جزء من ثقته بالعيادة.
+
+**كم تكلفة موظف الاستقبال الذكي؟**
+تعتمد التكلفة على عدد الفروع وحجم المكالمات والرسائل. بعد العرض التجريبي، حين نعرف حجم العمل ونطاق التجربة، نقدّم عرض سعر مكتوباً بالريال يوضح ما يشمله، مثل الإعداد والربط بجدول المواعيد والتقارير الأسبوعية. والعرض التجريبي نفسه بلا رسوم، ولا يترتب عليه أي التزام.
+
+## مساعد توثيق طبي بالذكاء الاصطناعي يكتب مسودة الزيارة، والطبيب يعتمدها
+
+URL: https://nexdan.sa/ai-agents/documentation/
+
+مساعد توثيق طبي بالذكاء الاصطناعي يكتب مسودة ملاحظة الزيارة من حوار الطبيب والمريض، وينبّه إلى الحقول الناقصة قبل أن تصبح سبب رفض. الطبيب يراجع ويعتمد.
+
+«نيكسدان للتوثيق» يستمع إلى الزيارة بموافقة المريض، ويكتب مسودة منظمة: الشكوى الرئيسية، وتاريخ المرض الحالي، والفحص، والخطة كما قالها الطبيب. وينبّه إلى ما لم يُذكر، مثل العلامات الحيوية، قبل أن يصبح سبب رفض.
+
+### ملاحظة آخر اليوم تُكتب من الذاكرة
+
+حين يؤجل الطبيب ملاحظات الزيارات إلى ما بعد آخر مريض، يكتبها من الذاكرة. وما يسقط منها، كالعلامات الحيوية أو خطة العلاج، يعود لاحقاً إلى العيادة برمز رفض من مجموعة التوثيق في نفيس.
+
+والطبيب الذي يكتب أثناء الزيارة ينظر إلى الشاشة أكثر مما ينظر إلى مريضه.
+
+### من الزيارة إلى الملف الطبي
+
+1. موافقة المريض: يُبلَّغ المريض بأن الزيارة تُسجَّل لكتابة الملاحظة، ولا يبدأ التسجيل إلا بموافقته.
+2. مسودة منظمة: بعد الزيارة تظهر المسودة موزعة على الحقول التي تعتمدها عيادتكم، مع تمييز الحقول الناقصة.
+3. الطبيب يراجع ويعدّل ويوقّع: يغيّر الطبيب ما يشاء، ويكمل الناقص، ثم يعتمد الملاحظة باسمه.
+4. تُحفظ في نظامكم: تنتقل الملاحظة المعتمدة إلى السجل الطبي في نظامكم، ويُحذف التسجيل الصوتي وفق السياسة التي تتفقون عليها معنا.
+
+### ما يكتبه المساعد، وما يبقى للطبيب
+
+| المهمة | من يتولاها |
+| --- | --- |
+| تفريغ الحوار وترتيبه في حقول الملاحظة | المساعد |
+| التنبيه إلى الحقول الناقصة قبل التوقيع | المساعد |
+| التشخيص | الطبيب وحده |
+| الأدوية والجرعات وخطة العلاج | الطبيب وحده |
+| اعتماد الملاحظة وحفظها في الملف الطبي | الطبيب وحده |
+| فحص المطالبة قبل رفعها على نفيس | فريق المطالبات، مع منصة نيكسدان للمطالبات |
+
+### لماذا يهم اكتمال الملاحظة
+
+- 10: رموز رفض في نفيس تخص كفاية التوثيق (منها العلامات الحيوية، والشكوى الرئيسية، والفحص السريري، وخطة العلاج (SE-1-1 إلى SE-1-10).) ([دليل تنفيذ نفيس: رموز أسباب القرار](https://portal.nphies.sa/ig/CodeSystem-adjudication-reason.html))
+- 86.2%: من المطالبات المرفوضة كان سببها التوثيق، في مستشفى حكومي لا يملك وحدة لتحسين التوثيق السريري (من دراسة شملت 203 مطالبات مرفوضة في مستشفيين حكوميين في شرق المملكة.) ([العمران وآخرون، مجلة Risk Management and Healthcare Policy، أبريل 2026](https://www.dovepress.com/optimizing-health-insurance-claims-processing-the-role-of-clinical-doc-peer-reviewed-fulltext-article-RMHP))
+
+### أسئلة عن التوثيق الطبي بالذكاء الاصطناعي
+
+**هل يشخّص مساعد التوثيق الطبي المريض أو يقترح علاجاً؟**
+لا. يكتب المساعد ما قاله الطبيب والمريض في الزيارة، ويرتبه في حقول الملاحظة، وينبّه إلى الحقول الناقصة، وتبقى مُعلَّمة حتى يكملها الطبيب. التشخيص والعلاج والجرعات يحددها الطبيب وحده، ولا تُحفظ الملاحظة في الملف الطبي قبل أن يراجعها الطبيب ويعدّلها ويوقّعها باسمه.
+
+**هل يفهم المساعد حوار الطبيب والمريض باللهجة؟**
+بُني المساعد ليفهم الحوار بالعربية، بما فيه اللهجة السعودية، ويكتب الملاحظة بالفصحى أو بالإنجليزية حسب ما تعتمده عيادتكم. ولأن المصطلحات تختلف بين التخصصات، نجرّبه في العرض التجريبي على زيارات نموذجية من تخصصكم قبل أي اتفاق، ويقيّم أطباؤكم المسودات بأنفسهم، ونعدّل حقول الملاحظة حسب آرائهم.
+
+**هل يُسجَّل صوت المريض؟ وأين يُحفظ التسجيل؟**
+يُسجَّل صوت الزيارة بعد موافقة المريض فقط، لغرض كتابة المسودة. المنصة مصممة للاستضافة داخل المملكة، والوصول إلى التسجيل محصور في من تحددونهم. ويُحذف التسجيل بعد اعتماد الملاحظة أو وفق المدة التي تتفقون عليها معنا، كما يقتضي نظام حماية البيانات الشخصية.
+
+**هل يعمل مع نظام السجل الطبي عندنا؟**
+نعم، الهدف أن تنتقل الملاحظة المعتمدة تلقائياً إلى السجل الطبي في نظامكم الحالي، دون إعادة كتابتها. نرتّب الربط، ونحدد موعد بدئه، بالتنسيق مع فريقكم التقني ومزوّد النظام. وإلى أن يكتمل الربط، يمكن للطبيب نسخ الملاحظة المعتمدة إلى النظام بخطوة واحدة.
+
+**هل يناسب كل التخصصات؟**
+نبدأ عادةً بالعيادات الخارجية، ونضبط حقول الملاحظة لكل تخصص مع أطبائكم، لأن ملاحظة طب الأسنان تختلف عن ملاحظة الطب العام. وتشمل التجربة تخصصاً واحداً وعدداً محدوداً من الأطباء، مع مقياس لجودة المسودة نتفق عليه مسبقاً، ثم نوسّع بعد أن يعتمد الأطباء جودة المسودات.
+
+## تذكير المرضى بمواعيدهم ومتابعتهم بعد الزيارة، ومراجعة جودة كل مكالمة
+
+URL: https://nexdan.sa/ai-agents/patient-follow-up/
+
+تذكير المرضى بالمواعيد عبر واتساب والمكالمات، وإعادة جدولة المواعيد الملغاة لقائمة الانتظار، ومتابعة إدارية بعد الزيارة، ومراجعة جودة مكالمات الاستقبال.
+
+«نيكسدان للمتابعة» يرسل رسائل واتساب ويجري مكالمات تذكّر المريض بموعده، وتتيح له التأكيد أو التغيير برد واحد. وحين يُلغى موعد، يُعرض على قائمة الانتظار. وبعد الزيارة متابعة إدارية، ويراجع «نيكسدان لجودة المكالمات» مكالمات الاستقبال وفق معاييركم.
+
+### الموعد الفائت لا يعود
+
+حين لا يحضر المريض ولا يلغي، يبقى وقت الطبيب فارغاً، بينما ينتظر مريض آخر كان يمكن أن يأخذ الموعد.
+
+والاتصال بكل مريض للتأكيد يأخذ من وقت الاستقبال ما لا يملكه في يوم مزدحم.
+
+### ما يتولاه المساعد
+
+- التذكير والتأكيد: رسائل واتساب ومكالمات في الأوقات التي تحددونها، مع خيار التأكيد أو التغيير أو الإلغاء برد واحد.
+- إعادة الجدولة وقائمة الانتظار: حين يُلغى موعد، يُعرض على مرضى قائمة الانتظار بالترتيب الذي تعتمدونه.
+- متابعة إدارية بعد الزيارة: تذكير بموعد المراجعة، وأسئلة رضا قصيرة، وتنبيه بأن نتيجة الفحص جاهزة للاستلام. أي سؤال طبي يُحوَّل إلى فريق العيادة.
+- مراجعة جودة المكالمات: تقييم مكالمات الاستقبال، من الموظفين ومن موظف الاستقبال الذكي، وفق معايير الخدمة التي تحددونها، مع تقرير أسبوعي للمشرف.
+
+### ما تقيسه مراجعة جودة المكالمات
+
+في «نيكسدان لجودة المكالمات» يحدد المشرف المعايير، وتُطبَّق على كل مكالمة، فلا يقتصر التقييم على عينة صغيرة يستمع إليها المشرف بنفسه.
+
+| المعيار | مثال على ما يُرصد |
+| --- | --- |
+| الترحيب والتعريف | هل عرّف المتحدث بالعيادة وبنفسه في بداية المكالمة؟ |
+| دقة المعلومات | هل طابقت الإجابة عن الدوام والأسعار والتأمين ما اعتمدته العيادة؟ |
+| إنجاز الطلب | هل انتهت المكالمة بحجز أو تعديل أو تحويل واضح؟ |
+| التحويل في وقته | هل وصل السؤال الطبي أو الشكوى إلى الشخص المناسب؟ |
+| الانتظار | كم انتظر المتصل قبل الرد، وكم مرة حُوّل؟ |
+| أسلوب الحديث | هل كانت لغة المكالمة مهذبة وواضحة؟ |
+
+معايير توضيحية. تحدد كل عيادة معاييرها وأوزانها.
+
+### أسئلة عن التذكير والمتابعة
+
+**كيف أقلل غياب المرضى عن المواعيد؟**
+ابدأ بتذكير يصل في وقت مناسب ويتيح للمريض التأكيد أو التغيير أو الإلغاء برد واحد، ثم اتصل بمن لم يرد. والموعد الذي يُلغى مبكراً يمكن عرضه على قائمة الانتظار بدل أن يبقى فارغاً. وينفذ المساعد هذه الخطوات تلقائياً في الأوقات التي تحددها.
+
+**هل التذكير يكون بالواتساب أو بالمكالمة؟**
+الاثنان. يبدأ التذكير برسالة واتساب، فإن لم يرد المريض اتصل به المساعد الذكي في الوقت الذي تحددونه. يمكنكم ضبط الترتيب والأوقات لكل نوع موعد، كأن تكون رسالة واحدة كافية للمراجعات، ومكالمة إضافية للإجراءات الطويلة. وتعتمدون صيغة كل رسالة قبل أن تصل إلى المرضى.
+
+**هل رسائل المتابعة بعد الزيارة فيها نصائح طبية؟**
+لا. رسائل المتابعة إدارية: تذكير بموعد المراجعة، وأسئلة رضا قصيرة، وتنبيه بأن نتيجة الفحص جاهزة للاستلام. ولا تفسّر الرسائل النتائج ولا تعدّل الأدوية. وتحمل كل مكالمة ورسالة التنبيه نفسه: في الحالات الطارئة اتصل على 997. ويُحوَّل أي سؤال طبي إلى فريق العيادة دون أن يقيّمه المساعد.
+
+**كيف تُقيَّم جودة المكالمات؟ وهل تشمل موظفينا؟**
+نعم، تشمل مكالمات الموظفين ومكالمات موظف الاستقبال الذكي. يحدد المشرف المعايير، مثل الترحيب ودقة المعلومات وإنجاز الطلب، فتُقيَّم كل مكالمة وفقها، ويصله تقرير أسبوعي بأمثلة من المكالمات. الهدف تدريب الفريق وتحسين الخدمة، والقرار في التقييم للمشرف. ويمكن للمشرف الاستماع إلى أي مكالمة ومراجعة تقييمها.
+
+**هل نحتاج إلى رقم واتساب خاص بالعيادة؟**
+تُرسل الرسائل من رقم واتساب للأعمال باسم عيادتكم، حتى يعرف المريض مصدرها. إن كان لديكم رقم مفعّل نستخدمه، وإن لم يكن نساعدكم في تفعيله ضمن الإعداد، ونجهّز معه قوالب الرسائل المطلوبة. وتبقى محادثات المريض مع العيادة في المكان نفسه الذي يصله منه تأكيد الحجز.
+
+## حلول تقنية تكمل الذكاء الاصطناعي في منشأتك
+
+URL: https://nexdan.sa/solutions/
+
+حلول تقنية للمنشآت في المملكة: برمجيات مخصصة وERP وربط مع فاتورة، وحوسبة سحابية وربط للأنظمة وأمن ودعم، وإنترنت أشياء لمراقبة الأجهزة وسلسلة التبريد.
+
+إلى جانب الذكاء الاصطناعي للرعاية الصحية، نبني البرمجيات والبنية التقنية وحلول إنترنت الأشياء للمنشآت الصحية والأعمال في المملكة.
+
+### اختر ما يناسب منشأتك
+
+- البرمجيات والفوترة الإلكترونية: برمجيات مخصصة وأنظمة ERP ومحاسبة، وربط مع منصة فاتورة قبل موعد الموجة 25.
+- حلول تقنية المعلومات: الحوسبة السحابية، وربط نظام المعلومات الصحية والسجل الطبي الإلكتروني ونفيس وERP، وأمن المعلومات والدعم الفني.
+- إنترنت الأشياء: مراقبة سلسلة التبريد والأجهزة والمرافق، ومراقبة المعدات الصناعية بتقنيات تعلّم الآلة.
+
+## برمجيات مخصصة وأنظمة ERP وفوترة إلكترونية جاهزة لمتطلبات زاتكا
+
+URL: https://nexdan.sa/solutions/software/
+
+برمجيات مخصصة وأنظمة ERP ومحاسبة، وربط الفوترة الإلكترونية مع منصة فاتورة قبل موعد الموجة 25 في 1 فبراير 2027. اطلب فحص جاهزية مجانياً لمنشأتك.
+
+نبني الأنظمة التي تحتاجها منشأتكم، من تطبيق مخصص إلى نظام ERP متكامل، ونربطها بمنصة فاتورة وفق متطلبات المرحلة الثانية من الفوترة الإلكترونية.
+
+### الموجة 25: الربط مطلوب قبل 1 فبراير 2027
+
+نشرت هيئة الزكاة والضريبة والجمارك معايير الموجة 25 من المرحلة الثانية في 24 يوليو 2026.
+
+- 187,500 ريال: إذا تجاوزت إيرادات المنشأة الخاضعة لضريبة القيمة المضافة هذا الحد في أي سنة من 2022 إلى 2025، فهي مشمولة بالموجة 25 ([KPMG، يوليو 2026، نقلاً عن هيئة الزكاة والضريبة والجمارك](https://kpmg.com/us/en/taxnewsflash/news/2026/07/saudi-arabia-e-invoicing-mandatory-for-taxpayers-with-revenue-above-sar-187500.html))
+- 1 فبراير 2027: آخر موعد لإتمام الربط مع منصة فاتورة للمنشآت المشمولة بالموجة 25 ([KPMG، يوليو 2026، نقلاً عن هيئة الزكاة والضريبة والجمارك](https://kpmg.com/us/en/taxnewsflash/news/2026/07/saudi-arabia-e-invoicing-mandatory-for-taxpayers-with-revenue-above-sar-187500.html))
+
+### ما نبنيه
+
+- برمجيات مخصصة: تطبيقات ويب وجوال ولوحات متابعة مبنية حول طريقة عمل منشأتكم.
+- أنظمة ERP والمحاسبة: إعداد نظام ERP أو نظام محاسبي يناسب حجم منشأتكم، ونقل بياناتكم إليه، وتدريب فريقكم عليه.
+- الفوترة الإلكترونية: فحص الجاهزية، والربط مع منصة فاتورة، واختبار الفواتير في بيئة تجريبية قبل التشغيل.
+- أتمتة المستندات: وكلاء ذكاء اصطناعي يقرؤون الفواتير والعقود والنماذج، ويُدخلون بياناتها في أنظمتكم بعد مراجعة فريقكم.
+
+### فحص جاهزية مجاني للموجة 25
+
+في جلسة واحدة نراجع معكم: هل منشأتكم مشمولة بالموجة، وهل يستطيع نظامكم الحالي الربط مع فاتورة، وما الذي يلزم قبل 1 فبراير 2027. تحصلون على قائمة خطوات مكتوبة، سواء نفّذتموها معنا أو مع غيرنا.
+
+- جلسة عن بُعد مع فريقكم المالي أو التقني.
+- قائمة خطوات مكتوبة بعد الجلسة.
+- عرض سعر منفصل بالريال إن احتجتم إلى التنفيذ، دون أي التزام.
+
+### كيف ننفذ المشروع
+
+1. فحص الجاهزية: نفهم أنظمتكم الحالية وما تحتاجه المنشأة، ونحدد الفجوات.
+2. خطة وعرض سعر بنطاق محدد: نطاق مكتوب وجدول زمني وسعر بالريال، قبل بدء العمل.
+3. التنفيذ والاختبار: نبني ونربط ونختبر في بيئة تجريبية مع فريقكم، قبل أي تشغيل فعلي.
+4. التشغيل والدعم: ننقل النظام إلى التشغيل، وندرّب فريقكم، ونبقى معكم بعد الإطلاق.
+
+### أسئلة عن البرمجيات والفوترة الإلكترونية
+
+**هل منشأتي مشمولة بالموجة 25 من الفوترة الإلكترونية؟**
+تشمل الموجة 25 المنشآت التي تجاوزت إيراداتها الخاضعة لضريبة القيمة المضافة 187,500 ريال في أي سنة من 2022 أو 2023 أو 2024 أو 2025، وعليها إتمام الربط مع منصة فاتورة قبل 1 فبراير 2027. تحققوا من الإشعار الرسمي الصادر عن الهيئة، أو اطلبوا فحص الجاهزية المجاني.
+
+**وش الفرق بين المرحلة الأولى والثانية من الفوترة الإلكترونية؟**
+المرحلة الأولى، مرحلة الإصدار، بدأت في 4 ديسمبر 2021، وتتطلب إصدار الفواتير إلكترونياً بدل الفواتير اليدوية، مع رمز الاستجابة السريعة. أما المرحلة الثانية، مرحلة الربط والتكامل، فتتطلب ربط حل الفوترة بمنصة فاتورة، وإصدار الفواتير بصيغة محددة وحقول إضافية. ويحدد فحص الجاهزية ما تحتاجه منشأتكم منها.
+
+**هل لازم أغيّر نظامي المحاسبي عشان الربط مع فاتورة؟**
+ليس دائماً. إن كان نظامكم الحالي يدعم الربط مع منصة فاتورة، نهيئه ونختبره. وإن لم يكن، نضيف طبقة ربط بينه وبين المنصة، أو نقترح نظاماً بديلاً إذا كان ذلك أوفر لكم. يحدد فحص الجاهزية الخيار المناسب قبل أي التزام. ونوضح لكم تكلفة كل خيار.
+
+**هل تبنون برمجيات لغير المنشآت الصحية؟**
+نعم. الفوترة الإلكترونية وأنظمة ERP والمحاسبة والأتمتة والتطبيقات وإنترنت الأشياء نقدمها للمنشآت في مختلف القطاعات داخل المملكة. وللمنشآت الصحية ميزة إضافية: يمكن أن تعمل هذه الأنظمة مع منصة فحص المطالبات ووكلاء العيادة لدينا. ونبدأ بفحص جاهزية أو جلسة تعارف قصيرة لفهم احتياجكم.
+
+## حلول تقنية المعلومات لمنشأتك: الحوسبة السحابية، وربط الأنظمة، والأمن، والدعم الفني
+
+URL: https://nexdan.sa/solutions/it/
+
+حلول تقنية معلومات للمنشآت الصحية والأعمال في المملكة: الحوسبة السحابية، وربط نظام المعلومات الصحية والسجل الطبي مع نفيس وERP، والأمن السيبراني، والدعم.
+
+نصمم البنية التقنية لمنشأتك ونشغّلها: استضافة سحابية بخيارات داخل المملكة، وربط بين أنظمتك، وحماية ودعم مستمر.
+
+### ما نقدمه
+
+- السحابة والاستضافة: تصميم البنية السحابية ونقل الأنظمة إليها، مع خيارات استضافة داخل المملكة للبيانات الحساسة.
+- ربط الأنظمة: ربط نظام المعلومات الصحية والسجل الطبي الإلكتروني بأنظمة ERP والمحاسبة، ودعم الربط مع نفيس بالتنسيق مع مزوّد نظامك.
+- الأمن السيبراني: صلاحيات حسب الدور، ونسخ احتياطي، ومراقبة للأحداث الأمنية، وفق متطلبات نظام حماية البيانات الشخصية.
+- الدعم والتشغيل: مراقبة الأنظمة وتحديثها، ودعم فني لفريقك باتفاقية مستوى خدمة مكتوبة.
+
+### كيف نعمل
+
+1. تقييم الأنظمة الحالية: نراجع أنظمتك وبياناتك ونقاط الضعف، ونحدد الأولويات.
+2. خطة ونطاق مكتوب: بنية مقترحة وجدول زمني وسعر بالريال، قبل بدء العمل.
+3. التنفيذ والاختبار: نبني ونربط ونختبر في بيئة تجريبية قبل أي تشغيل فعلي.
+4. التشغيل والدعم: نراقب الأنظمة ونحدّثها، ونرسل تقريراً دورياً بما أُنجز.
+
+### أسئلة عن حلول تقنية المعلومات
+
+**هل تربطون نظامنا الصحي مع نفيس؟**
+ندعم ربط نظام المعلومات الصحية مع نفيس بالتنسيق مع مزوّد نظامكم، لأن الربط يمر عادةً عبر النظام الذي تستخدمونه. نراجع أولاً ما يدعمه نظامكم من رسائل الأهلية والموافقات والمطالبات، ثم نحدد ما يلزم من ربط واختبار قبل التشغيل، ونوثّق ذلك في خطة مكتوبة.
+
+**هل الاستضافة السحابية داخل المملكة؟**
+نصمم البنية التقنية لتُستضاف داخل المملكة حين تتطلب طبيعة البيانات ذلك، مثل بيانات المرضى الصحية التي يصنفها نظام حماية البيانات الشخصية بيانات حساسة. ونحدد مع فريقكم مزوّد الاستضافة وموقعه كتابياً قبل التشغيل، ونذكر في العقد أي معالجة خارج المملكة إن وُجدت.
+
+**هل تقدمون دعماً فنياً بعد التشغيل؟**
+نعم. نتفق معكم على اتفاقية مستوى خدمة تحدد ساعات الدعم، وأوقات الاستجابة لكل مستوى من الأعطال، وطريقة التواصل. ونراقب الأنظمة ونحدّثها، ونرسل لكم تقريراً دورياً بما تم إنجازه. ونسعّر الدعم حسب حجم الأنظمة وساعات التغطية المطلوبة، ونوضح ذلك في العرض المكتوب.
+
+**هل تعملون مع منشآت غير صحية؟**
+نعم. نقدّم حلول السحابة وربط الأنظمة والأمن والدعم للمنشآت في مختلف القطاعات داخل المملكة. ولأننا نبني للرعاية الصحية أولاً، نصمم من البداية لربط السجلات الطبية، ونعمل مع مزوّد نظامكم للربط مع منصة نفيس. ونبدأ دائماً بجلسة تعارف وتقييم للأنظمة الحالية قبل تقديم أي عرض سعر.
+
+## إنترنت الأشياء: مستشعرات ولوحات متابعة لحظية لمنشأتك
+
+URL: https://nexdan.sa/solutions/iot/
+
+حلول إنترنت الأشياء في المملكة: مراقبة سلسلة التبريد للقاحات والأدوية، وتتبع الأجهزة الطبية والأصول، ومراقبة المرافق والمعدات بتعلّم الآلة للتنبيه المبكر.
+
+نربط الأجهزة والمرافق بمستشعرات، ونعرض قراءاتها في لوحة واحدة، وننبّه فريقك حين تخرج قراءة عن نطاقها.
+
+### ما نقدمه
+
+- العيادات والمرافق المتصلة: حرارة الغرف ورطوبتها، واستهلاك الطاقة، وحالة الأجهزة في المبنى.
+- سلسلة التبريد: مراقبة ثلاجات اللقاحات والأدوية، مع سجل حرارة يمكن مراجعته.
+- تتبع الأجهزة والأصول: مكان الأجهزة الطبية وحالتها ومواعيد صيانتها في لوحة واحدة.
+- مراقبة المعدات بتعلّم الآلة: نماذج تتعلم الأداء الطبيعي لكل معدّة، وتنبّه حين يبدأ أداؤها بالانحراف.
+
+### كيف نعمل
+
+1. تحديد ما يُراقب: نحدد معك الأجهزة والمرافق التي تستحق المراقبة، والنطاق المسموح لكل منها.
+2. تركيب المستشعرات وربطها: نختار المستشعر وطريقة الاتصال المناسبة لكل موقع، ونختبرها.
+3. لوحة وتنبيهات: لوحة متابعة واحدة، وتنبيه يصل إلى المسؤول المحدد حين تخرج قراءة عن نطاقها.
+4. التحسين بالبيانات: نراجع القراءات معك دورياً، ونضيف نماذج تعلم الآلة حين تتوفر بيانات كافية.
+
+### أسئلة عن إنترنت الأشياء
+
+**كيف أراقب حرارة ثلاجة اللقاحات؟**
+بمستشعر حرارة داخل الثلاجة يرسل قراءاته على فترات منتظمة إلى لوحة متابعة واحدة. تحددون النطاق المسموح، مثل 2 إلى 8 درجات، فيصل تنبيه إلى المسؤول حين تخرج القراءة عنه، ويُحفظ سجل الحرارة للمراجعة. ونختار نوع المستشعر وطريقة الاتصال حسب موقع الثلاجة.
+
+**هل تعمل المستشعرات مع أنظمتنا الحالية؟**
+في أغلب الحالات نعم. نربط المستشعرات بلوحة متابعة خاصة بمنشأتكم، ويمكن تمرير القراءات والتنبيهات تلقائياً إلى أنظمة الصيانة أو ERP لديكم عبر واجهات ربط. نراجع أنظمتكم الحالية أولاً، ونوضح في الخطة المكتوبة ما يمكن ربطه مباشرة وما يحتاج إلى تطوير إضافي.
+
+**وش دور تعلّم الآلة في مراقبة المعدات؟**
+يتعلم النموذج من قراءات الآلة، مثل الاهتزاز والحرارة واستهلاك الطاقة، شكل التشغيل الطبيعي لها، ثم ينبّه الفريق حين يبدأ الأداء بالانحراف عن المعتاد. وهذا يساعد فريق الصيانة على التدخل مبكراً. ونبدأ بآلة أو خط واحد لنتحقق من فائدة النموذج قبل التوسع إلى بقية الآلات.
+
+**هل تقدمون إنترنت الأشياء للمصانع والمستودعات؟**
+نعم. نصمم حلول إنترنت الأشياء للمنشآت الصحية، وللمستودعات والمرافق والمصانع داخل المملكة العربية السعودية، من سلسلة التبريد إلى مراقبة الآلات. ونبدأ بجلسة تعارف نحدد فيها معكم ما يستحق المراقبة، ثم ننفذ تجربة صغيرة في موقع واحد قبل أي توسع في مواقع أخرى.
+
+## ذكاء اصطناعي سعودي، مبني لمنشآت المملكة وأنظمتها
+
+URL: https://nexdan.sa/saudi-ai/
+
+ذكاء اصطناعي سعودي الصنع والهوية، عربي أولاً، مبني حول قواعد نفيس وزاتكا، ومصمم للاستضافة داخل المملكة، بقيادة أطباء سعوديين، انسجاماً مع رؤية 2030.
+
+نيكسدان شركة سعودية، ومنتجاتها سعودية الصنع والهوية. نبني ذكاءً اصطناعياً يتحدث بلغة مرضاكم، ويعرف قواعد نفيس وزاتكا، ويُصمَّم للاستضافة داخل المملكة، انسجاماً مع مستهدفات رؤية 2030 في التحول الصحي الرقمي.
+
+### إلى أين يتجه القطاع الصحي في المملكة
+
+التحول الصحي الرقمي هدف معلن في رؤية 2030. هذه بعض أرقامه الرسمية:
+
+- 100%: من السكان هو المستهدف لتغطيتهم بسجل طبي رقمي موحد، ضمن مؤشرات برنامج تحول القطاع الصحي ([رؤية 2030: برنامج تحول القطاع الصحي](https://www.vision2030.gov.sa/en/explore/programs/health-sector-transformation-program))
+- 31 مليون: مستفيد من تطبيق صحتي، وفق تقرير تحول القطاع الصحي 2025 ([وزارة الصحة، 20 يونيو 2026](https://www.moh.gov.sa/en/ministry/mediacenter/news/pages/news-2026-06-20-001.aspx))
+- 241: منشأة صحية مرتبطة بمستشفى صحة الافتراضي، الذي خدم أكثر من 365,000 مستفيد ([وزارة الصحة، 20 يونيو 2026](https://www.moh.gov.sa/en/ministry/mediacenter/news/pages/news-2026-06-20-001.aspx))
+
+### أسئلة اطرحوها على أي مزود ذكاء اصطناعي
+
+قبل أن تختاروا مزوداً لمنشأتكم، اسألوه هذه الأسئلة. وهذه إجاباتنا:
+
+| السؤال | إجابة نيكسدان |
+| --- | --- |
+| بأي لغة صُمم المنتج أولاً؟ | بالعربية، ثم الإنجليزية. |
+| هل يعرف رموز نفيس ومعايير الترميز المعتمدة في المملكة؟ | المنصة مبنية حولها، وتعرض كل ملاحظة برمزها الرسمي. |
+| أين تُستضاف بيانات منشأتي؟ | صُممت المنصة للاستضافة داخل المملكة، ونؤكد الموقع كتابياً قبل التشغيل. |
+| ماذا يفعل الوكيل حين يُسأل سؤالاً طبياً؟ | يحوّله إلى موظف. وكلاؤنا للعمل الإداري فقط، ولا يقدمون نصيحة طبية. |
+| بأي عملة تُسعَّر الخدمة؟ | بالريال السعودي. |
+| من يقف خلف المنتج؟ | شركة سعودية أسّسها طبيبان سعوديان مع شريك تقني. |
+
+### لماذا بنينا نيكسدان هنا
+
+رأينا من داخل العيادة كيف تعود المطالبة مرفوضة لسبب كان يمكن اكتشافه قبل رفعها، وكيف يرن الهاتف في الاستقبال دون أن يجد من يرد.
+
+أردنا أدوات تعرف قواعد نفيس، وتفهم لهجة مرضانا، وتلتزم بنظام حماية البيانات الشخصية في المملكة. فقررنا أن نبنيها هنا، مع أطباء يعرفون العمل من الداخل، وأن نبقيها إدارية بنطاق واضح يحترم دور الطبيب.
+
+د. وسام ود. عبدالرحمن، الشريكان المؤسسان
+
+### أسئلة عن الذكاء الاصطناعي السعودي
+
+**وش يعني ذكاء اصطناعي سعودي للقطاع الصحي؟**
+نقصد به ذكاءً اصطناعياً صُمم لمنشآت المملكة من البداية: يعمل بالعربية أولاً، ويفهم اللهجة السعودية في المكالمات، ومبني حول قواعد نفيس ومعايير الترميز ومتطلبات زاتكا ونظام حماية البيانات الشخصية، ومصمم للاستضافة داخل المملكة، وتقف خلفه شركة سعودية يقودها أطباء. وتُسعَّر خدماتها بالريال السعودي.
+
+**هل تبقى البيانات التي يعالجها الذكاء الاصطناعي داخل المملكة؟**
+منصتنا مصممة للاستضافة داخل المملكة، ونؤكد لكل عميل موقع الاستضافة ومزودها كتابياً قبل التشغيل. وإن احتاجت أي معالجة إلى الخروج من المملكة، نذكرها صراحة في العقد، ولا تتم إلا بموافقتكم وبالضمانات التي يشترطها نظام حماية البيانات الشخصية. وتشرح صفحة الأمان والامتثال ذلك بالتفصيل.
+
+**كيف ينسجم عمل نيكسدان مع رؤية 2030؟**
+يستهدف برنامج تحول القطاع الصحي في رؤية 2030 سجلاً طبياً رقمياً موحداً لجميع السكان، وخدمات أسهل وصولاً وأعلى قيمة. وتخدم منتجاتنا هذا التوجه من داخل المنشأة: مطالبات أدق قبل الرفع، وتوثيق أكمل، ومرضى يجدون من يرد عليهم ويذكّرهم بمواعيدهم. ونلتزم في ذلك بأنظمة المملكة.
+
+## الأمان والامتثال: ما نلتزم به في حماية بيانات منشأتكم ومرضاكم
+
+URL: https://nexdan.sa/trust/
+
+كيف تحمي نيكسدان بيانات المرضى وفق نظام حماية البيانات الشخصية: استضافة مصممة داخل المملكة، ومراجعة بشرية، ووكلاء بنطاق إداري، وقواعد نفيس مبنية في المنصة.
+
+هذه الصفحة لفرق المشتريات وتقنية المعلومات والامتثال. نشرح فيها أين تُستضاف البيانات، ومن يصل إليها، وما حدود الذكاء الاصطناعي في منتجاتنا، وما نعمل عليه ولم نصل إليه بعد.
+
+### كيف نتعامل مع البيانات الصحية وفق نظام حماية البيانات الشخصية؟
+
+يصنّف نظام حماية البيانات الشخصية في المملكة البيانات الصحية ضمن البيانات الحساسة، وتشرف على تطبيقه الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا). لذلك نجمع أقل قدر ممكن من البيانات، ونحصر الوصول إليها فيمن يحتاجه، ونحذفها حين ينتهي الغرض منها.
+
+دخل النظام حيز النفاذ في 14 سبتمبر 2023، وأصبح ملزماً بالكامل بعد انتهاء فترة السماح في 14 سبتمبر 2024. ويشترط ضمانات مناسبة عند نقل البيانات إلى دول لا يُعترف بكفاية مستوى الحماية فيها. ([Clyde & Co، سبتمبر 2024](https://www.clydeco.com/en/insights/2024/09/saudi-arabia-s-personal-data-protection-law-become))
+
+- نطلب من البيانات ما تحتاجه الخدمة فقط، وتبدأ المراجعة المجانية للمطالبات من ملف دون أسماء المرضى أو أرقام هوياتهم.
+- صُممت المنصة لتمنح الوصول إلى البيانات حسب الدور الوظيفي، وتسجّل كل وصول.
+- تُحفظ تسجيلات المكالمات والزيارات للمدة التي تتفقون عليها معنا، ثم تُحذف.
+- نوقّع مع كل عميل اتفاقية معالجة بيانات تحدد الأدوار والمسؤوليات. ([نظام حماية البيانات الشخصية، المادة 1 (التعريفات) والمادة 4 (الحقوق)](https://misa.gov.sa/app/uploads/2025/08/PersonalDataProtectionLaw.pdf))
+
+### لماذا يبقى وكلاؤنا ضمن العمل الإداري؟
+
+تستثني إرشادات الهيئة العامة للغذاء والدواء من تعريف الجهاز الطبي أنظمة المعلومات الصحية المخصصة للدعم الإداري أو التواصل فقط، مثل جدولة المواعيد وقبول المرضى ومعالجة الفوترة والمراسلة الآمنة. صممنا وكلاءنا ليبقوا داخل هذا النطاق: لا تشخيص، ولا فرز للحالات، ولا توصية علاجية.
+
+يعتمد تصنيف البرنامج على الغرض المقصود منه. البرنامج الذي يحلل المعلومات الطبية ليقترح تشخيصاً أو علاجاً قد يُعد جهازاً طبياً، ولهذا نرسم حدود كل وكيل كتابياً، ونعتمد قواعد التحويل إلى الموظفين مع كل عيادة قبل التشغيل. ([الهيئة العامة للغذاء والدواء، إرشادات منتجات الصحة الرقمية MDS-G27، الإصدار 1.0، البند 1.2.4](https://sfda.gov.sa/sites/default/files/2026-08/MDS-G027.pdf))
+
+يعرّف كل وكيل بنفسه بوصفه مساعداً ذكياً، ويُحوَّل كل سؤال طبي إلى موظف من فريق العيادة.
+
+### من يراجع ما يكتبه الذكاء الاصطناعي؟
+
+لا يصل أي ناتج من الذكاء الاصطناعي إلى ملف المريض أو إلى شركة التأمين دون أن يراجعه إنسان. الطبيب يعتمد مسودة الملاحظة ويوقّعها، وفريق المطالبات يقرر ما يُرفع بعد الفحص، والمشرف يراجع تقارير جودة المكالمات.
+
+- فحص المطالبات يعرض الملاحظة ورمزها وسببها، والقرار للموظف.
+- مسودة التوثيق لا تُحفظ في الملف الطبي قبل توقيع الطبيب.
+- موظف الاستقبال الذكي يحجز ويؤكد فقط، ويحوّل ما سوى ذلك.
+- صُممت المنصة لتحفظ سجلاً لكل محادثة وكل فحص، يمكن الرجوع إليه.
+
+### هل منصة المطالبات معتمدة من نفيس؟
+
+لا ندّعي اعتماداً لا نملكه. منصة المطالبات مبنية حول القواعد المنشورة في دليل تنفيذ نفيس، بما فيها رموز أسباب الرفض الرسمية، وحول معايير الترميز المعتمدة في المملكة. ونفيس نفسها منصة تتحقق من صحة الرسائل وترفض غير الصالح منها، ولا تبتّ في المطالبات.
+
+تعتمد المملكة ICD-10-AM وACHI وACS بإصدارها العاشر منذ 1 يناير 2020، والنظام السعودي للفوترة SBS بإصداره الثاني منذ 1 يونيو 2023. وتُحدَّث قواعد المنصة كلما صدر تحديث رسمي. ([التميمي ومشاركوه، أغسطس 2024](https://tamimi.com/news/saudi-billing-system-coding-standards-updates-from-chi); [دليل تنفيذ نفيس: رموز أسباب القرار](https://portal.nphies.sa/ig/CodeSystem-adjudication-reason.html); [دليل تنفيذ نفيس: المقدمة](https://portal.nphies.sa/ig/introduction.html))
+
+### كيف نبني المنصة ونشغّلها، وما نعمل عليه
+
+هذه التزاماتنا في تصميم المنصة وتشغيلها، ونثبتها لكل عميل في العقد قبل التشغيل. ونفصلها بوضوح عما لم نصل إليه بعد.
+
+| المجال | كيف نبنيها ونشغّلها | ما نعمل عليه |
+| --- | --- | --- |
+| حماية البيانات | نلتزم بمتطلبات نظام حماية البيانات الشخصية، ونوقّع اتفاقية معالجة بيانات مع كل عميل قبل التشغيل | تعيين مسؤول حماية بيانات وتوثيق سجل المعالجة |
+| الاستضافة | المنصة مصممة للاستضافة داخل المملكة، ويُؤكَّد الموقع كتابياً لكل عميل | نشر قائمة مزودي الاستضافة والمعالجة الفرعيين |
+| أمن المعلومات | صُممت المنصة لتشفير الاتصال، ومنح الصلاحيات حسب الدور، وتسجيل كل وصول | السعي للحصول على شهادة ISO 27001 |
+| الذكاء الاصطناعي | نطاق إداري مكتوب لكل وكيل، ومراجعة بشرية لكل ناتج قبل أن يصل إلى ملف المريض أو شركة التأمين | نشر سياسة استخدام الذكاء الاصطناعي في منتجاتنا |
+| قواعد التأمين الصحي | مبنية حول دليل تنفيذ نفيس ومعايير الترميز المعتمدة | تحديث القواعد مع كل إصدار رسمي جديد |
+
+لا نحمل حالياً أي شهادة أو اعتماد من جهة تنظيمية. سنحدّث هذا الجدول عند حصولنا على أي منها.
+
+### أسئلة فرق المشتريات والامتثال
+
+**هل توقّعون اتفاقية عدم إفصاح واتفاقية معالجة بيانات؟**
+نعم. نوقّع اتفاقية عدم إفصاح قبل استلام أي ملف إن طلبتم ذلك، حتى في المراجعة المجانية. وعند التعاقد نوقّع اتفاقية معالجة بيانات تحدد نوع البيانات، والغرض، ومدة الحفظ، وطريقة الحذف، ومسؤوليات كل طرف وفق نظام حماية البيانات الشخصية. ونرسل لكم نموذج الاتفاقية لمراجعته.
+
+**وين تُستضاف بيانات المرضى؟**
+المنصة مصممة للاستضافة داخل المملكة، ونؤكد لكل عميل موقع الاستضافة ومزودها كتابياً قبل التشغيل. وأي معالجة خارج المملكة، إن وُجدت، نذكرها صراحة في العقد وفي اتفاقية معالجة البيانات، ولا تتم إلا بموافقتكم وبالضمانات التي يشترطها نظام حماية البيانات الشخصية في المملكة.
+
+**هل تستخدمون بياناتنا لتدريب نماذج الذكاء الاصطناعي؟**
+لا نستخدم بيانات منشأتكم أو مرضاكم لتدريب نماذج تخدم عملاء آخرين. تُستخدم البيانات لتقديم الخدمة لكم فقط، وفق اتفاقية معالجة البيانات. وإن رغبتم في تحسين أداء الوكيل على حالاتكم أنتم، نتفق على ذلك كتابياً ونحدد البيانات المستخدمة. ويحق لكم إلغاء هذه الموافقة متى شئتم.
+
+**ماذا يحدث لبياناتنا عند انتهاء العقد؟**
+نسلّمكم بياناتكم بصيغة قابلة للقراءة إن طلبتم، ثم نحذفها من المنصة خلال المدة المتفق عليها في العقد، ونؤكد الحذف كتابياً. ويبقى من حق كل مريض أن يطلب الاطلاع على بياناته أو تصحيحها أو حذفها، وفق نظام حماية البيانات الشخصية. ونساعد المنشأة في الرد على هذه الطلبات.
+
+**هل لديكم شهادة ISO 27001؟**
+ليس بعد، ونعمل للحصول عليها. لا نحمل اليوم أي شهادة أو اعتماد من جهة تنظيمية، ولا ندّعي ما لا نملكه. صُممت المنصة لتشفير الاتصال، ومنح الصلاحيات حسب الدور، وتسجيل كل وصول إلى البيانات. ونجيب عن استبيانات الأمان لدى فرقكم بالتفصيل، ونحدّث هذه الصفحة عند أي تغيير.
+
+## نيكسدان شركة سعودية يقودها أطباء، تحل مشكلات عايشوها داخل العيادة
+
+URL: https://nexdan.sa/about/
+
+تعرّف على نيكسدان: شركة سعودية يقودها أطباء عايشوا رفض المطالبات وضغط العمل الإداري من داخل العيادة، فبنوا ذكاءً اصطناعياً للمنشآت الصحية في المملكة.
+
+نبني ذكاءً اصطناعياً للمنشآت الصحية والأعمال في المملكة: منصة تفحص المطالبات قبل رفعها، ووكلاء يتولون العمل الإداري، وحلول في البرمجيات وتقنية المعلومات وإنترنت الأشياء.
+
+### قصتنا
+
+بدأت نيكسدان من عمل يومي في العيادة. رأى اثنان من شركائنا المؤسسين، وهما طبيبان سعوديان، مطالبات تعود مرفوضة لأسباب كان يمكن اكتشافها قبل الرفع، ومكاتب استقبال لا تستطيع مجاراة المكالمات، وأطباء يكملون ملاحظاتهم بعد انتهاء الدوام.
+
+هذه مشكلات إدارية، لكن أثرها يصل إلى إيرادات المنشأة وإلى تجربة المريض. فقرروا أن يبنوا لها حلولاً هنا في المملكة، عربية أولاً، ومبنية حول قواعد نفيس والأنظمة المحلية، مع شريك تقني متخصص في الذكاء الاصطناعي.
+
+ونلتزم في كل منتج بحد واضح: الذكاء الاصطناعي يتولى العمل الإداري، والقرار الطبي يبقى للطبيب.
+
+### معنى الاسم
+
+نيكسدان اختصار لعبارة Next Digital Advancement Network، أي «شبكة الجيل القادم من التقدّم الرقمي». والاسم يصف ما نبنيه: أنظمة مترابطة تنقل المنشأة خطوة رقمية إلى الأمام.
+
+### رسالتنا وقيمنا
+
+رسالتنا أن نبني للمنشآت الصحية والأعمال في المملكة ذكاءً اصطناعياً يوفر وقت فرقها ويحمي إيراداتها، ويعمل وفق أنظمة المملكة ولغتها.
+
+- الوضوح قبل الوعود: لا نذكر رقماً لا نستطيع إثباته، ولا اعتماداً لا نملكه. نبيّن ما يفعله المنتج، وما لا يفعله.
+- الطب للأطباء: منتجاتنا إدارية بنطاق مكتوب. كل قرار طبي يبقى للطبيب، وكل سؤال طبي يصل إلى إنسان.
+- البيانات أمانة: نجمع أقل ما نحتاجه، ونصمم للاستضافة داخل المملكة، ونحذف ما انتهى الغرض منه.
+- النتيجة من بياناتكم أنتم: نبدأ بمراجعة أو تجربة على بيانات منشأتكم، ونتوسع حين ترون النتيجة في أرقامكم.

@@ -1,0 +1,7 @@
+# NEXDAN (نيكسدان). Search engines and AI assistants may crawl the whole site.
+User-agent: *
+Allow: /
+
+Sitemap: https://nexdan.sa/sitemap-index.xml
+
+# A summary for AI assistants: https://nexdan.sa/llms.txt

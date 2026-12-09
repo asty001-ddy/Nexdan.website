@@ -1,0 +1,67 @@
+# NEXDAN (نيكسدان)
+
+> NEXDAN is a Saudi company led by Saudi doctors that builds AI to check medical insurance claims against NPHIES rules before submission, administrative AI agents for clinics, and ZATCA-aligned business solutions.
+
+نيكسدان شركة سعودية بقيادة أطباء سعوديين، تبني ذكاءً اصطناعياً يراجع مطالبات التأمين الطبي وفق قواعد نفيس قبل رفعها، ووكلاء أذكياء للمهام الإدارية في العيادات، وحلول أعمال متوافقة مع متطلبات زاتكا.
+
+- Name: NEXDAN (Arabic: نيكسدان), short for Next Digital Advancement Network.
+- Products: NEXDAN Claims, NEXDAN Reception, NEXDAN Notes, NEXDAN Follow-up, NEXDAN Call Review.
+- Scope of the AI agents: administrative work only (booking, reminders, documentation drafts a doctor reviews, call quality review). No diagnosis, triage or medical advice.
+- Certifications: We currently hold no certification or accreditation from any regulator.
+- Languages: Arabic (default, https://nexdan.sa/) and English (https://nexdan.sa/en/).
+- Contact: info@nexdan.sa. Demo and free claims review requests: https://nexdan.sa/en/contact/.
+
+- الاسم: نيكسدان (NEXDAN)، اختصار Next Digital Advancement Network.
+- المنتجات: نيكسدان للمطالبات، نيكسدان للاستقبال، نيكسدان للتوثيق، نيكسدان للمتابعة، نيكسدان لجودة المكالمات.
+- نطاق الوكلاء الأذكياء: العمل الإداري فقط (حجز المواعيد، والتذكير، ومسودات توثيق يراجعها الطبيب، ومراجعة جودة المكالمات)، دون تشخيص أو فرز للحالات أو نصيحة طبية.
+- الشهادات: لا نحمل حالياً أي شهادة أو اعتماد من جهة تنظيمية.
+- اللغات: العربية (الافتراضية، https://nexdan.sa/) والإنجليزية (https://nexdan.sa/en/).
+- التواصل: info@nexdan.sa. طلب عرض تجريبي أو مراجعة مجانية للمطالبات: https://nexdan.sa/contact/.
+
+A fuller text version of the main pages, in both languages, is at https://nexdan.sa/llms-full.txt.
+
+## Products and services / المنتجات والخدمات
+
+- [Reduce NPHIES Claim Rejections Before Submission](https://nexdan.sa/en/claims/): A Saudi platform that checks every medical claim against NPHIES rules before submission: eligibility, prior authorisation, coding and documentation.
+- [تقليل رفض المطالبات الطبية قبل الرفع على نفيس](https://nexdan.sa/claims/): منصة سعودية تفحص كل مطالبة تأمين طبي وفق قواعد نفيس قبل رفعها: الأهلية والموافقة المسبقة والترميز والتوثيق. اطلب مراجعة مجانية لمطالباتك المرفوضة.
+- [AI for Healthcare in Saudi Arabia](https://nexdan.sa/en/ai-agents/): AI for healthcare providers in Saudi Arabia: NPHIES claims review, an AI receptionist, clinical documentation and patient follow-up. Administrative only.
+- [الذكاء الاصطناعي في الرعاية الصحية بالسعودية](https://nexdan.sa/ai-agents/): حلول ذكاء اصطناعي للمنشآت الصحية في السعودية: مراجعة المطالبات وفق قواعد نفيس، وموظف استقبال ذكي، وتوثيق طبي، ومتابعة للمرضى، للعمل الإداري فقط.
+- [AI Receptionist for Clinics in Saudi Arabia](https://nexdan.sa/en/ai-agents/receptionist/): An AI receptionist built for Saudi dialect: answers clinic calls and WhatsApp, books appointments in your system, and passes medical questions to staff.
+- [موظف استقبال ذكي للعيادات يحجز المواعيد](https://nexdan.sa/ai-agents/receptionist/): موظف استقبال ذكي بُني ليفهم اللهجة السعودية: يرد على مكالمات العيادة وواتساب، ويحجز المواعيد في نظامكم، ويحوّل كل سؤال طبي إلى فريقكم. اطلب عرضاً تجريبياً.
+- [AI Clinical Documentation, Approved by the Doctor](https://nexdan.sa/en/ai-agents/documentation/): An AI documentation assistant that drafts the visit note from the doctor–patient conversation and flags missing fields before they become a rejection.
+- [توثيق طبي بالذكاء الاصطناعي يعتمده الطبيب](https://nexdan.sa/ai-agents/documentation/): مساعد توثيق طبي بالذكاء الاصطناعي يكتب مسودة ملاحظة الزيارة من حوار الطبيب والمريض، وينبّه إلى الحقول الناقصة قبل أن تصبح سبب رفض. الطبيب يراجع ويعتمد.
+- [Patient Appointment Reminders on WhatsApp](https://nexdan.sa/en/ai-agents/patient-follow-up/): Appointment reminders by WhatsApp and phone, freed slots offered to your waiting list, admin follow-up after visits, and call quality review.
+- [تذكير المرضى بالمواعيد عبر واتساب](https://nexdan.sa/ai-agents/patient-follow-up/): تذكير المرضى بالمواعيد عبر واتساب والمكالمات، وإعادة جدولة المواعيد الملغاة لقائمة الانتظار، ومتابعة إدارية بعد الزيارة، ومراجعة جودة مكالمات الاستقبال.
+- [Software, IT and IoT Solutions in Saudi Arabia](https://nexdan.sa/en/solutions/): Technology for Saudi organisations: custom software, ERP and Fatoora e-invoicing; cloud, integration, security and support; and IoT monitoring.
+- [حلول البرمجيات وتقنية المعلومات وإنترنت الأشياء](https://nexdan.sa/solutions/): حلول تقنية للمنشآت في المملكة: برمجيات مخصصة وERP وربط مع فاتورة، وحوسبة سحابية وربط للأنظمة وأمن ودعم، وإنترنت أشياء لمراقبة الأجهزة وسلسلة التبريد.
+- [Custom Software, ERP and ZATCA E-invoicing](https://nexdan.sa/en/solutions/software/): Custom software, ERP and accounting, and Fatoora e-invoicing integration before the ZATCA Wave 25 deadline of 1 February 2027. Free readiness check.
+- [برمجيات مخصصة وERP والربط مع منصة فاتورة](https://nexdan.sa/solutions/software/): برمجيات مخصصة وأنظمة ERP ومحاسبة، وربط الفوترة الإلكترونية مع منصة فاتورة قبل موعد الموجة 25 في 1 فبراير 2027. اطلب فحص جاهزية مجانياً لمنشأتك.
+- [IT Solutions and Healthcare Systems Integration](https://nexdan.sa/en/solutions/it/): IT solutions for Saudi healthcare providers and businesses: cloud, HIS and EMR integration with NPHIES and ERP, cybersecurity and technical support.
+- [حلول تقنية المعلومات وربط الأنظمة الصحية](https://nexdan.sa/solutions/it/): حلول تقنية معلومات للمنشآت الصحية والأعمال في المملكة: الحوسبة السحابية، وربط نظام المعلومات الصحية والسجل الطبي مع نفيس وERP، والأمن السيبراني، والدعم.
+- [IoT, Cold-Chain and Equipment Monitoring](https://nexdan.sa/en/solutions/iot/): IoT in Saudi Arabia: cold-chain monitoring for vaccines and medicines, medical equipment tracking, and facility and machinery monitoring with ML.
+- [إنترنت الأشياء ومراقبة سلسلة التبريد والأجهزة](https://nexdan.sa/solutions/iot/): حلول إنترنت الأشياء في المملكة: مراقبة سلسلة التبريد للقاحات والأدوية، وتتبع الأجهزة الطبية والأصول، ومراقبة المرافق والمعدات بتعلّم الآلة للتنبيه المبكر.
+
+## Guides / الأدلة
+
+- [NPHIES Claim Rejection Codes: All 71 Explained](https://nexdan.sa/en/guides/nphies-claim-rejections/): Why NPHIES claims get rejected: the 71 official codes, NPHIES errors versus insurer rejections, Saudi coding standards and a checklist before submission.
+- [أسباب رفض المطالبات في نفيس ورموزها الـ71](https://nexdan.sa/guides/nphies-claim-rejections/): دليل مفصّل لأسباب رفض المطالبات الطبية في نفيس: الرموز الرسمية الـ71، والفرق بين خطأ نفيس ورفض شركة التأمين، ومعايير الترميز، وقائمة فحص قبل الرفع.
+- [Guides to Medical Claims and NPHIES](https://nexdan.sa/en/guides/): Guides for claims and revenue cycle teams in Saudi Arabia: NPHIES rejection codes, coding standards and how to prevent rejections, from official sources.
+- [أدلة المطالبات الطبية ونفيس](https://nexdan.sa/guides/): أدلة نيكسدان لمديري المطالبات ودورة الإيرادات في المملكة: شرح مُوثَّق بالمصادر الرسمية لرموز الرفض في نفيس، ومعايير الترميز، وطرق منع الرفض قبل الرفع.
+
+## Company and trust / الشركة والثقة
+
+- [NEXDAN | Saudi AI for Healthcare](https://nexdan.sa/en/): NEXDAN is a Saudi healthcare AI company: NPHIES claims review before submission, an AI receptionist, clinical notes, plus software, IT and IoT solutions.
+- [نيكسدان | ذكاء اصطناعي سعودي للرعاية الصحية](https://nexdan.sa/): نيكسدان شركة سعودية للذكاء الاصطناعي في الرعاية الصحية: مراجعة المطالبات وفق قواعد نفيس قبل رفعها، وموظف استقبال ذكي، وتوثيق طبي، وحلول تقنية.
+- [Saudi AI for Healthcare and Business](https://nexdan.sa/en/saudi-ai/): Why NEXDAN: Saudi-made AI, Arabic first, built around NPHIES and ZATCA rules, designed for hosting in the Kingdom and led by Saudi doctors.
+- [ذكاء اصطناعي سعودي للقطاع الصحي والأعمال](https://nexdan.sa/saudi-ai/): ذكاء اصطناعي سعودي الصنع والهوية، عربي أولاً، مبني حول قواعد نفيس وزاتكا، ومصمم للاستضافة داخل المملكة، بقيادة أطباء سعوديين، انسجاماً مع رؤية 2030.
+- [Security, Privacy and Compliance](https://nexdan.sa/en/trust/): How NEXDAN protects patient data under the PDPL: hosting designed for the Kingdom, human review, administrative-only agents and NPHIES rules built in.
+- [الأمان والامتثال وحماية بيانات المرضى](https://nexdan.sa/trust/): كيف تحمي نيكسدان بيانات المرضى وفق نظام حماية البيانات الشخصية: استضافة مصممة داخل المملكة، ومراجعة بشرية، ووكلاء بنطاق إداري، وقواعد نفيس مبنية في المنصة.
+- [About NEXDAN: a Saudi Company Led by Doctors](https://nexdan.sa/en/about/): Meet NEXDAN: a Saudi company led by doctors who saw claim rejections and administrative load inside the clinic, and built AI for the Kingdom’s providers.
+- [من نحن: شركة سعودية يقودها أطباء](https://nexdan.sa/about/): تعرّف على نيكسدان: شركة سعودية يقودها أطباء عايشوا رفض المطالبات وضغط العمل الإداري من داخل العيادة، فبنوا ذكاءً اصطناعياً للمنشآت الصحية في المملكة.
+- [Request a Demo or a Free Claims Review](https://nexdan.sa/en/contact/): Request an AI receptionist demo or a free review of your rejected NPHIES claims. We reply within one working day, or email us at info@nexdan.sa
+- [اطلب عرضاً تجريبياً أو مراجعة مجانية للمطالبات](https://nexdan.sa/contact/): اطلب عرضاً تجريبياً لموظف الاستقبال الذكي أو مراجعة مجانية لمطالباتك المرفوضة وفق قواعد نفيس. نرد خلال يوم عمل واحد، أو راسلنا على info@nexdan.sa
+
+## Optional
+
+- [Privacy Notice](https://nexdan.sa/en/privacy/): How NEXDAN collects personal data through this website and its form, why, how long we keep it, and your rights under Saudi Arabia’s data protection law.
+- [إشعار الخصوصية](https://nexdan.sa/privacy/): كيف تجمع نيكسدان بياناتك الشخصية عبر هذا الموقع ونموذج الطلب، ولماذا، ومدة حفظها، وحقوقك وفق نظام حماية البيانات الشخصية في المملكة وكيف تمارسها.
