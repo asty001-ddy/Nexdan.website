@@ -1,6 +1,6 @@
 # NEXDAN website: notes for contributors
 
-Start with `HANDOFF.md` (project state, open items, how the owner wants work done), then these rules.
+Start with `HANDOFF.md` (project state, open items, how the owner wants work done) and `docs/NEXDAN-CONTEXT.md` (company, partners, products; internal, never published as written), then these rules.
 
 - Bilingual Astro site. Arabic (`ar`, RTL) is the default at `/`; English (`en`, LTR) is at `/en/`.
 - All copy lives in `src/i18n/site.ts` (shared: nav, footer, form, labels, offer `terms`) and `src/i18n/pages/<page>.ts` (one file per page, `{ ar, en }`), typed by `src/i18n/types.ts`. Both languages must keep identical keys and section order. Page views in `src/views/` choose the hero variant and per-section layout; `src/components/PageView.astro` renders each section with the component the view passes for its `kind` (`parts`) and, for visual-aid sections, the visual the view passes (`visuals`). Views import only what their page renders, so each page's inline CSS holds only those components; PageView and SVisual must not import section or visual components themselves.

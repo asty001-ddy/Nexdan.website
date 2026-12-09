@@ -4,8 +4,8 @@ Paste this as the first message in a new Claude Code session opened on this repo
 
 ---
 
-You're taking over the NEXDAN website (this repo). Read `HANDOFF.md`, `CLAUDE.md` and
-`docs/work/README.md` before doing anything, then:
+You're taking over the NEXDAN website (this repo). Read `HANDOFF.md`, `docs/NEXDAN-CONTEXT.md`,
+`CLAUDE.md` and `docs/work/README.md` before doing anything, then:
 
 1. Run `npm ci` and `npm run check`, and tell me if anything fails.
 2. Check the GitHub Actions run for the latest `main` commit and that the `hostinger` branch matches it.

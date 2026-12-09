@@ -1,7 +1,8 @@
 # Handoff: NEXDAN website (10 December 2026)
 
-Read this first, then `CLAUDE.md` (the rules), then `docs/work/README.md` (why things are the way
-they are). This file is the state of the project when it moved to a Claude Code session.
+Read this first, then `docs/NEXDAN-CONTEXT.md` (the company, partners, products, deals and
+regulators behind the site), `CLAUDE.md` (the rules) and `docs/work/README.md` (why the site is the
+way it is). This file is the state of the project when it moved to a Claude Code session.
 
 ## What this is
 
